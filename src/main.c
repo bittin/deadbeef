@@ -307,7 +307,9 @@ server_exec_command_line (const char *cmdline, int len, char *sendback, int sbsi
     }
     const char *parg = cmdline;
     const char *pend = cmdline + len;
-    int queue = 0;
+    // files passed without --queue (e.g. opened from a file manager) replace the playlist contents,
+    // unless the "Enqueue incoming files by default" option is enabled
+    int queue = conf_get_int ("cli_enqueue_incoming_files", 0);
     while (parg < pend) {
         if (strlen (parg) >= 2 && parg[0] == '-' && parg[1] != '-') {
             parg += strlen (parg);
@@ -586,12 +588,23 @@ add_paths (const char *paths, int len, int queue, char *sendback, int sbsize) {
     const char *parg = paths;
     const char *pend = paths + len;
 
-    if (conf_get_int ("cli_add_to_specific_playlist", 1)) {
+    char incoming_mode[20];
+    conf_get_str ("cli_incoming_playlist", "default", incoming_mode, sizeof (incoming_mode));
+    int new_playlist = !strcmp (incoming_mode, "new");
+
+    if (new_playlist) {
+        // every open operation goes to its own new playlist
+        int idx = plt_add2 (plt_get_count (), NULL);
+        if (idx >= 0) {
+            plt_set_curr_idx (idx);
+        }
+    }
+    else if (conf_get_int ("cli_add_to_specific_playlist", 1)) {
         char str[200];
         conf_get_str ("cli_add_playlist_name", "Default", str, sizeof (str));
         int idx = plt_find (str);
         if (idx < 0) {
-            idx = plt_add (plt_get_count (), str);
+            idx = plt_add2 (plt_get_count (), str);
         }
         if (idx >= 0) {
             plt_set_curr_idx (idx);
@@ -607,7 +620,7 @@ add_paths (const char *paths, int len, int queue, char *sendback, int sbsize) {
         return 1;
     }
     // add files
-    if (!queue) {
+    if (!queue && !new_playlist) {
         plt_clear (curr_plt);
         messagepump_push (DB_EV_PLAYLISTCHANGED, 0, DDB_PLAYLIST_CHANGE_CONTENT, 0);
         plt_reset_cursor (curr_plt);
@@ -1681,6 +1694,23 @@ main (int argc, char *argv[]) {
     pl_init ();
     conf_init ();
     conf_load (); // required by some plugins at startup
+
+    // override the primary language: override language should occur after config_load() and before plug_load_all()
+    if (conf_get_int ("gtkui.override_language", 0)) {
+        const char *lang = conf_get_str_fast ("gtkui.language", NULL);
+        if (lang && *lang) {
+#ifdef _WIN32
+            _putenv_s ("LANGUAGE", lang);
+#else
+            setenv ("LANGUAGE", lang, 1);
+
+            // LC_MESSAGES needs a locale if one doesn't exist
+            if (!setlocale (LC_MESSAGES, lang)) {
+                setlocale (LC_MESSAGES, "en_US.UTF-8");
+            }
+#endif
+        }
+    }
 
     if (use_gui_plugin[0]) {
         conf_set_str ("gui_plugin", use_gui_plugin);
