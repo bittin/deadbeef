@@ -33,8 +33,6 @@ static void *kIsVisibleContext = &kIsVisibleContext;
 @property (nonatomic) NSColor *baseColor;
 @property (nonatomic) NSColor *backgroundColor;
 
-@property (atomic) BOOL isVisible;
-
 @property (nonatomic) MetalBufferLoop *bufferLoop;
 
 @end
@@ -134,13 +132,19 @@ static void vis_callback (void *ctx, const ddb_audio_data_t *data) {
 }
 
 - (void)updateVisListening {
-    if (!self.isListening && self.isVisible) {
+    BOOL isNeeded = self.isVisDataNeeded;
+    if (!self.isListening && isNeeded) {
         deadbeef->vis_waveform_listen((__bridge void *)(self), vis_callback);
         self.isListening = YES;
     }
-    else if (self.isListening && !self.isVisible) {
+    else if (self.isListening && !isNeeded) {
         deadbeef->vis_waveform_unlisten ((__bridge void *)(self));
         self.isListening = NO;
+
+        // Continue drawing silence
+        @synchronized (self) {
+            ddb_scope_clear(&_scope);
+        }
     }
 }
 
@@ -267,20 +271,21 @@ static void vis_callback (void *ctx, const ddb_audio_data_t *data) {
 }
 
 - (BOOL)updateDrawDataWithViewParams:(ShaderRendererParams)params {
-    self.isVisible = params.isVisible;
     [self updateVisListening];
 
-    if (!self.isListening) {
+    if (!self.isVisualizationVisible) {
         return NO;
     }
 
     @synchronized (self) {
         CGFloat scale = [self scaleFactorForBackingScaleFactor:params.backingScaleFactor];
 
-        if (_scope.sample_count != 0) {
-            ddb_scope_tick(&_scope);
-            ddb_scope_get_draw_data(&_scope, (int)(params.bounds.size.width * scale), (int)(params.bounds.size.height * scale), 1, &_draw_data);
+        // When stopped, draw zero signal, ignoring any data delivered before or during the stop
+        if (deadbeef->get_output()->state() == DDB_PLAYBACK_STATE_STOPPED) {
+            ddb_scope_clear(&_scope);
         }
+        ddb_scope_tick(&_scope);
+        ddb_scope_get_draw_data(&_scope, (int)(params.bounds.size.width * scale), (int)(params.bounds.size.height * scale), 1, &_draw_data);
     }
 
     return YES;
@@ -377,6 +382,8 @@ static void vis_callback (void *ctx, const ddb_audio_data_t *data) {
 - (void)metalViewDidResize:(NSView *)view {
     NSSize size = [self.view convertSizeToBacking:self.view.bounds.size];
     [_renderer drawableResize:size];
+    // Redraw even when the tick timer is not running (playback stopped)
+    [self draw];
 }
 
 #pragma mark - CALayerDelegate
