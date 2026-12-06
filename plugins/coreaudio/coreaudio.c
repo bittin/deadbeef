@@ -30,7 +30,10 @@
 static DB_functions_t *deadbeef;
 static DB_output_t plugin;
 
-#define trace(...) { deadbeef->log_detailed (&plugin.plugin, DDB_LOG_LAYER_INFO, __VA_ARGS__); }
+// Output latency in milliseconds, written by the plugin, read via the command interface from the audio thread
+static _Atomic int output_latency_ms;
+
+#define trace(...) { deadbeef->log_detailed (&plugin.plugin,DDB_LOG_LAYER_INFO, __VA_ARGS__); }
 
 static ddb_playback_state_t state = DDB_PLAYBACK_STATE_STOPPED;
 static uint64_t mutex;
@@ -59,6 +62,63 @@ static int ca_free (void);
 static int ca_init (void);
 static int ca_play (void);
 static int ca_pause (void);
+
+static UInt32
+ca_get_device_uint32 (AudioObjectID obj, AudioObjectPropertySelector selector, AudioObjectPropertyScope scope) {
+    AudioObjectPropertyAddress addr = { selector, scope, kAudioObjectPropertyElementMain };
+    UInt32 value = 0;
+    UInt32 sz = sizeof (value);
+    if (AudioObjectGetPropertyData (obj, &addr, 0, NULL, &sz, &value) != noErr) {
+        return 0;
+    }
+    return value;
+}
+
+// Total output latency of the current device in frames:
+// device latency + safety offset + latency of the first output stream.
+// The amount differs between the devices, and between macOS versions:
+// e.g. AirPlay used to report about 2 seconds, while newer macOS versions report much less.
+static UInt32
+ca_get_output_latency_frames (void) {
+    UInt32 frames = ca_get_device_uint32 (device_id, kAudioDevicePropertyLatency, kAudioDevicePropertyScopeOutput)
+        + ca_get_device_uint32 (device_id, kAudioDevicePropertySafetyOffset, kAudioDevicePropertyScopeOutput);
+
+    AudioObjectPropertyAddress addr = {
+        kAudioDevicePropertyStreams,
+        kAudioDevicePropertyScopeOutput,
+        kAudioObjectPropertyElementMain
+    };
+    UInt32 sz = 0;
+    if (AudioObjectGetPropertyDataSize (device_id, &addr, 0, NULL, &sz) == noErr && sz >= sizeof (AudioStreamID)) {
+        AudioStreamID *streams = malloc (sz);
+        if (AudioObjectGetPropertyData (device_id, &addr, 0, NULL, &sz, streams) == noErr && sz >= sizeof (AudioStreamID)) {
+            frames += ca_get_device_uint32 (streams[0], kAudioStreamPropertyLatency, kAudioObjectPropertyScopeGlobal);
+        }
+        free (streams);
+    }
+    return frames;
+}
+
+static void
+ca_update_latency (void) {
+    int latency_ms = 0;
+    if (device_id != 0) {
+        Float64 samplerate = 0;
+        AudioObjectPropertyAddress addr = {
+            kAudioDevicePropertyNominalSampleRate,
+            kAudioObjectPropertyScopeGlobal,
+            kAudioObjectPropertyElementMain
+        };
+        UInt32 sz = sizeof (samplerate);
+        if (AudioObjectGetPropertyData (device_id, &addr, 0, NULL, &sz, &samplerate) == noErr && samplerate > 0) {
+            latency_ms = (int)(ca_get_output_latency_frames () * 1000 / samplerate);
+        }
+    }
+    if (latency_ms != output_latency_ms) {
+        trace ("coreaudio: output latency %d ms\n", latency_ms);
+    }
+    output_latency_ms = latency_ms;
+}
 
 static UInt32
 GetNumberAvailableNominalSampleRateRanges(void)
@@ -379,25 +439,6 @@ ca_init (void) {
                                    &outputDeviceAddress,
                                    &propertiesChanged, nil);
 
-    UInt32 transportType = 0;
-    sz = sizeof (transportType);
-    theAddress.mScope = kAudioDevicePropertyScopeOutput;
-    theAddress.mElement = kAudioObjectPropertyElementMain;
-    theAddress.mSelector = kAudioDevicePropertyTransportType;
-    err = AudioObjectGetPropertyData(device_id, &theAddress, 0, NULL, &sz, &transportType);
-    if (err != noErr) {
-        trace ("AudioObjectGetPropertyData kAudioDevicePropertyTransportType: %x\n", err);
-        return -1;
-    }
-
-
-    if (transportType == kAudioDeviceTransportTypeAirPlay) {
-        plugin.plugin.flags |= DDB_COREAUDIO_FLAG_AIRPLAY;
-    }
-    else {
-        plugin.plugin.flags &= ~DDB_COREAUDIO_FLAG_AIRPLAY;
-    }
-
     state = DDB_PLAYBACK_STATE_STOPPED;
 
     return 0;
@@ -528,6 +569,9 @@ ca_play (void) {
         ca_set_state(DDB_PLAYBACK_STATE_PLAYING);
     }
 
+    // The latency may change once the device is running, e.g. with AirPlay
+    ca_update_latency ();
+
     ca_prevent_sleep ();
 
     return 0;
@@ -608,6 +652,7 @@ ca_fmtchanged (AudioObjectID inObjectID, UInt32 inNumberAddresses, const AudioOb
             plugin.fmt.channelmask |= (1<<i);
         }
     }
+    ca_update_latency ();
     deadbeef->mutex_unlock (mutex);
 
     return 0;
@@ -714,12 +759,22 @@ ca_plugin_stop (void) {
     return 0;
 }
 
+static int
+ca_command (int cmd, ...) {
+    switch (cmd) {
+    case DDB_COREAUDIO_CMD_GET_OUTPUT_LATENCY_MS:
+        return output_latency_ms;
+    }
+    return -1;
+}
+
 static DB_output_t plugin = {
     DDB_PLUGIN_SET_API_VERSION
     .plugin.version_major = 2,
     .plugin.version_minor = 0,
     .plugin.type = DB_PLUGIN_OUTPUT,
     .plugin.flags = DDB_PLUGIN_FLAG_LOGGING,
+    .plugin.command = ca_command,
     .plugin.id = "coreaudio",
     .plugin.name = "CoreAudio",
     .plugin.descr = "CoreAudio output plugin",

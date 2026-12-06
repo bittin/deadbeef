@@ -24,6 +24,15 @@
 #ifndef coreaudio_h
 #define coreaudio_h
 
-#define DDB_COREAUDIO_FLAG_AIRPLAY 0x00010000
+// Command IDs for the CoreAudio output plugin's plugin.command method.
+// Only valid for the plugin with id "coreaudio".
+enum {
+    // int command (DDB_COREAUDIO_CMD_GET_OUTPUT_LATENCY_MS)
+    // Returns the output latency in milliseconds, as reported by the device
+    // (device latency + safety offset + stream latency), or 0 if unknown.
+    // Used to delay the visualization data, to keep it in sync with the audio, e.g. on AirPlay.
+    // Safe to call from the audio thread.
+    DDB_COREAUDIO_CMD_GET_OUTPUT_LATENCY_MS = 1001,
+};
 
 #endif /* coreaudio_h */
