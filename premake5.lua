@@ -111,11 +111,11 @@ filter 'files:**.rc'
   buildcommands {'windres --define VERSION=\"' .. get_version() .. '\" -O coff -o "%{cfg.objdir}/%{file.basename}.o" "%{file.relpath}"'}
   buildoutputs {'%{cfg.objdir}/%{file.basename}.o'}
 
--- YASM compiling for ffap
+-- NASM compiling for ffap
 filter 'files:**.asm'
-  buildmessage 'YASM Assembling : %{file.relpath}'
+  buildmessage 'NASM Assembling : %{file.relpath}'
   buildcommands {'mkdir -p obj/%{cfg.buildcfg}/ffap/'}
-  buildcommands {'yasm -f win64 -D ARCH_X86_64 -m amd64 -DPIC -DPREFIX -o "obj/%{cfg.buildcfg}/ffap/%{file.basename}.o" "%{file.relpath}"'}
+  buildcommands {'nasm -f win64 -D ARCH_X86_64 -DPIC -Iplugins/ffap/ -o "obj/%{cfg.buildcfg}/ffap/%{file.basename}.o" "%{file.relpath}"'}
   buildoutputs {"obj/%{cfg.buildcfg}/ffap/%{file.basename}.o"}
 
 -- Libraries
@@ -170,6 +170,17 @@ project "libdeletefromdisk"
   targetprefix ""
   files {
     "shared/deletefromdisk.c"
+  }
+  filter "platforms:not Windows"
+    buildoptions {"-fPIC"}
+
+project "libplpaste"
+  kind "StaticLib"
+  language "C"
+  targetdir "."
+  targetprefix ""
+  files {
+    "shared/plpaste.c"
   }
   filter "platforms:not Windows"
     buildoptions {"-fPIC"}
@@ -826,7 +837,7 @@ if option ("plugin-ffap") then
 project "ffap"
   files {
     "plugins/ffap/*.c",
-    "plugins/ffap/dsputil_yasm.asm",
+    "plugins/ffap/dsputil_nasm.asm",
   }
   defines {"APE_USE_ASM=yes", "ARCH_X86_64=1"}
 end
@@ -894,7 +905,7 @@ project "ddb_gui_GTK2"
   }
   buildoptions {"-fblocks"}
   pkgconfig ("gtk+-2.0 jansson")
-  links {"libdeletefromdisk", "libtftintutil", "dispatch", "BlocksRuntime", "libparser", "libscriptable", "libgrowablebuffer", "libpluginsettings"}
+  links {"libdeletefromdisk", "libplpaste", "libtftintutil", "dispatch", "BlocksRuntime", "libparser", "libscriptable", "libgrowablebuffer", "libpluginsettings"}
   defines ("GLIB_DISABLE_DEPRECATION_WARNINGS")
 
   filter "platforms:Windows"
@@ -928,7 +939,7 @@ project "ddb_gui_GTK3"
 
   buildoptions {"-fblocks"}
   pkgconfig("gtk+-3.0 jansson")
-  links {"libdeletefromdisk", "libtftintutil", "dispatch", "BlocksRuntime", "libparser", "libscriptable", "libgrowablebuffer", "libpluginsettings"}
+  links {"libdeletefromdisk", "libplpaste", "libtftintutil", "dispatch", "BlocksRuntime", "libparser", "libscriptable", "libgrowablebuffer", "libpluginsettings"}
   defines ("GLIB_DISABLE_DEPRECATION_WARNINGS")
 
   filter "platforms:Windows"
