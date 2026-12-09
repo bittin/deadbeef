@@ -1051,42 +1051,58 @@ dec_open (DB_decoder_t *dec, uint32_t hints, playItem_t *it) {
     return dec->open (hints);
 }
 
+#define MAX_CONSECUTIVE_FAILED_TRACKS 10
 static playItem_t *first_failed_track;
+static int consecutive_failed_tracks;
 
 // handle "first failed track" logic,
 // and initialize dummy fileinfo for handling track switching for the tracks which can't be played
-static void
+// returns 0 if playback should continue advancing via dummy block, -1 if playback was stopped
+static int
 streamer_play_failed (playItem_t *failed_track) {
     streamer_lock ();
-    if (!first_failed_track) {
-        first_failed_track = failed_track;
-        if (first_failed_track) {
-            pl_item_ref (first_failed_track);
-        }
-    }
-    else if (!failed_track) { // reset fail check
+    if (!failed_track) { // reset fail check
         if (first_failed_track) {
             pl_item_unref (first_failed_track);
             first_failed_track = NULL;
         }
+        consecutive_failed_tracks = 0;
+        streamer_unlock ();
+        return 0;
     }
 
-    if (failed_track) {
-        streamer_set_last_played (failed_track);
-        // the track has failed to be played,
-        // but we want to send it down to streamreader for proper track switching etc.
-        fileinfo_curr = calloc (1, sizeof (DB_fileinfo_t));
-
-        fileinfo_file_vfs = NULL;
-        fileinfo_file_identifier = 0;
-
-        new_fileinfo = NULL;
-        new_fileinfo_file_vfs = NULL;
-        new_fileinfo_file_identifier = 0;
-
-        streamer_set_streaming_track (failed_track);
+    consecutive_failed_tracks++;
+    if (consecutive_failed_tracks >= MAX_CONSECUTIVE_FAILED_TRACKS) {
+        streamer_unlock ();
+        trace_err ("Too many consecutive tracks failed to play, stopping playback\n");
+        DB_output_t *output = plug_get_output ();
+        output->stop ();
+        streamer_reset (1);
+        streamer_set_streaming_track (NULL);
+        _handle_playback_stopped ();
+        return -1;
     }
+
+    if (!first_failed_track) {
+        first_failed_track = failed_track;
+        pl_item_ref (first_failed_track);
+    }
+
+    streamer_set_last_played (failed_track);
+    // the track has failed to be played,
+    // but we want to send it down to streamreader for proper track switching etc.
+    fileinfo_curr = calloc (1, sizeof (DB_fileinfo_t));
+
+    fileinfo_file_vfs = NULL;
+    fileinfo_file_identifier = 0;
+
+    new_fileinfo = NULL;
+    new_fileinfo_file_vfs = NULL;
+    new_fileinfo_file_identifier = 0;
+
+    streamer_set_streaming_track (failed_track);
     streamer_unlock ();
+    return 0;
 }
 
 static void
@@ -1116,7 +1132,12 @@ stream_track (playItem_t *it, int startpaused) {
 
     if (first_failed_track && first_failed_track == it) {
         // looped to the first failed track
+        DB_output_t *output = plug_get_output ();
+        output->stop ();
+        streamer_reset (1);
+        streamer_set_streaming_track (NULL);
         _handle_playback_stopped ();
+        err = -1;
         goto error;
     }
 
@@ -1131,14 +1152,13 @@ stream_track (playItem_t *it, int startpaused) {
         pl_item_ref (to);
     }
 
-    streamer_set_streaming_track (NULL);
-
     int paused_stream = 0;
     if (it && startpaused) {
         paused_stream = is_remote_stream (it);
     }
 
     if (!it || paused_stream) {
+        streamer_set_streaming_track (NULL);
         goto success;
     }
 
@@ -1181,7 +1201,7 @@ stream_track (playItem_t *it, int startpaused) {
             }
 
             if (!startpaused) {
-                streamer_play_failed (it);
+                err = streamer_play_failed (it);
             }
             else {
                 err = -1;
@@ -1200,7 +1220,7 @@ stream_track (playItem_t *it, int startpaused) {
             streamer_file_identifier = 0;
 
             if (!startpaused) {
-                streamer_play_failed (it);
+                err = streamer_play_failed (it);
             }
             else {
                 err = -1;
@@ -1362,7 +1382,7 @@ stream_track (playItem_t *it, int startpaused) {
             }
 
             if (!startpaused) {
-                streamer_play_failed (it);
+                err = streamer_play_failed (it);
             }
             else {
                 err = -1;
@@ -1391,7 +1411,7 @@ stream_track (playItem_t *it, int startpaused) {
                 cct);
 
             if (!startpaused) {
-                streamer_play_failed (it);
+                err = streamer_play_failed (it);
             }
             else {
                 err = -1;
@@ -1447,7 +1467,7 @@ stream_track (playItem_t *it, int startpaused) {
             trace ("no decoder in playitem!\n");
 
             if (!startpaused) {
-                streamer_play_failed (it);
+                err = streamer_play_failed (it);
             }
             else {
                 err = -1;
@@ -1524,6 +1544,9 @@ success:
     streamer_unlock ();
 
 error:
+    if (err != 0) {
+        streamer_set_streaming_track (NULL);
+    }
     if (from) {
         pl_item_unref (from);
     }
@@ -1795,6 +1818,9 @@ get_desired_output_format (ddb_waveformat_t *in_fmt, ddb_waveformat_t *out_fmt) 
 
 static void
 streamer_set_output_format (ddb_waveformat_t *fmt) {
+    if (!fmt->channels || !fmt->bps || !fmt->samplerate) {
+        return;
+    }
     ddb_waveformat_t outfmt;
     get_desired_output_format (fmt, &outfmt);
     if (memcmp (&prev_output_format, &outfmt, sizeof (ddb_waveformat_t))) {
@@ -2058,6 +2084,9 @@ streamer_dsp_refresh (void) {
 int
 streamer_init (void) {
     streaming_terminate = 0;
+    consecutive_failed_tracks = 0;
+    memset (&prev_output_format, 0, sizeof (prev_output_format));
+    memset (&last_block_fmt, 0, sizeof (last_block_fmt));
     handler = handler_alloc (100);
 #if WRITE_DUMP
     out = fopen ("out.raw", "w+b");
@@ -2110,6 +2139,7 @@ streamer_free (void) {
         pl_item_unref (first_failed_track);
         first_failed_track = NULL;
     }
+    consecutive_failed_tracks = 0;
     streamer_set_streaming_track (NULL);
     streamer_set_next_track_to_play (NULL);
     streamer_set_prev_track_to_play (NULL);
@@ -2399,7 +2429,7 @@ _streamer_get_bytes (char *bytes, int size) {
 
     // clip to frame size
     int ss = output->fmt.channels * output->fmt.bps / 8;
-    if ((sz % ss) != 0) {
+    if (ss > 0 && (sz % ss) != 0) {
         sz -= (sz % ss);
     }
 
@@ -2578,7 +2608,7 @@ streamer_read (char *bytes, int size) {
 #ifndef ANDROID
     // Read extra bytes from output buffer
     size_t viz_bytes = min (_output_ringbuf.size, max_bytes);
-    int wave_size = size / ss;
+    int wave_size = ss > 0 ? size / ss : 0;
     resizable_buffer_ensure_size (&_viz_read_buffer, max_bytes);
     size_t offset = 0;
 
