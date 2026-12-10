@@ -19,7 +19,8 @@ ssh-add sshconfig/id_ed25519 || exit 1
 SSHOPTS='-q -o StrictHostKeyChecking=no'
 SSH="ssh $SSHOPTS"
 
-VERSION=$(<"build_data/VERSION")
+. build_data/VERSION
+VERSION=$DDB_VERSION
 
 if [ -z $GITHUB_REF ]; then
     exit 1
@@ -118,6 +119,6 @@ case "$BUILD_OS_NAME" in
         upload_files "bin/deadbeef-$VERSION-windows-x86_64_DEBUG.zip" windows
         upload_files "bin/deadbeef-$VERSION-windows-x86_64.exe" windows
         upload_files "bin/deadbeef-$VERSION-windows-x86_64_DEBUG.exe" windows
-        taskkill //IM ssh-agent.exe //F
+        ssh-agent -k
     ;;
 esac

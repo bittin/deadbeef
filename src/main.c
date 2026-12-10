@@ -1362,8 +1362,14 @@ main (int argc, char *argv[]) {
     textdomain (PACKAGE);
 #endif
 
+// The Xcode app targets can't define VERSION on the command line,
+// because it collides with struct fields in the IOKit headers.
 #ifndef VERSION
-#    define VERSION "devel"
+#    ifdef DDB_VERSION_STRING
+#        define VERSION DDB_VERSION_STRING
+#    else
+#        define VERSION "devel"
+#    endif
 #endif
 
     trace ("starting deadbeef " VERSION "%s%s\n", staticlink ? " [static]" : "", portable ? " [portable]" : "");
@@ -1567,7 +1573,9 @@ main (int argc, char *argv[]) {
             }
         }
         else if (!strcmp (argv[i], "--version")) {
-            printf ("DeaDBeeF " VERSION " Copyright © 2009-2021 Oleksiy Yakovenko\n");
+            // __DATE__ is "Mmm dd yyyy"; the year is the current year at build time
+            // (honors SOURCE_DATE_EPOCH for reproducible builds).
+            printf ("DeaDBeeF " VERSION " Copyright © 2009-%s Oleksiy Yakovenko\n", &__DATE__[7]);
             return 0;
         }
         else if (!strcmp (argv[i], "--gui")) {
