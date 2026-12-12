@@ -734,12 +734,12 @@ project "shn_plugin"
   links {"m"}
 end
 
-if option ("plugin-vfs_zip", "libzip") then
+if option ("plugin-vfs_zip", "libzip zlib") then
 project "vfs_zip"
   files {
     "plugins/vfs_zip/vfs_zip.c"
   }
-  pkgconfig ("libzip")
+  pkgconfig ("libzip zlib")
 end
 
 if option ("plugin-vtx") then
@@ -891,6 +891,8 @@ project "ddb_gui_GTK2"
     "shared/trkproperties_shared.c",
     "shared/analyzer/analyzer.c",
     "shared/scope/scope.c",
+    "shared/spectrogram/spectrogram.c",
+    "shared/vectorscope/vectorscope.c",
     "src/utf8.c"
   }
   excludes {
@@ -924,6 +926,8 @@ project "ddb_gui_GTK3"
     "shared/trkproperties_shared.c",
     "shared/analyzer/analyzer.c",
     "shared/scope/scope.c",
+    "shared/spectrogram/spectrogram.c",
+    "shared/vectorscope/vectorscope.c",
     "src/utf8.c"
   }
   includedirs {
@@ -1221,7 +1225,7 @@ project "musepack_plugin"
   links {"m"}
 end
 
-if option ("plugin-artwork", "flac ogg vorbisfile") then
+if option ("plugin-artwork", "flac ogg vorbisfile jansson") then
 project "artwork_plugin"
   targetname "artwork"
   files {
@@ -1231,8 +1235,8 @@ project "artwork_plugin"
   includedirs {"external/mp4p/include", "shared"}
   buildoptions {"-fblocks"}
   defines {"USE_OGG=1", "USE_OPUS=1", "USE_VFS_CURL", "USE_METAFLAC", "USE_MP4FF", "USE_TAGGING=1"}
-  pkgconfig ("flac ogg vorbisfile opus opusfile")
-  links {"FLAC", "ogg", "vorbisfile", "opus", "opusfile", "mp4p", "dispatch", "BlocksRuntime"}
+  pkgconfig ("flac ogg vorbisfile opus opusfile jansson")
+  links {"FLAC", "ogg", "vorbisfile", "opus", "opusfile", "jansson", "mp4p", "dispatch", "BlocksRuntime"}
 else
   options_dic["plugin-artwork"] = "no"
 end

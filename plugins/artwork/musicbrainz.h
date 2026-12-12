@@ -24,7 +24,12 @@
 #ifndef __MUSICBRAINZ_H
 #define __MUSICBRAINZ_H
 
+// @c artist_tag is the full artist tag, used to pick the best of the search results
 int
-fetch_from_musicbrainz (const char *artist, const char *album, const char *dest);
+fetch_from_musicbrainz (const char *artist, const char *album, const char *artist_tag, const char *dest);
+
+// @c entity is "release" or "release-group"
+int
+fetch_from_coverartarchive (const char *entity, const char *mbid, const char *dest);
 
 #endif

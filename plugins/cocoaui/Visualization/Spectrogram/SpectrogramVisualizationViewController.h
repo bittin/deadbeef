@@ -1,6 +1,6 @@
 /*
     DeaDBeeF -- the music player
-    Copyright (C) 2009-2021 Oleksiy Yakovenko and other contributors
+    Copyright (C) 2009-2026 Oleksiy Yakovenko and other contributors
 
     This software is provided 'as-is', without any express or implied
     warranty.  In no event will the authors be held liable for any damages
@@ -21,10 +21,21 @@
     3. This notice may not be removed or altered from any source distribution.
 */
 
-#ifndef __LASTFM_H
-#define __LASTFM_H
+#import <Cocoa/Cocoa.h>
+#import "SpectrogramSettings.h"
+#import "VisualizationViewController.h"
 
-int
-fetch_from_lastfm (const char *artist, const char *album, const char *dest);
+NS_ASSUME_NONNULL_BEGIN
 
-#endif
+@interface SpectrogramVisualizationViewController : VisualizationViewController
+
+@property (nonatomic, nullable) SpectrogramSettings *settings;
+
+- (void)message:(uint32_t)_id ctx:(uintptr_t)ctx p1:(uint32_t)p1 p2:(uint32_t)p2;
+
+/// Apply the current values of the settings
+- (void)updateSpectrogramSettings:(SpectrogramSettings *)settings;
+
+@end
+
+NS_ASSUME_NONNULL_END

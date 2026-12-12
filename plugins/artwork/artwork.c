@@ -62,7 +62,6 @@
 #include "artwork_internal.h"
 #include "cache.h"
 #include "coverinfo.h"
-#include "lastfm.h"
 #include "musicbrainz.h"
 #include "mp4tagutil.h"
 #include <deadbeef/strdupa.h>
@@ -140,7 +139,6 @@ static char *save_to_music_folders_filename;
 static int artwork_enable_embedded;
 static int artwork_enable_local;
 #ifdef USE_VFS_CURL
-static int artwork_enable_lfm;
 #    if ENABLE_MUSICBRAINZ
 static int artwork_enable_mb;
 #    endif
@@ -906,23 +904,18 @@ mp4_cover_count (const char *path) {
 
 #ifdef USE_VFS_CURL
 static int
-web_lookups (const char *cache_path, ddb_cover_info_t *cover) {
+web_lookups (const char *cache_path, const char *artist, const char *album, ddb_cover_info_t *cover) {
     if (!cache_path) {
         return -1;
     }
-    if (artwork_enable_lfm) {
-        if (!fetch_from_lastfm (cover->priv->artist, cover->priv->album, cache_path)) {
-            cover->image_filename = strdup (cache_path);
-            return 1;
-        }
-        if (errno == ECONNABORTED) {
-            return -1;
-        }
+    // can't search without both tags
+    if (!artist[0] || !album[0]) {
+        return -1;
     }
 #    if ENABLE_MUSICBRAINZ
     // Albumart.org and Musicbrainz have either changed their APIs, or are broken in general -- therefore disabled.
     if (artwork_enable_mb) {
-        if (!fetch_from_musicbrainz (cover->priv->artist, cover->priv->album, cache_path)) {
+        if (!fetch_from_musicbrainz (artist, album, cover->priv->artist, cache_path)) {
             cover->image_filename = strdup (cache_path);
             return 1;
         }
@@ -934,7 +927,7 @@ web_lookups (const char *cache_path, ddb_cover_info_t *cover) {
 
 #    if ENABLE_ALBUMART_ORG
     if (artwork_enable_aao) {
-        if (!fetch_from_albumart_org (cover->priv->artist, cover->priv->album, cache_path)) {
+        if (!fetch_from_albumart_org (artist, album, cache_path)) {
             cover->image_filename = strdup (cache_path);
             return 1;
         }
@@ -944,6 +937,81 @@ web_lookups (const char *cache_path, ddb_cover_info_t *cover) {
     }
 #    endif
 
+    return -1;
+}
+
+// Cuts the string at the separator, along with the spaces before it, unless that would leave nothing
+static void
+_truncate_at (char *str, const char *separator) {
+    char *p = strstr (str, separator);
+    if (!p) {
+        return;
+    }
+    while (p > str && p[-1] == ' ') {
+        p--;
+    }
+    if (p > str) {
+        *p = '\0';
+    }
+}
+
+// Web lookups, which fall back to simplified tags if nothing is found for the original ones
+static int
+web_lookups_with_fallbacks (const char *cache_path, ddb_cover_info_t *cover) {
+    int res = web_lookups (cache_path, cover->priv->artist, cover->priv->album, cover);
+    if (res >= 0) {
+        return res;
+    }
+
+    // album without suffixes, such as " (Deluxe Version)" or " - Single"
+    char album[sizeof (cover->priv->album)];
+    strcpy (album, cover->priv->album);
+    _truncate_at (album, "(");
+    _truncate_at (album, "[");
+    _truncate_at (album, " - ");
+    if (strcmp (album, cover->priv->album)) {
+        res = web_lookups (cache_path, cover->priv->artist, album, cover);
+        if (res >= 0) {
+            return res;
+        }
+    }
+
+    // the first of multiple artists
+    char artist[sizeof (cover->priv->artist)];
+    strcpy (artist, cover->priv->artist);
+    _truncate_at (artist, ",");
+    _truncate_at (artist, "&");
+    if (strcmp (artist, cover->priv->artist)) {
+        res = web_lookups (cache_path, artist, album, cover);
+    }
+
+    return res;
+}
+
+// Fetches the cover using the MusicBrainz IDs from the tags, without searching
+static int
+mbid_lookups (const char *cache_path, ddb_cover_info_t *cover) {
+    errno = 0;
+#    if ENABLE_MUSICBRAINZ
+    if (!artwork_enable_mb) {
+        return -1;
+    }
+    if (cover->priv->mb_release_id[0]) {
+        if (!fetch_from_coverartarchive ("release", cover->priv->mb_release_id, cache_path)) {
+            cover->image_filename = strdup (cache_path);
+            return 1;
+        }
+        if (errno == ECONNABORTED) {
+            return -1;
+        }
+    }
+    if (cover->priv->mb_release_group_id[0]) {
+        if (!fetch_from_coverartarchive ("release-group", cover->priv->mb_release_group_id, cache_path)) {
+            cover->image_filename = strdup (cache_path);
+            return 1;
+        }
+    }
+#    endif
     return -1;
 }
 #endif
@@ -1343,7 +1411,6 @@ process_query (ddb_cover_info_t *cover) {
     if (!artwork_enable_local
         && !artwork_enable_embedded
 #ifdef USE_VFS_CURL
-        && !artwork_enable_lfm
         && !artwork_enable_wos
 #    if ENABLE_MUSICBRAINZ
         && !artwork_enable_mb
@@ -1407,7 +1474,7 @@ process_query (ddb_cover_info_t *cover) {
 
 #ifdef USE_VFS_CURL
     // Don't do anything if all web lookups are off
-    if (!artwork_enable_wos && !artwork_enable_lfm
+    if (!artwork_enable_wos
 #    if ENABLE_MUSICBRAINZ
         && !artwork_enable_mb
 #    endif
@@ -1427,27 +1494,23 @@ process_query (ddb_cover_info_t *cover) {
     // don't attempt to load AY covers from regular music services
     if (artwork_enable_wos && strlen (cover->priv->filepath) > 3 &&
         !strcasecmp (cover->priv->filepath + strlen (cover->priv->filepath) - 3, ".ay")) {
-        if (!fetch_from_wos (
-                cover->priv->title,
-                simplified_cache ? cover->priv->album_cache_path : cover->priv->track_cache_path)) {
-            cover->image_filename =
-                strdup (simplified_cache ? cover->priv->album_cache_path : cover->priv->track_cache_path);
-            res = 1;
-        }
-        if (errno == ECONNABORTED) {
-            res = -1;
+        if (cover->priv->title[0]) {
+            if (!fetch_from_wos (
+                    cover->priv->title,
+                    simplified_cache ? cover->priv->album_cache_path : cover->priv->track_cache_path)) {
+                cover->image_filename =
+                    strdup (simplified_cache ? cover->priv->album_cache_path : cover->priv->track_cache_path);
+                res = 1;
+            }
+            if (errno == ECONNABORTED) {
+                res = -1;
+            }
         }
     }
     else {
-        res = web_lookups (cover->priv->album_cache_path, cover);
-    }
-    if (res < 0) {
-        /* Try stripping parenthesised text off the end of the album name */
-        char *p = strpbrk (cover->priv->album, "([");
-        if (p) {
-            *p = '\0';
-            res = web_lookups (cover->priv->album_cache_path, cover);
-            *p = '(';
+        res = mbid_lookups (cover->priv->album_cache_path, cover);
+        if (res < 0 && errno != ECONNABORTED) {
+            res = web_lookups_with_fallbacks (cover->priv->album_cache_path, cover);
         }
     }
     if (res >= 0) {
@@ -1489,6 +1552,10 @@ process_query (ddb_cover_info_t *cover) {
         return;
     }
     else {
+        // nothing was attempted if the tags are empty
+        if (cover->priv->artist[0] && cover->priv->album[0]) {
+            trace ("artwork: failed to download cover art for artist \"%s\", album \"%s\"\n", cover->priv->artist, cover->priv->album);
+        }
         unlink (cover->priv->track_cache_path);
         unlink (cover->priv->album_cache_path);
         _touch (cover->priv->album_cache_path);
@@ -1546,7 +1613,10 @@ cover_cache_find (ddb_cover_info_t *cover) {
 
         ddb_cover_info_t *cached_cover = cover_cache[i];
 
+        // artist and album are compared, because the tags of a stream change while its path stays the same
         if (!strcmp (cover->priv->filepath, cached_cover->priv->filepath)
+            && !strcmp (cover->priv->artist, cached_cover->priv->artist)
+            && !strcmp (cover->priv->album, cached_cover->priv->album)
             && cover->priv->cover_index == cached_cover->priv->cover_index
             && cover->priv->query_flags == cached_cover->priv->query_flags) {
             return cached_cover;
@@ -1907,6 +1977,20 @@ callback_and_free_squashed (ddb_cover_info_t *cover, ddb_cover_query_t *query) {
     sync_cover_info_release (cover);
 }
 
+// Copies the MusicBrainz ID from either of the fields into @c out, which must hold 37 chars.
+// The ID becomes a part of a URL, therefore anything which doesn't look like one is ignored.
+// Must be called under pl_lock.
+static void
+_copy_mbid (ddb_playItem_t *track, const char *key, const char *alt_key, char *out) {
+    const char *value = deadbeef->pl_find_meta (track, key);
+    if (!value) {
+        value = deadbeef->pl_find_meta (track, alt_key);
+    }
+    if (value && strlen (value) == 36 && strspn (value, "0123456789abcdefABCDEF-") == 36) {
+        strcpy (out, value);
+    }
+}
+
 static void
 _init_cover_metadata (ddb_cover_info_t *cover, ddb_playItem_t *track) {
     _setup_tf_once ();
@@ -1916,6 +2000,13 @@ _init_cover_metadata (ddb_cover_info_t *cover, ddb_playItem_t *track) {
         cover->priv->filepath,
         deadbeef->pl_find_meta (track, ":URI"),
         sizeof (cover->priv->filepath) - strlen (cover->priv->filepath) - 1);
+    // Vorbis and APE tags use the first name, ID3v2 and MP4 tags use the second
+    _copy_mbid (track, "MUSICBRAINZ_ALBUMID", "MusicBrainz Album Id", cover->priv->mb_release_id);
+    _copy_mbid (
+        track,
+        "MUSICBRAINZ_RELEASEGROUPID",
+        "MusicBrainz Release Group Id",
+        cover->priv->mb_release_group_id);
     deadbeef->pl_unlock ();
 
     ddb_tf_context_t ctx = { 0 };
@@ -2082,7 +2173,7 @@ void
 artwork_remove_listener (ddb_artwork_listener_t listener, void *user_data) {
     dispatch_sync (sync_queue, ^{
         for (int i = 0; i < MAX_LISTENERS; i++) {
-            if (listeners[i] == listener) {
+            if (listeners[i] == listener && listeners_userdata[i] == user_data) {
                 listeners[i] = NULL;
                 listeners_userdata[i] = NULL;
                 break;
@@ -2132,6 +2223,13 @@ artwork_cancel_queries_with_source_id (int64_t source_id) {
 
 static void
 _get_fetcher_preferences (void) {
+    if (deadbeef->conf_get_int ("artwork.trace", 0)) {
+        plugin.plugin.plugin.flags |= DDB_PLUGIN_FLAG_LOGGING;
+    }
+    else {
+        plugin.plugin.plugin.flags &= ~DDB_PLUGIN_FLAG_LOGGING;
+    }
+
     deadbeef->conf_lock ();
     artwork_save_to_music_folders =
         deadbeef->conf_get_int ("artwork.save_to_music_folders", DEFAULT_SAVE_TO_MUSIC_FOLDERS);
@@ -2170,7 +2268,6 @@ _get_fetcher_preferences (void) {
     }
     deadbeef->conf_unlock ();
 #ifdef USE_VFS_CURL
-    artwork_enable_lfm = deadbeef->conf_get_int ("artwork.enable_lastfm", 0);
 #    if ENABLE_MUSICBRAINZ
     artwork_enable_mb = deadbeef->conf_get_int ("artwork.enable_musicbrainz", 0);
 #    endif
@@ -2227,7 +2324,6 @@ artwork_configchanged (void) {
         char *old_artwork_filemask = strdup (artwork_filemask ? artwork_filemask : "");
         char *old_artwork_folders = strdup (artwork_folders ? artwork_folders : "");
 #ifdef USE_VFS_CURL
-        int old_artwork_enable_lfm = artwork_enable_lfm;
 #    if ENABLE_MUSICBRAINZ
         int old_artwork_enable_mb = artwork_enable_mb;
 #    endif
@@ -2252,7 +2348,6 @@ artwork_configchanged (void) {
 
         if (old_artwork_enable_embedded != artwork_enable_embedded || old_artwork_enable_local != artwork_enable_local
 #ifdef USE_VFS_CURL
-            || old_artwork_enable_lfm != artwork_enable_lfm
 #    if ENABLE_MUSICBRAINZ
             || old_artwork_enable_mb != artwork_enable_mb
 #    endif
@@ -2309,7 +2404,9 @@ invalidate_playitem_cache (DB_plugin_action_t *action, ddb_action_context_t ctx)
                 ddb_cover_info_t *cover = sync_cover_info_alloc ();
                 _init_cover_metadata (cover, it);
                 // removes all cached variants (cover types) of this file
-                cover_cache_remove (cover);
+                dispatch_sync (sync_queue, ^{
+                    cover_cache_remove (cover);
+                });
 
                 if (cover->priv->album_cache_path[0]) {
                     remove_cache_item (cover->priv->album_cache_path);
@@ -2320,7 +2417,7 @@ invalidate_playitem_cache (DB_plugin_action_t *action, ddb_action_context_t ctx)
                     (void)unlink (cover->priv->track_cache_path);
                 }
 
-                cover_info_release (cover);
+                sync_cover_info_release (cover);
 
                 _notify_listeners (DDB_ARTWORK_SETTINGS_DID_CHANGE, it);
             }
@@ -2451,7 +2548,6 @@ static const char settings_dlg[] =
     "property \"Fetch from embedded tags\" checkbox artwork.enable_embedded 1;\n"
     "property \"Fetch from local folder\" checkbox artwork.enable_localfolder 1;\n"
 #ifdef USE_VFS_CURL
-    "property \"Fetch from Last.fm\" checkbox artwork.enable_lastfm 0;\n"
 #    if ENABLE_MUSICBRAINZ
     "property \"Fetch from MusicBrainz\" checkbox artwork.enable_musicbrainz 0;\n"
 #    endif
@@ -2475,7 +2571,8 @@ static const char settings_dlg[] =
     "property \"Cache refresh (hrs)\" spinbtn[0,1000,1] artwork.cache.expiration_time 0;\n"
 #endif
     "property \"Simplified cache file names\" checkbox artwork.cache.simplified 0;\n"
-    "property \"Image size\" spinbtn[64,2048,1] artwork.image_size 256;\n";
+    "property \"Image size\" spinbtn[64,2048,1] artwork.image_size 256;\n"
+    "property \"Enable logging\" checkbox artwork.trace 0;\n";
 
 // define plugin interface
 ddb_artwork_plugin_t plugin = {

@@ -40,6 +40,9 @@ struct ddb_cover_info_priv_s {
     char album[1000];
     char artist[1000];
     char title[1000];
+    // MusicBrainz IDs from the tags, empty if the track doesn't have them
+    char mb_release_id[37];
+    char mb_release_group_id[37];
     int is_compilation;
     int cover_index; // requested cover index, only valid with @c DDB_ARTWORK_FLAG_USE_COVER_INDEX
     // the @c DDB_ARTWORK_FLAG_ONLY_EMBEDDED, @c DDB_ARTWORK_FLAG_USE_COVER_INDEX,
@@ -74,6 +77,9 @@ artwork_cover_type_for_picture_type (int picture_type) {
 size_t artwork_http_request(const char *url, char *buffer, const size_t max_bytes);
 
 void artwork_abort_all_http_requests (void);
+
+// Returns 0 after waiting, or -1 with errno set to ECONNABORTED, if the requests were aborted during the wait
+int artwork_wait_unless_aborted (int seconds);
 
 int ensure_dir(const char *path);
 int copy_file (const char *in, const char *out);

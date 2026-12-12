@@ -36,11 +36,11 @@
 #include <deadbeef/deadbeef.h>
 #include "artwork_internal.h"
 
-//#define trace(...) { fprintf(stderr, __VA_ARGS__); }
-#define trace(...)
-
 extern DB_functions_t *deadbeef;
+extern ddb_artwork_plugin_t plugin;
 extern dispatch_queue_t sync_queue;
+
+#define trace(...) { deadbeef->log_detailed (&plugin.plugin.plugin, 0, __VA_ARGS__); }
 
 #define MAX_REQUESTS FETCH_CONCURRENT_LIMIT
 static DB_FILE *_requests[MAX_REQUESTS]; // all current open requests
@@ -65,16 +65,42 @@ new_http_request (const char *url) {
 
     if (!registered) {
         deadbeef->fclose (http_request);
-        trace ("Too many concurrent HTTP requests");
+        trace ("artwork: too many concurrent HTTP requests\n");
         return NULL;
     }
 
     return http_request;
 }
 
+static int _abort_count; // only accessed on sync queue
+
+static int
+get_abort_count (void) {
+    __block int count = 0;
+    dispatch_sync (sync_queue, ^{
+        count = _abort_count;
+    });
+    return count;
+}
+
+int
+artwork_wait_unless_aborted (int seconds) {
+    const int count = get_abort_count ();
+    // sleep in short steps, to react to abort quickly
+    for (int i = 0; i < seconds * 10; i++) {
+        usleep (100000);
+        if (get_abort_count () != count) {
+            errno = ECONNABORTED;
+            return -1;
+        }
+    }
+    return 0;
+}
+
 // Make sure to call on sync queue
 void
 artwork_abort_all_http_requests (void) {
+    _abort_count++;
     for (int i = 0; i < MAX_REQUESTS; i++) {
         if (_requests[i] != NULL) {
             deadbeef->fabort (_requests[i]);
@@ -99,6 +125,7 @@ size_t
 artwork_http_request (const char *url, char *buffer, const size_t buffer_size) {
     DB_FILE *request = new_http_request (url);
     if (!request) {
+        trace ("artwork: failed to open %s\n", url);
         return 0;
     }
 
@@ -106,6 +133,10 @@ artwork_http_request (const char *url, char *buffer, const size_t buffer_size) {
     buffer[size] = '\0';
 
     close_http_request (request);
+
+    if (size == 0) {
+        trace ("artwork: failed to download %s\n", url);
+    }
 
     return size;
 }
@@ -197,6 +228,7 @@ copy_file (const char *in, const char *out) {
 
     unlink (tmp_out);
     if (!err && file_bytes == 0) {
+        trace ("artwork: failed to read any data from %s\n", in);
         return -1;
     }
     return err;
