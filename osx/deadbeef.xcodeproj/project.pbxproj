@@ -736,8 +736,6 @@
 		2D15721623785BD900985E47 /* VfsCurlTests.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2D15721523785BD900985E47 /* VfsCurlTests.cpp */; };
 		2D15722423785BEC00985E47 /* vfs_curl.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DA24B5019E724E100E34920 /* vfs_curl.c */; };
 		2D15722723785D0100985E47 /* libcurl.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 2D977F441CA4B1F3006DBE79 /* libcurl.dylib */; };
-		2D17F8461AB3391A00AF2853 /* MainMenu.xib in Resources */ = {isa = PBXBuildFile; fileRef = 2D17F8451AB3391A00AF2853 /* MainMenu.xib */; };
-		2D1A563A1D9FF9A4005E5CDD /* ReplayGain.xib in Resources */ = {isa = PBXBuildFile; fileRef = 2D1A56391D9FF9A4005E5CDD /* ReplayGain.xib */; };
 		2D1A564A1D9FFB10005E5CDD /* ReplayGainScannerController.h in Headers */ = {isa = PBXBuildFile; fileRef = 2D1A56481D9FFB10005E5CDD /* ReplayGainScannerController.h */; };
 		2D1A564B1D9FFB10005E5CDD /* ReplayGainScannerController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D1A56491D9FFB10005E5CDD /* ReplayGainScannerController.m */; };
 		2D1BEB962435BE4E003EFD61 /* ddb_soundtouch.dylib in Copy Plugins */ = {isa = PBXBuildFile; fileRef = 2D00F23F2434DE4E000FC130 /* ddb_soundtouch.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
@@ -751,13 +749,11 @@
 		2D1E215824F9826C00E2895D /* DdbPlayItemPasteboardSerializer.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D1E215624F9826C00E2895D /* DdbPlayItemPasteboardSerializer.m */; };
 		2D208EAF2CE8D5FA002E4892 /* MetalBufferLoop.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D208EAE2CE8D5FA002E4892 /* MetalBufferLoop.m */; };
 		2D208EB02CE8D5FA002E4892 /* MetalBufferLoop.h in Headers */ = {isa = PBXBuildFile; fileRef = 2D208EAD2CE8D5FA002E4892 /* MetalBufferLoop.h */; };
-		2D5C7A1E30CB000100A1B2C3 /* libjansson.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 2DA84F7B24F58894003507A2 /* libjansson.dylib */; };
 		2D2092502A9A82E600CDBB2B /* libjansson.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 2DA84F7B24F58894003507A2 /* libjansson.dylib */; };
 		2D20D12423F099F4008ACBE6 /* NSImage+Additions.h in Headers */ = {isa = PBXBuildFile; fileRef = 2D20D12223F099F4008ACBE6 /* NSImage+Additions.h */; };
 		2D20D12523F099F4008ACBE6 /* NSImage+Additions.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D20D12323F099F4008ACBE6 /* NSImage+Additions.m */; };
 		2D2351211B138F1100A62936 /* converter.dylib in Copy Plugins */ = {isa = PBXBuildFile; fileRef = 2D23511B1B138ECB00A62936 /* converter.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		2D2351251B138F3200A62936 /* converter.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D2351231B138F3200A62936 /* converter.c */; };
-		2D2351281B13922400A62936 /* Converter.xib in Resources */ = {isa = PBXBuildFile; fileRef = 2D2351271B13922400A62936 /* Converter.xib */; };
 		2D25568E2E47680D00DA3757 /* scriptable_dsp.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D25568B2E47680D00DA3757 /* scriptable_dsp.c */; };
 		2D25568F2E47680D00DA3757 /* scriptable_encoder.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D25568D2E47680D00DA3757 /* scriptable_encoder.c */; };
 		2D2556902E47680D00DA3757 /* scriptable_dsp.h in Headers */ = {isa = PBXBuildFile; fileRef = 2D25568A2E47680D00DA3757 /* scriptable_dsp.h */; };
@@ -941,7 +937,6 @@
 		2D3CD9372409A091005875A9 /* PinnedGroupTitleView.h in Headers */ = {isa = PBXBuildFile; fileRef = 2D3CD9352409A091005875A9 /* PinnedGroupTitleView.h */; };
 		2D3CD9382409A091005875A9 /* PinnedGroupTitleView.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D3CD9362409A091005875A9 /* PinnedGroupTitleView.m */; };
 		2D3E0E1C1B39AAC20007ECC3 /* btnBrowseTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = 2D3E0E1B1B39AAC20007ECC3 /* btnBrowseTemplate.pdf */; };
-		2D3EBD9D1A9379BD00E5E255 /* Preferences.xib in Resources */ = {isa = PBXBuildFile; fileRef = 2D3EBD9C1A9379BD00E5E255 /* Preferences.xib */; };
 		2D40208F1F27BD7200D4EA4F /* cueutil.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D40208D1F27BD7200D4EA4F /* cueutil.c */; };
 		2D4020901F27BD7200D4EA4F /* cueutil.h in Headers */ = {isa = PBXBuildFile; fileRef = 2D40208E1F27BD7200D4EA4F /* cueutil.h */; };
 		2D4458DF1C04F1FF00230939 /* vfs_zip.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D4458DE1C04F1FF00230939 /* vfs_zip.c */; };
@@ -1007,7 +1002,6 @@
 		2D48DC462269B731002CACFD /* tf.h in Headers */ = {isa = PBXBuildFile; fileRef = 2D0A002619C390E9006F7462 /* tf.h */; };
 		2D48DC512269B731002CACFD /* playqueue.h in Headers */ = {isa = PBXBuildFile; fileRef = 2D713FFC1A5D7D5900EFF139 /* playqueue.h */; };
 		2D48DC572269B731002CACFD /* sort.h in Headers */ = {isa = PBXBuildFile; fileRef = 2D642EAE1AE9152E00FC1F7B /* sort.h */; };
-		2D49856F1D5CF0E900E4D985 /* Log.xib in Resources */ = {isa = PBXBuildFile; fileRef = 2D49856E1D5CF0E900E4D985 /* Log.xib */; };
 		2D49857F1D5CF13F00E4D985 /* LogWindowController.h in Headers */ = {isa = PBXBuildFile; fileRef = 2D49857D1D5CF13F00E4D985 /* LogWindowController.h */; };
 		2D4985801D5CF13F00E4D985 /* LogWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D49857E1D5CF13F00E4D985 /* LogWindowController.m */; };
 		2D4A9468223EFC6700199551 /* CoreAudioTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D4A9467223EFC6700199551 /* CoreAudioTests.m */; };
@@ -1103,6 +1097,7 @@
 		2D5C6AD52752B6930073632B /* plmenu.h in Headers */ = {isa = PBXBuildFile; fileRef = 2D5C6AD22752B6930073632B /* plmenu.h */; };
 		2D5C6AD62752B6930073632B /* plmenu.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D5C6AD32752B6930073632B /* plmenu.c */; };
 		2D5C6AD72752B6930073632B /* plmenu.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D5C6AD32752B6930073632B /* plmenu.c */; };
+		2D5C7A1E30CB000100A1B2C3 /* libjansson.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 2DA84F7B24F58894003507A2 /* libjansson.dylib */; };
 		2D5D21461A4033FF001D5A79 /* lastfm.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D5D21451A4033FF001D5A79 /* lastfm.c */; };
 		2D5D214C1A403428001D5A79 /* lastfm.dylib in Copy Plugins */ = {isa = PBXBuildFile; fileRef = 2D5D21401A4033B0001D5A79 /* lastfm.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		2D5F05F025E306BC000A588C /* SpectrumAnalyzerWidget.h in Headers */ = {isa = PBXBuildFile; fileRef = 2D5F05EE25E306BC000A588C /* SpectrumAnalyzerWidget.h */; };
@@ -1339,11 +1334,8 @@
 		2D6501CB1AA7881B00E82A9E /* unice68_version.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D65FFFE1AA7881B00E82A9E /* unice68_version.c */; };
 		2D6501D31AA7989D00E82A9E /* trap68.h in Headers */ = {isa = PBXBuildFile; fileRef = 2D6501D21AA7989D00E82A9E /* trap68.h */; };
 		2D6502271AA7A13100E82A9E /* in_sc68.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DA0ACEA1AA7162C007EDD43 /* in_sc68.c */; };
-		2D651D07227227A000375AE2 /* ScriptableNodeEditorWindow.xib in Resources */ = {isa = PBXBuildFile; fileRef = 2D651D06227227A000375AE2 /* ScriptableNodeEditorWindow.xib */; };
 		2D651D17227227C300375AE2 /* ScriptableNodeEditorWindowController.h in Headers */ = {isa = PBXBuildFile; fileRef = 2D651D15227227C300375AE2 /* ScriptableNodeEditorWindowController.h */; };
 		2D651D18227227C300375AE2 /* ScriptableNodeEditorWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D651D16227227C300375AE2 /* ScriptableNodeEditorWindowController.m */; };
-		2D651D1A227227FA00375AE2 /* ScriptableNodeEditorViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 2D651D19227227FA00375AE2 /* ScriptableNodeEditorViewController.xib */; };
-		2D651D1C22722AD200375AE2 /* ScriptableSelectViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 2D651D1B22722AD200375AE2 /* ScriptableSelectViewController.xib */; };
 		2D6530D81CE79ED400163808 /* adplug-db.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2D6530551CE79ED400163808 /* adplug-db.cpp */; };
 		2D6530D91CE79ED400163808 /* binfile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2D6530581CE79ED400163808 /* binfile.cpp */; };
 		2D6530DA1CE79ED400163808 /* binfile.h in Headers */ = {isa = PBXBuildFile; fileRef = 2D6530591CE79ED400163808 /* binfile.h */; };
@@ -1422,7 +1414,6 @@
 		2D747E3924B64E7600BBB987 /* SidebarSplitViewItem.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D747E3524B64E7600BBB987 /* SidebarSplitViewItem.m */; };
 		2D747E3A24B64E7600BBB987 /* SidebarSplitViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D747E3624B64E7600BBB987 /* SidebarSplitViewController.m */; };
 		2D747E3B24B64E7600BBB987 /* SidebarSplitViewController.h in Headers */ = {isa = PBXBuildFile; fileRef = 2D747E3724B64E7600BBB987 /* SidebarSplitViewController.h */; };
-		2D747E3D24B64E9300BBB987 /* SplitViewMainWindow.xib in Resources */ = {isa = PBXBuildFile; fileRef = 2D747E3C24B64E9300BBB987 /* SplitViewMainWindow.xib */; };
 		2D747E4024B6580A00BBB987 /* MainWindowSidebarViewController.h in Headers */ = {isa = PBXBuildFile; fileRef = 2D747E3E24B6580A00BBB987 /* MainWindowSidebarViewController.h */; };
 		2D747E4124B6580A00BBB987 /* MainWindowSidebarViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D747E3F24B6580A00BBB987 /* MainWindowSidebarViewController.m */; };
 		2D74926A1CCFF9AE00D3A59E /* ffap.dylib in Resources */ = {isa = PBXBuildFile; fileRef = 4D32F9EA19A63441000FFDE0 /* ffap.dylib */; };
@@ -1527,7 +1518,6 @@
 		2D7DE4A61E64CD7700AA0F83 /* dsp.c in Sources */ = {isa = PBXBuildFile; fileRef = 4DC96E6D1E4CC9670093CFD3 /* dsp.c */; };
 		2D7F38031B2858AC00692A7B /* JunklibTests.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2D7F38021B2858AC00692A7B /* JunklibTests.cpp */; };
 		2D8030CD24B261A400539F9F /* MediaLibraryItem.h in Headers */ = {isa = PBXBuildFile; fileRef = 2D8030CC24B261A400539F9F /* MediaLibraryItem.h */; };
-		2D828E5419E5679800EE874F /* Search.xib in Resources */ = {isa = PBXBuildFile; fileRef = 2D828E5319E5679800EE874F /* Search.xib */; };
 		2D828E5B19E56B4D00EE874F /* SearchViewController.h in Headers */ = {isa = PBXBuildFile; fileRef = 2D828E5919E56B4D00EE874F /* SearchViewController.h */; };
 		2D828E5C19E56B4D00EE874F /* SearchViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D828E5A19E56B4D00EE874F /* SearchViewController.m */; };
 		2D86AFC41C358CDD0018C174 /* dial_conf.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D86AFBF1C358CDD0018C174 /* dial_conf.c */; };
@@ -1683,32 +1673,32 @@
 		2D92D33E29B9324A00218F1D /* pluginsettings.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D21729B92DF900218F1D /* pluginsettings.c */; };
 		2D92D4A02F1A000100AAAAAA /* analyzer.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D21C29B92DF900218F1D /* analyzer.c */; };
 		2D92D4A02F1A000200AAAAAA /* AnalyzerTests.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4A02F1A000300AAAAAA /* AnalyzerTests.cpp */; };
-		2D92D4C02F2B005300AAAAAA /* SpectrogramPreferencesViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4C02F2B005200AAAAAA /* SpectrogramPreferencesViewController.m */; };
+		2D92D4B02F2A000400AAAAAA /* spectrogram.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4B02F2A000100AAAAAA /* spectrogram.c */; };
+		2D92D4B02F2A000500AAAAAA /* spectrogram.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4B02F2A000100AAAAAA /* spectrogram.c */; };
+		2D92D4B02F2A000600AAAAAA /* SpectrogramTests.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4B02F2A000700AAAAAA /* SpectrogramTests.cpp */; };
+		2D92D4C02F2B000400AAAAAA /* SpectrogramHistory.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4C02F2B000300AAAAAA /* SpectrogramHistory.m */; };
+		2D92D4C02F2B001200AAAAAA /* SpectrogramSettings.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4C02F2B001100AAAAAA /* SpectrogramSettings.m */; };
+		2D92D4C02F2B002200AAAAAA /* SpectrogramLabelsView.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4C02F2B002100AAAAAA /* SpectrogramLabelsView.m */; };
+		2D92D4C02F2B003200AAAAAA /* SpectrogramVisualizationViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4C02F2B003100AAAAAA /* SpectrogramVisualizationViewController.m */; };
 		2D92D4C02F2B004200AAAAAA /* SpectrogramWidget.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4C02F2B004100AAAAAA /* SpectrogramWidget.m */; };
+		2D92D4C02F2B005300AAAAAA /* SpectrogramPreferencesViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4C02F2B005200AAAAAA /* SpectrogramPreferencesViewController.m */; };
 		2D92D4D02F2C000300AAAAAA /* w_spectrogram.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4D02F2C000200AAAAAA /* w_spectrogram.c */; };
 		2D92D4D02F2C000400AAAAAA /* w_spectrogram.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4D02F2C000200AAAAAA /* w_spectrogram.c */; };
 		2D92D4D02F2C000500AAAAAA /* spectrogram.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4B02F2A000100AAAAAA /* spectrogram.c */; };
 		2D92D4D02F2C000600AAAAAA /* spectrogram.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4B02F2A000100AAAAAA /* spectrogram.c */; };
+		2D92D4E02F2D000400AAAAAA /* vectorscope.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4E02F2D000100AAAAAA /* vectorscope.c */; };
+		2D92D4E02F2D000500AAAAAA /* vectorscope.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4E02F2D000100AAAAAA /* vectorscope.c */; };
+		2D92D4E02F2D000600AAAAAA /* VectorscopeTests.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4E02F2D000700AAAAAA /* VectorscopeTests.cpp */; };
+		2D92D4F02F2E000500AAAAAA /* VectorscopeRenderer.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4F02F2E000200AAAAAA /* VectorscopeRenderer.m */; };
+		2D92D4F02F2E001500AAAAAA /* VectorscopeSettings.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4F02F2E001100AAAAAA /* VectorscopeSettings.m */; };
+		2D92D4F02F2E002500AAAAAA /* VectorscopeOverlayView.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4F02F2E002100AAAAAA /* VectorscopeOverlayView.m */; };
+		2D92D4F02F2E003500AAAAAA /* VectorscopeVisualizationViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4F02F2E003100AAAAAA /* VectorscopeVisualizationViewController.m */; };
+		2D92D4F02F2E004500AAAAAA /* VectorscopeWidget.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4F02F2E004100AAAAAA /* VectorscopeWidget.m */; };
+		2D92D4F02F2E005500AAAAAA /* VectorscopePreferencesViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4F02F2E005200AAAAAA /* VectorscopePreferencesViewController.m */; };
 		2D92D4F02F2F000300AAAAAA /* w_vectorscope.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4F02F2F000200AAAAAA /* w_vectorscope.c */; };
 		2D92D4F02F2F000400AAAAAA /* w_vectorscope.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4F02F2F000200AAAAAA /* w_vectorscope.c */; };
 		2D92D4F02F2F000500AAAAAA /* vectorscope.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4E02F2D000100AAAAAA /* vectorscope.c */; };
 		2D92D4F02F2F000600AAAAAA /* vectorscope.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4E02F2D000100AAAAAA /* vectorscope.c */; };
-		2D92D4C02F2B001200AAAAAA /* SpectrogramSettings.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4C02F2B001100AAAAAA /* SpectrogramSettings.m */; };
-		2D92D4C02F2B002200AAAAAA /* SpectrogramLabelsView.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4C02F2B002100AAAAAA /* SpectrogramLabelsView.m */; };
-		2D92D4C02F2B003200AAAAAA /* SpectrogramVisualizationViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4C02F2B003100AAAAAA /* SpectrogramVisualizationViewController.m */; };
-		2D92D4C02F2B000400AAAAAA /* SpectrogramHistory.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4C02F2B000300AAAAAA /* SpectrogramHistory.m */; };
-		2D92D4B02F2A000600AAAAAA /* SpectrogramTests.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4B02F2A000700AAAAAA /* SpectrogramTests.cpp */; };
-		2D92D4B02F2A000400AAAAAA /* spectrogram.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4B02F2A000100AAAAAA /* spectrogram.c */; };
-		2D92D4B02F2A000500AAAAAA /* spectrogram.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4B02F2A000100AAAAAA /* spectrogram.c */; };
-		2D92D4E02F2D000400AAAAAA /* vectorscope.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4E02F2D000100AAAAAA /* vectorscope.c */; };
-		2D92D4F02F2E000500AAAAAA /* VectorscopeRenderer.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4F02F2E000200AAAAAA /* VectorscopeRenderer.m */; };
-		2D92D4F02F2E005500AAAAAA /* VectorscopePreferencesViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4F02F2E005200AAAAAA /* VectorscopePreferencesViewController.m */; };
-		2D92D4F02F2E004500AAAAAA /* VectorscopeWidget.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4F02F2E004100AAAAAA /* VectorscopeWidget.m */; };
-		2D92D4F02F2E001500AAAAAA /* VectorscopeSettings.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4F02F2E001100AAAAAA /* VectorscopeSettings.m */; };
-		2D92D4F02F2E002500AAAAAA /* VectorscopeOverlayView.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4F02F2E002100AAAAAA /* VectorscopeOverlayView.m */; };
-		2D92D4F02F2E003500AAAAAA /* VectorscopeVisualizationViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4F02F2E003100AAAAAA /* VectorscopeVisualizationViewController.m */; };
-		2D92D4E02F2D000600AAAAAA /* VectorscopeTests.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4E02F2D000700AAAAAA /* VectorscopeTests.cpp */; };
-		2D92D4E02F2D000500AAAAAA /* vectorscope.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D92D4E02F2D000100AAAAAA /* vectorscope.c */; };
 		2D92F37C2B6D226F00BD07E8 /* UndoIntegration.h in Headers */ = {isa = PBXBuildFile; fileRef = 2D92F37A2B6D226F00BD07E8 /* UndoIntegration.h */; };
 		2D92F37D2B6D226F00BD07E8 /* UndoIntegration.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D92F37B2B6D226F00BD07E8 /* UndoIntegration.m */; };
 		2D92F3822B6D250D00BD07E8 /* undointegration.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D92F37F2B6D23FF00BD07E8 /* undointegration.c */; };
@@ -1760,7 +1750,6 @@
 		2D9B2A6A2B17D70F006F058D /* wildmidi.dylib in Copy Plugins */ = {isa = PBXBuildFile; fileRef = 2DF930441AB816DC0030C0CA /* wildmidi.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		2D9BD6792405A81600C02D60 /* SoundPreferencesViewController.h in Headers */ = {isa = PBXBuildFile; fileRef = 2D9BD6772405A81600C02D60 /* SoundPreferencesViewController.h */; };
 		2D9BD67A2405A81600C02D60 /* SoundPreferencesViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D9BD6782405A81600C02D60 /* SoundPreferencesViewController.m */; };
-		2D9C0C15238DC0E700CE8C10 /* GroupByCustomWindow.xib in Resources */ = {isa = PBXBuildFile; fileRef = 2D9C0C14238DC0E700CE8C10 /* GroupByCustomWindow.xib */; };
 		2D9C0C25238DC2C100CE8C10 /* GroupByCustomWindowController.h in Headers */ = {isa = PBXBuildFile; fileRef = 2D9C0C23238DC2C100CE8C10 /* GroupByCustomWindowController.h */; };
 		2D9C0C26238DC2C100CE8C10 /* GroupByCustomWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D9C0C24238DC2C100CE8C10 /* GroupByCustomWindowController.m */; };
 		2D9D362F24A5280000CF2035 /* pitch_sse.c in Sources */ = {isa = PBXBuildFile; fileRef = 4D9C60791FDEBCF500D83CEF /* pitch_sse.c */; };
@@ -1791,10 +1780,8 @@
 		2D9EF3142B6FB0800042F6D8 /* KeyboardShortcutManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D9EF3122B6FB0800042F6D8 /* KeyboardShortcutManager.m */; };
 		2D9EF3182B6FB86F0042F6D8 /* KeyboardShortcutEditorViewController.h in Headers */ = {isa = PBXBuildFile; fileRef = 2D9EF3152B6FB86F0042F6D8 /* KeyboardShortcutEditorViewController.h */; };
 		2D9EF3192B6FB86F0042F6D8 /* KeyboardShortcutEditorViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D9EF3162B6FB86F0042F6D8 /* KeyboardShortcutEditorViewController.m */; };
-		2D9EF31A2B6FB86F0042F6D8 /* KeyboardShortcutEditorViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 2D9EF3172B6FB86F0042F6D8 /* KeyboardShortcutEditorViewController.xib */; };
 		2D9EF31E2B6FBC390042F6D8 /* KeyboardShortcutEditorWindowController.h in Headers */ = {isa = PBXBuildFile; fileRef = 2D9EF31B2B6FBC380042F6D8 /* KeyboardShortcutEditorWindowController.h */; };
 		2D9EF31F2B6FBC390042F6D8 /* KeyboardShortcutEditorWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D9EF31C2B6FBC380042F6D8 /* KeyboardShortcutEditorWindowController.m */; };
-		2D9EF3202B6FBC390042F6D8 /* KeyboardShortcutEditorWindowController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 2D9EF31D2B6FBC390042F6D8 /* KeyboardShortcutEditorWindowController.xib */; };
 		2D9F6534241BE78C00D9D16E /* SeekbarOverlay.h in Headers */ = {isa = PBXBuildFile; fileRef = 2D9F6532241BE78C00D9D16E /* SeekbarOverlay.h */; };
 		2D9F6535241BE78C00D9D16E /* SeekbarOverlay.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D9F6533241BE78C00D9D16E /* SeekbarOverlay.m */; };
 		2D9FD9E32607C68500F406D1 /* AlbumArtImageView.h in Headers */ = {isa = PBXBuildFile; fileRef = 2D9FD9E12607C68500F406D1 /* AlbumArtImageView.h */; };
@@ -1968,7 +1955,6 @@
 		2DA5AAC225D0334100947C19 /* libwavpacklib.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 2DA5A93925D0330600947C19 /* libwavpacklib.dylib */; };
 		2DA5AB0625D033AA00947C19 /* libwavpacklib.dylib in Copy Plugins */ = {isa = PBXBuildFile; fileRef = 2DA5A93925D0330600947C19 /* libwavpacklib.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		2DA5AC1E25D0393C00947C19 /* libwavpacklib.dylib in Copy Plugins */ = {isa = PBXBuildFile; fileRef = 2DA5A93925D0330600947C19 /* libwavpacklib.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
-		2DA5E331238DB0C4005832B7 /* EditColumnPanel.xib in Resources */ = {isa = PBXBuildFile; fileRef = 2DA5E330238DB0C4005832B7 /* EditColumnPanel.xib */; };
 		2DA5E341238DB1A8005832B7 /* EditColumnWindowController.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DA5E33F238DB1A8005832B7 /* EditColumnWindowController.h */; };
 		2DA5E342238DB1A8005832B7 /* EditColumnWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DA5E340238DB1A8005832B7 /* EditColumnWindowController.m */; };
 		2DA62BA526F3C8A800ED449A /* gtkui_deletefromdisk.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DA62BA326F3C8A800ED449A /* gtkui_deletefromdisk.h */; };
@@ -2169,7 +2155,6 @@
 		2DBCA69B27944B2200D7432F /* COPYING.LGPLv2.1 in Resources */ = {isa = PBXBuildFile; fileRef = 2DBCA69927944B2200D7432F /* COPYING.LGPLv2.1 */; };
 		2DBCA69D27944BB600D7432F /* ChangeLog in Resources */ = {isa = PBXBuildFile; fileRef = 2DBCA69C27944BB600D7432F /* ChangeLog */; };
 		2DBF129D22DE53D200D59073 /* icy2utf8.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D565AB21A40BCE200CE1F5D /* icy2utf8.c */; };
-		2DBF3D40270868D400023138 /* MainContentViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 2DBF3D3F270868D400023138 /* MainContentViewController.xib */; };
 		2DBF3D4327086AA900023138 /* MainContentViewController.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DBF3D4127086AA900023138 /* MainContentViewController.h */; };
 		2DBF3D4427086AA900023138 /* MainContentViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DBF3D4227086AA900023138 /* MainContentViewController.m */; };
 		2DBF3DC4270A101000023138 /* medialibstate.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DBF3DB1270A0D0200023138 /* medialibstate.c */; };
@@ -2185,8 +2170,6 @@
 		2DC5A3062B0A168F00CBDA66 /* scriptable_model.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DC5A3012B0A125000CBDA66 /* scriptable_model.c */; };
 		2DC5A3072B0A169000CBDA66 /* scriptable_model.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DC5A3012B0A125000CBDA66 /* scriptable_model.c */; };
 		2DC5A3082B0A16A000CBDA66 /* scriptable_model.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DC5A3012B0A125000CBDA66 /* scriptable_model.c */; };
-		2DC655752741921700583E14 /* SpectrumAnalyzerPreferencesViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 2DC655742741921700583E14 /* SpectrumAnalyzerPreferencesViewController.xib */; };
-		2DC655862741955A00583E14 /* ScopePreferencesViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 2DC655852741955A00583E14 /* ScopePreferencesViewController.xib */; };
 		2DC6566E2744289C00583E14 /* ddbequalizer.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DE3B57F2269BB4300AFF9AE /* ddbequalizer.h */; };
 		2DC6566F2744289C00583E14 /* callbacks.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DE3B5AC2269BB4300AFF9AE /* callbacks.h */; };
 		2DC656702744289C00583E14 /* tfimport.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DE3B5882269BB4300AFF9AE /* tfimport.h */; };
@@ -2354,7 +2337,6 @@
 		2DC657A92746D9E400583E14 /* TabsWidget.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DC657A62746D9E400583E14 /* TabsWidget.m */; };
 		2DC657BF2746F67600583E14 /* RenameTabViewController.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DC657BC2746F67600583E14 /* RenameTabViewController.h */; };
 		2DC657C12746F67600583E14 /* RenameTabViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DC657BD2746F67600583E14 /* RenameTabViewController.m */; };
-		2DC657C32746F67600583E14 /* RenameTabViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 2DC657BE2746F67600583E14 /* RenameTabViewController.xib */; };
 		2DC657C62748502F00583E14 /* SegmentedTabView.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DC657C42748502F00583E14 /* SegmentedTabView.h */; };
 		2DC657C72748502F00583E14 /* SegmentedTabView.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DC657C42748502F00583E14 /* SegmentedTabView.h */; };
 		2DC657C82748502F00583E14 /* SegmentedTabView.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DC657C52748502F00583E14 /* SegmentedTabView.m */; };
@@ -2364,21 +2346,18 @@
 		2DC657D42749581900583E14 /* DdbTabStripViewController.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DC657D12749581900583E14 /* DdbTabStripViewController.h */; };
 		2DC657D52749581900583E14 /* DdbTabStripViewController.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DC657D12749581900583E14 /* DdbTabStripViewController.h */; };
 		2DC657D62749581900583E14 /* DdbTabStripViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DC657D22749581900583E14 /* DdbTabStripViewController.m */; };
-		2DC657D82749581900583E14 /* DdbTabStripViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 2DC657D32749581900583E14 /* DdbTabStripViewController.xib */; };
 		2DC657E2274A5F6000583E14 /* PlaylistBrowserWidget.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DC657E0274A5F6000583E14 /* PlaylistBrowserWidget.h */; };
 		2DC657E3274A5F6000583E14 /* PlaylistBrowserWidget.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DC657E0274A5F6000583E14 /* PlaylistBrowserWidget.h */; };
 		2DC657E4274A5F6000583E14 /* PlaylistBrowserWidget.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DC657E1274A5F6000583E14 /* PlaylistBrowserWidget.m */; };
 		2DC657EA274A605E00583E14 /* PlaylistBrowserViewController.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DC657E7274A605E00583E14 /* PlaylistBrowserViewController.h */; };
 		2DC657EB274A605E00583E14 /* PlaylistBrowserViewController.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DC657E7274A605E00583E14 /* PlaylistBrowserViewController.h */; };
 		2DC657EC274A605E00583E14 /* PlaylistBrowserViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DC657E8274A605E00583E14 /* PlaylistBrowserViewController.m */; };
-		2DC657EE274A605E00583E14 /* PlaylistBrowserViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 2DC657E9274A605E00583E14 /* PlaylistBrowserViewController.xib */; };
 		2DC657F1274A7A6900583E14 /* PlaylistContextMenu.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DC657EF274A7A6900583E14 /* PlaylistContextMenu.h */; };
 		2DC657F2274A7A6900583E14 /* PlaylistContextMenu.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DC657EF274A7A6900583E14 /* PlaylistContextMenu.h */; };
 		2DC657F3274A7A6900583E14 /* PlaylistContextMenu.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DC657F0274A7A6900583E14 /* PlaylistContextMenu.m */; };
 		2DC657F8274A7C4600583E14 /* RenamePlaylistViewController.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DC657F5274A7C4600583E14 /* RenamePlaylistViewController.h */; };
 		2DC657F9274A7C4600583E14 /* RenamePlaylistViewController.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DC657F5274A7C4600583E14 /* RenamePlaylistViewController.h */; };
 		2DC657FA274A7C4600583E14 /* RenamePlaylistViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DC657F6274A7C4600583E14 /* RenamePlaylistViewController.m */; };
-		2DC657FC274A7C4600583E14 /* RenamePlaylistViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 2DC657F7274A7C4600583E14 /* RenamePlaylistViewController.xib */; };
 		2DC65807274A876300583E14 /* DeletePlaylistConfirmationController.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DC65805274A876300583E14 /* DeletePlaylistConfirmationController.h */; };
 		2DC65808274A876300583E14 /* DeletePlaylistConfirmationController.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DC65805274A876300583E14 /* DeletePlaylistConfirmationController.h */; };
 		2DC65809274A876300583E14 /* DeletePlaylistConfirmationController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DC65806274A876300583E14 /* DeletePlaylistConfirmationController.m */; };
@@ -2387,7 +2366,6 @@
 		2DC6580F274A994100583E14 /* TableViewWithReturnAction.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DC6580C274A994100583E14 /* TableViewWithReturnAction.m */; };
 		2DC65826274AB03800583E14 /* LyricsViewController.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DC65821274AB03700583E14 /* LyricsViewController.h */; };
 		2DC65827274AB03800583E14 /* LyricsWidget.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DC65822274AB03700583E14 /* LyricsWidget.h */; };
-		2DC65828274AB03800583E14 /* LyricsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 2DC65823274AB03700583E14 /* LyricsViewController.xib */; };
 		2DC65829274AB03800583E14 /* LyricsWidget.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DC65824274AB03700583E14 /* LyricsWidget.m */; };
 		2DC6582A274AB03800583E14 /* LyricsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DC65825274AB03700583E14 /* LyricsViewController.m */; };
 		2DC6583D274C361C00583E14 /* HolderWidget.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DC6583B274C361C00583E14 /* HolderWidget.h */; };
@@ -2399,7 +2377,6 @@
 		2DC6C5F8294CE14B00A63CEB /* ChiptuneVoicesViewController.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DC6C5F5294CE14B00A63CEB /* ChiptuneVoicesViewController.h */; };
 		2DC6C5F9294CE14B00A63CEB /* ChiptuneVoicesViewController.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DC6C5F5294CE14B00A63CEB /* ChiptuneVoicesViewController.h */; };
 		2DC6C5FA294CE14B00A63CEB /* ChiptuneVoicesViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DC6C5F6294CE14B00A63CEB /* ChiptuneVoicesViewController.m */; };
-		2DC6C5FC294CE14B00A63CEB /* ChiptuneVoicesViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 2DC6C5F7294CE14B00A63CEB /* ChiptuneVoicesViewController.xib */; };
 		2DC6C621294DE70F00A63CEB /* GTMGoogleTestRunner.mm in Sources */ = {isa = PBXBuildFile; fileRef = 2DC6C620294DE70E00A63CEB /* GTMGoogleTestRunner.mm */; };
 		2DC6C624294DE72D00A63CEB /* libgoogletest.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 2DC6C609294DE5C700A63CEB /* libgoogletest.dylib */; };
 		2DC6C64E294E1CB400A63CEB /* gtest-all.cc in Sources */ = {isa = PBXBuildFile; fileRef = 2DC6C64D294E1CB300A63CEB /* gtest-all.cc */; };
@@ -2506,14 +2483,10 @@
 		2DD062C92EC1162C006F3223 /* TrackPropertiesMultipleFieldsTableData.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DD062C72EC1162C006F3223 /* TrackPropertiesMultipleFieldsTableData.h */; };
 		2DD062CA2EC1162C006F3223 /* TrackPropertiesMultipleFieldsTableData.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DD062C82EC1162C006F3223 /* TrackPropertiesMultipleFieldsTableData.m */; };
 		2DD062CF2EC13F61006F3223 /* AddNewFieldWindowController.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DD062CC2EC13F61006F3223 /* AddNewFieldWindowController.h */; };
-		2DD062D02EC13F61006F3223 /* AddNewFieldWindowController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 2DD062CE2EC13F61006F3223 /* AddNewFieldWindowController.xib */; };
 		2DD062D12EC13F61006F3223 /* AddNewFieldWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DD062CD2EC13F61006F3223 /* AddNewFieldWindowController.m */; };
-		2DD062D32EC13F9E006F3223 /* TrackProperties.xib in Resources */ = {isa = PBXBuildFile; fileRef = 2DD062D22EC13F9E006F3223 /* TrackProperties.xib */; };
 		2DD062D82EC145D5006F3223 /* EditSingleValueWindowController.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DD062D52EC145D5006F3223 /* EditSingleValueWindowController.h */; };
-		2DD062D92EC145D5006F3223 /* EditSingleValueWindowController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 2DD062D72EC145D5006F3223 /* EditSingleValueWindowController.xib */; };
 		2DD062DA2EC145D5006F3223 /* EditSingleValueWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DD062D62EC145D5006F3223 /* EditSingleValueWindowController.m */; };
 		2DD062DF2EC14A1A006F3223 /* EditMultipleValuesWindowController.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DD062DC2EC14A1A006F3223 /* EditMultipleValuesWindowController.h */; };
-		2DD062E02EC14A1A006F3223 /* EditMultipleValuesWindowController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 2DD062DE2EC14A1A006F3223 /* EditMultipleValuesWindowController.xib */; };
 		2DD062E12EC14A1A006F3223 /* EditMultipleValuesWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DD062DD2EC14A1A006F3223 /* EditMultipleValuesWindowController.m */; };
 		2DD376F92739B5FF007AD315 /* libavcodec.62.28.102.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 2DD376F12739B5B7007AD315 /* libavcodec.62.28.102.dylib */; };
 		2DD376FA2739B601007AD315 /* libavformat.62.12.102.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 2DD376F02739B5B7007AD315 /* libavformat.62.12.102.dylib */; };
@@ -2521,19 +2494,16 @@
 		2DD376FF2739B865007AD315 /* libavcodec.62.dylib in Copy Plugins */ = {isa = PBXBuildFile; fileRef = 2DD376FC2739B854007AD315 /* libavcodec.62.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		2DD377002739B867007AD315 /* libavformat.62.dylib in Copy Plugins */ = {isa = PBXBuildFile; fileRef = 2DD376FE2739B854007AD315 /* libavformat.62.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		2DD377012739B869007AD315 /* libavutil.60.dylib in Copy Plugins */ = {isa = PBXBuildFile; fileRef = 2DD376FD2739B854007AD315 /* libavutil.60.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
-		2DD377432740420C007AD315 /* AppearancePreferencesViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 2DD377422740420C007AD315 /* AppearancePreferencesViewController.xib */; };
 		2DD3774627404401007AD315 /* AppearancePreferencesViewController.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DD3774427404401007AD315 /* AppearancePreferencesViewController.h */; };
 		2DD3774727404401007AD315 /* AppearancePreferencesViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DD3774527404401007AD315 /* AppearancePreferencesViewController.m */; };
 		2DD3774A27404E11007AD315 /* VisualizationSettingsUtil.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DD3774827404E11007AD315 /* VisualizationSettingsUtil.h */; };
 		2DD3774B27404E11007AD315 /* VisualizationSettingsUtil.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DD3774927404E11007AD315 /* VisualizationSettingsUtil.m */; };
-		2DD3774E27412C85007AD315 /* SpectrumAnalyzerPreferencesWindowController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 2DD3774D27412C85007AD315 /* SpectrumAnalyzerPreferencesWindowController.xib */; };
 		2DD3775127412EDA007AD315 /* SpectrumAnalyzerPreferencesViewController.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DD3774F27412EDA007AD315 /* SpectrumAnalyzerPreferencesViewController.h */; };
 		2DD3775227412EDA007AD315 /* SpectrumAnalyzerPreferencesViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DD3775027412EDA007AD315 /* SpectrumAnalyzerPreferencesViewController.m */; };
 		2DD377552741395D007AD315 /* SpectrumAnalyzerPreferencesWindowController.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DD377532741395D007AD315 /* SpectrumAnalyzerPreferencesWindowController.h */; };
 		2DD377562741395D007AD315 /* SpectrumAnalyzerPreferencesWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DD377542741395D007AD315 /* SpectrumAnalyzerPreferencesWindowController.m */; };
 		2DD3775B27414BD9007AD315 /* ScopePreferencesWindowController.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DD3775827414BD9007AD315 /* ScopePreferencesWindowController.h */; };
 		2DD3775C27414BD9007AD315 /* ScopePreferencesWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DD3775927414BD9007AD315 /* ScopePreferencesWindowController.m */; };
-		2DD3775D27414BD9007AD315 /* ScopePreferencesWindowController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 2DD3775A27414BD9007AD315 /* ScopePreferencesWindowController.xib */; };
 		2DD3776027414BF6007AD315 /* ScopePreferencesViewController.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DD3775E27414BF6007AD315 /* ScopePreferencesViewController.h */; };
 		2DD3776127414BF6007AD315 /* ScopePreferencesViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DD3775F27414BF6007AD315 /* ScopePreferencesViewController.m */; };
 		2DD3BC5C2F3D0A33002A9B62 /* UTF8Tests.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2DD3BC5B2F3D0A33002A9B62 /* UTF8Tests.cpp */; };
@@ -2699,9 +2669,6 @@
 		2DEAA7CE2789A256005416CA /* MediaLibTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DAA405A269B6308006D2754 /* MediaLibTests.m */; };
 		2DEBA1D223E207A3000E4135 /* EqualizerWindowController.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DEBA1CF23E207A3000E4135 /* EqualizerWindowController.h */; };
 		2DEBA1D323E207A3000E4135 /* EqualizerWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DEBA1D023E207A3000E4135 /* EqualizerWindowController.m */; };
-		2DEBA1D423E207A3000E4135 /* EqualizerWindowController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 2DEBA1D123E207A3000E4135 /* EqualizerWindowController.xib */; };
-		AA17A9000000000000000001 /* applemusictap.m in Sources */ = {isa = PBXBuildFile; fileRef = AA17A9000000000000000002 /* applemusictap.m */; };
-		AA17A9000000000000000004 /* nowplaying.m in Sources */ = {isa = PBXBuildFile; fileRef = AA17A9000000000000000005 /* nowplaying.m */; };
 		2DEE302829BC8D1900A293AD /* coreaudio.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DEE302729BC8D1900A293AD /* coreaudio.c */; };
 		2DEE302929BC8D1900A293AD /* coreaudio.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DEE302729BC8D1900A293AD /* coreaudio.c */; };
 		2DEE302A29BC8D1900A293AD /* coreaudio.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DEE302729BC8D1900A293AD /* coreaudio.c */; };
@@ -2751,12 +2718,12 @@
 		2DFF258930952A10004C03E7 /* layoutmenu.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF258230952A10004C03E7 /* layoutmenu.c */; };
 		2DFF258A30952A10004C03E7 /* layoutmenu.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF258230952A10004C03E7 /* layoutmenu.c */; };
 		2DFF258B30952A10004C03E7 /* layoutmenu.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DFF258330952A10004C03E7 /* layoutmenu.h */; };
-		2DFF259130953000004C03E7 /* plpaste.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF259030953000004C03E7 /* plpaste.c */; };
-		2DFF259330953000004C03E7 /* plpaste.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF259030953000004C03E7 /* plpaste.c */; };
-		2DFF259430953000004C03E7 /* plpaste.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF259030953000004C03E7 /* plpaste.c */; };
 		2DFF258C30952A10004C03E7 /* layoutmenu.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DFF258330952A10004C03E7 /* layoutmenu.h */; };
 		2DFF258E30952A10004C03E7 /* ui_layouts in Resources */ = {isa = PBXBuildFile; fileRef = 2DFF258D30952A10004C03E7 /* ui_layouts */; };
 		2DFF258F30952A10004C03E7 /* ui_layouts in Resources */ = {isa = PBXBuildFile; fileRef = 2DFF258D30952A10004C03E7 /* ui_layouts */; };
+		2DFF259130953000004C03E7 /* plpaste.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF259030953000004C03E7 /* plpaste.c */; };
+		2DFF259330953000004C03E7 /* plpaste.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF259030953000004C03E7 /* plpaste.c */; };
+		2DFF259430953000004C03E7 /* plpaste.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF259030953000004C03E7 /* plpaste.c */; };
 		2DFF260130960001004C03E7 /* relocate.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF260030960001004C03E7 /* relocate.c */; };
 		2DFF260330960001004C03E7 /* RelocateWindowController.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DFF260230960001004C03E7 /* RelocateWindowController.h */; };
 		2DFF260530960001004C03E7 /* RelocateWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF260430960001004C03E7 /* RelocateWindowController.m */; };
@@ -3060,10 +3027,11 @@
 		4DAF343F19B75FF500EE96ED /* ddb_dumb.dylib in Copy Plugins */ = {isa = PBXBuildFile; fileRef = 4D44E66E19B7530A00F780FC /* ddb_dumb.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		4DC416FE2180919D0056133E /* PlaylistTests.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4DC416FD2180919D0056133E /* PlaylistTests.cpp */; };
 		4DC96E701E4CC9670093CFD3 /* dsp.h in Headers */ = {isa = PBXBuildFile; fileRef = 4DC96E6E1E4CC9670093CFD3 /* dsp.h */; };
-		4DE28473205BE0B20023063E /* HelpViewer.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4DE28470205BE0B20023063E /* HelpViewer.xib */; };
 		83BA8E501D542D0D00D345EE /* VideoToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 83BA8E4F1D542D0D00D345EE /* VideoToolbox.framework */; };
 		83BA8E5F1D542D2700D345EE /* CoreMedia.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 83BA8E5E1D542D2700D345EE /* CoreMedia.framework */; };
 		A1B2C3D4E5F60718293A4B03 /* QuickLookViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B02 /* QuickLookViewController.m */; };
+		AA17A9000000000000000001 /* applemusictap.m in Sources */ = {isa = PBXBuildFile; fileRef = AA17A9000000000000000002 /* applemusictap.m */; };
+		AA17A9000000000000000004 /* nowplaying.m in Sources */ = {isa = PBXBuildFile; fileRef = AA17A9000000000000000005 /* nowplaying.m */; };
 		E96D62CB2C97C15E009CB254 /* woodyopl.cpp in Sources */ = {isa = PBXBuildFile; fileRef = E96D62292C97C145009CB254 /* woodyopl.cpp */; };
 		E96D62CC2C97C15E009CB254 /* cmfmcsop.cpp in Sources */ = {isa = PBXBuildFile; fileRef = E96D622A2C97C146009CB254 /* cmfmcsop.cpp */; };
 		E96D62CD2C97C15E009CB254 /* mididata.h in Headers */ = {isa = PBXBuildFile; fileRef = E96D622B2C97C146009CB254 /* mididata.h */; };
@@ -3305,75 +3273,12 @@
 			remoteGlobalIDString = 2D00F23E2434DE4E000FC130;
 			remoteInfo = ddb_soundtouch;
 		};
-		2D00FE7C2435392E000FC130 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 2D4459D21C04F28800230939 /* libzip.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 4BDC71E015B182B200236D3C;
-			remoteInfo = libzip_iOS;
-		};
 		2D00FE7E2435392E000FC130 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 2D4459D21C04F28800230939 /* libzip.xcodeproj */;
 			proxyType = 2;
 			remoteGlobalIDString = 4B01D68B15B2F3F1002D5007;
 			remoteInfo = libzip;
-		};
-		2D00FE802435392E000FC130 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 2D4459D21C04F28800230939 /* libzip.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 4B01D6FD15B2F4B1002D5007;
-			remoteInfo = zipmerge;
-		};
-		2D00FE822435392E000FC130 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 2D4459D21C04F28800230939 /* libzip.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 4B01D71315B2F4EB002D5007;
-			remoteInfo = zipcmp;
-		};
-		2D00FE842435392E000FC130 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 2D4459D21C04F28800230939 /* libzip.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 4BACD5C115BC2DC900920691;
-			remoteInfo = add_from_filep;
-		};
-		2D00FE862435392E000FC130 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 2D4459D21C04F28800230939 /* libzip.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 4BACD5D015BC2DF200920691;
-			remoteInfo = fopen_unchanged;
-		};
-		2D00FE882435392E000FC130 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 2D4459D21C04F28800230939 /* libzip.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 4BACD5DF15BC2F3700920691;
-			remoteInfo = fread;
-		};
-		2D00FE8A2435392E000FC130 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 2D4459D21C04F28800230939 /* libzip.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 4BD6CB6C19E71CD100710654;
-			remoteInfo = hole;
-		};
-		2D00FE8C2435392E000FC130 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 2D4459D21C04F28800230939 /* libzip.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 4BACD58915BC2CEA00920691;
-			remoteInfo = modify;
-		};
-		2D00FE8E2435392E000FC130 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 2D4459D21C04F28800230939 /* libzip.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 4BACD65015BC301300920691;
-			remoteInfo = tryopen;
 		};
 		2D01D7E81AB221AA00BCD3C4 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -3446,13 +3351,6 @@
 			remoteInfo = ddb_soundtouch;
 		};
 		2D1BEB972435C26C003EFD61 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 2D4459D21C04F28800230939 /* libzip.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 4B01D68A15B2F3F1002D5007;
-			remoteInfo = libzip;
-		};
-		2D51DB253100000100A0B0C0 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 2D4459D21C04F28800230939 /* libzip.xcodeproj */;
 			proxyType = 1;
@@ -3780,6 +3678,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = 4D9C5AEE1FDEBAAE00D83CEF;
 			remoteInfo = opus;
+		};
+		2D51DB253100000100A0B0C0 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2D4459D21C04F28800230939 /* libzip.xcodeproj */;
+			proxyType = 1;
+			remoteGlobalIDString = 4B01D68A15B2F3F1002D5007;
+			remoteInfo = libzip;
 		};
 		2D56570A2AED367C0014443E /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -5533,8 +5438,6 @@
 		2D135EF3226E47CE00BAAE84 /* ScriptableTests.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ScriptableTests.cpp; sourceTree = "<group>"; };
 		2D15721523785BD900985E47 /* VfsCurlTests.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = VfsCurlTests.cpp; sourceTree = "<group>"; };
 		2D15722523785C0500985E47 /* vfs_curl.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = vfs_curl.h; sourceTree = "<group>"; };
-		2D17F8451AB3391A00AF2853 /* MainMenu.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = MainMenu.xib; sourceTree = "<group>"; };
-		2D1A56391D9FF9A4005E5CDD /* ReplayGain.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = ReplayGain.xib; sourceTree = "<group>"; };
 		2D1A56481D9FFB10005E5CDD /* ReplayGainScannerController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ReplayGainScannerController.h; sourceTree = "<group>"; };
 		2D1A56491D9FFB10005E5CDD /* ReplayGainScannerController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ReplayGainScannerController.m; sourceTree = "<group>"; };
 		2D1DC0961DCB39EC00441A08 /* ddb_mono2stereo.dylib */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.dylib"; includeInIndex = 0; path = ddb_mono2stereo.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -5552,7 +5455,6 @@
 		2D23511B1B138ECB00A62936 /* converter.dylib */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.dylib"; includeInIndex = 0; path = converter.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
 		2D2351231B138F3200A62936 /* converter.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = converter.c; sourceTree = "<group>"; usesTabs = 0; };
 		2D2351241B138F3200A62936 /* converter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = converter.h; sourceTree = "<group>"; };
-		2D2351271B13922400A62936 /* Converter.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = Converter.xib; sourceTree = "<group>"; };
 		2D25568A2E47680D00DA3757 /* scriptable_dsp.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = scriptable_dsp.h; sourceTree = "<group>"; };
 		2D25568B2E47680D00DA3757 /* scriptable_dsp.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = scriptable_dsp.c; sourceTree = "<group>"; };
 		2D25568C2E47680D00DA3757 /* scriptable_encoder.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = scriptable_encoder.h; sourceTree = "<group>"; };
@@ -5713,7 +5615,6 @@
 		2D3CD9362409A091005875A9 /* PinnedGroupTitleView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PinnedGroupTitleView.m; sourceTree = "<group>"; };
 		2D3CD9462409A1B7005875A9 /* DdbListviewDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DdbListviewDelegate.h; sourceTree = "<group>"; };
 		2D3E0E1B1B39AAC20007ECC3 /* btnBrowseTemplate.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = btnBrowseTemplate.pdf; sourceTree = "<group>"; };
-		2D3EBD9C1A9379BD00E5E255 /* Preferences.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = Preferences.xib; sourceTree = "<group>"; };
 		2D40208D1F27BD7200D4EA4F /* cueutil.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = cueutil.c; sourceTree = "<group>"; };
 		2D40208E1F27BD7200D4EA4F /* cueutil.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = cueutil.h; sourceTree = "<group>"; };
 		2D4458D91C04F1C000230939 /* vfs_zip.dylib */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.dylib"; includeInIndex = 0; path = vfs_zip.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -5726,7 +5627,6 @@
 		2D4739B11F10ECBF008B95A3 /* psfmain.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = psfmain.c; sourceTree = "<group>"; };
 		2D48DC5B2269B731002CACFD /* DeaDBeeF GTK3.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "DeaDBeeF GTK3.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		2D48DC5C2269B732002CACFD /* DeaDBeeF GTK3.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "DeaDBeeF GTK3.plist"; path = "/Users/waker/prj/deadbeef/osx/DeaDBeeF GTK3.plist"; sourceTree = "<absolute>"; };
-		2D49856E1D5CF0E900E4D985 /* Log.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = Log.xib; sourceTree = "<group>"; };
 		2D49857D1D5CF13F00E4D985 /* LogWindowController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LogWindowController.h; sourceTree = "<group>"; };
 		2D49857E1D5CF13F00E4D985 /* LogWindowController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LogWindowController.m; sourceTree = "<group>"; };
 		2D4A9467223EFC6700199551 /* CoreAudioTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CoreAudioTests.m; sourceTree = "<group>"; };
@@ -5926,11 +5826,8 @@
 		2D642EAE1AE9152E00FC1F7B /* sort.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = sort.h; sourceTree = "<group>"; };
 		2D6501CD1AA78BAA00E82A9E /* file68_features.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = file68_features.h; sourceTree = "<group>"; };
 		2D6501D21AA7989D00E82A9E /* trap68.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = trap68.h; sourceTree = "<group>"; };
-		2D651D06227227A000375AE2 /* ScriptableNodeEditorWindow.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ScriptableNodeEditorWindow.xib; sourceTree = "<group>"; };
 		2D651D15227227C300375AE2 /* ScriptableNodeEditorWindowController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ScriptableNodeEditorWindowController.h; sourceTree = "<group>"; };
 		2D651D16227227C300375AE2 /* ScriptableNodeEditorWindowController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ScriptableNodeEditorWindowController.m; sourceTree = "<group>"; };
-		2D651D19227227FA00375AE2 /* ScriptableNodeEditorViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ScriptableNodeEditorViewController.xib; sourceTree = "<group>"; };
-		2D651D1B22722AD200375AE2 /* ScriptableSelectViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ScriptableSelectViewController.xib; sourceTree = "<group>"; };
 		2D652FCB1CE79E8500163808 /* adplug.dylib */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.dylib"; includeInIndex = 0; path = adplug.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
 		2D6530551CE79ED400163808 /* adplug-db.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = "adplug-db.cpp"; sourceTree = "<group>"; };
 		2D6530581CE79ED400163808 /* binfile.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = binfile.cpp; sourceTree = "<group>"; };
@@ -6165,7 +6062,6 @@
 		2D747E3524B64E7600BBB987 /* SidebarSplitViewItem.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SidebarSplitViewItem.m; sourceTree = "<group>"; };
 		2D747E3624B64E7600BBB987 /* SidebarSplitViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SidebarSplitViewController.m; sourceTree = "<group>"; };
 		2D747E3724B64E7600BBB987 /* SidebarSplitViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SidebarSplitViewController.h; sourceTree = "<group>"; };
-		2D747E3C24B64E9300BBB987 /* SplitViewMainWindow.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = SplitViewMainWindow.xib; sourceTree = "<group>"; };
 		2D747E3E24B6580A00BBB987 /* MainWindowSidebarViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MainWindowSidebarViewController.h; sourceTree = "<group>"; };
 		2D747E3F24B6580A00BBB987 /* MainWindowSidebarViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MainWindowSidebarViewController.m; sourceTree = "<group>"; };
 		2D7492861CCFFE7700D3A59E /* TestData */ = {isa = PBXFileReference; lastKnownFileType = folder; path = TestData; sourceTree = "<group>"; };
@@ -6194,7 +6090,6 @@
 		2D7C37F41B2C40580029DE0A /* libvorbislib.dylib */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.dylib"; includeInIndex = 0; path = libvorbislib.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
 		2D7F38021B2858AC00692A7B /* JunklibTests.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = JunklibTests.cpp; sourceTree = "<group>"; };
 		2D8030CC24B261A400539F9F /* MediaLibraryItem.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MediaLibraryItem.h; sourceTree = "<group>"; };
-		2D828E5319E5679800EE874F /* Search.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = Search.xib; sourceTree = "<group>"; };
 		2D828E5919E56B4D00EE874F /* SearchViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SearchViewController.h; sourceTree = "<group>"; };
 		2D828E5A19E56B4D00EE874F /* SearchViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SearchViewController.m; sourceTree = "<group>"; };
 		2D86AFBF1C358CDD0018C174 /* dial_conf.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = dial_conf.c; sourceTree = "<group>"; };
@@ -6393,41 +6288,41 @@
 		2D92D21E29B92DF900218F1D /* ctmap.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = ctmap.c; sourceTree = "<group>"; };
 		2D92D4A02F1A000300AAAAAA /* AnalyzerTests.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = AnalyzerTests.cpp; sourceTree = "<group>"; };
 		2D92D4B02F2A000100AAAAAA /* spectrogram.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = spectrogram.c; sourceTree = "<group>"; };
-		2D92D4C02F2B005100AAAAAA /* SpectrogramPreferencesViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SpectrogramPreferencesViewController.h; sourceTree = "<group>"; };
-		2D92D4C02F2B005200AAAAAA /* SpectrogramPreferencesViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SpectrogramPreferencesViewController.m; sourceTree = "<group>"; };
-		2D92D4C02F2B004000AAAAAA /* SpectrogramWidget.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SpectrogramWidget.h; sourceTree = "<group>"; };
-		2D92D4C02F2B004100AAAAAA /* SpectrogramWidget.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SpectrogramWidget.m; sourceTree = "<group>"; };
-		2D92D4D02F2C000100AAAAAA /* w_spectrogram.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = w_spectrogram.h; sourceTree = "<group>"; };
-		2D92D4F02F2F000100AAAAAA /* w_vectorscope.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = w_vectorscope.h; sourceTree = "<group>"; };
-		2D92D4F02F2F000200AAAAAA /* w_vectorscope.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = w_vectorscope.c; sourceTree = "<group>"; };
-		2D92D4D02F2C000200AAAAAA /* w_spectrogram.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = w_spectrogram.c; sourceTree = "<group>"; };
+		2D92D4B02F2A000200AAAAAA /* spectrogram.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = spectrogram.h; sourceTree = "<group>"; };
+		2D92D4B02F2A000700AAAAAA /* SpectrogramTests.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = SpectrogramTests.cpp; sourceTree = "<group>"; };
+		2D92D4C02F2B000200AAAAAA /* SpectrogramHistory.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SpectrogramHistory.h; sourceTree = "<group>"; };
+		2D92D4C02F2B000300AAAAAA /* SpectrogramHistory.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SpectrogramHistory.m; sourceTree = "<group>"; };
+		2D92D4C02F2B000500AAAAAA /* SpectrogramShaderTypes.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SpectrogramShaderTypes.h; sourceTree = "<group>"; };
 		2D92D4C02F2B001000AAAAAA /* SpectrogramSettings.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SpectrogramSettings.h; sourceTree = "<group>"; };
 		2D92D4C02F2B001100AAAAAA /* SpectrogramSettings.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SpectrogramSettings.m; sourceTree = "<group>"; };
 		2D92D4C02F2B002000AAAAAA /* SpectrogramLabelsView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SpectrogramLabelsView.h; sourceTree = "<group>"; };
 		2D92D4C02F2B002100AAAAAA /* SpectrogramLabelsView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SpectrogramLabelsView.m; sourceTree = "<group>"; };
 		2D92D4C02F2B003000AAAAAA /* SpectrogramVisualizationViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SpectrogramVisualizationViewController.h; sourceTree = "<group>"; };
 		2D92D4C02F2B003100AAAAAA /* SpectrogramVisualizationViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SpectrogramVisualizationViewController.m; sourceTree = "<group>"; };
-		2D92D4C02F2B000200AAAAAA /* SpectrogramHistory.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SpectrogramHistory.h; sourceTree = "<group>"; };
-		2D92D4C02F2B000300AAAAAA /* SpectrogramHistory.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SpectrogramHistory.m; sourceTree = "<group>"; };
-		2D92D4C02F2B000500AAAAAA /* SpectrogramShaderTypes.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SpectrogramShaderTypes.h; sourceTree = "<group>"; };
-		2D92D4B02F2A000700AAAAAA /* SpectrogramTests.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = SpectrogramTests.cpp; sourceTree = "<group>"; };
-		2D92D4B02F2A000200AAAAAA /* spectrogram.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = spectrogram.h; sourceTree = "<group>"; };
+		2D92D4C02F2B004000AAAAAA /* SpectrogramWidget.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SpectrogramWidget.h; sourceTree = "<group>"; };
+		2D92D4C02F2B004100AAAAAA /* SpectrogramWidget.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SpectrogramWidget.m; sourceTree = "<group>"; };
+		2D92D4C02F2B005100AAAAAA /* SpectrogramPreferencesViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SpectrogramPreferencesViewController.h; sourceTree = "<group>"; };
+		2D92D4C02F2B005200AAAAAA /* SpectrogramPreferencesViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SpectrogramPreferencesViewController.m; sourceTree = "<group>"; };
+		2D92D4D02F2C000100AAAAAA /* w_spectrogram.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = w_spectrogram.h; sourceTree = "<group>"; };
+		2D92D4D02F2C000200AAAAAA /* w_spectrogram.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = w_spectrogram.c; sourceTree = "<group>"; };
 		2D92D4E02F2D000100AAAAAA /* vectorscope.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = vectorscope.c; sourceTree = "<group>"; };
+		2D92D4E02F2D000200AAAAAA /* vectorscope.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = vectorscope.h; sourceTree = "<group>"; };
+		2D92D4E02F2D000700AAAAAA /* VectorscopeTests.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = VectorscopeTests.cpp; sourceTree = "<group>"; };
 		2D92D4F02F2E000100AAAAAA /* VectorscopeRenderer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = VectorscopeRenderer.h; sourceTree = "<group>"; };
 		2D92D4F02F2E000200AAAAAA /* VectorscopeRenderer.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = VectorscopeRenderer.m; sourceTree = "<group>"; };
-		2D92D4F02F2E005100AAAAAA /* VectorscopePreferencesViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = VectorscopePreferencesViewController.h; sourceTree = "<group>"; };
-		2D92D4F02F2E005200AAAAAA /* VectorscopePreferencesViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = VectorscopePreferencesViewController.m; sourceTree = "<group>"; };
-		2D92D4F02F2E004000AAAAAA /* VectorscopeWidget.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = VectorscopeWidget.h; sourceTree = "<group>"; };
-		2D92D4F02F2E004100AAAAAA /* VectorscopeWidget.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = VectorscopeWidget.m; sourceTree = "<group>"; };
+		2D92D4F02F2E000300AAAAAA /* VectorscopeShaderTypes.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = VectorscopeShaderTypes.h; sourceTree = "<group>"; };
 		2D92D4F02F2E001000AAAAAA /* VectorscopeSettings.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = VectorscopeSettings.h; sourceTree = "<group>"; };
 		2D92D4F02F2E001100AAAAAA /* VectorscopeSettings.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = VectorscopeSettings.m; sourceTree = "<group>"; };
 		2D92D4F02F2E002000AAAAAA /* VectorscopeOverlayView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = VectorscopeOverlayView.h; sourceTree = "<group>"; };
 		2D92D4F02F2E002100AAAAAA /* VectorscopeOverlayView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = VectorscopeOverlayView.m; sourceTree = "<group>"; };
 		2D92D4F02F2E003000AAAAAA /* VectorscopeVisualizationViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = VectorscopeVisualizationViewController.h; sourceTree = "<group>"; };
 		2D92D4F02F2E003100AAAAAA /* VectorscopeVisualizationViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = VectorscopeVisualizationViewController.m; sourceTree = "<group>"; };
-		2D92D4F02F2E000300AAAAAA /* VectorscopeShaderTypes.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = VectorscopeShaderTypes.h; sourceTree = "<group>"; };
-		2D92D4E02F2D000700AAAAAA /* VectorscopeTests.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = VectorscopeTests.cpp; sourceTree = "<group>"; };
-		2D92D4E02F2D000200AAAAAA /* vectorscope.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = vectorscope.h; sourceTree = "<group>"; };
+		2D92D4F02F2E004000AAAAAA /* VectorscopeWidget.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = VectorscopeWidget.h; sourceTree = "<group>"; };
+		2D92D4F02F2E004100AAAAAA /* VectorscopeWidget.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = VectorscopeWidget.m; sourceTree = "<group>"; };
+		2D92D4F02F2E005100AAAAAA /* VectorscopePreferencesViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = VectorscopePreferencesViewController.h; sourceTree = "<group>"; };
+		2D92D4F02F2E005200AAAAAA /* VectorscopePreferencesViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = VectorscopePreferencesViewController.m; sourceTree = "<group>"; };
+		2D92D4F02F2F000100AAAAAA /* w_vectorscope.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = w_vectorscope.h; sourceTree = "<group>"; };
+		2D92D4F02F2F000200AAAAAA /* w_vectorscope.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = w_vectorscope.c; sourceTree = "<group>"; };
 		2D92F37A2B6D226F00BD07E8 /* UndoIntegration.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = UndoIntegration.h; sourceTree = "<group>"; };
 		2D92F37B2B6D226F00BD07E8 /* UndoIntegration.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = UndoIntegration.m; sourceTree = "<group>"; };
 		2D92F37E2B6D23FE00BD07E8 /* undointegration.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = undointegration.h; sourceTree = "<group>"; };
@@ -6469,7 +6364,6 @@
 		2D999EC32431258700EF68EE /* ScriptableProtocols.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ScriptableProtocols.h; sourceTree = "<group>"; };
 		2D9BD6772405A81600C02D60 /* SoundPreferencesViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SoundPreferencesViewController.h; sourceTree = "<group>"; };
 		2D9BD6782405A81600C02D60 /* SoundPreferencesViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SoundPreferencesViewController.m; sourceTree = "<group>"; };
-		2D9C0C14238DC0E700CE8C10 /* GroupByCustomWindow.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = GroupByCustomWindow.xib; sourceTree = "<group>"; };
 		2D9C0C23238DC2C100CE8C10 /* GroupByCustomWindowController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GroupByCustomWindowController.h; sourceTree = "<group>"; };
 		2D9C0C24238DC2C100CE8C10 /* GroupByCustomWindowController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GroupByCustomWindowController.m; sourceTree = "<group>"; };
 		2D9D359824A522B600CF2035 /* fft_arm.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = fft_arm.h; sourceTree = "<group>"; };
@@ -6544,10 +6438,8 @@
 		2D9EF3122B6FB0800042F6D8 /* KeyboardShortcutManager.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = KeyboardShortcutManager.m; sourceTree = "<group>"; };
 		2D9EF3152B6FB86F0042F6D8 /* KeyboardShortcutEditorViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = KeyboardShortcutEditorViewController.h; sourceTree = "<group>"; };
 		2D9EF3162B6FB86F0042F6D8 /* KeyboardShortcutEditorViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = KeyboardShortcutEditorViewController.m; sourceTree = "<group>"; };
-		2D9EF3172B6FB86F0042F6D8 /* KeyboardShortcutEditorViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = KeyboardShortcutEditorViewController.xib; sourceTree = "<group>"; };
 		2D9EF31B2B6FBC380042F6D8 /* KeyboardShortcutEditorWindowController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = KeyboardShortcutEditorWindowController.h; sourceTree = "<group>"; };
 		2D9EF31C2B6FBC380042F6D8 /* KeyboardShortcutEditorWindowController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = KeyboardShortcutEditorWindowController.m; sourceTree = "<group>"; };
-		2D9EF31D2B6FBC390042F6D8 /* KeyboardShortcutEditorWindowController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = KeyboardShortcutEditorWindowController.xib; sourceTree = "<group>"; };
 		2D9F6532241BE78C00D9D16E /* SeekbarOverlay.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SeekbarOverlay.h; sourceTree = "<group>"; };
 		2D9F6533241BE78C00D9D16E /* SeekbarOverlay.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SeekbarOverlay.m; sourceTree = "<group>"; };
 		2D9FD9E12607C68500F406D1 /* AlbumArtImageView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AlbumArtImageView.h; sourceTree = "<group>"; };
@@ -6688,7 +6580,6 @@
 		2DA59E1125D00C6200947C19 /* m3u.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = m3u.h; sourceTree = "<group>"; };
 		2DA5A34825D01CA500947C19 /* libebur128.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libebur128.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		2DA5A93925D0330600947C19 /* libwavpacklib.dylib */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.dylib"; includeInIndex = 0; path = libwavpacklib.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
-		2DA5E330238DB0C4005832B7 /* EditColumnPanel.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = EditColumnPanel.xib; sourceTree = "<group>"; };
 		2DA5E33F238DB1A8005832B7 /* EditColumnWindowController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = EditColumnWindowController.h; sourceTree = "<group>"; };
 		2DA5E340238DB1A8005832B7 /* EditColumnWindowController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = EditColumnWindowController.m; sourceTree = "<group>"; };
 		2DA62BA326F3C8A800ED449A /* gtkui_deletefromdisk.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = gtkui_deletefromdisk.h; sourceTree = "<group>"; };
@@ -6932,7 +6823,6 @@
 		2DBCA69827944B2200D7432F /* COPYING.GPLv2 */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = COPYING.GPLv2; path = ../../COPYING.GPLv2; sourceTree = "<group>"; };
 		2DBCA69927944B2200D7432F /* COPYING.LGPLv2.1 */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.man; name = COPYING.LGPLv2.1; path = ../../COPYING.LGPLv2.1; sourceTree = "<group>"; };
 		2DBCA69C27944BB600D7432F /* ChangeLog */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = ChangeLog; path = ../../ChangeLog; sourceTree = "<group>"; };
-		2DBF3D3F270868D400023138 /* MainContentViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = MainContentViewController.xib; sourceTree = "<group>"; };
 		2DBF3D4127086AA900023138 /* MainContentViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MainContentViewController.h; sourceTree = "<group>"; };
 		2DBF3D4227086AA900023138 /* MainContentViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MainContentViewController.m; sourceTree = "<group>"; };
 		2DBF3DB0270A0D0200023138 /* medialibstate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = medialibstate.h; sourceTree = "<group>"; };
@@ -6942,8 +6832,6 @@
 		2DC5A2A22B05449800CBDA66 /* mlcellrendererpixbuf.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = mlcellrendererpixbuf.c; sourceTree = "<group>"; };
 		2DC5A3002B0A125000CBDA66 /* scriptable_model.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = scriptable_model.h; sourceTree = "<group>"; };
 		2DC5A3012B0A125000CBDA66 /* scriptable_model.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = scriptable_model.c; sourceTree = "<group>"; };
-		2DC655742741921700583E14 /* SpectrumAnalyzerPreferencesViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SpectrumAnalyzerPreferencesViewController.xib; sourceTree = "<group>"; };
-		2DC655852741955A00583E14 /* ScopePreferencesViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ScopePreferencesViewController.xib; sourceTree = "<group>"; };
 		2DC6565C2744287000583E14 /* gtk2.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = gtk2.xcconfig; sourceTree = "<group>"; };
 		2DC656DA2744289C00583E14 /* ddb_gui_GTK2.dylib */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.dylib"; includeInIndex = 0; path = ddb_gui_GTK2.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
 		2DC6578C274428F200583E14 /* DeaDBeeF GTK2.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "DeaDBeeF GTK2.app"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -6952,31 +6840,26 @@
 		2DC657A62746D9E400583E14 /* TabsWidget.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TabsWidget.m; sourceTree = "<group>"; };
 		2DC657BC2746F67600583E14 /* RenameTabViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RenameTabViewController.h; sourceTree = "<group>"; };
 		2DC657BD2746F67600583E14 /* RenameTabViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = RenameTabViewController.m; sourceTree = "<group>"; };
-		2DC657BE2746F67600583E14 /* RenameTabViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = RenameTabViewController.xib; sourceTree = "<group>"; };
 		2DC657C42748502F00583E14 /* SegmentedTabView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SegmentedTabView.h; sourceTree = "<group>"; };
 		2DC657C52748502F00583E14 /* SegmentedTabView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SegmentedTabView.m; sourceTree = "<group>"; };
 		2DC657CA2749544000583E14 /* PlaylistWithTabsWidget.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PlaylistWithTabsWidget.h; sourceTree = "<group>"; };
 		2DC657CB2749544000583E14 /* PlaylistWithTabsWidget.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PlaylistWithTabsWidget.m; sourceTree = "<group>"; };
 		2DC657D12749581900583E14 /* DdbTabStripViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DdbTabStripViewController.h; sourceTree = "<group>"; };
 		2DC657D22749581900583E14 /* DdbTabStripViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DdbTabStripViewController.m; sourceTree = "<group>"; };
-		2DC657D32749581900583E14 /* DdbTabStripViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = DdbTabStripViewController.xib; sourceTree = "<group>"; };
 		2DC657E0274A5F6000583E14 /* PlaylistBrowserWidget.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PlaylistBrowserWidget.h; sourceTree = "<group>"; };
 		2DC657E1274A5F6000583E14 /* PlaylistBrowserWidget.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PlaylistBrowserWidget.m; sourceTree = "<group>"; };
 		2DC657E7274A605E00583E14 /* PlaylistBrowserViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PlaylistBrowserViewController.h; sourceTree = "<group>"; };
 		2DC657E8274A605E00583E14 /* PlaylistBrowserViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PlaylistBrowserViewController.m; sourceTree = "<group>"; };
-		2DC657E9274A605E00583E14 /* PlaylistBrowserViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = PlaylistBrowserViewController.xib; sourceTree = "<group>"; };
 		2DC657EF274A7A6900583E14 /* PlaylistContextMenu.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PlaylistContextMenu.h; sourceTree = "<group>"; };
 		2DC657F0274A7A6900583E14 /* PlaylistContextMenu.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PlaylistContextMenu.m; sourceTree = "<group>"; };
 		2DC657F5274A7C4600583E14 /* RenamePlaylistViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RenamePlaylistViewController.h; sourceTree = "<group>"; };
 		2DC657F6274A7C4600583E14 /* RenamePlaylistViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = RenamePlaylistViewController.m; sourceTree = "<group>"; };
-		2DC657F7274A7C4600583E14 /* RenamePlaylistViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = RenamePlaylistViewController.xib; sourceTree = "<group>"; };
 		2DC65805274A876300583E14 /* DeletePlaylistConfirmationController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DeletePlaylistConfirmationController.h; sourceTree = "<group>"; };
 		2DC65806274A876300583E14 /* DeletePlaylistConfirmationController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DeletePlaylistConfirmationController.m; sourceTree = "<group>"; };
 		2DC6580B274A994100583E14 /* TableViewWithReturnAction.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TableViewWithReturnAction.h; sourceTree = "<group>"; };
 		2DC6580C274A994100583E14 /* TableViewWithReturnAction.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TableViewWithReturnAction.m; sourceTree = "<group>"; };
 		2DC65821274AB03700583E14 /* LyricsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LyricsViewController.h; sourceTree = "<group>"; };
 		2DC65822274AB03700583E14 /* LyricsWidget.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LyricsWidget.h; sourceTree = "<group>"; };
-		2DC65823274AB03700583E14 /* LyricsViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = LyricsViewController.xib; sourceTree = "<group>"; };
 		2DC65824274AB03700583E14 /* LyricsWidget.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LyricsWidget.m; sourceTree = "<group>"; };
 		2DC65825274AB03700583E14 /* LyricsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LyricsViewController.m; sourceTree = "<group>"; };
 		2DC6583B274C361C00583E14 /* HolderWidget.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HolderWidget.h; sourceTree = "<group>"; };
@@ -6985,7 +6868,6 @@
 		2DC6C5E0294CE06B00A63CEB /* ChiptuneVoicesWidget.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ChiptuneVoicesWidget.m; sourceTree = "<group>"; };
 		2DC6C5F5294CE14B00A63CEB /* ChiptuneVoicesViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ChiptuneVoicesViewController.h; sourceTree = "<group>"; };
 		2DC6C5F6294CE14B00A63CEB /* ChiptuneVoicesViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ChiptuneVoicesViewController.m; sourceTree = "<group>"; };
-		2DC6C5F7294CE14B00A63CEB /* ChiptuneVoicesViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ChiptuneVoicesViewController.xib; sourceTree = "<group>"; };
 		2DC6C609294DE5C700A63CEB /* libgoogletest.dylib */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.dylib"; includeInIndex = 0; path = libgoogletest.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
 		2DC6C620294DE70E00A63CEB /* GTMGoogleTestRunner.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = GTMGoogleTestRunner.mm; sourceTree = "<group>"; };
 		2DC6C64D294E1CB300A63CEB /* gtest-all.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = "gtest-all.cc"; path = "googletest/googletest/src/gtest-all.cc"; sourceTree = "<group>"; };
@@ -7100,33 +6982,26 @@
 		2DD062C82EC1162C006F3223 /* TrackPropertiesMultipleFieldsTableData.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TrackPropertiesMultipleFieldsTableData.m; sourceTree = "<group>"; };
 		2DD062CC2EC13F61006F3223 /* AddNewFieldWindowController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AddNewFieldWindowController.h; sourceTree = "<group>"; };
 		2DD062CD2EC13F61006F3223 /* AddNewFieldWindowController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AddNewFieldWindowController.m; sourceTree = "<group>"; };
-		2DD062CE2EC13F61006F3223 /* AddNewFieldWindowController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = AddNewFieldWindowController.xib; sourceTree = "<group>"; };
-		2DD062D22EC13F9E006F3223 /* TrackProperties.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = TrackProperties.xib; sourceTree = "<group>"; };
 		2DD062D52EC145D5006F3223 /* EditSingleValueWindowController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = EditSingleValueWindowController.h; sourceTree = "<group>"; };
 		2DD062D62EC145D5006F3223 /* EditSingleValueWindowController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = EditSingleValueWindowController.m; sourceTree = "<group>"; };
-		2DD062D72EC145D5006F3223 /* EditSingleValueWindowController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = EditSingleValueWindowController.xib; sourceTree = "<group>"; };
 		2DD062DC2EC14A1A006F3223 /* EditMultipleValuesWindowController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = EditMultipleValuesWindowController.h; sourceTree = "<group>"; };
 		2DD062DD2EC14A1A006F3223 /* EditMultipleValuesWindowController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = EditMultipleValuesWindowController.m; sourceTree = "<group>"; };
-		2DD062DE2EC14A1A006F3223 /* EditMultipleValuesWindowController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = EditMultipleValuesWindowController.xib; sourceTree = "<group>"; };
 		2DD376F02739B5B7007AD315 /* libavformat.62.12.102.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libavformat.62.12.102.dylib; path = deps/ffmpeg/lib/libavformat.62.12.102.dylib; sourceTree = "<group>"; };
 		2DD376F12739B5B7007AD315 /* libavcodec.62.28.102.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libavcodec.62.28.102.dylib; path = deps/ffmpeg/lib/libavcodec.62.28.102.dylib; sourceTree = "<group>"; };
 		2DD376F22739B5B8007AD315 /* libavutil.60.26.102.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libavutil.60.26.102.dylib; path = deps/ffmpeg/lib/libavutil.60.26.102.dylib; sourceTree = "<group>"; };
 		2DD376FC2739B854007AD315 /* libavcodec.62.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libavcodec.62.dylib; path = deps/ffmpeg/lib/libavcodec.62.dylib; sourceTree = "<group>"; };
 		2DD376FD2739B854007AD315 /* libavutil.60.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libavutil.60.dylib; path = deps/ffmpeg/lib/libavutil.60.dylib; sourceTree = "<group>"; };
 		2DD376FE2739B854007AD315 /* libavformat.62.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libavformat.62.dylib; path = deps/ffmpeg/lib/libavformat.62.dylib; sourceTree = "<group>"; };
-		2DD377422740420C007AD315 /* AppearancePreferencesViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = AppearancePreferencesViewController.xib; sourceTree = "<group>"; };
 		2DD3774427404401007AD315 /* AppearancePreferencesViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AppearancePreferencesViewController.h; sourceTree = "<group>"; };
 		2DD3774527404401007AD315 /* AppearancePreferencesViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AppearancePreferencesViewController.m; sourceTree = "<group>"; };
 		2DD3774827404E11007AD315 /* VisualizationSettingsUtil.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = VisualizationSettingsUtil.h; sourceTree = "<group>"; };
 		2DD3774927404E11007AD315 /* VisualizationSettingsUtil.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = VisualizationSettingsUtil.m; sourceTree = "<group>"; };
-		2DD3774D27412C85007AD315 /* SpectrumAnalyzerPreferencesWindowController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SpectrumAnalyzerPreferencesWindowController.xib; sourceTree = "<group>"; };
 		2DD3774F27412EDA007AD315 /* SpectrumAnalyzerPreferencesViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SpectrumAnalyzerPreferencesViewController.h; sourceTree = "<group>"; };
 		2DD3775027412EDA007AD315 /* SpectrumAnalyzerPreferencesViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SpectrumAnalyzerPreferencesViewController.m; sourceTree = "<group>"; };
 		2DD377532741395D007AD315 /* SpectrumAnalyzerPreferencesWindowController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SpectrumAnalyzerPreferencesWindowController.h; sourceTree = "<group>"; };
 		2DD377542741395D007AD315 /* SpectrumAnalyzerPreferencesWindowController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SpectrumAnalyzerPreferencesWindowController.m; sourceTree = "<group>"; };
 		2DD3775827414BD9007AD315 /* ScopePreferencesWindowController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ScopePreferencesWindowController.h; sourceTree = "<group>"; };
 		2DD3775927414BD9007AD315 /* ScopePreferencesWindowController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ScopePreferencesWindowController.m; sourceTree = "<group>"; };
-		2DD3775A27414BD9007AD315 /* ScopePreferencesWindowController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ScopePreferencesWindowController.xib; sourceTree = "<group>"; };
 		2DD3775E27414BF6007AD315 /* ScopePreferencesViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ScopePreferencesViewController.h; sourceTree = "<group>"; };
 		2DD3775F27414BF6007AD315 /* ScopePreferencesViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ScopePreferencesViewController.m; sourceTree = "<group>"; };
 		2DD3BC5B2F3D0A33002A9B62 /* UTF8Tests.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = UTF8Tests.cpp; sourceTree = "<group>"; };
@@ -7278,10 +7153,6 @@
 		2DE92F2F1BAFFB4F00F37154 /* wavpack.dylib */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.dylib"; includeInIndex = 0; path = wavpack.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
 		2DEBA1CF23E207A3000E4135 /* EqualizerWindowController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = EqualizerWindowController.h; sourceTree = "<group>"; };
 		2DEBA1D023E207A3000E4135 /* EqualizerWindowController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = EqualizerWindowController.m; sourceTree = "<group>"; };
-		2DEBA1D123E207A3000E4135 /* EqualizerWindowController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = EqualizerWindowController.xib; sourceTree = "<group>"; };
-		AA17A9000000000000000002 /* applemusictap.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = applemusictap.m; sourceTree = "<group>"; };
-		AA17A9000000000000000005 /* nowplaying.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = nowplaying.m; sourceTree = "<group>"; };
-		AA17A9000000000000000006 /* nowplaying.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = nowplaying.h; sourceTree = "<group>"; };
 		2DEE302729BC8D1900A293AD /* coreaudio.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = coreaudio.c; sourceTree = "<group>"; };
 		2DEE302C29BC8E7E00A293AD /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
 		2DEE302E29BC8E9B00A293AD /* CoreImage.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreImage.framework; path = System/Library/Frameworks/CoreImage.framework; sourceTree = SDKROOT; };
@@ -7326,10 +7197,10 @@
 		2DFF259030953000004C03E7 /* plpaste.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = plpaste.c; sourceTree = "<group>"; };
 		2DFF259230953000004C03E7 /* plpaste.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = plpaste.h; sourceTree = "<group>"; };
 		2DFF260030960001004C03E7 /* relocate.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = relocate.c; sourceTree = "<group>"; };
-		2DFF260830960001004C03E7 /* relocate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = relocate.h; sourceTree = "<group>"; };
 		2DFF260230960001004C03E7 /* RelocateWindowController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RelocateWindowController.h; sourceTree = "<group>"; };
 		2DFF260430960001004C03E7 /* RelocateWindowController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = RelocateWindowController.m; sourceTree = "<group>"; };
 		2DFF260630960001004C03E7 /* RelocateTests.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = RelocateTests.cpp; sourceTree = "<group>"; };
+		2DFF260830960001004C03E7 /* relocate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = relocate.h; sourceTree = "<group>"; };
 		2DFF261030960002004C03E7 /* relocatedlg.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = relocatedlg.c; sourceTree = "<group>"; };
 		2DFF261330960002004C03E7 /* relocatedlg.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = relocatedlg.h; sourceTree = "<group>"; };
 		4D0B0CED20162D95004162DA /* FormatConversionTests.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = FormatConversionTests.cpp; sourceTree = "<group>"; };
@@ -7723,12 +7594,14 @@
 		4DC416FD2180919D0056133E /* PlaylistTests.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = PlaylistTests.cpp; sourceTree = "<group>"; };
 		4DC96E6D1E4CC9670093CFD3 /* dsp.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = dsp.c; sourceTree = "<group>"; };
 		4DC96E6E1E4CC9670093CFD3 /* dsp.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = dsp.h; sourceTree = "<group>"; };
-		4DE28470205BE0B20023063E /* HelpViewer.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = HelpViewer.xib; sourceTree = "<group>"; };
 		7A1C0DE02F0000010000AAA1 /* convpresets_macos */ = {isa = PBXFileReference; lastKnownFileType = folder; path = convpresets_macos; sourceTree = "<group>"; };
 		83BA8E4F1D542D0D00D345EE /* VideoToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = VideoToolbox.framework; path = System/Library/Frameworks/VideoToolbox.framework; sourceTree = SDKROOT; };
 		83BA8E5E1D542D2700D345EE /* CoreMedia.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMedia.framework; path = System/Library/Frameworks/CoreMedia.framework; sourceTree = SDKROOT; };
 		A1B2C3D4E5F60718293A4B01 /* QuickLookViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = QuickLookViewController.h; sourceTree = "<group>"; };
 		A1B2C3D4E5F60718293A4B02 /* QuickLookViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QuickLookViewController.m; sourceTree = "<group>"; };
+		AA17A9000000000000000002 /* applemusictap.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = applemusictap.m; sourceTree = "<group>"; };
+		AA17A9000000000000000005 /* nowplaying.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = nowplaying.m; sourceTree = "<group>"; };
+		AA17A9000000000000000006 /* nowplaying.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = nowplaying.h; sourceTree = "<group>"; };
 		E96D62292C97C145009CB254 /* woodyopl.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = woodyopl.cpp; sourceTree = "<group>"; };
 		E96D622A2C97C146009CB254 /* cmfmcsop.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = cmfmcsop.cpp; sourceTree = "<group>"; };
 		E96D622B2C97C146009CB254 /* mididata.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = mididata.h; sourceTree = "<group>"; };
@@ -8650,72 +8523,6 @@
 			path = SpectrumAnalyzer;
 			sourceTree = "<group>";
 		};
-		2D92D4F02F2E000400AAAAAA /* Vectorscope */ = {
-			isa = PBXGroup;
-			children = (
-				2D92D4F02F2E001200AAAAAA /* Models */,
-				2D92D4F02F2E005000AAAAAA /* Preferences */,
-				2D92D4F02F2E002000AAAAAA /* VectorscopeOverlayView.h */,
-				2D92D4F02F2E002100AAAAAA /* VectorscopeOverlayView.m */,
-				2D92D4F02F2E000100AAAAAA /* VectorscopeRenderer.h */,
-				2D92D4F02F2E000200AAAAAA /* VectorscopeRenderer.m */,
-				2D92D4F02F2E003000AAAAAA /* VectorscopeVisualizationViewController.h */,
-				2D92D4F02F2E003100AAAAAA /* VectorscopeVisualizationViewController.m */,
-			);
-			path = Vectorscope;
-			sourceTree = "<group>";
-		};
-		2D92D4F02F2E005000AAAAAA /* Preferences */ = {
-			isa = PBXGroup;
-			children = (
-				2D92D4F02F2E005100AAAAAA /* VectorscopePreferencesViewController.h */,
-				2D92D4F02F2E005200AAAAAA /* VectorscopePreferencesViewController.m */,
-			);
-			path = Preferences;
-			sourceTree = "<group>";
-		};
-		2D92D4F02F2E001200AAAAAA /* Models */ = {
-			isa = PBXGroup;
-			children = (
-				2D92D4F02F2E001000AAAAAA /* VectorscopeSettings.h */,
-				2D92D4F02F2E001100AAAAAA /* VectorscopeSettings.m */,
-			);
-			path = Models;
-			sourceTree = "<group>";
-		};
-		2D92D4C02F2B000100AAAAAA /* Spectrogram */ = {
-			isa = PBXGroup;
-			children = (
-				2D92D4C02F2B001300AAAAAA /* Models */,
-				2D92D4C02F2B005000AAAAAA /* Preferences */,
-				2D92D4C02F2B000200AAAAAA /* SpectrogramHistory.h */,
-				2D92D4C02F2B000300AAAAAA /* SpectrogramHistory.m */,
-				2D92D4C02F2B002000AAAAAA /* SpectrogramLabelsView.h */,
-				2D92D4C02F2B002100AAAAAA /* SpectrogramLabelsView.m */,
-				2D92D4C02F2B003000AAAAAA /* SpectrogramVisualizationViewController.h */,
-				2D92D4C02F2B003100AAAAAA /* SpectrogramVisualizationViewController.m */,
-			);
-			path = Spectrogram;
-			sourceTree = "<group>";
-		};
-		2D92D4C02F2B005000AAAAAA /* Preferences */ = {
-			isa = PBXGroup;
-			children = (
-				2D92D4C02F2B005100AAAAAA /* SpectrogramPreferencesViewController.h */,
-				2D92D4C02F2B005200AAAAAA /* SpectrogramPreferencesViewController.m */,
-			);
-			path = Preferences;
-			sourceTree = "<group>";
-		};
-		2D92D4C02F2B001300AAAAAA /* Models */ = {
-			isa = PBXGroup;
-			children = (
-				2D92D4C02F2B001000AAAAAA /* SpectrogramSettings.h */,
-				2D92D4C02F2B001100AAAAAA /* SpectrogramSettings.m */,
-			);
-			path = Models;
-			sourceTree = "<group>";
-		};
 		0D56852C271DC4160026F700 /* Scope */ = {
 			isa = PBXGroup;
 			children = (
@@ -9425,16 +9232,7 @@
 		2D00FE6C2435392E000FC130 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				2D00FE7D2435392E000FC130 /* libzip_iOS.framework */,
 				2D00FE7F2435392E000FC130 /* libzip.framework */,
-				2D00FE812435392E000FC130 /* zipmerge */,
-				2D00FE832435392E000FC130 /* zipcmp */,
-				2D00FE852435392E000FC130 /* add_from_filep */,
-				2D00FE872435392E000FC130 /* fopen_unchanged */,
-				2D00FE892435392E000FC130 /* fread */,
-				2D00FE8B2435392E000FC130 /* hole */,
-				2D00FE8D2435392E000FC130 /* modify */,
-				2D00FE8F2435392E000FC130 /* tryopen */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -9828,7 +9626,6 @@
 				2DDF87D824027DA500CA8E91 /* PluginActionMenuItem.m */,
 				2DC657F5274A7C4600583E14 /* RenamePlaylistViewController.h */,
 				2DC657F6274A7C4600583E14 /* RenamePlaylistViewController.m */,
-				2DC657F7274A7C4600583E14 /* RenamePlaylistViewController.xib */,
 				2DC657C42748502F00583E14 /* SegmentedTabView.h */,
 				2DC657C52748502F00583E14 /* SegmentedTabView.m */,
 				2DC6580B274A994100583E14 /* TableViewWithReturnAction.h */,
@@ -9998,29 +9795,6 @@
 				2D60EB02277238E000C28A44 /* searchplaylist.h */,
 			);
 			path = playlist;
-			sourceTree = "<group>";
-		};
-		2D6202AF1B90800A00594746 /* XIB */ = {
-			isa = PBXGroup;
-			children = (
-				2DD377422740420C007AD315 /* AppearancePreferencesViewController.xib */,
-				2D2351271B13922400A62936 /* Converter.xib */,
-				2DA5E330238DB0C4005832B7 /* EditColumnPanel.xib */,
-				2DEBA1D123E207A3000E4135 /* EqualizerWindowController.xib */,
-				2D9C0C14238DC0E700CE8C10 /* GroupByCustomWindow.xib */,
-				4DE28470205BE0B20023063E /* HelpViewer.xib */,
-				2D49856E1D5CF0E900E4D985 /* Log.xib */,
-				2DBF3D3F270868D400023138 /* MainContentViewController.xib */,
-				2D17F8451AB3391A00AF2853 /* MainMenu.xib */,
-				2D3EBD9C1A9379BD00E5E255 /* Preferences.xib */,
-				2D1A56391D9FF9A4005E5CDD /* ReplayGain.xib */,
-				2D651D19227227FA00375AE2 /* ScriptableNodeEditorViewController.xib */,
-				2D651D06227227A000375AE2 /* ScriptableNodeEditorWindow.xib */,
-				2D651D1B22722AD200375AE2 /* ScriptableSelectViewController.xib */,
-				2D828E5319E5679800EE874F /* Search.xib */,
-				2D747E3C24B64E9300BBB987 /* SplitViewMainWindow.xib */,
-			);
-			path = XIB;
 			sourceTree = "<group>";
 		};
 		2D621F941CD92CC000EB6D22 /* artwork */ = {
@@ -11189,6 +10963,39 @@
 			path = spectrogram;
 			sourceTree = "<group>";
 		};
+		2D92D4C02F2B000100AAAAAA /* Spectrogram */ = {
+			isa = PBXGroup;
+			children = (
+				2D92D4C02F2B001300AAAAAA /* Models */,
+				2D92D4C02F2B005000AAAAAA /* Preferences */,
+				2D92D4C02F2B000200AAAAAA /* SpectrogramHistory.h */,
+				2D92D4C02F2B000300AAAAAA /* SpectrogramHistory.m */,
+				2D92D4C02F2B002000AAAAAA /* SpectrogramLabelsView.h */,
+				2D92D4C02F2B002100AAAAAA /* SpectrogramLabelsView.m */,
+				2D92D4C02F2B003000AAAAAA /* SpectrogramVisualizationViewController.h */,
+				2D92D4C02F2B003100AAAAAA /* SpectrogramVisualizationViewController.m */,
+			);
+			path = Spectrogram;
+			sourceTree = "<group>";
+		};
+		2D92D4C02F2B001300AAAAAA /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				2D92D4C02F2B001000AAAAAA /* SpectrogramSettings.h */,
+				2D92D4C02F2B001100AAAAAA /* SpectrogramSettings.m */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		2D92D4C02F2B005000AAAAAA /* Preferences */ = {
+			isa = PBXGroup;
+			children = (
+				2D92D4C02F2B005100AAAAAA /* SpectrogramPreferencesViewController.h */,
+				2D92D4C02F2B005200AAAAAA /* SpectrogramPreferencesViewController.m */,
+			);
+			path = Preferences;
+			sourceTree = "<group>";
+		};
 		2D92D4E02F2D000300AAAAAA /* vectorscope */ = {
 			isa = PBXGroup;
 			children = (
@@ -11196,6 +11003,39 @@
 				2D92D4E02F2D000100AAAAAA /* vectorscope.c */,
 			);
 			path = vectorscope;
+			sourceTree = "<group>";
+		};
+		2D92D4F02F2E000400AAAAAA /* Vectorscope */ = {
+			isa = PBXGroup;
+			children = (
+				2D92D4F02F2E001200AAAAAA /* Models */,
+				2D92D4F02F2E005000AAAAAA /* Preferences */,
+				2D92D4F02F2E002000AAAAAA /* VectorscopeOverlayView.h */,
+				2D92D4F02F2E002100AAAAAA /* VectorscopeOverlayView.m */,
+				2D92D4F02F2E000100AAAAAA /* VectorscopeRenderer.h */,
+				2D92D4F02F2E000200AAAAAA /* VectorscopeRenderer.m */,
+				2D92D4F02F2E003000AAAAAA /* VectorscopeVisualizationViewController.h */,
+				2D92D4F02F2E003100AAAAAA /* VectorscopeVisualizationViewController.m */,
+			);
+			path = Vectorscope;
+			sourceTree = "<group>";
+		};
+		2D92D4F02F2E001200AAAAAA /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				2D92D4F02F2E001000AAAAAA /* VectorscopeSettings.h */,
+				2D92D4F02F2E001100AAAAAA /* VectorscopeSettings.m */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		2D92D4F02F2E005000AAAAAA /* Preferences */ = {
+			isa = PBXGroup;
+			children = (
+				2D92D4F02F2E005100AAAAAA /* VectorscopePreferencesViewController.h */,
+				2D92D4F02F2E005200AAAAAA /* VectorscopePreferencesViewController.m */,
+			);
+			path = Preferences;
 			sourceTree = "<group>";
 		};
 		2D95F71E293BA390002D8499 /* Undo */ = {
@@ -11349,10 +11189,8 @@
 				2DD886592B71056E000434FB /* KeyboardShortcutConverter.m */,
 				2D9EF3152B6FB86F0042F6D8 /* KeyboardShortcutEditorViewController.h */,
 				2D9EF3162B6FB86F0042F6D8 /* KeyboardShortcutEditorViewController.m */,
-				2D9EF3172B6FB86F0042F6D8 /* KeyboardShortcutEditorViewController.xib */,
 				2D9EF31B2B6FBC380042F6D8 /* KeyboardShortcutEditorWindowController.h */,
 				2D9EF31C2B6FBC380042F6D8 /* KeyboardShortcutEditorWindowController.m */,
-				2D9EF31D2B6FBC390042F6D8 /* KeyboardShortcutEditorWindowController.xib */,
 				2D9EF3112B6FB0800042F6D8 /* KeyboardShortcutManager.h */,
 				2D9EF3122B6FB0800042F6D8 /* KeyboardShortcutManager.m */,
 				2DD8865C2B72362E000434FB /* KeyboardShortcutManager+ViewController.h */,
@@ -11943,7 +11781,6 @@
 				2DD062CB2EC13F21006F3223 /* AddField */,
 				2DD062DB2EC14A04006F3223 /* EditMultipleValues */,
 				2DD062D42EC145B2006F3223 /* EditSingleValue */,
-				2DD062D22EC13F9E006F3223 /* TrackProperties.xib */,
 				2DD062BB2EC1135E006F3223 /* TrackPropertiesListItem.h */,
 				2DD062BC2EC1135E006F3223 /* TrackPropertiesListItem.m */,
 				2DD062B72EC10E4E006F3223 /* TrackPropertiesListViewController.h */,
@@ -12026,7 +11863,6 @@
 			children = (
 				2DC657BC2746F67600583E14 /* RenameTabViewController.h */,
 				2DC657BD2746F67600583E14 /* RenameTabViewController.m */,
-				2DC657BE2746F67600583E14 /* RenameTabViewController.xib */,
 				2DC657A52746D9E400583E14 /* TabsWidget.h */,
 				2DC657A62746D9E400583E14 /* TabsWidget.m */,
 			);
@@ -12040,7 +11876,6 @@
 				2D61723019B7A1BE008D4A26 /* DdbTabStrip.m */,
 				2DC657D12749581900583E14 /* DdbTabStripViewController.h */,
 				2DC657D22749581900583E14 /* DdbTabStripViewController.m */,
-				2DC657D32749581900583E14 /* DdbTabStripViewController.xib */,
 			);
 			path = DdbTabStrip;
 			sourceTree = "<group>";
@@ -12050,7 +11885,6 @@
 			children = (
 				2DC657E7274A605E00583E14 /* PlaylistBrowserViewController.h */,
 				2DC657E8274A605E00583E14 /* PlaylistBrowserViewController.m */,
-				2DC657E9274A605E00583E14 /* PlaylistBrowserViewController.xib */,
 			);
 			path = PlaylistBrowser;
 			sourceTree = "<group>";
@@ -12060,7 +11894,6 @@
 			children = (
 				2DC65821274AB03700583E14 /* LyricsViewController.h */,
 				2DC65822274AB03700583E14 /* LyricsWidget.h */,
-				2DC65823274AB03700583E14 /* LyricsViewController.xib */,
 				2DC65824274AB03700583E14 /* LyricsWidget.m */,
 				2DC65825274AB03700583E14 /* LyricsViewController.m */,
 			);
@@ -12074,7 +11907,6 @@
 				2DC6C5E0294CE06B00A63CEB /* ChiptuneVoicesWidget.m */,
 				2DC6C5F5294CE14B00A63CEB /* ChiptuneVoicesViewController.h */,
 				2DC6C5F6294CE14B00A63CEB /* ChiptuneVoicesViewController.m */,
-				2DC6C5F7294CE14B00A63CEB /* ChiptuneVoicesViewController.xib */,
 			);
 			path = ChiptuneVoices;
 			sourceTree = "<group>";
@@ -12411,7 +12243,6 @@
 			children = (
 				2DD062CC2EC13F61006F3223 /* AddNewFieldWindowController.h */,
 				2DD062CD2EC13F61006F3223 /* AddNewFieldWindowController.m */,
-				2DD062CE2EC13F61006F3223 /* AddNewFieldWindowController.xib */,
 			);
 			path = AddField;
 			sourceTree = "<group>";
@@ -12421,7 +12252,6 @@
 			children = (
 				2DD062D52EC145D5006F3223 /* EditSingleValueWindowController.h */,
 				2DD062D62EC145D5006F3223 /* EditSingleValueWindowController.m */,
-				2DD062D72EC145D5006F3223 /* EditSingleValueWindowController.xib */,
 			);
 			path = EditSingleValue;
 			sourceTree = "<group>";
@@ -12431,7 +12261,6 @@
 			children = (
 				2DD062DC2EC14A1A006F3223 /* EditMultipleValuesWindowController.h */,
 				2DD062DD2EC14A1A006F3223 /* EditMultipleValuesWindowController.m */,
-				2DD062DE2EC14A1A006F3223 /* EditMultipleValuesWindowController.xib */,
 			);
 			path = EditMultipleValues;
 			sourceTree = "<group>";
@@ -12441,10 +12270,8 @@
 			children = (
 				2DD3774F27412EDA007AD315 /* SpectrumAnalyzerPreferencesViewController.h */,
 				2DD3775027412EDA007AD315 /* SpectrumAnalyzerPreferencesViewController.m */,
-				2DC655742741921700583E14 /* SpectrumAnalyzerPreferencesViewController.xib */,
 				2DD377532741395D007AD315 /* SpectrumAnalyzerPreferencesWindowController.h */,
 				2DD377542741395D007AD315 /* SpectrumAnalyzerPreferencesWindowController.m */,
-				2DD3774D27412C85007AD315 /* SpectrumAnalyzerPreferencesWindowController.xib */,
 			);
 			path = Preferences;
 			sourceTree = "<group>";
@@ -12454,10 +12281,8 @@
 			children = (
 				2DD3775E27414BF6007AD315 /* ScopePreferencesViewController.h */,
 				2DD3775F27414BF6007AD315 /* ScopePreferencesViewController.m */,
-				2DC655852741955A00583E14 /* ScopePreferencesViewController.xib */,
 				2DD3775827414BD9007AD315 /* ScopePreferencesWindowController.h */,
 				2DD3775927414BD9007AD315 /* ScopePreferencesWindowController.m */,
-				2DD3775A27414BD9007AD315 /* ScopePreferencesWindowController.xib */,
 			);
 			path = Preferences;
 			sourceTree = "<group>";
@@ -13042,17 +12867,6 @@
 			path = plugins/nullout;
 			sourceTree = "<group>";
 		};
-		AA17A9000000000000000003 /* applemusictap */ = {
-			isa = PBXGroup;
-			children = (
-				AA17A9000000000000000002 /* applemusictap.m */,
-				AA17A9000000000000000006 /* nowplaying.h */,
-				AA17A9000000000000000005 /* nowplaying.m */,
-			);
-			name = applemusictap;
-			path = plugins/applemusictap;
-			sourceTree = "<group>";
-		};
 		4D1B515C1837F59F003E6066 /* coreaudio */ = {
 			isa = PBXGroup;
 			children = (
@@ -13541,7 +13355,6 @@
 				2D46220D226DBA2A003997E9 /* Utility */,
 				2DBC62D324CCDEE800AA20BF /* Visualization */,
 				2DE1D3DF19B11286009B5BC6 /* Widgets */,
-				2D6202AF1B90800A00594746 /* XIB */,
 				4DA72BD91838EAAB00A98C62 /* AppDelegate.h */,
 				4DA72BDA1838EAAB00A98C62 /* AppDelegate.m */,
 				2D932AA03092896C00933201 /* cocoaui_api.h */,
@@ -13587,6 +13400,17 @@
 				A1B2C3D4E5F60718293A4B02 /* QuickLookViewController.m */,
 			);
 			path = QuickLook;
+			sourceTree = "<group>";
+		};
+		AA17A9000000000000000003 /* applemusictap */ = {
+			isa = PBXGroup;
+			children = (
+				AA17A9000000000000000002 /* applemusictap.m */,
+				AA17A9000000000000000006 /* nowplaying.h */,
+				AA17A9000000000000000005 /* nowplaying.m */,
+			);
+			name = applemusictap;
+			path = plugins/applemusictap;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -16944,74 +16768,11 @@
 /* End PBXProject section */
 
 /* Begin PBXReferenceProxy section */
-		2D00FE7D2435392E000FC130 /* libzip_iOS.framework */ = {
-			isa = PBXReferenceProxy;
-			fileType = wrapper.cfbundle;
-			path = libzip_iOS.framework;
-			remoteRef = 2D00FE7C2435392E000FC130 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
 		2D00FE7F2435392E000FC130 /* libzip.framework */ = {
 			isa = PBXReferenceProxy;
 			fileType = wrapper.framework;
 			path = libzip.framework;
 			remoteRef = 2D00FE7E2435392E000FC130 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		2D00FE812435392E000FC130 /* zipmerge */ = {
-			isa = PBXReferenceProxy;
-			fileType = "compiled.mach-o.executable";
-			path = zipmerge;
-			remoteRef = 2D00FE802435392E000FC130 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		2D00FE832435392E000FC130 /* zipcmp */ = {
-			isa = PBXReferenceProxy;
-			fileType = "compiled.mach-o.executable";
-			path = zipcmp;
-			remoteRef = 2D00FE822435392E000FC130 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		2D00FE852435392E000FC130 /* add_from_filep */ = {
-			isa = PBXReferenceProxy;
-			fileType = "compiled.mach-o.executable";
-			path = add_from_filep;
-			remoteRef = 2D00FE842435392E000FC130 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		2D00FE872435392E000FC130 /* fopen_unchanged */ = {
-			isa = PBXReferenceProxy;
-			fileType = "compiled.mach-o.executable";
-			path = fopen_unchanged;
-			remoteRef = 2D00FE862435392E000FC130 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		2D00FE892435392E000FC130 /* fread */ = {
-			isa = PBXReferenceProxy;
-			fileType = "compiled.mach-o.executable";
-			path = fread;
-			remoteRef = 2D00FE882435392E000FC130 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		2D00FE8B2435392E000FC130 /* hole */ = {
-			isa = PBXReferenceProxy;
-			fileType = "compiled.mach-o.executable";
-			path = hole;
-			remoteRef = 2D00FE8A2435392E000FC130 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		2D00FE8D2435392E000FC130 /* modify */ = {
-			isa = PBXReferenceProxy;
-			fileType = "compiled.mach-o.executable";
-			path = modify;
-			remoteRef = 2D00FE8C2435392E000FC130 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		2D00FE8F2435392E000FC130 /* tryopen */ = {
-			isa = PBXReferenceProxy;
-			fileType = "compiled.mach-o.executable";
-			path = tryopen;
-			remoteRef = 2D00FE8E2435392E000FC130 /* PBXContainerItemProxy */;
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
 		2D71F1B124AE799B00E753D3 /* mp4p.framework */ = {
@@ -17148,62 +16909,30 @@
 				2DDBDA392436678700C12A75 /* btnduplicateTemplate.pdf in Resources */,
 				2DB05F7B252E4F170090635E /* iconLibraryTemplate.pdf in Resources */,
 				2DBCA69B27944B2200D7432F /* COPYING.LGPLv2.1 in Resources */,
-				2DD062E02EC14A1A006F3223 /* EditMultipleValuesWindowController.xib in Resources */,
-				2DC655752741921700583E14 /* SpectrumAnalyzerPreferencesViewController.xib in Resources */,
 				2D3E0E1C1B39AAC20007ECC3 /* btnBrowseTemplate.pdf in Resources */,
 				4D877B36183BBF1F008A114B /* btnplayTemplate.pdf in Resources */,
-				2DD3774E27412C85007AD315 /* SpectrumAnalyzerPreferencesWindowController.xib in Resources */,
-				2D9EF3202B6FBC390042F6D8 /* KeyboardShortcutEditorWindowController.xib in Resources */,
 				4D2A6CA3183BC29400AC6BF5 /* btnprevTemplate.pdf in Resources */,
-				2DD377432740420C007AD315 /* AppearancePreferencesViewController.xib in Resources */,
 				2D29AE042B72C682001648B0 /* btnKeyboardTemplate.pdf in Resources */,
-				2DD062D02EC13F61006F3223 /* AddNewFieldWindowController.xib in Resources */,
 				4D2A6CA2183BC29400AC6BF5 /* btnpauseTemplate.pdf in Resources */,
 				2DB05FBC252E50FD0090635E /* iconDSPTemplate.pdf in Resources */,
 				2DB05F3A252E4DDB0090635E /* iconPlaybackTemplate.pdf in Resources */,
-				2D747E3D24B64E9300BBB987 /* SplitViewMainWindow.xib in Resources */,
 				2DB05EF9252E4A9D0090635E /* iconAppearanceTemplate.pdf in Resources */,
 				4D2A6CA4183BC29400AC6BF5 /* btnstopTemplate.pdf in Resources */,
 				4D2A6CA1183BC29400AC6BF5 /* btnnextTemplate.pdf in Resources */,
-				2D9EF31A2B6FB86F0042F6D8 /* KeyboardShortcutEditorViewController.xib in Resources */,
-				2DC657D82749581900583E14 /* DdbTabStripViewController.xib in Resources */,
-				2DC65828274AB03800583E14 /* LyricsViewController.xib in Resources */,
-				2DD062D32EC13F9E006F3223 /* TrackProperties.xib in Resources */,
-				2DD062D92EC145D5006F3223 /* EditSingleValueWindowController.xib in Resources */,
 				2DB05E77252E3F3E0090635E /* iconPluginsTemplate.pdf in Resources */,
 				2D92D24329B92DFA00218F1D /* README in Resources */,
 				2DBCA6962794492D00D7432F /* Credits.rtf in Resources */,
 				2DE7A7B119A689E600F8C0B8 /* bufferingTemplate.pdf in Resources */,
 				4DA72BEC1838EAAB00A98C62 /* Images.xcassets in Resources */,
 				2DD5262F2062F1DF002609C5 /* help-cocoa.txt in Resources */,
-				2DC655862741955A00583E14 /* ScopePreferencesViewController.xib in Resources */,
 				2DF622BB1B335FF100C70C7D /* convpresets in Resources */,
 				2DFF25513095219D004C03E7 /* UILayouts in Resources */,
-				2DC657C32746F67600583E14 /* RenameTabViewController.xib in Resources */,
 				2DB05EB8252E47A00090635E /* iconNetworkTemplate.pdf in Resources */,
-				2D17F8461AB3391A00AF2853 /* MainMenu.xib in Resources */,
-				2D9C0C15238DC0E700CE8C10 /* GroupByCustomWindow.xib in Resources */,
 				2DBCA69D27944BB600D7432F /* ChangeLog in Resources */,
-				2DC657FC274A7C4600583E14 /* RenamePlaylistViewController.xib in Resources */,
 				2DDF00A52EA565D000E03C13 /* AppIcon.icon in Resources */,
 				2DB05FFD252E53220090635E /* iconGUISettingsTemplate.pdf in Resources */,
-				2DEBA1D423E207A3000E4135 /* EqualizerWindowController.xib in Resources */,
-				2DC6C5FC294CE14B00A63CEB /* ChiptuneVoicesViewController.xib in Resources */,
-				2DBF3D40270868D400023138 /* MainContentViewController.xib in Resources */,
-				2D828E5419E5679800EE874F /* Search.xib in Resources */,
-				2D3EBD9D1A9379BD00E5E255 /* Preferences.xib in Resources */,
-				2DD3775D27414BD9007AD315 /* ScopePreferencesWindowController.xib in Resources */,
-				2DC657EE274A605E00583E14 /* PlaylistBrowserViewController.xib in Resources */,
-				2DA5E331238DB0C4005832B7 /* EditColumnPanel.xib in Resources */,
-				4DE28473205BE0B20023063E /* HelpViewer.xib in Resources */,
 				2DB05E36252E3CF10090635E /* iconSoundTemplate.pdf in Resources */,
-				2D2351281B13922400A62936 /* Converter.xib in Resources */,
-				2D49856F1D5CF0E900E4D985 /* Log.xib in Resources */,
-				2D651D1A227227FA00375AE2 /* ScriptableNodeEditorViewController.xib in Resources */,
-				2D1A563A1D9FF9A4005E5CDD /* ReplayGain.xib in Resources */,
-				2D651D07227227A000375AE2 /* ScriptableNodeEditorWindow.xib in Resources */,
 				2DBCA69A27944B2200D7432F /* COPYING.GPLv2 in Resources */,
-				2D651D1C22722AD200375AE2 /* ScriptableSelectViewController.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -19582,11 +19311,6 @@
 			name = libzip;
 			targetProxy = 2D1BEB972435C26C003EFD61 /* PBXContainerItemProxy */;
 		};
-		2D51DB263100000100A0B0C0 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = libzip;
-			targetProxy = 2D51DB253100000100A0B0C0 /* PBXContainerItemProxy */;
-		};
 		2D1DC09B1DCB3A1000441A08 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 2D1DC0951DCB39EC00441A08 /* ddb_mono2stereo */;
@@ -19816,6 +19540,11 @@
 			isa = PBXTargetDependency;
 			target = 4D9C5AEE1FDEBAAE00D83CEF /* opus */;
 			targetProxy = 2D48DBCB2269B731002CACFD /* PBXContainerItemProxy */;
+		};
+		2D51DB263100000100A0B0C0 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = libzip;
+			targetProxy = 2D51DB253100000100A0B0C0 /* PBXContainerItemProxy */;
 		};
 		2D56570B2AED367C0014443E /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;

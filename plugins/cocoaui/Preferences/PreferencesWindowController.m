@@ -34,7 +34,7 @@
 #import "KeyboardShortcutManager+ViewController.h"
 #import "KeyboardShortcutEditorViewController.h"
 
-@interface PreferencesWindowController ()
+@interface PreferencesWindowController () <NSToolbarDelegate>
 
 @property (unsafe_unretained) IBOutlet NSToolbar *toolbar;
 
@@ -57,6 +57,48 @@
 
 @implementation PreferencesWindowController
 
+- (instancetype)init {
+    return [super initWithWindow:nil];
+}
+
+- (NSNibName)windowNibName {
+    return @"";
+}
+
+- (void)loadWindow {
+    NSWindow *window = [[NSWindow alloc] initWithContentRect:NSMakeRect(410, 584, 520, 172)
+                                                   styleMask:NSWindowStyleMaskTitled | NSWindowStyleMaskClosable | NSWindowStyleMaskMiniaturizable
+                                                     backing:NSBackingStoreBuffered
+                                                       defer:YES];
+    window.identifier = @"Preferences";
+    window.title = @"DeaDBeeF Settings";
+    window.releasedWhenClosed = NO;
+
+    self.soundViewController = [SoundPreferencesViewController new];
+    self.playbackViewController = [PlaybackPreferencesViewController new];
+    self.dspViewController = [DspPreferencesViewController new];
+    self.guiViewController = [GuiPreferencesWindowController new];
+    self.mediaLibraryPreferencesViewController = [MediaLibraryPreferencesViewController new];
+    self.networkViewController = [NetworkPreferencesViewController new];
+    self.keyboardShortcutsPreferencesViewController = [KeyboardShortcutEditorViewController new];
+    self.pluginsViewController = [PluginsPreferencesViewController new];
+
+    (void)self.guiViewController.view;
+    self.appearancePaneContainerView = self.guiViewController.appearancePaneContainerView;
+
+    NSToolbar *toolbar = [[NSToolbar alloc] initWithIdentifier:@"PreferencesToolbar"];
+    toolbar.delegate = self;
+    toolbar.allowsUserCustomization = NO;
+    toolbar.autosavesConfiguration = NO;
+    toolbar.showsBaselineSeparator = NO;
+    toolbar.displayMode = NSToolbarDisplayModeIconAndLabel;
+    toolbar.sizeMode = NSToolbarSizeModeRegular;
+    window.toolbar = toolbar;
+    self.toolbar = toolbar;
+
+    self.window = window;
+}
+
 - (void)windowDidLoad {
     [super windowDidLoad];
 
@@ -70,15 +112,14 @@
     _toolbar.delegate = self;
     _toolbar.selectedItemIdentifier = @"Sound";
 
-
-    BOOL enableMedialib = NO;
-
-    enableMedialib = self.mediaLibraryPreferencesViewController.isAvailable;
+    (void)self.mediaLibraryPreferencesViewController.view;
+    BOOL enableMedialib = self.mediaLibraryPreferencesViewController.isAvailable;
 
     if (!enableMedialib) {
         [self.toolbar removeItemAtIndex:4];
     }
 
+    (void)self.keyboardShortcutsPreferencesViewController.view;
     self.keyboardShortcutsPreferencesViewController.model = KeyboardShortcutManager.shared;
     KeyboardShortcutViewItem *viewItem = [KeyboardShortcutManager.shared createViewItems];
     [self.keyboardShortcutsPreferencesViewController updateWithViewItem:viewItem];
@@ -92,24 +133,142 @@
     [self.appearancePreferencesViewController.view.bottomAnchor constraintEqualToAnchor:self.appearancePaneContainerView.bottomAnchor].active = YES;
 
     if (self.initialTabIdentifier) {
-        _toolbar.selectedItemIdentifier = self.initialTabIdentifier;
+        NSString *tabId = self.initialTabIdentifier;
         self.initialTabIdentifier = nil;
-        [self switchToView:self.mediaLibraryPreferencesViewController.view];
+        _toolbar.selectedItemIdentifier = tabId;
+        [self switchToView:[self viewForTabIdentifier:tabId]];
     }
     else {
-        [self switchToView:self.playbackViewController.view];
+        [self switchToView:self.soundViewController.view];
     }
 }
 
-- (NSArray *)toolbarSelectableItemIdentifiers: (NSToolbar *)toolbar {
-    return @[@"Sound",
-            @"Playback",
-            @"DSP",
-            @"GUI",
-            @"Medialib",
-            @"Network",
-            @"Hotkeys",
-            @"Plugins"];
+- (NSArray<NSToolbarItemIdentifier> *)toolbarAllowedItemIdentifiers:(NSToolbar *)toolbar {
+    return @[
+        @"Sound",
+        @"Playback",
+        @"DSP",
+        @"GUI",
+        @"Medialib",
+        @"Network",
+        @"Hotkeys",
+        @"Plugins",
+    ];
+}
+
+- (NSArray<NSToolbarItemIdentifier> *)toolbarDefaultItemIdentifiers:(NSToolbar *)toolbar {
+    return [self toolbarAllowedItemIdentifiers:toolbar];
+}
+
+- (NSArray<NSToolbarItemIdentifier> *)toolbarSelectableItemIdentifiers:(NSToolbar *)toolbar {
+    return [self toolbarAllowedItemIdentifiers:toolbar];
+}
+
+static NSImage *
+toolbarIcon(NSString *name, NSSize targetSize) {
+    NSImage *source = [NSImage imageNamed:name];
+    if (!source) {
+        return nil;
+    }
+    NSSize canvasSize = NSMakeSize(32, 32);
+    NSImage *result = [NSImage imageWithSize:canvasSize flipped:NO drawingHandler:^BOOL(NSRect dstRect) {
+        NSSize srcSize = source.size;
+        if (srcSize.width <= 0 || srcSize.height <= 0) {
+            return NO;
+        }
+        CGFloat scale = MIN(targetSize.width / srcSize.width, targetSize.height / srcSize.height);
+        CGFloat w = srcSize.width * scale;
+        CGFloat h = srcSize.height * scale;
+        NSRect drawRect = NSMakeRect((canvasSize.width - w) * 0.5, (canvasSize.height - h) * 0.5, w, h);
+        [source drawInRect:drawRect fromRect:NSZeroRect operation:NSCompositingOperationSourceOver fraction:1.0];
+        return YES;
+    }];
+    result.template = YES;
+    return result;
+}
+
+- (NSToolbarItem *)toolbar:(NSToolbar *)toolbar itemForItemIdentifier:(NSToolbarItemIdentifier)itemIdentifier willBeInsertedIntoToolbar:(BOOL)flag {
+    NSToolbarItem *item = [[NSToolbarItem alloc] initWithItemIdentifier:itemIdentifier];
+    item.target = self;
+
+    if ([itemIdentifier isEqualToString:@"Sound"]) {
+        item.label = @"Sound";
+        item.paletteLabel = @"Sound";
+        item.image = toolbarIcon(@"iconSoundTemplate", NSMakeSize(17, 22));
+        item.action = @selector(soundAction:);
+    }
+    else if ([itemIdentifier isEqualToString:@"Playback"]) {
+        item.label = @"Playback";
+        item.paletteLabel = @"Playback";
+        item.image = toolbarIcon(@"iconPlaybackTemplate", NSMakeSize(22, 22));
+        item.action = @selector(playbackAction:);
+    }
+    else if ([itemIdentifier isEqualToString:@"DSP"]) {
+        item.label = @"DSP";
+        item.paletteLabel = @"DSP";
+        item.image = toolbarIcon(@"iconDSPTemplate", NSMakeSize(22, 22));
+        item.action = @selector(dspAction:);
+    }
+    else if ([itemIdentifier isEqualToString:@"GUI"]) {
+        item.label = @"GUI/Misc";
+        item.paletteLabel = @"GUI/Misc";
+        item.image = toolbarIcon(@"iconGUISettingsTemplate", NSMakeSize(22, 22));
+        item.action = @selector(guiAction:);
+    }
+    else if ([itemIdentifier isEqualToString:@"Medialib"]) {
+        item.label = @"Media Library";
+        item.paletteLabel = @"Media Library";
+        item.image = toolbarIcon(@"iconLibraryTemplate", NSMakeSize(22, 22));
+        item.action = @selector(medialibAction:);
+    }
+    else if ([itemIdentifier isEqualToString:@"Network"]) {
+        item.label = @"Network";
+        item.paletteLabel = @"Network";
+        item.image = toolbarIcon(@"iconNetworkTemplate", NSMakeSize(22, 22));
+        item.action = @selector(networkAction:);
+    }
+    else if ([itemIdentifier isEqualToString:@"Hotkeys"]) {
+        item.label = @"Hotkeys";
+        item.paletteLabel = @"Hotkeys";
+        item.image = toolbarIcon(@"btnKeyboardTemplate", NSMakeSize(22, 22));
+        item.action = @selector(hotkeysAction:);
+    }
+    else if ([itemIdentifier isEqualToString:@"Plugins"]) {
+        item.label = @"Plugins";
+        item.paletteLabel = @"Plugins";
+        item.image = toolbarIcon(@"iconPluginsTemplate", NSMakeSize(22, 22));
+        item.action = @selector(pluginsAction:);
+    }
+
+    return item;
+}
+
+- (NSView *)viewForTabIdentifier:(NSString *)identifier {
+    if ([identifier isEqualToString:@"Sound"]) {
+        return self.soundViewController.view;
+    }
+    else if ([identifier isEqualToString:@"Playback"]) {
+        return self.playbackViewController.view;
+    }
+    else if ([identifier isEqualToString:@"DSP"]) {
+        return self.dspViewController.view;
+    }
+    else if ([identifier isEqualToString:@"GUI"]) {
+        return self.guiViewController.view;
+    }
+    else if ([identifier isEqualToString:@"Medialib"]) {
+        return self.mediaLibraryPreferencesViewController.view;
+    }
+    else if ([identifier isEqualToString:@"Network"]) {
+        return self.networkViewController.view;
+    }
+    else if ([identifier isEqualToString:@"Hotkeys"]) {
+        return self.keyboardShortcutsPreferencesViewController.view;
+    }
+    else if ([identifier isEqualToString:@"Plugins"]) {
+        return self.pluginsViewController.view;
+    }
+    return self.soundViewController.view;
 }
 
 - (void)switchToView:(NSView *)view {
@@ -124,11 +283,11 @@
 }
 
 - (IBAction)soundAction:(id)sender {
-    [self switchToView:self.playbackViewController.view];
+    [self switchToView:self.soundViewController.view];
 }
 
 - (IBAction)playbackAction:(id)sender {
-    [self switchToView:self.soundViewController.view];
+    [self switchToView:self.playbackViewController.view];
 }
 
 - (IBAction)dspAction:(id)sender {
@@ -160,12 +319,12 @@
 }
 
 - (void)switchToTab:(NSString *)identifier {
-    if (!self.window) {
+    if (!self.isWindowLoaded) {
         self.initialTabIdentifier = identifier;
     }
     else {
         _toolbar.selectedItemIdentifier = identifier;
-        [self switchToView:self.mediaLibraryPreferencesViewController.view];
+        [self switchToView:[self viewForTabIdentifier:identifier]];
     }
 }
 

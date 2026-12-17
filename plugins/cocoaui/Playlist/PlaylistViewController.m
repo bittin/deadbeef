@@ -216,7 +216,7 @@ artwork_listener (ddb_artwork_listener_event_t event, void *user_data, int64_t p
 
 - (void)menuAddColumn:(id)sender {
     if (!self.editColumnWindowController) {
-        self.editColumnWindowController = [[EditColumnWindowController alloc] initWithWindowNibName:@"EditColumnPanel"];
+        self.editColumnWindowController = [EditColumnWindowController new];
     }
 
     [self.editColumnWindowController initAddColumnSheet];
@@ -235,7 +235,7 @@ artwork_listener (ddb_artwork_listener_event_t event, void *user_data, int64_t p
 
 - (void)menuEditColumn:(id)sender {
     if (!self.editColumnWindowController) {
-        self.editColumnWindowController = [[EditColumnWindowController alloc] initWithWindowNibName:@"EditColumnPanel"];
+        self.editColumnWindowController = [EditColumnWindowController new];
     }
 
     uint8_t *c = self.columns[self.menuColumn].text_color;
@@ -316,7 +316,7 @@ artwork_listener (ddb_artwork_listener_event_t event, void *user_data, int64_t p
 
 - (void)menuGroupByCustom:(id)sender {
     if (!self.groupByCustomWindowController) {
-        self.groupByCustomWindowController = [[GroupByCustomWindowController alloc] initWithWindowNibName:@"GroupByCustomWindow"];
+        self.groupByCustomWindowController = [GroupByCustomWindowController new];
     }
 
     char buf[1000];
@@ -908,6 +908,14 @@ artwork_listener (ddb_artwork_listener_event_t event, void *user_data, int64_t p
 
         if (text[0]) {
             NSDictionary *attributes = sel?self.cellSelectedTextAttrsDictionary:self.cellTextAttrsDictionary;
+
+            // the column text colour is not used on selected rows, they need the contrasting selection text colour
+            if (!sel && self.columns[col].set_text_color) {
+                uint8_t *c = self.columns[col].text_color;
+                NSMutableDictionary *colorAttributes = [attributes mutableCopy];
+                colorAttributes[NSForegroundColorAttributeName] = [NSColor colorWithDeviceRed:c[0]/255.f green:c[1]/255.f blue:c[2]/255.f alpha:c[3]/255.f];
+                attributes = colorAttributes;
+            }
 
             // set text alignment for this specific column
             NSMutableParagraphStyle *textStyle = [attributes valueForKey:NSParagraphStyleAttributeName];

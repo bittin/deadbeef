@@ -296,6 +296,11 @@ add_field (NSMutableArray<TrackPropertiesListItem *> *store, const char *key, co
     }
 }
 
+- (void)setIsModified:(BOOL)isModified {
+    _isModified = isModified;
+    [self.delegate trackPropertiesListViewControllerDidChangeModified:self];
+}
+
 - (void)fillStore {
     if (self.store == nil) {
         self.store = [NSMutableArray new];
@@ -422,7 +427,7 @@ add_field (NSMutableArray<TrackPropertiesListItem *> *store, const char *key, co
     NSInteger idx = ind.firstIndex;
 
     if (self.numtracks != 1) {
-        self.editMultipleValuesWindowController = [[EditMultipleValuesWindowController alloc] initWithWindowNibName:@"EditMultipleValuesWindowController"];
+        self.editMultipleValuesWindowController = [EditMultipleValuesWindowController new];
         self.editMultipleValuesWindowController.delegate = self;
         (void)self.editMultipleValuesWindowController.window;
 
@@ -476,7 +481,7 @@ add_field (NSMutableArray<TrackPropertiesListItem *> *store, const char *key, co
         return;
     }
 
-    self.editSingleValueWindowController = [[EditSingleValueWindowController alloc] initWithWindowNibName:@"EditSingleValueWindowController"];
+    self.editSingleValueWindowController = [EditSingleValueWindowController new];
     self.editSingleValueWindowController.delegate = self;
     (void)self.editSingleValueWindowController.window;
 
@@ -552,7 +557,7 @@ add_field (NSMutableArray<TrackPropertiesListItem *> *store, const char *key, co
 }
 
 - (IBAction)addNewField:(id)sender {
-    self.addNewFieldWindowController = [[AddNewFieldWindowController alloc] initWithWindowNibName:@"AddNewFieldWindowController"];
+    self.addNewFieldWindowController = [AddNewFieldWindowController new];
     self.addNewFieldWindowController.delegate = self;
 
     [self.view.window beginSheet:self.addNewFieldWindowController.window completionHandler:^(NSModalResponse returnCode) {
