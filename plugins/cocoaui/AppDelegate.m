@@ -22,6 +22,9 @@
 */
 
 #include <sys/time.h>
+#if defined(__linux__) && defined(HAVE_CONFIG_H)
+#include <config.h>
+#endif
 #include <deadbeef/common.h>
 #include <deadbeef/deadbeef.h>
 #include "../../plugins/artwork/artwork.h"
@@ -388,7 +391,6 @@ addSubmenu (NSMenu *parent, NSString *title) {
     // View menu
     NSMenu *viewMenu = addSubmenu (mainMenu, @"View");
     addMenuItem (viewMenu, @"Show Toolbar", @selector(toggleToolbarShown:), nil, @"t", NSEventModifierFlagOption | NSEventModifierFlagCommand);
-    addMenuItem (viewMenu, @"Customize Toolbar…", @selector(runToolbarCustomizationPalette:), nil, @"", 0);
     [viewMenu addItem:NSMenuItem.separatorItem];
     addMenuItem (viewMenu, @"Show Sidebar", @selector(toggleSidebar:), nil, @"s", NSEventModifierFlagControl | NSEventModifierFlagCommand);
     addMenuItem (viewMenu, @"Enter Full Screen", @selector(toggleFullScreen:), nil, @"f", NSEventModifierFlagControl | NSEventModifierFlagCommand);
@@ -770,8 +772,10 @@ addSubmenu (NSMenu *parent, NSString *title) {
     return NSTerminateLater;
 }
 
+#ifndef __linux__
 extern void
 main_cleanup_and_quit (void);
+#endif
 
 - (void)applicationWillTerminate:(NSNotification *)notification {
     @autoreleasepool {
@@ -798,12 +802,16 @@ main_cleanup_and_quit (void);
         deadbeef->unlisten_file_add_beginend(_listenerFileAddBeginAddIdentifier);
         deadbeef->unlisten_file_added(_listenerFileAddedIdentifier);
     }
+#ifndef __linux__
     main_cleanup_and_quit();
     // main_cleanup_and_quit will call "exit" after async jobs finish, which may occur on another thread.
     // Therefore inifinite wait here.
     for (;;) {
         usleep(10000000);
     }
+#endif
+    // On Linux the application run loop returns after the DB_EV_TERMINATE sequence (same as in gtkui),
+    // and the core calls main_cleanup_and_quit from main().
 }
 
 - (void)applicationWillFinishLaunching:(NSNotification *)notification {
@@ -816,11 +824,15 @@ main_cleanup_and_quit (void);
 
     _firstSelected = -1;
 
+    // The tap is provided by a decoder plugin: show the item only where that plugin is loaded, and where the
+    // system is new enough for it to work (the plugin also loads on older macOS, but cannot capture there)
+    BOOL appleMusicTapAvailable = deadbeef->plug_get_for_id ("applemusictap") != NULL;
     if (@available(macOS 14.2, *)) {
     }
     else {
-        _appleMusicTapMenuItem.hidden = YES;
+        appleMusicTapAvailable = NO;
     }
+    _appleMusicTapMenuItem.hidden = !appleMusicTapAvailable;
 
     // initialize gui from settings
     [self configChanged];
@@ -851,6 +863,12 @@ main_cleanup_and_quit (void);
 }
 
 - (void)addIncomingFiles:(NSArray<NSString *> *)filenames {
+#ifdef __linux__
+    // add_paths is internal to the core executable, and not available to plugins on Linux.
+    // Incoming files are not delivered to the application on this platform; the core handles command line and IPC.
+    (void)filenames;
+    return;
+#else
     // either replace the current playlist contents and start playback, or append to it
     int queue = deadbeef->conf_get_int ("cli_enqueue_incoming_files", 0);
     dispatch_queue_t aQueue = dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0);
@@ -861,6 +879,7 @@ main_cleanup_and_quit (void);
         NSString *paths =[sortedFilenames componentsJoinedByString:@"\0"];
         add_paths(paths.UTF8String, (int)[paths lengthOfBytesUsingEncoding:NSUTF8StringEncoding], queue, str, 100);
     });
+#endif
 }
 
 - (BOOL)application:(NSApplication *)theApplication openFile:(NSString *)filename {
@@ -1556,6 +1575,223 @@ main_cleanup_and_quit (void);
     }];
 }
 
+#ifdef __linux__
+// The About panel's credits are the same Credits.rtf the macOS panel shows. There is no RTF reader on Linux, and
+// this file only uses a few things: paragraphs, bold headings, \'xx and \uN characters. This reads those into
+// lines, each with whether it is all bold (a heading).
+static void
+_append_code_point (NSMutableString *s, uint32_t cp) {
+    char buf[5] = { 0 };
+    if (cp < 0x80) {
+        buf[0] = (char)cp;
+    }
+    else if (cp < 0x800) {
+        buf[0] = (char)(0xC0 | (cp >> 6));
+        buf[1] = (char)(0x80 | (cp & 0x3F));
+    }
+    else if (cp < 0x10000) {
+        buf[0] = (char)(0xE0 | (cp >> 12));
+        buf[1] = (char)(0x80 | ((cp >> 6) & 0x3F));
+        buf[2] = (char)(0x80 | (cp & 0x3F));
+    }
+    else {
+        buf[0] = (char)(0xF0 | (cp >> 18));
+        buf[1] = (char)(0x80 | ((cp >> 12) & 0x3F));
+        buf[2] = (char)(0x80 | ((cp >> 6) & 0x3F));
+        buf[3] = (char)(0x80 | (cp & 0x3F));
+    }
+    [s appendString:@(buf)];
+}
+
+static void
+_read_credits_rtf (NSData *data, NSMutableArray<NSString *> *lines, NSMutableArray<NSNumber *> *headings) {
+    const unsigned char *p = data.bytes;
+    NSUInteger n = data.length;
+    NSMutableString *line = [NSMutableString new];
+    __block BOOL hasText = NO, allBold = YES, bold = NO;
+    int depth = 0, skipDepth = 0, uc = 1, skipChars = 0;
+    unichar highSurrogate = 0;
+
+    void (^endLine)(void) = ^{
+        [lines addObject:[line copy]];
+        [headings addObject:@(hasText && allBold)];
+        [line setString:@""];
+        hasText = NO;
+        allBold = YES;
+    };
+    void (^addChar)(unichar) = ^(unichar c) {
+        _append_code_point (line, c);
+        if (c != ' ') {
+            hasText = YES;
+            if (!bold) {
+                allBold = NO;
+            }
+        }
+    };
+
+    for (NSUInteger i = 0; i < n; i++) {
+        unsigned char c = p[i];
+        if (c == '{') {
+            depth++;
+            if (skipDepth == 0) {
+                // a destination that is not text: the font, colour and style tables, and {\* ...}
+                const char *s = (const char *)p + i + 1;
+                NSUInteger left = n - i - 1;
+                if ((left >= 2 && strncmp (s, "\\*", 2) == 0) || (left >= 8 && strncmp (s, "\\fonttbl", 8) == 0) ||
+                    (left >= 9 && strncmp (s, "\\colortbl", 9) == 0) || (left >= 11 && strncmp (s, "\\stylesheet", 11) == 0)) {
+                    skipDepth = depth;
+                }
+            }
+        }
+        else if (c == '}') {
+            if (skipDepth != 0 && depth == skipDepth) {
+                skipDepth = 0;
+            }
+            depth--;
+        }
+        else if (skipDepth != 0) {
+            continue;
+        }
+        else if (c == '\\') {
+            if (i + 1 >= n) {
+                break;
+            }
+            unsigned char d = p[++i];
+            if (d == '\\' || d == '{' || d == '}') {
+                addChar (d);
+            }
+            else if (d == '\'') {
+                if (i + 2 < n) {
+                    char hex[3] = { (char)p[i + 1], (char)p[i + 2], 0 };
+                    i += 2;
+                    unsigned code = (unsigned)strtoul (hex, NULL, 16);
+                    if (skipChars > 0) {
+                        skipChars--;
+                    }
+                    else {
+                        addChar ((unichar)code); // Latin-1 (the file is cp1252, which only differs in 0x80-0x9f)
+                    }
+                }
+            }
+            else if (d == '\n' || d == '\r') {
+                endLine ();
+            }
+            else if ((d >= 'a' && d <= 'z') || (d >= 'A' && d <= 'Z')) {
+                NSUInteger start = i;
+                while (i + 1 < n && ((p[i + 1] >= 'a' && p[i + 1] <= 'z') || (p[i + 1] >= 'A' && p[i + 1] <= 'Z'))) {
+                    i++;
+                }
+                char wordBuf[32] = { 0 };
+                NSUInteger wordLength = MIN (i - start + 1, sizeof (wordBuf) - 1);
+                memcpy (wordBuf, p + start, wordLength);
+                NSString *word = @(wordBuf);
+                BOOL hasNumber = NO;
+                int number = 0, sign = 1;
+                if (i + 1 < n && p[i + 1] == '-') {
+                    sign = -1;
+                    i++;
+                }
+                while (i + 1 < n && p[i + 1] >= '0' && p[i + 1] <= '9') {
+                    hasNumber = YES;
+                    number = number * 10 + (p[i + 1] - '0');
+                    i++;
+                }
+                number *= sign;
+                if (i + 1 < n && p[i + 1] == ' ') {
+                    i++; // the space that ends a control word
+                }
+                if ([word isEqualToString:@"par"] || [word isEqualToString:@"line"]) {
+                    endLine ();
+                }
+                else if ([word isEqualToString:@"tab"]) {
+                    addChar (' ');
+                }
+                else if ([word isEqualToString:@"b"]) {
+                    bold = !hasNumber || number != 0;
+                }
+                else if ([word isEqualToString:@"uc"]) {
+                    uc = number;
+                }
+                else if ([word isEqualToString:@"u"]) {
+                    unichar u = (unichar)(number < 0 ? number + 65536 : number);
+                    if (u >= 0xD800 && u < 0xDC00) {
+                        highSurrogate = u;
+                    }
+                    else if (u >= 0xDC00 && u < 0xE000 && highSurrogate != 0) {
+                        _append_code_point (line, 0x10000 + (((uint32_t)highSurrogate - 0xD800) << 10) + ((uint32_t)u - 0xDC00));
+                        hasText = YES; // an emoji; it is not bold, so that line is no heading
+                        allBold = NO;
+                        highSurrogate = 0;
+                    }
+                    else {
+                        addChar (u);
+                    }
+                    skipChars = uc;
+                }
+            }
+            // other control symbols are ignored
+        }
+        else if (c == '\n' || c == '\r') {
+            // a line break in the file is not text
+        }
+        else {
+            if (skipChars > 0) {
+                skipChars--;
+                continue;
+            }
+            if (c < 0x80) {
+                addChar (c);
+            }
+        }
+    }
+    if (line.length > 0) {
+        endLine ();
+    }
+}
+
+// Credits.rtf as the About panel's options: the bold headings with the indented names below them are the Credits
+// sections, the bundled libraries section is the Legal text
+static void
+_add_credits_options (NSMutableDictionary *options) {
+    NSString *path = [NSBundle.mainBundle pathForResource:@"Credits" ofType:@"rtf"];
+    NSData *data = path ? [NSData dataWithContentsOfFile:path] : nil;
+    if (data == nil) {
+        return;
+    }
+    NSMutableArray<NSString *> *lines = [NSMutableArray new];
+    NSMutableArray<NSNumber *> *headings = [NSMutableArray new];
+    _read_credits_rtf (data, lines, headings);
+
+    NSMutableArray *sections = [NSMutableArray new];
+    NSMutableArray<NSString *> *names = nil;
+    NSMutableString *legal = nil;
+    for (NSUInteger i = 0; i < lines.count; i++) {
+        NSString *text = lines[i];
+        if (headings[i].boolValue) {
+            names = nil;
+            legal = nil;
+            if ([text hasPrefix:@"Bundled third-party"]) {
+                legal = [NSMutableString new];
+            }
+            else {
+                names = [NSMutableArray new];
+                [sections addObject:@{ @"title": text, @"names": names }];
+            }
+        }
+        else if (legal != nil) {
+            [legal appendFormat:@"%@\n", text];
+        }
+        else if (names != nil && [text hasPrefix:@"    "]) {
+            [names addObject:[text stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceCharacterSet]];
+        }
+    }
+    options[@"CreditSections"] = sections;
+    if (legal.length > 0) {
+        options[@"License"] = [legal stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];
+    }
+}
+#endif
+
 - (IBAction)showAboutPanel:(id)sender {
     // build year (__DATE__ is "Mmm dd yyyy")
     NSString *yearString = [NSString stringWithFormat:@"%.4s", &__DATE__[7]];
@@ -1567,6 +1803,18 @@ main_cleanup_and_quit (void);
         // Xcode expands ${...} in Info.plist at build time, so the plist uses a different token
         options[@"Copyright"] = [copyright stringByReplacingOccurrencesOfString:@"@COPYRIGHT_DATE@" withString:yearString];
     }
+#ifdef __linux__
+    // There is no Info.plist on Linux: the panel gets the name, version and copyright from here
+    options[@"ApplicationName"] = @"DeaDBeeF";
+#ifdef VERSION
+    options[@"ApplicationVersion"] = @VERSION;
+#endif
+    if (!copyright) {
+        options[@"Copyright"] = [NSString stringWithFormat:@"Copyright © 2009-%@ Oleksiy Yakovenko and other contributors. All rights reserved.", yearString];
+    }
+    options[@"Website"] = @"https://deadbeef.sourceforge.io";
+    _add_credits_options (options);
+#endif
 
     [NSApp orderFrontStandardAboutPanelWithOptions:options];
 }
