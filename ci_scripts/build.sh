@@ -33,21 +33,36 @@ case "$BUILD_OS_NAME" in
             esac
         fi
 #        echo "building for i686"
-#        ARCH=i686 ./scripts/static_build.sh
+#        ARCH=i686 ./scripts/static_build_meson.sh
 #        ARCH=i686 ./scripts/portable_package_static.sh
         if [[ "$HOST_ARCH" != "$BUILD_ARCH" && "$BUILD_ARCH" == "x86_64" ]]; then
             export STRIP="x86_64-linux-gnu-strip"
         fi
         echo "Building for $BUILD_ARCH"
-        ARCH=$BUILD_ARCH ./scripts/static_build.sh $@
+        ARCH=$BUILD_ARCH ./scripts/static_build_meson.sh $@
         ARCH=$BUILD_ARCH ./scripts/portable_package_static.sh $@
         if ! $DEBUG; then
             echo "Making deb package"
             ARCH=$BUILD_ARCH ./tools/packages/debian.sh
             echo "Making arch package"
             ARCH=$BUILD_ARCH ./tools/packages/arch.sh
-            echo "Running make dist"
-            make dist
+            echo "Making source tarball"
+            # The content of HEAD and of the checked out submodules, but for what meson/dist.py removes.
+            # --no-tests: the check of meson dist would build everything a second time, the workflows run the tests
+            # by themselves.
+            # --allow-dirty: build_data/BUILD_NUMBER was overwritten above.
+            DIST_BUILD=${BUILD_DIR:-build/static-$BUILD_ARCH}
+            (
+                if [ -n "$CI" ]; then
+                    # The checkout of a CI container can be owned by another user, which git refuses to read
+                    export XDG_CONFIG_HOME="$(mktemp -d)"
+                    trap 'rm -rf "$XDG_CONFIG_HOME"' EXIT
+                    mkdir "$XDG_CONFIG_HOME/git"
+                    printf '[safe]\n\tdirectory = *\n' > "$XDG_CONFIG_HOME/git/config"
+                fi
+                meson dist -C "$DIST_BUILD" --formats bztar --no-tests --allow-dirty
+            )
+            cp "$DIST_BUILD/meson-dist/deadbeef-$VERSION.tar.bz2" .
         fi
     ;;
     osx)
@@ -70,7 +85,6 @@ case "$BUILD_OS_NAME" in
         # The Windows build is cross-compiled on Linux, using llvm-mingw (clang), MSYS2 packages for the
         # dependencies, and wine to run the installer compiler.
         LLVM_MINGW_VERSION="20261202"
-        PREMAKE_VERSION="5.0.0-beta2"
         DEPS_URL="https://github.com/kuba160/deadbeef-windows-deps.git"
         # Inno Setup installed in wine, see .github/workflows/windowsbuild.yml
         ISCC="${ISCC:-C:\\Program Files (x86)\\Inno Setup 6\\ISCC.exe}"
@@ -94,19 +108,6 @@ case "$BUILD_OS_NAME" in
         mkdir -p "$WINDOWS_CROSS_DIR/llvm-mingw"
         tar xf "$WINDOWS_CROSS_DIR/llvm-mingw.tar.xz" -C "$WINDOWS_CROSS_DIR/llvm-mingw" --strip-components=1
 
-        echo "Getting premake..."
-        if [ "$HOST_ARCH" = "x86_64" ]; then
-            wget -q "https://github.com/premake/premake-core/releases/download/v$PREMAKE_VERSION/premake-$PREMAKE_VERSION-linux.tar.gz" -O "$WINDOWS_CROSS_DIR/premake.tar.gz"
-            tar xf "$WINDOWS_CROSS_DIR/premake.tar.gz" -C "$WINDOWS_CROSS_DIR" ./premake5
-        else
-            # no prebuilt binary for this architecture
-            wget -q "https://github.com/premake/premake-core/releases/download/v$PREMAKE_VERSION/premake-$PREMAKE_VERSION-src.zip" -O "$WINDOWS_CROSS_DIR/premake-src.zip"
-            unzip -q -o "$WINDOWS_CROSS_DIR/premake-src.zip" -d "$WINDOWS_CROSS_DIR/premake-src"
-            (cd "$WINDOWS_CROSS_DIR"/premake-src/premake-*/ && make -f Bootstrap.mak linux)
-            cp "$WINDOWS_CROSS_DIR"/premake-src/premake-*/bin/release/premake5 "$WINDOWS_CROSS_DIR/premake5"
-        fi
-        PREMAKE="$WINDOWS_CROSS_DIR/premake5"
-
         echo "Extracting MSYS2 packages..."
         python3 ci_scripts/msys2_sysroot.py "$WINDOWS_CROSS_DIR/pkgcache" "$WINDOWS_CROSS_DIR/sysroot" \
             libzip dlfcn jansson gtk3 gtk2 mpg123 flac curl portaudio faad2 wavpack libvorbis libogg opusfile opus \
@@ -118,10 +119,7 @@ case "$BUILD_OS_NAME" in
         git clone "$DEPS_URL"
 
         echo "Building for x86_64"
-        "$PREMAKE" --os=windows --standard gmake2
-        make -j"$(nproc)" verbose=1 config=release_windows CC="$CC" CXX="$CXX" AR="$AR"
-        "$PREMAKE" --os=windows --standard --debug-console gmake2
-        make -j"$(nproc)" verbose=1 config=debug_windows CC="$CC" CXX="$CXX" AR="$AR"
+        ci_scripts/windows_build.sh
         cp -r deadbeef-windows-deps/Windows-10 bin/debug/share/themes/Windows-10
         cp -r deadbeef-windows-deps/Windows-10 bin/release/share/themes/Windows-10
         cp -r deadbeef-windows-deps/Windows-10-Icons bin/debug/share/icons/Windows-10-Icons

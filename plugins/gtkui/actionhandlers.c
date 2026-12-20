@@ -487,6 +487,21 @@ set_playlist_title_from_file (ddb_playlist_t *plt, const char *fname) {
     g_free (title);
 }
 
+// Returns "<tab name>.dbpl" for the current playlist (free with g_free), or NULL if it has no name
+static gchar *
+suggest_playlist_file_name (void) {
+    ddb_playlist_t *plt = deadbeef->plt_get_curr ();
+    if (!plt) {
+        return NULL;
+    }
+    char title[1000];
+    deadbeef->plt_get_title (plt, title, sizeof (title));
+    deadbeef->plt_unref (plt);
+    // a tab name can contain characters that aren't allowed in file names
+    g_strdelimit (title, "/\\:*?\"<>|", '_');
+    return *title ? g_strdup_printf ("%s.dbpl", title) : NULL;
+}
+
 static void
 load_playlist_thread (void *data) {
     char *fname = data;
@@ -530,9 +545,21 @@ action_load_playlist_handler (DB_plugin_action_t *act, ddb_action_context_t ctx)
     return 0;
 }
 
+static void
+show_save_playlist_error (const char *fname) {
+    GtkWidget *dlg = gtk_message_dialog_new (GTK_WINDOW (mainwin), GTK_DIALOG_MODAL, GTK_MESSAGE_ERROR,
+                                             GTK_BUTTONS_OK, _("Failed to save the playlist"));
+    gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dlg), _("Couldn't write to %s"), fname);
+    gtk_window_set_title (GTK_WINDOW (dlg), _("Error"));
+    gtk_dialog_run (GTK_DIALOG (dlg));
+    gtk_widget_destroy (dlg);
+}
+
 gboolean
 action_save_playlist_handler_cb (void *data) {
-    GSList *lst = show_file_chooser(_("Save Playlist As"), GTKUI_FILECHOOSER_SAVEPLAYLIST, FALSE);
+    gchar *name = suggest_playlist_file_name ();
+    GSList *lst = show_file_chooser_with_name (_("Save Playlist As"), GTKUI_FILECHOOSER_SAVEPLAYLIST, FALSE, name);
+    g_free (name);
 
 
     if (lst)
@@ -543,7 +570,10 @@ action_save_playlist_handler_cb (void *data) {
             ddb_playlist_t *plt = deadbeef->plt_get_curr ();
             if (plt) {
                 int res = deadbeef->plt_save (plt, NULL, NULL, fname, NULL, NULL, NULL);
-                if (res >= 0 && strlen (fname) < 1024) {
+                if (res < 0) {
+                    show_save_playlist_error (fname);
+                }
+                else if (strlen (fname) < 1024) {
                     deadbeef->conf_set_str ("gtkui.last_playlist_save_name", fname);
                 }
                 deadbeef->plt_unref (plt);
