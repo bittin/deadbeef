@@ -30,8 +30,8 @@
 #import "Undo/UndoIntegration.h"
 #include "scriptable_dsp.h"
 
-#ifdef __linux__
-// When built as a loadable plugin on Linux, the plugin owns the core API pointer.
+#ifndef __APPLE__
+// When built as a loadable plugin (Linux, Windows), the plugin owns the core API pointer.
 // On macOS it's defined by the application.
 DB_functions_t *deadbeef;
 #else
@@ -40,7 +40,7 @@ extern DB_functions_t *deadbeef;
 
 int cocoaui_start(void) {
     @autoreleasepool {
-#ifdef __linux__
+#ifndef __APPLE__
         // There is no app bundle: the images (the PDFs of Images/, rendered at run time) are installed with the pixmaps,
         // the texts of the Help menu in the "cocoaui" directory next to them
         const char *pixmapDir = deadbeef->get_system_dir (DDB_SYS_DIR_PIXMAP);
@@ -63,7 +63,7 @@ int cocoaui_start(void) {
 }
 
 int cocoaui_stop(void) {
-#ifdef __linux__
+#ifndef __APPLE__
     // The run loop has already returned when the quit came from the UI: nothing would run the block below
     if (!NSApp.isRunning) {
         return 0;
@@ -87,7 +87,7 @@ cocoaui_get_api (void) {
 
 #ifdef CR_GTK
 // The Linux build has one plugin per GTK version (see plugins/cocoaui/meson.build), with different ids and names,
-// like gtkui does: "cocoaui_gtk3" / "Cocoa UI (GTK3)". macOS has no CR_GTK and keeps "cocoaui" / "Cocoa UI".
+// like gtkui does: "cocoaui_gtk3" / "Cocoa UI (GTK3)". macOS and Windows have no CR_GTK: "cocoaui" / "Cocoa UI".
 #    define COCOAUI_STRINGIFY_(x) #x
 #    define COCOAUI_STRINGIFY(x) COCOAUI_STRINGIFY_ (x)
 #    define COCOAUI_PLUGIN_ID "cocoaui_gtk" COCOAUI_STRINGIFY (CR_GTK)
@@ -95,6 +95,10 @@ cocoaui_get_api (void) {
 #else
 #    define COCOAUI_PLUGIN_ID "cocoaui"
 #    define COCOAUI_PLUGIN_NAME "Cocoa UI"
+#endif
+
+#ifndef DISABLE_METAL
+static const char settings_dlg[] = "property \"Use Metal for visualizations\" checkbox cocoaui.use_metal 1;\n";
 #endif
 
 ddb_cocoaui_api_t plugin = {
@@ -108,6 +112,9 @@ ddb_cocoaui_api_t plugin = {
     .gui.plugin.start = cocoaui_start,
     .gui.plugin.stop = cocoaui_stop,
     .gui.plugin.message = cocoaui_message,
+#ifndef DISABLE_METAL
+    .gui.plugin.configdialog = settings_dlg,
+#endif
     // NSApplicationMain doesn't return, so it doesn't seem it's possible to cleanup
     .get_api = cocoaui_get_api,
 };
@@ -117,13 +124,14 @@ DB_plugin_t *cocoaui_load (DB_functions_t *_deadbeef) {
     return (DB_plugin_t *)&plugin;
 }
 
-#ifdef __linux__
-// The core finds GUI plugins by the "ddb_gui_<Name>.so" file name, and calls "ddb_gui_<Name>_load". The build passes
-// the name of the module, e.g. -DCOCOAUI_PLUGIN_LOAD=ddb_gui_cocoaui_GTK3_load for ddb_gui_cocoaui_GTK3.so.
+#ifndef __APPLE__
+// The core finds GUI plugins by the "ddb_gui_<Name>.so" (.dll) file name, and calls "ddb_gui_<Name>_load". The build
+// passes the name of the module, e.g. -DCOCOAUI_PLUGIN_LOAD=ddb_gui_cocoaui_GTK3_load for ddb_gui_cocoaui_GTK3.so.
 #ifndef COCOAUI_PLUGIN_LOAD
 #define COCOAUI_PLUGIN_LOAD ddb_gui_CocoaUI_load
 #endif
-// The plugin is built with -fvisibility=hidden (meson.build), the load function is the only symbol the core needs.
+// The plugin is built with -fvisibility=hidden (meson.build), the load function is the only symbol the core needs (on
+// Windows the .def file exports it).
 __attribute__((visibility("default"))) DB_plugin_t *COCOAUI_PLUGIN_LOAD (DB_functions_t *_deadbeef) {
     return cocoaui_load (_deadbeef);
 }

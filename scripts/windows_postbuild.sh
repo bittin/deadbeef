@@ -32,15 +32,6 @@ mkdir -pv "$1/locale"
 # Doc files
 cp -v ChangeLog help.txt COPYING.GPLv2 COPYING.LGPLv2.1 about.txt translators.txt  "$1/doc/"
 
-# Translations
-for i in po/*.gmo ; do
-	# Meson builds install the translations themselves, there are no .gmo files then
-	[ -e "$i" ] || continue
-	base=`basename $i .gmo`
-	mkdir -pv "$1/locale/$base/LC_MESSAGES"
-	cp -v "$i" "$1/locale/$base/LC_MESSAGES/deadbeef.mo"
-done
-
 # gdk_pixbuf libs
 cp -R "$WINDOWS_CROSS_SYSROOT/lib/gdk-pixbuf-2.0" "$1/lib/"
 rm -fv "$1"/lib/gdk-pixbuf-2.0/2.10.0/loaders/*.a
@@ -49,6 +40,10 @@ rm -fv "$1"/lib/gdk-pixbuf-2.0/2.10.0/loaders/*.a
 # DLLs are looked up in the sysroot first, then in the toolchain runtime directory
 # (libc++.dll, libunwind.dll). Everything else is expected to be provided by Windows.
 queue=("$1/deadbeef.exe" "$1"/plugins/*.dll "$1"/lib/gdk-pixbuf-2.0/2.10.0/loaders/*.dll)
+if [ -f "$1/libapekitten.dll" ]; then
+	# (CocoaUI, -Dcocoaui_windows=enabled)
+	queue+=("$1/libapekitten.dll")
+fi
 seen=" "
 while [ ${#queue[@]} -gt 0 ]; do
 	file="${queue[0]}"
@@ -70,10 +65,8 @@ done
 cp -v "$WINDOWS_CROSS_SYSROOT"/bin/libssl*.dll "$WINDOWS_CROSS_SYSROOT"/bin/libcrypto*.dll "$1/"
 
 # Clean up
-rm -fv "$1"/plugins/*.lib
-rm -fv "$1"/*.lib
 # installed by Meson, not part of the application: import libraries and the plugin API headers
-rm -fv "$1"/plugins/*.dll.a
+rm -fv "$1"/plugins/*.dll.a "$1"/*.dll.a
 rm -rf "$1/include"
 
 # gtk2 theme

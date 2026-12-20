@@ -42,7 +42,8 @@ if not cc.has_argument('-fblocks')
     error('The C compiler does not support -fblocks')
 endif
 
-need_objc = not get_option('cocoaui_gtk3').disabled() or not get_option('cocoaui_gtk4').disabled()
+need_objc = not get_option('cocoaui_gtk3').disabled() or not get_option('cocoaui_gtk4').disabled() \
+    or not get_option('cocoaui_windows').disabled()
 if need_objc
     add_languages('objc', native: false)
     objc = meson.get_compiler('objc')
@@ -158,6 +159,8 @@ common_args = [
     '-DHAVE_CONFIG_H',
     '-D_GNU_SOURCE',
     '-DDDB_WARN_DEPRECATED=1',
+    # Meson builds for Linux and Windows, which have no Metal: the visualizations are drawn in software
+    '-DDISABLE_METAL=1',
 ]
 if portable
     common_args += ['-DPREFIX=donotuse', '-DLIBDIR=donotuse', '-DDOCDIR=donotuse']

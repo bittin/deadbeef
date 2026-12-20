@@ -55,6 +55,9 @@
     else if (uc == 0x0d) {
         result = @"⏎";
     }
+    else if (uc == 0x03) {
+        result = @"⌤"; // keypad enter
+    }
     else if (uc == 63276) {
         result = @"⇞"; // pgup
         modifierMask &= ~NSEventModifierFlagFunction;
@@ -104,11 +107,12 @@
         modifierMask &= ~NSEventModifierFlagFunction;
     }
 
-#ifdef __linux__
-    // The Mac modifier symbols are not in the fonts of most Linux systems, and the keys are Ctrl, Alt and Super
-    // there (the events carry Ctrl as Control, Alt as Option and Super as Command)
+#ifndef __APPLE__
+    // The Mac modifier symbols are not in the fonts of most Linux and Windows systems, and the keys are Ctrl, Alt and
+    // Super (the Windows key) there. These are the modifiers of a key equivalent, where Command stands for Ctrl and
+    // Control for Super (ApeKitten matches menu items so).
     NSString *prefix = @"";
-    if (modifierMask & NSEventModifierFlagControl) {
+    if (modifierMask & NSEventModifierFlagCommand) {
         prefix = [prefix stringByAppendingString:@"Ctrl+"];
     }
     if (modifierMask & NSEventModifierFlagOption) {
@@ -117,8 +121,12 @@
     if (modifierMask & NSEventModifierFlagShift) {
         prefix = [prefix stringByAppendingString:@"Shift+"];
     }
-    if (modifierMask & NSEventModifierFlagCommand) {
+    if (modifierMask & NSEventModifierFlagControl) {
+#ifdef _WIN32
+        prefix = [prefix stringByAppendingString:@"Win+"];
+#else
         prefix = [prefix stringByAppendingString:@"Super+"];
+#endif
     }
     result = [prefix stringByAppendingString:result];
 #else

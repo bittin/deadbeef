@@ -21,9 +21,28 @@
     3. This notice may not be removed or altered from any source distribution.
 */
 
+#ifndef DISABLE_METAL
+
 #import "MetalBufferLoop.h"
+#import "VectorscopeOverlayView.h"
 #import "VectorscopeRenderer.h"
 #import "VectorscopeShaderTypes.h"
+
+// The persistence texture needs more precision than the drawable has: with 8 bits the fade stops short of the
+// background color, as soon as a single step is less than half of a level.
+static const MTLPixelFormat kTracePixelFormat = MTLPixelFormatRGBA16Unorm;
+// Not every GPU has the above. With this one the faded traces leave a faint ghost, but the vectorscope works.
+static const MTLPixelFormat kFallbackTracePixelFormat = MTLPixelFormatBGRA8Unorm;
+
+/// The nearest color which the 8 bit drawable can represent: the remains of the faded trace, which are much less than
+/// half of a level, then look exactly the same as the background.
+static vector_float4
+_quantizeColor (vector_float4 color) {
+    for (int i = 0; i < 4; i++) {
+        color[i] = roundf (color[i] * 255.f) / 255.f;
+    }
+    return color;
+}
 
 @interface VectorscopeRenderer () {
     id<MTLDevice> _device;
@@ -35,6 +54,7 @@
     CGSize _drawableSize;
 
     // The persistence texture, same size as the drawable
+    MTLPixelFormat _tracePixelFormat;
     id<MTLTexture> _traceTexture;
     BOOL _traceTextureNeedsClear;
 
@@ -71,9 +91,10 @@
         return nil;
     }
 
-    // The persistence texture is in the same format as the drawable
+    // Fade and trace render into the persistence texture, present renders into the drawable
     MTLRenderPipelineDescriptor *descriptor = [MTLRenderPipelineDescriptor new];
-    descriptor.colorAttachments[0].pixelFormat = drawablePixelFormat;
+    _tracePixelFormat = kTracePixelFormat;
+    descriptor.colorAttachments[0].pixelFormat = _tracePixelFormat;
     MTLRenderPipelineColorAttachmentDescriptor *attachment = descriptor.colorAttachments[0];
 
     // Fade and trace: source-over blending
@@ -89,6 +110,12 @@
     descriptor.vertexFunction = fullscreenVertex;
     descriptor.fragmentFunction = fadeFragment;
     _fadePipeline = [self pipelineForDescriptor:descriptor];
+    if (_fadePipeline == nil) {
+        NSLog (@"VectorscopeRenderer: falling back to the 8 bit persistence texture");
+        _tracePixelFormat = kFallbackTracePixelFormat;
+        attachment.pixelFormat = _tracePixelFormat;
+        _fadePipeline = [self pipelineForDescriptor:descriptor];
+    }
 
     descriptor.label = @"Vectorscope trace";
     descriptor.vertexFunction = traceVertex;
@@ -97,6 +124,7 @@
 
     // Present: no blending
     attachment.blendingEnabled = NO;
+    attachment.pixelFormat = drawablePixelFormat;
     descriptor.label = @"Vectorscope present";
     descriptor.vertexFunction = fullscreenVertex;
     descriptor.fragmentFunction = presentFragment;
@@ -126,14 +154,14 @@
     _traceTexture = nil;
 }
 
-- (void)ensureTraceTexturePixelFormat:(MTLPixelFormat)pixelFormat {
+- (void)ensureTraceTexture {
     NSUInteger width = (NSUInteger)_drawableSize.width;
     NSUInteger height = (NSUInteger)_drawableSize.height;
     if (_traceTexture != nil && _traceTexture.width == width && _traceTexture.height == height) {
         return;
     }
 
-    MTLTextureDescriptor *descriptor = [MTLTextureDescriptor texture2DDescriptorWithPixelFormat:pixelFormat
+    MTLTextureDescriptor *descriptor = [MTLTextureDescriptor texture2DDescriptorWithPixelFormat:_tracePixelFormat
                                                                                           width:width
                                                                                          height:height
                                                                                       mipmapped:NO];
@@ -158,14 +186,16 @@
         return;
     }
 
-    [self ensureTraceTexturePixelFormat:drawable.texture.pixelFormat];
+    [self ensureTraceTexture];
+
+    vector_float4 backgroundColor = _quantizeColor (params.backgroundColor);
 
     vector_uint2 size = { (unsigned int)_drawableSize.width, (unsigned int)_drawableSize.height };
     float halfSize = (float)VectorscopePlotHalfSize (_drawableSize, VectorscopePlotMargin * params.backingScaleFactor);
 
     struct VectorscopeTraceParams traceParams = {
         .color = params.traceColor,
-        .backgroundColor = params.backgroundColor,
+        .backgroundColor = backgroundColor,
         .size = size,
         .center = { size.x / 2.f, size.y / 2.f },
         .halfSize = halfSize,
@@ -193,9 +223,9 @@
     if (_traceTextureNeedsClear) {
         traceDescriptor.colorAttachments[0].loadAction = MTLLoadActionClear;
         traceDescriptor.colorAttachments[0].clearColor = MTLClearColorMake (
-            params.backgroundColor.x,
-            params.backgroundColor.y,
-            params.backgroundColor.z,
+            backgroundColor.x,
+            backgroundColor.y,
+            backgroundColor.z,
             1);
         _traceTextureNeedsClear = NO;
     }
@@ -252,3 +282,5 @@
 }
 
 @end
+
+#endif

@@ -334,6 +334,8 @@ static int grouptitleheight = 22;
     }
     else {
         self.pinnedGroupTitleView.hidden = YES;
+        // else its group keeps drawing its album art as a pinned one, at the top of the view
+        self.pinnedGroupTitleView.group = nil;
     }
 
     if ([self.delegate respondsToSelector:@selector(scrollChanged:)]) {
@@ -1020,8 +1022,13 @@ static int grouptitleheight = 22;
         NSRect vis = sv.documentVisibleRect;
         keyChar = [eventCharacters characterAtIndex:0];
 
-        if (0 == (theEvent.modifierFlags & NSEventModifierFlagDeviceIndependentFlagsMask)
-            && keyChar == 0x0d) { // return key without mods
+        // Enter on the keypad (or fn+Return) has the NumericPad and Function flags, which are not modifiers
+        NSEventModifierFlags enterFlags = theEvent.modifierFlags & NSEventModifierFlagDeviceIndependentFlagsMask;
+        if (keyChar == 0x03) {
+            enterFlags &= ~(NSEventModifierFlagNumericPad | NSEventModifierFlagFunction);
+        }
+        if (0 == enterFlags
+            && (keyChar == 0x0d || keyChar == 0x03)) { // return or enter key without mods
             [self.dataModel activate:cursor];
             return;
         }

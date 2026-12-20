@@ -19,8 +19,7 @@
 
 ## Build systems
 
-Build systems: Meson (`meson.build`, `meson_options.txt`, `meson/`) for Linux, premake (`premake5.lua`) for Windows,
-Xcode for macOS.
+Build systems: Meson (`meson.build`, `meson_options.txt`, `meson/`) for Linux and Windows, Xcode for macOS.
 
 The Meson build has one `meson.build` per folder; every `plugins/<name>/meson.build` is picked up automatically. Source
 files are not listed: `meson/list_files.py` globs them. `config.h` is generated into the build folder. What gets built is
@@ -34,16 +33,42 @@ backend, GTK4 is supported too. The `plugins/cocoaui` sources are compiled once 
 `libapekitten-gtk3.so` and `libapekitten-gtk4.so`; they are installed to `libdir` next to the other dynamic libraries
 (libdispatch, libcurl), and the plugins find them through the rpath.
 
+The Windows build of Meson is cross-compiled with llvm-mingw and MSYS2 packages; on macOS (without Docker), with
+ninja, pkg-config, nasm, gettext and glib from Homebrew:
+
+```sh
+scripts/setup_windows_cross.sh      # once: toolchain, libraries and Meson (if missing), into windows-cross/
+git submodule update --init external/mp4p external/libsidplayfp external/libresidfp external/ddb_dsp_libretro
+bash -c '. ci_scripts/windows_cross_env.sh && ci_scripts/windows_build.sh release'
+```
+
+The result is `bin/release/` (`debug` gives `bin/debug/`, with a console for the log). `windows_build.sh` turns on
+`-Dcocoaui_windows` (off by default in Meson), which adds `libapekitten.dll` (ApeKitten's Win32 backend) and the CocoaUI
+plugin `plugins/ddb_gui_cocoaui_windows.dll`; it is not complete yet, and GTK3 stays the default UI. To use it, choose
+`cocoaui_windows` as the GUI plugin in the preferences (GUI/Misc) and restart, or quit and run
+`deadbeef.exe --gui cocoaui_windows` (`--gui GTK3` goes back). Its link must not drop unused sections
+(`--no-gc-sections`): the Objective-C classes would go with them.
+`DDB_MESON_ARGS` only applies to a new build folder (`build/windows-<config>`). The process is made per monitor DPI
+aware only when a CocoaUI GUI plugin is loaded: there is no manifest for that, since it would change the GTK UIs.
+
 Release packages are static builds: `scripts/static_build_meson.sh [--debug]` (`ARCH=x86_64` cross-builds on aarch64)
 links against the prebuilt libraries in `static-deps/` with `external/apbuild`, and installs into `static/<arch>/`. It
 uses the machine files of `meson/machines/` and the build folder `build/static-<arch>`, which is made anew on every run.
 `ci_scripts/build.sh` (with `BUILD_OS_NAME=linux`) runs it and makes the packages and the source tarball. The workflows
 take `static-deps/` from the latest artifact of the `DeaDBeeF-Player/deadbeef-staticdeps` repository.
 
+The Windows build (x86_64) is cross-compiled on Linux with llvm-mingw and the MSYS2 packages of the dependencies.
+`ci_scripts/build.sh` (with `BUILD_OS_NAME=windows`) downloads both into `windows-cross/`, runs
+`ci_scripts/windows_build.sh`, and makes the zip packages and installers (`tools/windows-installer/`).
+`windows_build.sh` uses the cross file `meson/machines/windows-x86_64.ini` and the build folders
+`build/windows-release` and `build/windows-debug`, and installs into `bin/release` and `bin/debug`, which
+`scripts/windows_postbuild.sh` completes with the DLLs and other files of the dependencies.
+
 The source tarball is made with `meson dist -C <builddir> --formats bztar`: what is committed (`HEAD`) plus the
 checked-out submodules, but for what `meson/dist.py` removes.
 
 To reproduce these builds locally, [tools/docker/README.md](../tools/docker/README.md) describes two Ubuntu 20.04
-containers: one like the Linux workflows, and one for builds against the distribution libraries.
+containers: one like the Linux workflows, and one for builds against the distribution libraries. The Windows cross
+build has its own image, `tools/docker/windows-cross/Dockerfile`.
 
 Build folders (`build/`, `static/`, `portable/`) are untracked; don't edit what is in them.
