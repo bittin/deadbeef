@@ -21,6 +21,7 @@
     3. This notice may not be removed or altered from any source distribution.
 */
 
+#import <objc/runtime.h>
 #import "AddNewFieldWindowController.h"
 #import "DdbTableViewRightClickActivate.h"
 #import "EditSingleValueWindowController.h"
@@ -640,6 +641,18 @@ add_field (NSMutableArray<TrackPropertiesListItem *> *store, const char *key, co
     if([aTableColumn.identifier isEqualToString:@"value"]){
         ((NSTextFieldCell *)aCell).formatter = [TrackPropertiesSingleLineFormatter new];
     }
+}
+
+// Esc while a value is being edited in the table cancels the edit only; the dialog's Cancel button (key equivalent Esc)
+// would close the whole dialog otherwise. The next Esc then closes the dialog.
+- (BOOL)control:(NSControl *)control textView:(NSTextView *)textView doCommandBySelector:(SEL)commandSelector {
+    // (sel_isEqual, not ==: selectors of different shared objects are not the same pointer with the GNUstep runtime)
+    if (sel_isEqual(commandSelector, @selector(cancelOperation:)) && self.tableView.editedRow >= 0) {
+        [self.tableView abortEditing];
+        [self.tableView.window makeFirstResponder:self.tableView];
+        return YES;
+    }
+    return NO;
 }
 
 #pragma mark - NSMenuDelegate

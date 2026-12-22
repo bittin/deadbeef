@@ -28,6 +28,7 @@
 #include <deadbeef/common.h>
 #include <deadbeef/deadbeef.h>
 #include "../../plugins/artwork/artwork.h"
+#import <objc/runtime.h>
 #import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
 #import "AppDelegate.h"
 #import "DdbTitleFormattingHelpButton.h"
@@ -50,6 +51,7 @@
 #import "NSMenu+ActionItems.h"
 #import "RelocateWindowController.h"
 #import "ReplayGainScannerController.h"
+#import "ShellExecWindowController.h"
 #include "relocate.h"
 #import "TrackPropertiesManager.h"
 #import "streamer.h"
@@ -159,6 +161,7 @@ extern DB_functions_t *deadbeef;
 @property (nonatomic) PreferencesWindowController *prefWindow;
 @property (nonatomic) SearchWindowController *searchWindow;
 @property (nonatomic) LogWindowController *logWindow;
+@property (nonatomic) ShellExecWindowController *shellExecWindow;
 @property (nonatomic) HelpWindowController *helpWindow;
 @property (nonatomic) EqualizerWindowController *equalizerWindow;
 
@@ -182,6 +185,18 @@ extern DB_functions_t *deadbeef;
 @end
 
 @implementation AppDelegate
+
+#ifndef __APPLE__
++ (void)initialize {
+    // AppKit toggles a row of a table with Command; ApeKitten does not map the keys, so the tables take Ctrl, the key of
+    // the Mac's Command here (DdbCommandModifierFlag). The class default covers the tables made by the stock code
+    // (the media library, Track Properties, the preferences), which the playlist view, with its own mouse handling, is not.
+    if (self == [AppDelegate class]) {
+        [NSTableView setDefaultToggleSelectionModifierMask:DdbCommandModifierFlag];
+    }
+}
+#endif
+
 - (instancetype)init {
     self = [super init];
     if (self == nil) {
@@ -269,6 +284,13 @@ static NSMenuItem *
 addMenuItem (NSMenu *menu, NSString *title, SEL action, id target, NSString *keyEquivalent, NSEventModifierFlags modifierMask) {
     NSMenuItem *item = [[NSMenuItem alloc] initWithTitle:title action:action keyEquivalent:keyEquivalent ?: @""];
     item.target = target;
+#ifndef __APPLE__
+    // ApeKitten matches key equivalents literally (Control is Ctrl, Command is the Super/Windows key): the Mac's
+    // Command shortcuts are Ctrl+key here (DdbCommandModifierFlag)
+    if (modifierMask & NSEventModifierFlagCommand) {
+        modifierMask = (modifierMask & ~NSEventModifierFlagCommand) | DdbCommandModifierFlag;
+    }
+#endif
     item.keyEquivalentModifierMask = modifierMask;
     [menu addItem:item];
     return item;
@@ -286,6 +308,7 @@ addSubmenu (NSMenu *parent, NSString *title) {
 - (void)buildMainMenu {
     NSMenu *mainMenu = [[NSMenu alloc] initWithTitle:@"AMainMenu"];
 
+#ifdef __APPLE__
     // App menu
     NSMenu *appMenu = addSubmenu (mainMenu, @"deadbeef");
     addMenuItem (appMenu, @"About DeaDBeeF", @selector(showAboutPanel:), self, @"", 0);
@@ -294,6 +317,8 @@ addSubmenu (NSMenu *parent, NSString *title) {
     addMenuItem (appMenu, @"Media Library Settings…", @selector(openMedialibPrefs:), self, @"", 0);
     addMenuItem (appMenu, @"Hotkey Settings…", @selector(openHotkeysPrefs:), self, @"", 0);
     addMenuItem (appMenu, @"DSP Settings…", @selector(openDSPSettings:), self, @"", 0);
+    addMenuItem (appMenu, @"Custom Shell Commands…", @selector(openShellExecSettings:), self, @"", 0);
+    // Services, hiding the application and the other applications is a macOS concept
     [appMenu addItem:NSMenuItem.separatorItem];
     NSMenu *servicesMenu = addSubmenu (appMenu, @"Services");
     NSApp.servicesMenu = servicesMenu;
@@ -303,13 +328,21 @@ addSubmenu (NSMenu *parent, NSString *title) {
     addMenuItem (appMenu, @"Show All", @selector(unhideAllApplications:), nil, @"", 0);
     [appMenu addItem:NSMenuItem.separatorItem];
     addMenuItem (appMenu, @"Quit DeaDBeeF", @selector(terminate:), NSApp, @"q", NSEventModifierFlagCommand);
+#endif
+    // Off Apple there is no application menu: its items are the last ones of the File, Edit and Help menus
 
     // File menu
     NSMenu *fileMenu = addSubmenu (mainMenu, @"File");
     addMenuItem (fileMenu, @"Open File(s)", @selector(openFilesAction:), self, @"o", NSEventModifierFlagCommand);
     [fileMenu addItem:NSMenuItem.separatorItem];
+#ifndef __APPLE__
+    // The Mac's Control+Command+W has no counterpart here: Ctrl+W closes the tab, Ctrl+Shift+W the window
+    addMenuItem (fileMenu, @"Close Window", @selector(performClose:), nil, @"w", NSEventModifierFlagCommand | NSEventModifierFlagShift);
+    addMenuItem (fileMenu, @"Close Tab", NSSelectorFromString (@"performCloseTabAction:"), nil, @"w", NSEventModifierFlagCommand);
+#else
     addMenuItem (fileMenu, @"Close Window", @selector(performClose:), nil, @"w", NSEventModifierFlagCommand);
     addMenuItem (fileMenu, @"Close Tab", NSSelectorFromString (@"performCloseTabAction:"), nil, @"w", NSEventModifierFlagControl | NSEventModifierFlagCommand);
+#endif
     [fileMenu addItem:NSMenuItem.separatorItem];
     addMenuItem (fileMenu, @"Add File(s)", @selector(addFilesAction:), self, @"", 0);
     addMenuItem (fileMenu, @"Add Folder(s)", @selector(addFoldersAction:), self, @"", 0);
@@ -321,6 +354,10 @@ addSubmenu (NSMenu *parent, NSString *title) {
     addMenuItem (fileMenu, @"Save Playlist", @selector(savePlaylistAction:), self, @"", 0);
     [fileMenu addItem:NSMenuItem.separatorItem];
     addMenuItem (fileMenu, @"Relocate…", @selector(relocateAction:), self, @"", 0);
+#ifndef __APPLE__
+    [fileMenu addItem:NSMenuItem.separatorItem];
+    addMenuItem (fileMenu, @"Quit DeaDBeeF", @selector(terminate:), NSApp, @"q", NSEventModifierFlagCommand);
+#endif
 
     // Edit menu
     NSMenu *editMenu = addSubmenu (mainMenu, @"Edit");
@@ -330,7 +367,9 @@ addSubmenu (NSMenu *parent, NSString *title) {
     addMenuItem (editMenu, @"Cut", @selector(cut:), nil, @"x", NSEventModifierFlagCommand);
     addMenuItem (editMenu, @"Copy", @selector(copy:), nil, @"c", NSEventModifierFlagCommand);
     addMenuItem (editMenu, @"Paste", @selector(paste:), nil, @"v", NSEventModifierFlagCommand);
+#ifdef __APPLE__
     addMenuItem (editMenu, @"Paste and Match Style", @selector(pasteAsPlainText:), nil, @"V", NSEventModifierFlagOption | NSEventModifierFlagCommand);
+#endif
     addMenuItem (editMenu, @"Delete", @selector(delete:), nil, @"\b", 0);
     addMenuItem (editMenu, @"Select All", @selector(selectAll:), nil, @"a", NSEventModifierFlagCommand);
     addMenuItem (editMenu, @"Deselect All", NSSelectorFromString (@"deselectAll:"), nil, @"", 0);
@@ -360,6 +399,16 @@ addSubmenu (NSMenu *parent, NSString *title) {
     addMenuItem (findMenu, @"Use Selection for Find", @selector(performFindPanelAction:), nil, @"e", NSEventModifierFlagCommand).tag = 7;
     addMenuItem (findMenu, @"Jump to Selection", @selector(centerSelectionInVisibleArea:), nil, @"j", NSEventModifierFlagCommand);
 
+#ifndef __APPLE__
+    [editMenu addItem:NSMenuItem.separatorItem];
+    addMenuItem (editMenu, @"Preferences…", @selector(openPrefWindow:), self, @",", NSEventModifierFlagCommand);
+    addMenuItem (editMenu, @"Media Library Settings…", @selector(openMedialibPrefs:), self, @"", 0);
+    addMenuItem (editMenu, @"Hotkey Settings…", @selector(openHotkeysPrefs:), self, @"", 0);
+    addMenuItem (editMenu, @"DSP Settings…", @selector(openDSPSettings:), self, @"", 0);
+    addMenuItem (editMenu, @"Custom Shell Commands…", @selector(openShellExecSettings:), self, @"", 0);
+#endif
+#ifdef __APPLE__
+    // Spelling, substitutions, transformations and speech are services of macOS text views
     NSMenu *spellingMenu = addSubmenu (editMenu, @"Spelling and Grammar");
     spellingMenu.title = @"Spelling";
     addMenuItem (spellingMenu, @"Show Spelling and Grammar", @selector(showGuessPanel:), nil, @":", NSEventModifierFlagCommand);
@@ -387,13 +436,22 @@ addSubmenu (NSMenu *parent, NSString *title) {
     NSMenu *speechMenu = addSubmenu (editMenu, @"Speech");
     addMenuItem (speechMenu, @"Start Speaking", @selector(startSpeaking:), nil, @"", 0);
     addMenuItem (speechMenu, @"Stop Speaking", @selector(stopSpeaking:), nil, @"", 0);
+#endif
 
     // View menu
     NSMenu *viewMenu = addSubmenu (mainMenu, @"View");
+#ifndef __APPLE__
+    // Ctrl+Alt+T is "open a terminal" on many Linux desktops; the Mac's Control+Command items are F9 and F11 here
+    addMenuItem (viewMenu, @"Show Toolbar", @selector(toggleToolbarShown:), nil, @"t", NSEventModifierFlagCommand | NSEventModifierFlagShift);
+    [viewMenu addItem:NSMenuItem.separatorItem];
+    addMenuItem (viewMenu, @"Show Sidebar", @selector(toggleSidebar:), nil, [NSString stringWithFormat:@"%C", (unichar)NSF9FunctionKey], 0);
+    addMenuItem (viewMenu, @"Enter Full Screen", @selector(toggleFullScreen:), nil, [NSString stringWithFormat:@"%C", (unichar)NSF11FunctionKey], 0);
+#else
     addMenuItem (viewMenu, @"Show Toolbar", @selector(toggleToolbarShown:), nil, @"t", NSEventModifierFlagOption | NSEventModifierFlagCommand);
     [viewMenu addItem:NSMenuItem.separatorItem];
     addMenuItem (viewMenu, @"Show Sidebar", @selector(toggleSidebar:), nil, @"s", NSEventModifierFlagControl | NSEventModifierFlagCommand);
     addMenuItem (viewMenu, @"Enter Full Screen", @selector(toggleFullScreen:), nil, @"f", NSEventModifierFlagControl | NSEventModifierFlagCommand);
+#endif
     [viewMenu addItem:NSMenuItem.separatorItem];
     self.designModeMenuItem = addMenuItem (viewMenu, @"Design Mode", NSSelectorFromString (@"toggleDesignModeAction:"), nil, @"", 0);
 
@@ -433,8 +491,10 @@ addSubmenu (NSMenu *parent, NSString *title) {
     addMenuItem (windowMenu, @"Minimize", @selector(performMiniaturize:), nil, @"m", NSEventModifierFlagCommand);
     addMenuItem (windowMenu, @"Zoom", @selector(performZoom:), nil, @"", 0);
     [windowMenu addItem:NSMenuItem.separatorItem];
+#ifdef __APPLE__
     addMenuItem (windowMenu, @"Bring All to Front", @selector(arrangeInFront:), nil, @"", 0);
     [windowMenu addItem:NSMenuItem.separatorItem];
+#endif
     self.mainWindowToggleMenuItem = addMenuItem (windowMenu, @"Main Window", @selector(showMainWinAction:), self, @"", 0);
     self.mainWindowToggleMenuItem.state = NSControlStateValueOn;
     self.equalizerWindowToggleMenuItem = addMenuItem (windowMenu, @"Equalizer Window", @selector(showEqualizerWindowAction:), self, @"", 0);
@@ -448,6 +508,10 @@ addSubmenu (NSMenu *parent, NSString *title) {
     [helpMenu addItem:NSMenuItem.separatorItem];
     addMenuItem (helpMenu, @"GPLv2", @selector(showGPL:), self, @"", 0);
     addMenuItem (helpMenu, @"LGPLv2.1", @selector(showLGPL:), self, @"", 0);
+#ifndef __APPLE__
+    [helpMenu addItem:NSMenuItem.separatorItem];
+    addMenuItem (helpMenu, @"About DeaDBeeF", @selector(showAboutPanel:), self, @"", 0);
+#endif
 
     self.mainMenu = mainMenu;
     NSApp.mainMenu = mainMenu;
@@ -1349,6 +1413,12 @@ main_cleanup_and_quit (void);
     else if (_id == DB_EV_OUTPUTCHANGED) {
         [self performSelectorOnMainThread:@selector(outputDeviceChanged) withObject:nil waitUntilDone:NO];
     }
+    else if (_id == DB_EV_ACTIONSCHANGED) {
+        dispatch_async (dispatch_get_main_queue (), ^{
+            [self.mainMenu removePluginActionItems];
+            [self.mainMenu addPluginActionItemsForSelectedTrack:NULL selectedCount:0 actionContext:DDB_ACTION_CTX_MAIN];
+        });
+    }
     else if (_id == DB_EV_TERMINATE) {
         [NSNotificationCenter.defaultCenter postNotificationName:@"ApplicationWillQuit" object:nil];
     }
@@ -1850,6 +1920,23 @@ _add_credits_options (NSMutableDictionary *options) {
     }
     [_prefWindow switchToTab:@"Hotkeys"];
     [_prefWindow showWindow:self];
+}
+
+- (IBAction)openShellExecSettings:(id)sender {
+    if (!ShellExecWindowController.isAvailable) {
+        return;
+    }
+    if (!_shellExecWindow) {
+        _shellExecWindow = [ShellExecWindowController new];
+    }
+    [_shellExecWindow showWindow:self];
+}
+
+- (BOOL)validateMenuItem:(NSMenuItem *)menuItem {
+    if (sel_isEqual (menuItem.action, @selector(openShellExecSettings:))) {
+        return ShellExecWindowController.isAvailable;
+    }
+    return [self respondsToSelector:menuItem.action];
 }
 
 - (NSMenu *)applicationDockMenu:(NSApplication *)sender {

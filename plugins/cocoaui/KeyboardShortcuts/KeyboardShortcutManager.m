@@ -27,6 +27,7 @@
 #import "KeyboardShortcutViewItem.h"
 #import "keyboard_shortcuts.h"
 #import "keyboard_shortcut_serializer.h"
+#import <objc/runtime.h>
 
 extern DB_functions_t *deadbeef;
 
@@ -132,7 +133,8 @@ extern DB_functions_t *deadbeef;
             ddb_keyboard_shortcut_set_mac_action (shortcut, selectorString.UTF8String);
 
             // menu items can make use of uppercase letters to signify shift key
-            NSEventModifierFlags keyModifiers = item.keyEquivalentModifierMask;
+            // (stored as the Mac has them, Command is the Ctrl key off Apple)
+            NSEventModifierFlags keyModifiers = [KeyboardShortcutConverter.shared keyEquivalentModifiersFromMenuItemModifiers:item.keyEquivalentModifierMask];
             NSString *keyCharacter = item.keyEquivalent;
             if (keyCharacter.length != 0) {
                 unichar uc = [keyCharacter characterAtIndex:0];
@@ -216,7 +218,7 @@ extern DB_functions_t *deadbeef;
             [self findMenuItems:item.submenu.itemArray matchingTitle:title action:action performBlock:block];
         }
         else {
-            if ([item.title isEqualToString:title] && item.action == action) {
+            if ([item.title isEqualToString:title] && sel_isEqual(item.action, action)) {
                 block(item);
             }
         }
@@ -239,7 +241,7 @@ extern DB_functions_t *deadbeef;
     NSEventModifierFlags modifiers = [KeyboardShortcutConverter.shared appKitModifiersFromDdbModifiers:ddb_keyboard_shortcut_get_key_modifiers (shortcut)];
 
     menuItem.keyEquivalent = keyEquivalent;
-    menuItem.keyEquivalentModifierMask = modifiers;
+    menuItem.keyEquivalentModifierMask = [KeyboardShortcutConverter.shared menuItemModifiersFromKeyEquivalentModifiers:modifiers];
 
     [self saveConfig];
 }
