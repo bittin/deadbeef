@@ -80,6 +80,11 @@ _album_art_mode_from_conf (void) {
 
 @property (nonatomic) BOOL hasChangedSelection;
 
+#ifndef __APPLE__
+// The items of the current tree which are stored as selected (so that saving the selection does not visit them all)
+@property (nonatomic) NSMutableArray<MediaLibraryItem *> *storedSelectedItems;
+#endif
+
 @end
 
 @implementation MediaLibraryOutlineViewController
@@ -235,18 +240,7 @@ _medialib_listener (ddb_mediasource_event_type_t event, void *user_data) {
     });
 }
 
-- (void)initializeTreeView {
-    // Keep the selection across the reload, the same as refreshMediasource does
-    if (self.medialibRootItem != nil && self.hasChangedSelection) {
-        self.hasChangedSelection = NO;
-        [self saveSelectionStateWithItem:self.medialibRootItem];
-    }
-
-    if (self.medialibItemTree) {
-        self.medialibPlugin->free_item_tree (self.medialibSource, self.medialibItemTree);
-        self.medialibItemTree = NULL;
-    }
-
+- (scriptableItem_t *)currentPreset {
     scriptableItem_t *tfQueryRoot =  self.medialibPlugin->get_queries_scriptable(self.medialibSource);
 
     scriptableModel_t *model = self.mediaLibraryManager.model;
@@ -260,8 +254,33 @@ _medialib_listener (ddb_mediasource_event_type_t event, void *user_data) {
     if (preset == NULL) {
         preset = scriptableItemChildren(tfQueryRoot);
     }
+    return preset;
+}
+
+- (void)initializeTreeView {
+    // Keep the selection across the reload, the same as refreshMediasource does
+    if (self.medialibRootItem != nil && self.hasChangedSelection) {
+        self.hasChangedSelection = NO;
+        [self saveSelectionStateWithItem:self.medialibRootItem];
+    }
+
+    if (self.medialibItemTree) {
+        self.medialibPlugin->free_item_tree (self.medialibSource, self.medialibItemTree);
+        self.medialibItemTree = NULL;
+    }
+
+    scriptableItem_t *preset = [self currentPreset];
 
     self.medialibItemTree = self.medialibPlugin->create_item_tree (self.medialibSource, preset, self.searchString ? self.searchString.UTF8String : NULL);
+    [self showItemTree];
+}
+
+// Shows the tree in self.medialibItemTree
+- (void)showItemTree {
+#ifndef __APPLE__
+    // These belong to the tree which is replaced (and freed) now
+    self.storedSelectedItems = nil;
+#endif
     self.medialibRootItem = [[MediaLibraryItem alloc] initWithItem:self.medialibItemTree];
 
     self.topLevelItems = @[
@@ -283,14 +302,54 @@ _medialib_listener (ddb_mediasource_event_type_t event, void *user_data) {
 }
 
 - (void)applyStoredState {
+#ifndef __APPLE__
+    self.storedSelectedItems = [NSMutableArray new];
+#endif
     NSMutableIndexSet *selectedRowIndexes = [NSMutableIndexSet new];
     [self.outlineView beginUpdates];
     [self restoreSelectedExpandedStateForItem:self.medialibRootItem selectedRows:selectedRowIndexes];
+#ifndef __APPLE__
+    // Restoring the stored selection is not a change which has to be stored again
+    BOOL hadChangedSelection = self.hasChangedSelection;
+#endif
     [self.outlineView selectRowIndexes:selectedRowIndexes byExtendingSelection:NO];
     [self.outlineView endUpdates];
+#ifndef __APPLE__
+    self.hasChangedSelection = hadChangedSelection;
+#endif
 }
 
 - (void)saveSelectionStateWithItem:(MediaLibraryItem *)item {
+#ifndef __APPLE__
+    // The expanded state of the items is stored when they are expanded and collapsed (outlineViewItemDid...),
+    // and only a few items are selected: no need to visit all the items of a tree with 40,000 of them.
+    // storedSelectedItems has the items of the current tree which the plugin has as selected.
+    MediaLibraryItem *root = item;
+    if (root.medialibItem == NULL) {
+        return;
+    }
+    NSMutableArray<MediaLibraryItem *> *selectedNow = [NSMutableArray new];
+    NSMutableSet<MediaLibraryItem *> *selectedNowSet = [NSMutableSet new];
+    [self.outlineView.selectedRowIndexes enumerateIndexesUsingBlock:^(NSUInteger row, BOOL *stop) {
+        id it = [self.outlineView itemAtRow:row];
+        if ([it isKindOfClass:MediaLibraryItem.class] && ((MediaLibraryItem *)it).medialibItem != NULL) {
+            [selectedNow addObject:it];
+            [selectedNowSet addObject:it];
+        }
+    }];
+    for (MediaLibraryItem *old in self.storedSelectedItems) {
+        if (![selectedNowSet containsObject:old]) {
+            self.medialibPlugin->set_tree_item_selected (self.medialibSource, old.medialibItem, 0);
+        }
+    }
+    for (MediaLibraryItem *it in selectedNow) {
+        if (!self.medialibPlugin->is_tree_item_selected (self.medialibSource, it.medialibItem)) {
+            self.medialibPlugin->set_tree_item_selected (self.medialibSource, it.medialibItem, 1);
+        }
+    }
+    self.storedSelectedItems = selectedNow;
+    return;
+#endif
     const ddb_medialib_item_t *medialibItem = item.medialibItem;
     if (medialibItem == NULL) {
         return;
@@ -325,6 +384,9 @@ _medialib_listener (ddb_mediasource_event_type_t event, void *user_data) {
     }
 
     if (selected) {
+#ifndef __APPLE__
+        [self.storedSelectedItems addObject:item];
+#endif
         NSInteger rowIndex = [self.outlineView rowForItem:item];
         if (rowIndex != -1) {
             [selectedRows addIndex:rowIndex];
@@ -595,6 +657,65 @@ _medialib_listener (ddb_mediasource_event_type_t event, void *user_data) {
     DdbPlayItemPasteboardSerializer *writer = [[DdbPlayItemPasteboardSerializer alloc] initWithItems:playItems count:count];
     free (playItems);
     return writer;
+}
+
+// The picture of a drag of many rows shows the first rows only, and then one line with the number of the others
+static const NSInteger kMaxDragImageRows = 10;
+
+- (void)outlineView:(NSOutlineView *)outlineView draggingSession:(NSDraggingSession *)session willBeginAtPoint:(NSPoint)screenPoint forItems:(NSArray *)draggedItems {
+    __block NSInteger shown = 0;
+    __block NSRect lastFrame = NSZeroRect;
+    __block NSDraggingItem *labelItem = nil; // an item without a picture: the line "+ N more items" goes on it
+    NSInteger total = draggedItems.count;
+
+    [session enumerateDraggingItemsWithOptions:0
+                                       forView:outlineView
+                                       classes:@[DdbPlayItemPasteboardSerializer.class]
+                                 searchOptions:@{}
+                                    usingBlock:^(NSDraggingItem * _Nonnull draggingItem, NSInteger idx, BOOL * _Nonnull stop) {
+        if (draggingItem.imageComponents.count > 0) {
+            if (shown < kMaxDragImageRows) {
+                shown++;
+                lastFrame = draggingItem.draggingFrame;
+                return;
+            }
+            draggingItem.imageComponentsProvider = ^NSArray<NSDraggingImageComponent *> * {
+                return @[];
+            };
+        }
+        // not on the screen (the table gave it no picture), or one row too many
+        if (labelItem == nil) {
+            labelItem = draggingItem;
+        }
+    }];
+
+    NSInteger more = total - shown;
+    if (shown == 0 || more <= 0 || labelItem == nil) {
+        return;
+    }
+
+    NSString *text = more == 1 ? @"+ 1 more item" : [NSString stringWithFormat:@"+ %ld more items", (long)more];
+    NSRect frame = lastFrame;
+    frame.origin.y = outlineView.isFlipped ? NSMaxY(lastFrame) : NSMinY(lastFrame) - lastFrame.size.height;
+    NSSize size = frame.size;
+    NSImage *image = [NSImage imageWithSize:size flipped:NO drawingHandler:^BOOL(NSRect dstRect) {
+        NSFont *font = [NSFont systemFontOfSize:NSFont.systemFontSize];
+        NSDictionary *attributes = @{
+            NSFontAttributeName: font,
+            NSForegroundColorAttributeName: NSColor.secondaryLabelColor
+        };
+        NSSize textSize = [text sizeWithAttributes:attributes];
+        [text drawAtPoint:NSMakePoint(4, (size.height - textSize.height) / 2) withAttributes:attributes];
+        return YES;
+    }];
+
+    labelItem.draggingFrame = frame;
+    labelItem.imageComponentsProvider = ^NSArray<NSDraggingImageComponent *> * {
+        NSDraggingImageComponent *component = [NSDraggingImageComponent draggingImageComponentWithKey:NSDraggingImageComponentLabelKey];
+        component.contents = image;
+        component.frame = NSMakeRect(0, 0, size.width, size.height);
+        return @[component];
+    };
 }
 
 
@@ -874,7 +995,9 @@ static void cover_get_callback (int error, ddb_cover_query_t *query, ddb_cover_i
     MediaLibraryItem *item = (MediaLibraryItem *)object;
 
     const ddb_medialib_item_t *medialibItem = item.medialibItem;
-    if (medialibItem != NULL) {
+    // (the plugin has the state of the item from when the tree was made: restoring the expanded state of
+    // thousands of items does not have to store each of them again)
+    if (medialibItem != NULL && !self.medialibPlugin->is_tree_item_expanded (self.medialibSource, medialibItem)) {
         self.medialibPlugin->set_tree_item_expanded (self.medialibSource, medialibItem, 1);
     }
 }
@@ -888,7 +1011,7 @@ static void cover_get_callback (int error, ddb_cover_query_t *query, ddb_cover_i
     MediaLibraryItem *item = (MediaLibraryItem *)object;
 
     const ddb_medialib_item_t *medialibItem = item.medialibItem;
-    if (medialibItem != NULL) {
+    if (medialibItem != NULL && self.medialibPlugin->is_tree_item_expanded (self.medialibSource, medialibItem)) {
         self.medialibPlugin->set_tree_item_expanded (self.medialibSource, medialibItem, 0);
     }
 }

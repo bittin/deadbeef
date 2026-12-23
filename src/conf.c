@@ -241,11 +241,15 @@ _conf_save_with_secrets(int secrets) {
     }
     int err = rename (tempfile, str);
     if (err != 0) {
+#ifdef _WIN32
+        trace_err ("config rename %s -> %s failed: %s (Win32 error %u)\n", tempfile, str, strerror (errno), rename_windows_last_error ());
+#else
         trace_err ("config rename %s -> %s failed: %s\n", tempfile, str, strerror (errno));
+#endif
+        conf_unlock ();
+        return -1;
     }
-    else {
-        chmod (str, 0600);
-    }
+    chmod (str, 0600);
     conf_unlock ();
     return 0;
 error:
@@ -274,11 +278,14 @@ conf_save (void) {
     int res = _conf_save_with_secrets(0);
     int res_secrets = _conf_save_with_secrets(1);
 
-    changed = 0;
-
     if (0 != res || 0 != res_secrets) {
+        // what was not written stays changed, so the next save tries again
         return -1;
     }
+
+    conf_lock ();
+    changed = 0;
+    conf_unlock ();
 
     return 0;
 }
