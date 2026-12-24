@@ -39,6 +39,27 @@
 #define DdbControlClickOpensContextMenu 0
 #endif
 
+// The modifiers to look at when an exact combination is needed. Caps Lock is a state of the keyboard, and some keys
+// set Function and NumericPad themselves.
+#define DdbModifierFlagsMask \
+    (NSEventModifierFlagShift | NSEventModifierFlagControl | NSEventModifierFlagOption | NSEventModifierFlagCommand)
+
+// The origins which the windows are created with place them only on the Mac. Elsewhere a window without a saved frame
+// first opens in the middle of the main window (the main window: of the screen).
+#ifdef __APPLE__
+#define DdbOpenWindowCentered(window) ((void)0)
+#else
+#define DdbOpenWindowCentered(window) ((window).crCentersWhenFirstShown = YES)
+#endif
+
+// The program which shows the files and folders, for the texts of the UI (needs Localization.h):
+// [NSString stringWithFormat:_(@"Show in %@"), _(DdbFileManagerName)]
+#ifdef __APPLE__
+#define DdbFileManagerName N_(@"Finder")
+#else
+#define DdbFileManagerName N_(@"File Manager")
+#endif
+
 extern NSString * const ddbPlaylistItemsUTIType;
 extern NSString * const ddbPlaylistDataUTIType;
 

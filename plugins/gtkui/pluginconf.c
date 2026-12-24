@@ -30,7 +30,7 @@
 #include <stdlib.h>
 #include <gtk/gtk.h>
 #include <gdk/gdkkeysyms.h>
-#include "../../gettext.h"
+#include "../../shared/localization.h"
 #include <deadbeef/deadbeef.h>
 #include "gtkui.h"
 #include "../../shared/parser.h"
@@ -47,7 +47,7 @@ extern GtkWidget *mainwin;
 void
 on_prop_browse_file (GtkButton *button, gpointer user_data) {
     GtkWidget *dlg = gtk_file_chooser_dialog_new (
-        _ ("Open file..."),
+        _ ("Open File…"),
         GTK_WINDOW (mainwin),
         GTK_FILE_CHOOSER_ACTION_OPEN,
         GTK_STOCK_CANCEL,

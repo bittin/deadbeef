@@ -13,6 +13,8 @@
 #include "rg_scanner.h"
 #include "artwork.h"
 #import "ConverterWindowController.h"
+#import "DdbShared.h"
+#import "Localization.h"
 #import "NSMenu+ActionItems.h"
 #import "PluginActionMenuItem.h"
 #import "ReplayGainScannerController.h"
@@ -34,6 +36,7 @@ extern DB_functions_t *deadbeef;
 @property (nonatomic) NSMenuItem *removeFromPlaylistItem;
 @property (nonatomic) NSMenuItem *convertItem;
 
+@property (nonatomic) NSMenuItem *rgScanPerFileIfNotScannedItem;
 @property (nonatomic) NSMenuItem *rgScanPerFileItem;
 @property (nonatomic) NSMenuItem *rgScanAsSingleAlbumItem;
 @property (nonatomic) NSMenuItem *rgScanAsAlbumsItem;
@@ -129,57 +132,53 @@ extern DB_functions_t *deadbeef;
         self.selectedTracksList = trackList;
     }
 
-    self.reloadMetadataItem = [self insertItemWithTitle:@"Reload Metadata" action:@selector(reloadMetadata) keyEquivalent:@"" atIndex:0];
+    self.reloadMetadataItem = [self insertItemWithTitle:_(@"Reload Metadata") action:@selector(reloadMetadata) keyEquivalent:@"" atIndex:0];
     self.reloadMetadataItem.target = self;
 
-    NSMenu *rgMenu = [[NSMenu alloc] initWithTitle:@"ReplayGain"];
+    NSMenu *rgMenu = [[NSMenu alloc] initWithTitle:_(@"ReplayGain")];
     rgMenu.font = [NSFont systemFontOfSize:NSFont.smallSystemFontSize];
 
     rgMenu.autoenablesItems = NO;
 
-    self.rgScanPerFileItem = [rgMenu addItemWithTitle:@"Scan Per-file Track Gain If Not Scanned" action:@selector(rgScanTracksIfNotScanned:) keyEquivalent:@""];
+    self.rgScanPerFileIfNotScannedItem = [rgMenu addItemWithTitle:_(@"Scan Per-File Track Gain If Not Scanned") action:@selector(rgScanTracksIfNotScanned:) keyEquivalent:@""];
+    self.rgScanPerFileIfNotScannedItem.target = self;
+    self.rgScanPerFileItem = [rgMenu addItemWithTitle:_(@"Scan Per-File Track Gain") action:@selector(rgScanTracks:) keyEquivalent:@""];
     self.rgScanPerFileItem.target = self;
-    self.rgScanPerFileItem = [rgMenu addItemWithTitle:@"Scan Per-file Track Gain" action:@selector(rgScanTracks:) keyEquivalent:@""];
-    self.rgScanPerFileItem.target = self;
-    self.rgScanAsSingleAlbumItem = [rgMenu addItemWithTitle:@"Scan Selection as Single Album" action:@selector(rgScanAlbum:) keyEquivalent:@""];
+    self.rgScanAsSingleAlbumItem = [rgMenu addItemWithTitle:_(@"Scan Selection as Single Album") action:@selector(rgScanAlbum:) keyEquivalent:@""];
     self.rgScanAsSingleAlbumItem.target = self;
-    self.rgScanAsAlbumsItem = [rgMenu addItemWithTitle:@"Scan Selection as Albums (By Tags)" action:@selector(rgScanAlbumsAuto:) keyEquivalent:@""];
+    self.rgScanAsAlbumsItem = [rgMenu addItemWithTitle:_(@"Scan Selection as Albums (By Tags)") action:@selector(rgScanAlbumsAuto:) keyEquivalent:@""];
     self.rgScanAsAlbumsItem.target = self;
-    self.rgRemoveInformationItem = [rgMenu addItemWithTitle:@"Remove ReplayGain Information" action:@selector(rgRemove:) keyEquivalent:@""];
+    self.rgRemoveInformationItem = [rgMenu addItemWithTitle:_(@"Remove ReplayGain Information") action:@selector(rgRemove:) keyEquivalent:@""];
     self.rgRemoveInformationItem.target = self;
 
-    self.rgMenuItem = [[NSMenuItem alloc] initWithTitle:@"ReplayGain" action:nil keyEquivalent:@""];
+    self.rgMenuItem = [[NSMenuItem alloc] initWithTitle:_(@"ReplayGain") action:nil keyEquivalent:@""];
     self.rgMenuItem.submenu = rgMenu;
     [self addItem:self.rgMenuItem];
 
     if (!isMediaLib) {
-        self.addToFrontOfQueueItem = [self addItemWithTitle:@"Play Next" action:@selector(addToFrontOfPlaybackQueue) keyEquivalent:@""];
+        self.addToFrontOfQueueItem = [self addItemWithTitle:_(@"Play Next") action:@selector(addToFrontOfPlaybackQueue) keyEquivalent:@""];
         self.addToFrontOfQueueItem.target = self;
 
-        self.addToQueueItem = [self addItemWithTitle:@"Play Later" action:@selector(addToPlaybackQueue) keyEquivalent:@""];
+        self.addToQueueItem = [self addItemWithTitle:_(@"Play Later") action:@selector(addToPlaybackQueue) keyEquivalent:@""];
         self.addToQueueItem.target = self;
 
-        self.removeFromQueueItem = [self addItemWithTitle:@"Remove from Playback Queue" action:@selector(removeFromPlaybackQueue) keyEquivalent:@""];
+        self.removeFromQueueItem = [self addItemWithTitle:_(@"Remove from Playback Queue") action:@selector(removeFromPlaybackQueue) keyEquivalent:@""];
         self.removeFromQueueItem.target = self;
 
-        self.removeFromPlaylistItem = [self addItemWithTitle:@"Delete" action:@selector(delete:) keyEquivalent:@"\b"];
+        self.removeFromPlaylistItem = [self addItemWithTitle:_(@"Delete") action:@selector(delete:) keyEquivalent:@"\b"];
         self.removeFromPlaylistItem.target = self;
         self.removeFromPlaylistItem.keyEquivalentModifierMask = 0;
     }
 
     [self addItem:NSMenuItem.separatorItem];
 
-    self.convertItem = [self addItemWithTitle:@"Convert" action:@selector(convertSelection) keyEquivalent:@""];
+    self.convertItem = [self addItemWithTitle:_(@"Convert") action:@selector(convertSelection) keyEquivalent:@""];
     self.convertItem.target = self;
 
-#if defined(__APPLE__)
-    NSString *showInFinderTitle = @"Show in Finder";
-#else
-    NSString *showInFinderTitle = @"Show in File Manager";
-#endif
+    NSString *showInFinderTitle = [NSString stringWithFormat:_(@"Show in %@"), _(DdbFileManagerName)];
     self.showInFinderItem = [self addItemWithTitle:showInFinderTitle action:@selector(showInFinder) keyEquivalent:@""];
     self.showInFinderItem.target = self;
-    self.deleteFromDiskItem = [self addItemWithTitle:@"Delete from Disk" action:@selector(deleteFromDisk) keyEquivalent:@""];
+    self.deleteFromDiskItem = [self addItemWithTitle:_(@"Delete from Disk") action:@selector(deleteFromDisk) keyEquivalent:@""];
     self.deleteFromDiskItem.target = self;
 
     [self addItem:NSMenuItem.separatorItem];
@@ -205,7 +204,7 @@ extern DB_functions_t *deadbeef;
         [self addItem:NSMenuItem.separatorItem];
     }
 
-    self.trackPropertiesItem = [self addItemWithTitle:@"Track Properties" action:@selector(trackProperties) keyEquivalent:@""];
+    self.trackPropertiesItem = [self addItemWithTitle:_(@"Track Properties") action:@selector(trackProperties) keyEquivalent:@""];
     self.trackPropertiesItem.target = self;
 
     self.autoenablesItems = NO;
@@ -228,6 +227,7 @@ extern DB_functions_t *deadbeef;
     }
     self.rgMenuItem.enabled = enabled;
 
+    self.rgScanPerFileIfNotScannedItem.enabled = can_be_rg_scanned;
     self.rgScanPerFileItem.enabled = can_be_rg_scanned;
     self.rgScanAsSingleAlbumItem.enabled = can_be_rg_scanned;
     self.rgScanAsAlbumsItem.enabled = can_be_rg_scanned;
@@ -236,6 +236,7 @@ extern DB_functions_t *deadbeef;
     self.addToFrontOfQueueItem.enabled = enabled;
     self.addToQueueItem.enabled = enabled;
     self.removeFromQueueItem.enabled = enabled;
+    self.removeFromPlaylistItem.enabled = enabled;
     self.convertItem.enabled = enabled;
     self.trackPropertiesItem.enabled = enabled;
     self.trackPropertiesItem.target = self;
@@ -510,33 +511,44 @@ _deleteCompleted (ddbDeleteFromDiskController_t ctl, int cancelled) {
         return;
     }
     if (deadbeef->conf_get_int ("cocoaui.delete_files_confirm", 1)) {
-        NSString *buf;
-        NSString *buf2 = deadbeef->conf_get_int ("cocoaui.delete_use_bin", 1) ?
-        @" The files will be moved to Recycle Bin.\n\n(This dialog can be turned off in the Preferences)" :
-        @" The files will be deleted permanently.\n\n(This dialog can be turned off in the Preferences)";
-
+        NSString *question;
         if (ctx == DDB_ACTION_CTX_SELECTION) {
-            int selected_files = trackcount;
-            if (selected_files == 1) {
-                buf = [NSString stringWithFormat:@"Do you really want to delete the selected file?%@", buf2];
+            if (trackcount == 1) {
+                question = _(@"Do you really want to delete the selected file?");
             } else {
-                buf = [NSString stringWithFormat:@"Do you really want to delete all %d selected files?%@", selected_files, buf2];
+                question = [NSString stringWithFormat:P_(@"Do you really want to delete %u selected file?", @"Do you really want to delete all %u selected files?", trackcount), trackcount];
             }
         }
         else if (ctx == DDB_ACTION_CTX_PLAYLIST) {
-            int files = trackcount;
-            buf = [NSString stringWithFormat:@"Do you really want to delete all %d files from the current playlist?%@", files, buf2];
+            question = [NSString stringWithFormat:P_(@"Do you really want to delete %u file from the current playlist?", @"Do you really want to delete all %u files from the current playlist?", trackcount), trackcount];
         }
         else if (ctx == DDB_ACTION_CTX_NOWPLAYING) {
-            buf = [NSString stringWithFormat:@"Do you really want to delete the currently playing file?%@", buf2];
+            question = _(@"Do you really want to delete the currently playing file?");
+        }
+
+        // Not P_(): without the number in the text, its form for 1 would be wrong for 21 in some languages
+        BOOL single = trackcount == 1 || ctx == DDB_ACTION_CTX_NOWPLAYING;
+        NSString *consequence;
+        if (!deadbeef->conf_get_int ("cocoaui.delete_use_bin", 1)) {
+            consequence = single ? _(@"The file will be deleted permanently.") : _(@"The files will be deleted permanently.");
+        }
+        else {
+#ifdef __APPLE__
+            consequence = single ? _(@"The file will be moved to the Trash.") : _(@"The files will be moved to the Trash.");
+#else
+            consequence = single ? _(@"The file will be moved to the Recycle Bin.") : _(@"The files will be moved to the Recycle Bin.");
+#endif
         }
 
         NSAlert *alert = [NSAlert new];
         alert.alertStyle = NSAlertStyleWarning;
-        alert.messageText = @"Delete files from disk";
-        alert.informativeText = buf ?: @"";
-        [alert addButtonWithTitle:@"Cancel"];
-        [alert addButtonWithTitle:@"Delete"];
+        alert.messageText = _(@"Delete Files from Disk");
+        if (question != nil) {
+            alert.informativeText = [NSString stringWithFormat:@"%@ %@\n\n%@", question, consequence, _(@"(This dialog can be turned off in the Preferences)")];
+        }
+        // Escape is set explicitly: AppKit gives it only to a button with the English title "Cancel"
+        [alert addButtonWithTitle:_(@"Cancel")].keyEquivalent = @"\033";
+        [alert addButtonWithTitle:_(@"Delete")];
 #if defined(__MAC_OS_X_VERSION_MAX_ALLOWED) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 101600
         if (@available(macOS 10.16, *)) {
             alert.buttons[1].hasDestructiveAction = YES;

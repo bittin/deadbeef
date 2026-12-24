@@ -6,6 +6,7 @@
 //  Copyright © 2021 Oleksiy Yakovenko. All rights reserved.
 //
 
+#import "Localization.h"
 #import "SplitterWidget.h"
 #import "WidgetFactory.h"
 #import "PlaceholderWidget.h"
@@ -22,16 +23,56 @@ typedef NS_ENUM(NSInteger,HoldingMode) {
 @interface DesignModeSplitView : NSSplitView
 
 @property (nonatomic,weak) id<DesignModeStateProtocol> state;
+@property (nonatomic,readonly) BOOL isHandlingMouse; // the panes are resized by the user, and not by the layout
+@property (nonatomic) BOOL isDragging; // the divider was moved, and the mouse button is not released yet
+
+/// Must be called before the layout is changed by a drag of the divider
+- (void)dividerWillChangeLayout;
 
 @end
 
 @implementation DesignModeSplitView
 
 - (void)mouseDown:(NSEvent *)event {
-    // The divider is dragged inside of the super's mouseDown, which returns on mouse up.
-    [self.state beginCoalescingUndo];
+    [self endDrag]; // the release of the previous drag may have been lost
+    // On macOS, the divider is dragged inside of the super's mouseDown, which returns on mouse up.
+    _isHandlingMouse = YES;
     [super mouseDown:event];
-    [self.state endCoalescingUndo];
+    _isHandlingMouse = NO;
+    [self endDrag];
+}
+
+// Outside of macOS, mouseDown returns at once, and the divider is dragged here
+- (void)mouseDragged:(NSEvent *)event {
+    _isHandlingMouse = YES;
+    [super mouseDragged:event];
+    _isHandlingMouse = NO;
+}
+
+- (void)mouseUp:(NSEvent *)event {
+    [super mouseUp:event];
+    [self endDrag];
+}
+
+- (void)viewWillMoveToWindow:(NSWindow *)newWindow {
+    [super viewWillMoveToWindow:newWindow];
+    if (newWindow == nil) {
+        [self endDrag]; // removed in the middle of a drag
+    }
+}
+
+- (void)dividerWillChangeLayout {
+    if (!self.isDragging) {
+        self.isDragging = YES;
+        [self.state beginCoalescingUndo];
+    }
+}
+
+- (void)endDrag {
+    if (self.isDragging) {
+        self.isDragging = NO;
+        [self.state endCoalescingUndo];
+    }
 }
 
 @end
@@ -43,11 +84,16 @@ typedef NS_ENUM(NSInteger,HoldingMode) {
 @property (nonatomic) DesignModeSplitView *splitView;
 @property (nonatomic,weak) id<DesignModeDepsProtocol> deps;
 
+// The place which the user wants, in the unit of the holding mode. The panes may be elsewhere, while the window is too small for it.
 @property (nonatomic) CGFloat normalizedDividerPosition;
+@property (nonatomic) CGFloat lastSplitViewSize; // the size for which the position was applied last
+@property (nonatomic) CGFloat lastFirstPaneSize;
 @property (nonatomic) HoldingMode holdingMode;
 @property (nonatomic) BOOL isLocked;
 
 @property (nonatomic) BOOL isPositionTrackingEnabled; // must be set to true when the splitview gets its final bounds
+
+@property (nonatomic) BOOL needsConfigure; // configure was called before the view got its size
 
 //@property (nonatomic,readonly) CGFloat viewDividerPosition;
 @property (nonatomic,readonly) CGFloat splitViewSize;
@@ -82,7 +128,6 @@ typedef NS_ENUM(NSInteger,HoldingMode) {
 
     // Default settings
 
-    // FIXME: accessing _holdingMode fails to compile
     self.holdingMode = HoldingModeProportional;
     _normalizedDividerPosition = 0.5;
     _isLocked = NO;
@@ -127,24 +172,24 @@ typedef NS_ENUM(NSInteger,HoldingMode) {
         [_splitView insertArrangedSubview:pane.view atIndex:1];
         [super insertChild:pane atIndex:1];
     }
+    [self updateHoldingPriorities];
+}
+
+- (CGFloat)dividerPositionFromNormalized:(CGFloat)dividerPosition {
+    switch (self.holdingMode) {
+    case HoldingModeProportional:
+        return dividerPosition * self.splitViewSize;
+    case HoldingModeFirst:
+        return dividerPosition;
+    case HoldingModeSecond:
+        return self.splitViewSize - dividerPosition;
+    }
+    return 0;
 }
 
 - (void)updateDividerPositionFromNormalized:(CGFloat)dividerPosition {
     CGFloat splitViewSize = self.splitViewSize;
-
-    CGFloat position = 0;
-
-    switch (self.holdingMode) {
-    case HoldingModeProportional:
-        position = dividerPosition * splitViewSize;
-        break;
-    case HoldingModeFirst:
-        position = dividerPosition;
-        break;
-    case HoldingModeSecond:
-        position = splitViewSize - dividerPosition;
-        break;
-    }
+    CGFloat position = [self dividerPositionFromNormalized:dividerPosition];
 
     // Lock the splitView's own size while applying the divider position, so that Auto Layout
     // cannot satisfy setPosition: by resizing an ancestor NSSplitView instead of moving this divider.
@@ -177,6 +222,7 @@ typedef NS_ENUM(NSInteger,HoldingMode) {
     child.parentWidget = nil;
     newChild.parentWidget = self;
 
+    [self updateHoldingPriorities];
     [self configure];
 }
 
@@ -219,20 +265,16 @@ typedef NS_ENUM(NSInteger,HoldingMode) {
 #define HOLD_LOW (NSLayoutPriorityDefaultLow+0)
 #define HOLD_HIGH (NSLayoutPriorityDefaultLow+1)
 
-- (HoldingMode)holdingMode {
-    if ([self.splitView holdingPriorityForSubviewAtIndex:0] == HOLD_LOW && [self.splitView holdingPriorityForSubviewAtIndex:1] == HOLD_LOW) {
-        return HoldingModeProportional;
-    }
-    else if ([self.splitView holdingPriorityForSubviewAtIndex:0] == (HOLD_HIGH)) {
-        return HoldingModeFirst;
-    }
-    else {
-        return HoldingModeSecond;
-    }
+- (void)setHoldingMode:(HoldingMode)holdingMode {
+    // An unknown value of a layout file is Proportional
+    BOOL isFixed = holdingMode == HoldingModeFirst || holdingMode == HoldingModeSecond;
+    _holdingMode = isFixed ? holdingMode : HoldingModeProportional;
+    [self updateHoldingPriorities];
 }
 
-- (void)setHoldingMode:(HoldingMode)holdingMode {
-    switch (holdingMode) {
+// The priorities belong to the panes of the split view, and may be lost when a pane is replaced
+- (void)updateHoldingPriorities {
+    switch (self.holdingMode) {
     case HoldingModeProportional:
         [self.splitView setHoldingPriority:HOLD_LOW forSubviewAtIndex:0];
         [self.splitView setHoldingPriority:HOLD_LOW forSubviewAtIndex:1];
@@ -285,9 +327,15 @@ typedef NS_ENUM(NSInteger,HoldingMode) {
 }
 
 - (void)configure {
-    if (self.view.window == nil || NSWidth(self.view.frame) == 0 || NSHeight(self.view.frame) == 0) {
+    if (self.view.window == nil) {
         return;
     }
+    if (NSWidth(self.view.frame) == 0 || NSHeight(self.view.frame) == 0) {
+        // The window was not laid out yet (GTK4 does it only after the launch): the position is applied when the size is known
+        self.needsConfigure = YES;
+        return;
+    }
+    self.needsConfigure = NO;
     self.splitView.delegate = nil;
 
     self.isPositionTrackingEnabled = NO;
@@ -300,26 +348,42 @@ typedef NS_ENUM(NSInteger,HoldingMode) {
     self.isPositionTrackingEnabled = YES;
 
     self.splitView.delegate = self;
+    [self rememberSizes];
+}
+
+- (void)rememberSizes {
+    self.lastSplitViewSize = self.splitViewSize;
+    self.lastFirstPaneSize = self.firstPaneSize;
+}
+
+// The split view resizes the panes starting from the sizes which they have. If it was too small for the wanted position,
+// they are not the wanted ones, so the position has to be applied again, until there's enough room for it.
+- (void)restoreDividerPosition {
+    if (fabs(self.firstPaneSize - [self dividerPositionFromNormalized:self.normalizedDividerPosition]) > 1) {
+        self.splitView.delegate = nil;
+        [self updateDividerPositionFromNormalized:self.normalizedDividerPosition];
+        self.splitView.delegate = self;
+    }
 }
 
 - (NSArray<NSMenuItem *> *)menuItems {
-    NSMenuItem *holdFirst = [[NSMenuItem alloc] initWithTitle:@"Hold First" action:@selector(holdFirstAction:) keyEquivalent:@""];
+    NSMenuItem *holdFirst = [[NSMenuItem alloc] initWithTitle:_(@"Hold First") action:@selector(holdFirstAction:) keyEquivalent:@""];
     holdFirst.state = self.holdingMode == HoldingModeFirst ? NSControlStateValueOn : NSControlStateValueOff;
     holdFirst.target = self;
 
-    NSMenuItem *holdSecond = [[NSMenuItem alloc] initWithTitle:@"Hold Second" action:@selector(holdSecondAction:) keyEquivalent:@""];
+    NSMenuItem *holdSecond = [[NSMenuItem alloc] initWithTitle:_(@"Hold Second") action:@selector(holdSecondAction:) keyEquivalent:@""];
     holdSecond.state = self.holdingMode == HoldingModeSecond ? NSControlStateValueOn : NSControlStateValueOff;
     holdSecond.target = self;
 
-    NSMenuItem *holdProportional = [[NSMenuItem alloc] initWithTitle:@"Proportional" action:@selector(holdProportionalAction:) keyEquivalent:@""];
+    NSMenuItem *holdProportional = [[NSMenuItem alloc] initWithTitle:_(@"Proportional Sizing") action:@selector(holdProportionalAction:) keyEquivalent:@""];
     holdProportional.state = self.holdingMode == HoldingModeProportional ? NSControlStateValueOn : NSControlStateValueOff;
     holdProportional.target = self;
 
-    NSMenuItem *lockItem = [[NSMenuItem alloc] initWithTitle:@"Lock Splitter Position" action:@selector(lockAction:) keyEquivalent:@""];
+    NSMenuItem *lockItem = [[NSMenuItem alloc] initWithTitle:_(@"Lock Splitter Position") action:@selector(lockAction:) keyEquivalent:@""];
     lockItem.state = self.isLocked ? NSControlStateValueOn : NSControlStateValueOff;
     lockItem.target = self;
 
-    NSMenuItem *dividerSize = [[NSMenuItem alloc] initWithTitle:@"Thick Divider" action:@selector(thickDividerToggleAction:) keyEquivalent:@""];
+    NSMenuItem *dividerSize = [[NSMenuItem alloc] initWithTitle:_(@"Thick Splitter") action:@selector(thickDividerToggleAction:) keyEquivalent:@""];
     dividerSize.target = self;
     BOOL isThick = (self.splitView.dividerStyle == NSSplitViewDividerStyleThick);
     dividerSize.state = isThick ? NSControlStateValueOn : NSControlStateValueOff;
@@ -334,50 +398,77 @@ typedef NS_ENUM(NSInteger,HoldingMode) {
     ];
 }
 
+- (void)changeHoldingMode:(HoldingMode)holdingMode {
+    if (holdingMode == self.holdingMode) {
+        return;
+    }
+    self.holdingMode = holdingMode;
+    // The mode defines the unit of the position (a fraction of the size, or points), so convert it before it's saved
+    [self updateNormalizedDividerPosition];
+    [self.deps.state layoutDidChangeWithActionName:_(@"Change Splitter Mode")];
+}
+
 - (void)holdFirstAction:(NSMenuItem *)sender {
-    self.holdingMode = HoldingModeFirst;
-    [self.deps.state layoutDidChangeWithActionName:@"Change Splitter Mode"];
+    [self changeHoldingMode:HoldingModeFirst];
 }
 
 - (void)holdSecondAction:(NSMenuItem *)sender {
-    self.holdingMode = HoldingModeSecond;
-    [self.deps.state layoutDidChangeWithActionName:@"Change Splitter Mode"];
+    [self changeHoldingMode:HoldingModeSecond];
 }
 
 - (void)holdProportionalAction:(NSMenuItem *)sender {
-    self.holdingMode = HoldingModeProportional;
-    [self.deps.state layoutDidChangeWithActionName:@"Change Splitter Mode"];
+    [self changeHoldingMode:HoldingModeProportional];
 }
 
 - (void)lockAction:(NSMenuItem *)sender {
     self.isLocked = !self.isLocked;
-    [self.deps.state layoutDidChangeWithActionName:@"Lock Splitter"];
+    [self.deps.state layoutDidChangeWithActionName:_(@"Lock Splitter")];
 }
 
 - (void)thickDividerToggleAction:(NSMenuItem *)sender {
     BOOL isThick = (self.splitView.dividerStyle != NSSplitViewDividerStyleThick);
     self.splitView.dividerStyle = isThick ? NSSplitViewDividerStyleThick : NSSplitViewDividerStyleThin;
-    [self.deps.state layoutDidChangeWithActionName:@"Change Divider Size"];
+    [self.deps.state layoutDidChangeWithActionName:_(@"Change Splitter Size")];
 }
 
 #pragma mark - NSSplitViewDelegate
 
-// Called when user or the splitview itself resizes subview -- then we need to recalculate the normalized position
-// Update should not occur, if the split view is not fully configured (doesn't have both panes, or the initial position was not applied yet)
+// Called when user or the splitview itself resizes subview. Only the user changes the wanted position, and the layout: a resize
+// of the window must not, because a small window squeezes the panes.
+// Nothing should happen, if the split view is not fully configured (doesn't have both panes, or the initial position was not applied yet)
 - (void)splitViewDidResizeSubviews:(NSNotification *)notification {
     CGFloat splitViewSize = self.splitViewSize;
+    if (splitViewSize != 0 && self.needsConfigure) {
+        self.needsConfigure = NO;
+        // Not from inside of the layout pass
+        __weak HSplitterWidget *weakSelf = self;
+        dispatch_async (dispatch_get_main_queue (), ^{
+            [weakSelf configure];
+        });
+        return;
+    }
     if (splitViewSize == 0 || !self.isPositionTrackingEnabled) {
         return;
     }
 
-    [self updateNormalizedDividerPosition];
-
-    // The divider index is only present when the user drags the divider. Other resizes are caused by the layout pass
-    // (e.g. on startup), and must not re-save the layout.
-    if (notification.userInfo[@"NSSplitViewDividerIndex"] == nil) {
+    if (!self.splitView.isHandlingMouse) {
+        // The notification of macOS may have a divider index here too
+        if (splitViewSize != self.lastSplitViewSize) {
+            [self restoreDividerPosition];
+        }
+        [self rememberSizes];
         return;
     }
-    [self.deps.state layoutDidChangeWithActionName:@"Move Splitter"];
+
+    // A click which doesn't move the divider is not a new position
+    BOOL isMoved = self.firstPaneSize != self.lastFirstPaneSize;
+    [self rememberSizes];
+    if (!isMoved || notification.userInfo[@"NSSplitViewDividerIndex"] == nil) {
+        return;
+    }
+    [self updateNormalizedDividerPosition];
+    [self.splitView dividerWillChangeLayout];
+    [self.deps.state layoutDidChangeWithActionName:_(@"Move Splitter")];
 }
 
 - (CGFloat)splitView:(NSSplitView *)splitView constrainSplitPosition:(CGFloat)proposedPosition ofSubviewAt:(NSInteger)dividerIndex {

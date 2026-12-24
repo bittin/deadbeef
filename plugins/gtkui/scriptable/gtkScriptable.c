@@ -23,12 +23,13 @@
 
 #include <stdio.h>
 #include <stdlib.h>
-#include "../../../gettext.h"
+#include "../../../shared/localization.h"
+#include "../../../shared/scriptable/scriptable_localized.h"
 #include "gtkScriptable.h"
 
 char *
 gtkScriptableEditDialogTitleForItem(scriptableItem_t *item) {
-    char *name = scriptableItemFormattedName(item);
+    char *name = scriptableItemLocalizedFormattedName(item);
     char *title = calloc (1, 1000);
     snprintf (title, 1000, _("Edit %s"), name);
     free (name);

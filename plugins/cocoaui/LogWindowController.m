@@ -21,6 +21,8 @@
     3. This notice may not be removed or altered from any source distribution.
 */
 
+#import "DdbShared.h"
+#import "Localization.h"
 #import "LogWindowController.h"
 #include <deadbeef/deadbeef.h>
 #import "Weakify.h"
@@ -50,11 +52,12 @@ static const int conf_autoopen_default = 1;
                                                    styleMask:styleMask
                                                      backing:NSBackingStoreBuffered
                                                        defer:NO];
-    window.title = @"Log";
+    window.title = _(@"Log");
     window.allowsToolTipsWhenApplicationIsInactive = NO;
     window.autorecalculatesKeyViewLoop = NO;
     window.releasedWhenClosed = NO;
     window.frameAutosaveName = @"logwindow";
+    DdbOpenWindowCentered (window);
     window.minSize = NSMakeSize (200, 100);
     window.delegate = self;
 
@@ -75,11 +78,11 @@ static const int conf_autoopen_default = 1;
     textView.backgroundColor = NSColor.textBackgroundColor;
     textView.insertionPointColor = NSColor.controlTextColor;
 
-    NSButton *autoOpenButton = [NSButton checkboxWithTitle:@"Auto-open this window on errors" target:self action:@selector(autoOpenButtonAction:)];
+    NSButton *autoOpenButton = [NSButton checkboxWithTitle:_(@"Auto-open this window on errors") target:self action:@selector(autoOpenButtonAction:)];
     autoOpenButton.translatesAutoresizingMaskIntoConstraints = NO;
     [autoOpenButton setContentHuggingPriority:NSLayoutPriorityDefaultHigh forOrientation:NSLayoutConstraintOrientationVertical];
 
-    NSButton *clearButton = [NSButton buttonWithTitle:@"Clear" target:self action:@selector(clearAction:)];
+    NSButton *clearButton = [NSButton buttonWithTitle:_(@"Clear") target:self action:@selector(clearAction:)];
     clearButton.translatesAutoresizingMaskIntoConstraints = NO;
     [clearButton setContentHuggingPriority:NSLayoutPriorityDefaultHigh forOrientation:NSLayoutConstraintOrientationVertical];
 

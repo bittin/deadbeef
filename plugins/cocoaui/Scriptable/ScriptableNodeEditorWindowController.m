@@ -6,8 +6,10 @@
 //  Copyright © 2019 Oleksiy Yakovenko. All rights reserved.
 //
 
+#import "Localization.h"
 #import "ScriptableNodeEditorWindowController.h"
 #import "ScriptableNodeEditorViewController.h"
+#include "scriptable/scriptable_localized.h"
 
 @interface ScriptableNodeEditorWindowController ()
 
@@ -31,7 +33,6 @@
                                                    styleMask:styleMask
                                                      backing:NSBackingStoreBuffered
                                                        defer:NO];
-    window.title = @"Window";
     window.allowsToolTipsWhenApplicationIsInactive = NO;
     window.autorecalculatesKeyViewLoop = NO;
     window.releasedWhenClosed = NO;
@@ -40,7 +41,7 @@
     NSView *contentView = window.contentView;
     contentView.wantsLayer = YES;
 
-    NSTextField *title = [NSTextField labelWithString:@"Label"];
+    NSTextField *title = [NSTextField labelWithString:@""];
     title.translatesAutoresizingMaskIntoConstraints = NO;
     [title setContentHuggingPriority:251 forOrientation:NSLayoutConstraintOrientationHorizontal];
     [title setContentHuggingPriority:NSLayoutPriorityDefaultHigh forOrientation:NSLayoutConstraintOrientationVertical];
@@ -48,11 +49,11 @@
     NSView *nodeEditorViewContainer = [[NSView alloc] initWithFrame:NSMakeRect (20, 48, 324, 128)];
     nodeEditorViewContainer.translatesAutoresizingMaskIntoConstraints = NO;
 
-    NSButton *resetButton = [NSButton buttonWithTitle:@"Reset" target:self action:@selector(resetAction:)];
+    NSButton *resetButton = [NSButton buttonWithTitle:_(@"Reset") target:self action:@selector(resetAction:)];
     resetButton.translatesAutoresizingMaskIntoConstraints = NO;
     [resetButton setContentHuggingPriority:NSLayoutPriorityDefaultHigh forOrientation:NSLayoutConstraintOrientationVertical];
 
-    NSButton *closeButton = [NSButton buttonWithTitle:@"Close" target:self action:@selector(closeAction:)];
+    NSButton *closeButton = [NSButton buttonWithTitle:_(@"Close") target:self action:@selector(closeAction:)];
     closeButton.translatesAutoresizingMaskIntoConstraints = NO;
     closeButton.keyEquivalent = @"\033";
     [closeButton setContentHuggingPriority:NSLayoutPriorityDefaultHigh forOrientation:NSLayoutConstraintOrientationVertical];
@@ -97,9 +98,13 @@
 
     self.resetButton.hidden = !self.nodeEditorViewController.canReset;
 
-    const char *title = scriptableItemPropertyValueForKey(self.dataSource.scriptable, "name");
+    const char *title = scriptableItemLocalizedName(self.dataSource.scriptable);
 
-    self.title.stringValue = [NSString stringWithFormat:@"Edit %s", title];
+    // Formatted as a C string: stringWithFormat: does not take the bytes of %s as UTF-8 on macOS
+    char text[1024];
+    snprintf (text, sizeof (text), _("Edit %s"), title ?: "");
+    self.title.stringValue = [NSString stringWithUTF8String:text] ?: @"";
+    self.window.title = self.title.stringValue;
 }
 
 - (IBAction)closeAction:(id)sender {
@@ -113,10 +118,11 @@
 
 - (IBAction)resetAction:(id)sender {
     NSAlert *alert = [NSAlert new];
-    [alert addButtonWithTitle:@"Yes"];
-    [alert addButtonWithTitle:@"Cancel"];
-    alert.messageText = @"Reset to default settings?";
-    alert.informativeText = @"Selecting Yes will discard your local changes.";
+    [alert addButtonWithTitle:_(@"Yes")];
+    // Escape is set explicitly: AppKit gives it only to a button with the English title "Cancel"
+    [alert addButtonWithTitle:_(@"Cancel")].keyEquivalent = @"\033";
+    alert.messageText = _(@"Reset to default settings?");
+    alert.informativeText = _(@"Selecting Yes will discard your local changes.");
     alert.alertStyle = NSAlertStyleWarning;
 
     [alert beginSheetModalForWindow:self.window completionHandler:^(NSModalResponse returnCode) {

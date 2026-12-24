@@ -103,6 +103,20 @@ static CRITICAL_SECTION waveoutCS;
 static void *audio_data;
 
 static volatile int audio_format_change_pending;
+/* The device could not be opened with plugin.fmt: the error of waveOutOpen, else 0. The core sends a format only once,
+   and only from within streamer_read, so the next play has to read without a device to get the format of its track. */
+static volatile MMRESULT device_open_failed;
+
+/* The format which the core asked for, when the device took only 16 bit stereo instead (else have_refused_fmt is 0).
+   Another device may take it, but the core does not send it again: when the output is restarted (free, setformat, play)
+   it hands back plugin.fmt, which is the 16 bit stereo one. So play tries refused_fmt first. All under waveoutCS. */
+static ddb_waveformat_t refused_fmt;
+static int have_refused_fmt;
+/* after free, until the next setformat or play: a setformat with plugin.fmt is the format handed back */
+static int format_handed_back;
+/* after stop, until the next play: the core has discarded its data, so plugin.fmt may change. In a restart while playing
+   the core still has data converted to plugin.fmt. */
+static int core_data_discarded;
 
 #define DRAIN_TIMEOUT_MS 2000
 
@@ -152,15 +166,57 @@ close_device_locked (void)
 static void CALLBACK
 waveOutProc (HWAVEOUT hwo, UINT uMsg, DWORD_PTR dwInstance, DWORD_PTR dwParam1, DWORD_PTR dwParam2);
 
+static void
+set_wave_format_locked (const ddb_waveformat_t *fmt);
+
+/* waveOutOpen with wave_format. If the device does not take it, tries 16 bit stereo at the same sample rate, and on
+   success makes that the format of the plugin: the core converts everything it delivers to plugin.fmt, except for the
+   sample rate. On failure wave_format and plugin.fmt are unchanged. Caller holds waveoutCS, and the core has no data
+   converted to the previous plugin.fmt (it sends a format only when it has none, and stop discards it). */
+static MMRESULT
+open_wave_format_locked (HWAVEOUT *handle, DWORD_PTR callback, DWORD flags)
+{
+    MMRESULT res = waveOutOpen (handle, waveout_device, (WAVEFORMATEX *)&wave_format, callback, 0, flags);
+    if (res != WAVERR_BADFORMAT && res != MMSYSERR_INVALPARAM && res != MMSYSERR_NOTSUPPORTED) {
+        return res;
+    }
+    if (plugin.fmt.bps == 16 && plugin.fmt.channels == 2) {
+        return res;
+    }
+    if (plugin.fmt.flags & DDB_WAVEFORMAT_FLAG_IS_DOP) {
+        /* DSD data in PCM samples: noise after any conversion */
+        return res;
+    }
+
+    ddb_waveformat_t fmt = {
+        .bps = 16,
+        .channels = 2,
+        .samplerate = plugin.fmt.samplerate,
+        .channelmask = DDB_SPEAKER_FRONT_LEFT | DDB_SPEAKER_FRONT_RIGHT,
+    };
+    set_wave_format_locked (&fmt);
+    if (waveOutOpen (handle, waveout_device, (WAVEFORMATEX *)&wave_format, callback, 0, flags) != MMSYSERR_NOERROR) {
+        set_wave_format_locked (&plugin.fmt);
+        return res;
+    }
+    trace ("waveout: %d bit, %d channels not supported at %d Hz (result=%d), using 16 bit stereo\n",
+           plugin.fmt.bps, plugin.fmt.channels, plugin.fmt.samplerate, res);
+    memcpy (&refused_fmt, &plugin.fmt, sizeof (ddb_waveformat_t));
+    have_refused_fmt = 1;
+    memcpy (&plugin.fmt, &fmt, sizeof (ddb_waveformat_t));
+    return MMSYSERR_NOERROR;
+}
+
 /* Open the device for wave_format and compute the block size. Caller holds waveoutCS. */
 static MMRESULT
 open_device_locked (void)
 {
-    MMRESULT res = waveOutOpen (&device_handle, waveout_device, (WAVEFORMATEX *)&wave_format, (DWORD_PTR)waveOutProc, 0, CALLBACK_FUNCTION);
+    MMRESULT res = open_wave_format_locked (&device_handle, (DWORD_PTR)waveOutProc, CALLBACK_FUNCTION);
     if (res != MMSYSERR_NOERROR) {
         device_handle = NULL;
         return res;
     }
+    device_open_failed = 0;
     /* a block must hold a whole number of frames, otherwise every block shifts the channels (44.1 kHz: 4410 bytes) */
     bytes_per_block = wave_format.Format.nAvgBytesPerSec * AUDIO_BUFFER_DURATION / 1000;
     bytes_per_block -= bytes_per_block % wave_format.Format.nBlockAlign;
@@ -173,6 +229,17 @@ open_device_locked (void)
     InterlockedExchange (&audio_blocks_sent, 0);
     memset (waveout_headers, 0, sizeof (waveout_headers));
     return MMSYSERR_NOERROR;
+}
+
+/* Playback has ended because the device could not be opened. The core does not notice when an output stops by itself,
+   and would show the track as playing until the next stop or play: ask for a stop. Call it without waveoutCS. */
+static void
+playback_failed (void)
+{
+    deadbeef->log ("waveout: the output device can't be opened with the format %d Hz, %d bit, %d channels (error %d), "
+                   "playback stopped\n",
+                   plugin.fmt.samplerate, plugin.fmt.bps, plugin.fmt.channels, (int)device_open_failed);
+    deadbeef->sendmessage (DB_EV_STOP, 0, 0, 0);
 }
 
 static void
@@ -281,22 +348,14 @@ waveout_message (uint32_t id, uintptr_t ctx, uint32_t p1, uint32_t p2)
     return 0;
 }
 
-int
-pwaveout_setformat (ddb_waveformat_t *fmt)
+/* Fill wave_format from fmt. Caller holds waveoutCS. */
+static void
+set_wave_format_locked (const ddb_waveformat_t *fmt)
 {
-    int result = 0;
-    MMRESULT openresult;
-
-    trace("pwaveout_setformat\n");
-
-    EnterCriticalSection (&waveoutCS);
-    memcpy (&plugin.fmt, fmt, sizeof (ddb_waveformat_t));
-    trace("pwaveout_setformat: new settings sr %d ch %d bps %d channelmask=%08X\n",plugin.fmt.samplerate,plugin.fmt.channels,plugin.fmt.bps,fmt->channelmask);
-
     wave_format.Format.wFormatTag = WAVE_FORMAT_EXTENSIBLE;
-    wave_format.Format.nChannels = plugin.fmt.channels;
-    wave_format.Format.nSamplesPerSec = plugin.fmt.samplerate;
-    wave_format.Format.wBitsPerSample = plugin.fmt.bps;
+    wave_format.Format.nChannels = fmt->channels;
+    wave_format.Format.nSamplesPerSec = fmt->samplerate;
+    wave_format.Format.wBitsPerSample = fmt->bps;
     wave_format.Format.nBlockAlign = wave_format.Format.nChannels * wave_format.Format.wBitsPerSample / 8;
     wave_format.Format.nAvgBytesPerSec = wave_format.Format.nSamplesPerSec * wave_format.Format.nBlockAlign;
     wave_format.Format.cbSize = 22;
@@ -340,13 +399,32 @@ pwaveout_setformat (ddb_waveformat_t *fmt)
         wave_format.dwChannelMask |= SPEAKER_TOP_BACK_CENTER;
     if (fmt->channelmask & DDB_SPEAKER_TOP_BACK_RIGHT)
         wave_format.dwChannelMask |= SPEAKER_TOP_BACK_RIGHT;
+}
 
+int
+pwaveout_setformat (ddb_waveformat_t *fmt)
+{
+    int result = 0;
+    MMRESULT openresult;
+
+    trace("pwaveout_setformat\n");
+
+    EnterCriticalSection (&waveoutCS);
+    if (!format_handed_back || memcmp (&plugin.fmt, fmt, sizeof (ddb_waveformat_t))) {
+        /* the core asks for a new format */
+        have_refused_fmt = 0;
+    }
+    format_handed_back = 0;
+    memcpy (&plugin.fmt, fmt, sizeof (ddb_waveformat_t));
+    trace("pwaveout_setformat: new settings sr %d ch %d bps %d channelmask=%08X\n",plugin.fmt.samplerate,plugin.fmt.channels,plugin.fmt.bps,fmt->channelmask);
+
+    set_wave_format_locked (&plugin.fmt);
 
     if (state == DDB_PLAYBACK_STATE_STOPPED && audio_blocks_sent == 0)
     {
         /* the device is closed while stopped, play will open it with this format */
         audio_format_change_pending = 0;
-        openresult = waveOutOpen(NULL, waveout_device, (WAVEFORMATEX *)&wave_format, 0, 0, WAVE_FORMAT_QUERY);
+        openresult = open_wave_format_locked (NULL, 0, WAVE_FORMAT_QUERY);
         if (openresult != MMSYSERR_NOERROR)
         {
             trace("pwaveout_setformat: audio format not supported by the selected device (result=%d)\n",openresult);
@@ -386,6 +464,7 @@ pwaveout_free (void)
     EnterCriticalSection (&waveoutCS);
     close_device_locked ();
     audio_format_change_pending = 0;
+    format_handed_back = 1;
     LeaveCriticalSection (&waveoutCS);
     state = DDB_PLAYBACK_STATE_STOPPED;
     return 0;
@@ -405,23 +484,49 @@ static int
 pwaveout_play (void)
 {
     int result = -1;
+    MMRESULT openresult;
 
     trace("pwaveout_play\n");
-    if (wave_format.Format.wFormatTag != WAVE_FORMAT_EXTENSIBLE) {
-        return -1;
-    }
 
     EnterCriticalSection (&waveoutCS);
+    if (have_refused_fmt && core_data_discarded) {
+        /* the device may be another one now; if it is not, this ends with 16 bit stereo again */
+        have_refused_fmt = 0;
+        memcpy (&plugin.fmt, &refused_fmt, sizeof (ddb_waveformat_t));
+        set_wave_format_locked (&plugin.fmt);
+    }
+    core_data_discarded = 0;
+    format_handed_back = 0;
+    if (wave_format.Format.wFormatTag != WAVE_FORMAT_EXTENSIBLE) {
+        /* The core plays without a setformat first: the format of the track comes from within streamer_read, so the
+           device must be open and reading by then. Start with the current format of the plugin. */
+        set_wave_format_locked (&plugin.fmt);
+    }
     /* an open device from before (the previous play was not stopped) must not be leaked */
     close_device_locked ();
     audio_format_change_pending = 0;
-    if (open_device_locked () == MMSYSERR_NOERROR)
+    openresult = open_device_locked ();
+    if (openresult == MMSYSERR_NOERROR)
     {
         result = 0;
         state = DDB_PLAYBACK_STATE_PLAYING;
         trace("pwaveout_play: go! (bytes_per_block=%d)\n",bytes_per_block);
     }
+    else if (device_open_failed)
+    {
+        /* this format has failed before: the track may have another one, the thread finds out */
+        result = 0;
+        state = DDB_PLAYBACK_STATE_PLAYING;
+        trace("pwaveout_play: no device for the last format, waiting for the format of the track\n");
+    }
+    else
+    {
+        device_open_failed = openresult;
+    }
     LeaveCriticalSection (&waveoutCS);
+    if (result != 0) {
+        playback_failed ();
+    }
 
     /* one feeding thread for the lifetime of the plugin instance (until free); stop leaves it idle */
     if (result == 0 && !waveout_tid) {
@@ -443,6 +548,7 @@ pwaveout_stop (void)
     EnterCriticalSection (&waveoutCS);
     close_device_locked ();
     audio_format_change_pending = 0;
+    core_data_discarded = 1;
     LeaveCriticalSection (&waveoutCS);
 
     deadbeef->streamer_reset(1);
@@ -504,6 +610,7 @@ pwaveout_thread (void *context)
         {
             /* Let the queued blocks of the old format play out (a paused device is reset: it would never finish),
                feed nothing meanwhile, then reopen the device with the new format. */
+            int failed = 0;
             EnterCriticalSection (&waveoutCS);
             if (state == DDB_PLAYBACK_STATE_PAUSED && device_handle != NULL) {
                 waveOutReset (device_handle);
@@ -519,13 +626,42 @@ pwaveout_thread (void *context)
                     /* cannot continue playback with this format */
                     trace("pwaveout_thread: audio format not supported by the selected device (result=%d)\n",mmresult);
                     memset((void *)&wave_format, 0, sizeof(WAVEFORMATEXTENSIBLE));
+                    device_open_failed = mmresult;
                     state = DDB_PLAYBACK_STATE_STOPPED;
+                    failed = 1;
                 }
                 else {
                     trace("pwaveout_thread: format change done (bytes_per_block=%d)\n",bytes_per_block);
                 }
             }
             LeaveCriticalSection (&waveoutCS);
+            if (failed) {
+                playback_failed ();
+            }
+            Sleep (5);
+            continue;
+        }
+
+        if (state == DDB_PLAYBACK_STATE_PLAYING && device_handle == NULL && device_open_failed) {
+            /* Playing without a device, see device_open_failed. A track with another format makes streamer_read call
+               setformat and return no data. Data means that the format is still the one the device does not take, not
+               even as 16 bit stereo: another sample rate is not possible, because the core does not convert it. */
+            char frames[4096];
+            int size = sizeof (frames);
+            size -= size % (plugin.fmt.channels * plugin.fmt.bps / 8);
+            if (deadbeef->streamer_ok_to_read (size) && deadbeef->streamer_read (frames, size) > 0) {
+                int failed = 0;
+                EnterCriticalSection (&waveoutCS);
+                if (state == DDB_PLAYBACK_STATE_PLAYING && device_handle == NULL && !audio_format_change_pending) {
+                    trace("pwaveout_thread: the track has the format which could not be opened\n");
+                    state = DDB_PLAYBACK_STATE_STOPPED;
+                    failed = 1;
+                }
+                LeaveCriticalSection (&waveoutCS);
+                if (failed) {
+                    playback_failed ();
+                }
+            }
             Sleep (5);
             continue;
         }
@@ -615,6 +751,10 @@ waveout_start (void) {
     state = DDB_PLAYBACK_STATE_STOPPED;
     audio_blocks_sent = 0;
     audio_format_change_pending = 0;
+    device_open_failed = 0;
+    have_refused_fmt = 0;
+    format_handed_back = 0;
+    core_data_discarded = 0;
     device_handle = NULL;
     waveout_tid = 0;
     wave_terminate = 0;
@@ -700,7 +840,7 @@ waveout_load (DB_functions_t *api) {
 static DB_output_t plugin = {
     .plugin.type = DB_PLUGIN_OUTPUT,
     .plugin.api_vmajor = 1,
-    .plugin.api_vminor = 9,
+    .plugin.api_vminor = 10, /* log */
     .plugin.version_major = 1,
     .plugin.version_minor = 0,
     .plugin.id = "waveout",

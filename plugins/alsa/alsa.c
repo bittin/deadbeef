@@ -46,9 +46,31 @@ static int alsa_terminate;
 
 static int _setformat_requested;
 static ddb_waveformat_t requested_fmt;
+// The device could not be opened with requested_fmt, or this was not tried yet. The core sends a format only once, and
+// only from within streamer_read, so the next play has to read without a device to get the format of its track.
+static int format_failed;
 static ddb_playback_state_t state;
+
+// Lock order: the core calls play, stop, pause and setformat, sometimes with the lock of the streamer held, and they
+// take this mutex. So the streamer (streamer_read, streamer_ok_to_read) must never be called with this mutex locked.
 static uintptr_t mutex;
+
+// The variables below are protected by the mutex.
+
+// The current thread. alsa_terminate asks it to end; a play before it has done so lets it go on.
 static intptr_t alsa_tid;
+// A thread which has another number than this one was taken over by _stop_and_unlock, which joins it.
+static int thread_serial;
+// The current thread calls the streamer, and may be waiting for the lock of the streamer: joining it could deadlock.
+static int in_streamer;
+// The number of _stop_and_unlock calls which wait for the end of in_streamer.
+static int stop_waiting;
+// Changes with every play and stop: what was read from the streamer before is outdated.
+static unsigned session;
+
+// How long a stop waits for a thread which is in the streamer. The wait is in vain if the caller holds the lock of the
+// streamer. That is harmless: the device is closed already, and the thread ends or goes on when it gets out.
+#define STOP_WAIT_MS 100
 
 static snd_pcm_uframes_t buffer_size;
 static snd_pcm_uframes_t period_size;
@@ -58,9 +80,6 @@ static snd_pcm_uframes_t req_period_size;
 
 static int conf_alsa_resample = 1;
 static char conf_alsa_soundcard[100] = "default";
-
-static int
-palsa_callback (char *stream, int len);
 
 static void
 palsa_thread (void *context);
@@ -368,6 +387,13 @@ static int
 palsa_open (void) {
     int err;
 
+    if (_setformat_requested) {
+        // The device is opened with this format right away. If that fails it counts as a format which has failed before:
+        // it was sent for a track which was stopped before the thread got to it, and the next track may have another one.
+        _setformat_requested = 0;
+        format_failed = 1;
+    }
+
     // get and cache conf variables
     conf_alsa_resample = deadbeef->conf_get_int ("alsa.resample", 1);
     deadbeef->conf_get_str ("alsa_soundcard", "default", conf_alsa_soundcard, sizeof (conf_alsa_soundcard));
@@ -430,6 +456,7 @@ palsa_open (void) {
         goto open_error;
     }
 
+    format_failed = 0;
     return 0;
 
 open_error:
@@ -446,13 +473,31 @@ open_error:
 }
 
 static int
+_is_running_locked (void) {
+    return alsa_tid && !alsa_terminate;
+}
+
+// Starts the thread, or lets the current one go on if it was asked to end but has not done so yet.
+static void
+_thread_start_locked (void) {
+    alsa_terminate = 0;
+    session++;
+    if (!alsa_tid) {
+        thread_serial++;
+        alsa_tid = deadbeef->thread_start (palsa_thread, (void *)(intptr_t)thread_serial);
+    }
+}
+
+static int
 palsa_init (void) {
+    LOCK;
     if (palsa_open () != 0) {
+        UNLOCK;
         return -1;
     }
 
-    alsa_terminate = 0;
-    alsa_tid = deadbeef->thread_start (palsa_thread, NULL);
+    _thread_start_locked ();
+    UNLOCK;
 
     return 0;
 }
@@ -462,8 +507,14 @@ _setformat_apply (void) {
     _setformat_requested = 0;
 
     trace ("palsa_setformat %dbit %s %dch %dHz channelmask=%X\n", requested_fmt.bps, requested_fmt.is_float ? "float" : "int", requested_fmt.channels, requested_fmt.samplerate, requested_fmt.channelmask);
-    if (!audio
-        || !memcmp (&requested_fmt, &plugin.fmt, sizeof (ddb_waveformat_t))) {
+    if (!audio) {
+        // playing without a device, see format_failed
+        if (palsa_open () < 0) {
+            return -1;
+        }
+        return palsa_resume_playback ();
+    }
+    else if (!memcmp (&requested_fmt, &plugin.fmt, sizeof (ddb_waveformat_t))) {
         return 0;
     }
     else {
@@ -528,18 +579,51 @@ palsa_setformat (ddb_waveformat_t *fmt) {
     return 0;
 }
 
+// Closes the device and ends the thread. Call it with the mutex locked, it returns with the mutex unlocked.
+// max_wait_ms: how long to wait for a thread which is in the streamer, -1: until it gets out.
+static void
+_stop_and_unlock (int max_wait_ms) {
+    state = DDB_PLAYBACK_STATE_STOPPED;
+    session++;
+    if (audio) {
+        snd_pcm_drop (audio);
+        snd_pcm_close (audio);
+        audio = NULL;
+    }
+
+    intptr_t tid = 0;
+    if (alsa_tid) {
+        alsa_terminate = 1;
+        stop_waiting++;
+        // a play from another thread ends the wait: it resets alsa_terminate
+        for (int ms = 0; alsa_tid && alsa_terminate && in_streamer && (max_wait_ms < 0 || ms < max_wait_ms); ms++) {
+            UNLOCK;
+            usleep (1000);
+            LOCK;
+        }
+        stop_waiting--;
+        if (alsa_tid && alsa_terminate && !in_streamer) {
+            // From here on the thread belongs to this call. It takes nothing but the mutex before it ends, so the join
+            // is safe with any other lock held.
+            tid = alsa_tid;
+            alsa_tid = 0;
+            alsa_terminate = 0;
+            thread_serial++;
+        }
+    }
+    UNLOCK;
+
+    if (tid) {
+        deadbeef->thread_join (tid);
+    }
+}
+
+// The core calls it without the lock of the streamer.
 static int
 palsa_free (void) {
     trace ("palsa_free\n");
     LOCK;
-    if (!alsa_tid) {
-        UNLOCK;
-        return 0;
-    }
-
-    alsa_terminate = 1;
-    UNLOCK;
-    deadbeef->thread_join (alsa_tid);
+    _stop_and_unlock (-1);
     return 0;
 }
 
@@ -571,48 +655,71 @@ palsa_resume_playback (void) {
     return 0;
 }
 
+// Playback has ended because of the device. The core does not notice when an output stops by itself, and would show the
+// track as playing until the next stop or play: ask for a stop.
+static void
+playback_failed (void) {
+    deadbeef->log ("alsa: the output device can't play the format %d Hz, %d bit, %d channels, playback stopped\n", requested_fmt.samplerate, requested_fmt.bps, requested_fmt.channels);
+    deadbeef->sendmessage (DB_EV_STOP, 0, 0, 0);
+}
+
 static int
-palsa_play (void) {
+_play_locked (void) {
     int err = 0;
-    LOCK;
-    if (!audio) {
+    session++;
+    if (!_is_running_locked ()) {
         err = palsa_init ();
+        if (err < 0) {
+            int failed_before = format_failed;
+            format_failed = 1;
+            if (!failed_before) {
+                return err;
+            }
+            // This format has failed before: the track may have another one, the thread finds out.
+            // The streamer needs some valid format to read.
+            plugin.fmt = (ddb_waveformat_t) {
+                .bps = 16,
+                .channels = 2,
+                .samplerate = 44100,
+                .channelmask = DDB_SPEAKER_FRONT_LEFT | DDB_SPEAKER_FRONT_RIGHT,
+            };
+            _thread_start_locked ();
+        }
     }
-    if (err < 0) {
-        UNLOCK;
-        return err;
+    if (!audio) {
+        state = DDB_PLAYBACK_STATE_PLAYING;
+        return 0;
     }
     state = DDB_PLAYBACK_STATE_STOPPED;
     err = snd_pcm_drop (audio);
     if (err < 0) {
-        UNLOCK;
         fprintf (stderr, "snd_pcm_drop: %s\n", snd_strerror (err));
         return err;
     }
     err = palsa_resume_playback ();
     if (err != 0) {
-        UNLOCK;
         return -1;
     }
     state = DDB_PLAYBACK_STATE_PLAYING;
-    UNLOCK;
     return 0;
+}
+
+static int
+palsa_play (void) {
+    LOCK;
+    int err = _play_locked ();
+    UNLOCK;
+    if (err != 0) {
+        playback_failed ();
+    }
+    return err;
 }
 
 
 static int
 palsa_stop (void) {
-    if (!audio) {
-        return 0;
-    }
-
     LOCK;
-    state = DDB_PLAYBACK_STATE_STOPPED;
-    UNLOCK;
-
-    snd_pcm_drop (audio);
-
-    palsa_free ();
+    _stop_and_unlock (STOP_WAIT_MS);
     return 0;
 }
 
@@ -620,7 +727,7 @@ int
 palsa_pause (void) {
     int err = 0;
     LOCK;
-    if (!audio) {
+    if (!_is_running_locked ()) {
         err = palsa_init ();
     }
     if (err < 0) {
@@ -638,7 +745,7 @@ static int
 palsa_unpause (void) {
     // unset pause state
     LOCK;
-    if (!audio) {
+    if (!_is_running_locked ()) {
         if (palsa_init ()) {
             UNLOCK;
             return -1;
@@ -678,17 +785,53 @@ alsa_recover (int err) {
     return err;
 }
 
+// Reads from the streamer. Call it with the mutex locked: it is unlocked during the read, see the lock order.
+// Returns the number of bytes, or -1 if playback was stopped, paused or started again meanwhile: the data is outdated.
+static int
+_streamer_read_unlocked (char *bytes, int size) {
+    unsigned read_session = session;
+    in_streamer = 1;
+    UNLOCK;
+    int res = 0;
+    if (deadbeef->streamer_ok_to_read (-1)) {
+        res = deadbeef->streamer_read (bytes, size);
+    }
+    LOCK;
+    in_streamer = 0;
+    if (session != read_session || state != DDB_PLAYBACK_STATE_PLAYING) {
+        return -1;
+    }
+    return res < 0 ? 0 : res;
+}
+
 static void
 palsa_thread (void *context) {
     prctl (PR_SET_NAME, "deadbeef-alsa", 0, 0, 0, 0);
-    int err = 0;
+    const int serial = (int)(intptr_t)context;
     int avail;
     for (;;) {
-        if (alsa_terminate) {
-            break;
+        LOCK;
+
+        if (serial != thread_serial) {
+            // taken over by _stop_and_unlock, which has closed the device and joins this thread
+            UNLOCK;
+            return;
         }
 
-        LOCK;
+        if (alsa_terminate) {
+            if (stop_waiting) {
+                // it takes this thread over
+                UNLOCK;
+                usleep (1000);
+                continue;
+            }
+            // the stop has not waited any longer: nobody joins this thread
+            deadbeef->thread_detach (alsa_tid);
+            alsa_tid = 0;
+            alsa_terminate = 0;
+            UNLOCK;
+            return;
+        }
 
         if (state != DDB_PLAYBACK_STATE_PLAYING) {
             UNLOCK;
@@ -701,15 +844,35 @@ palsa_thread (void *context) {
         if (_setformat_requested) {
             res = _setformat_apply ();
         }
-
-        if (res != 0) {
-            deadbeef->thread_detach (alsa_tid);
-            alsa_terminate = 1;
-            UNLOCK;
-            break;
+        else if (!audio) {
+            // Playing without a device, see format_failed. A track with another format makes streamer_read call
+            // setformat and return no data. Data means that the format is still the one the device does not take.
+            char frames[4096];
+            if (_streamer_read_unlocked (frames, sizeof (frames)) > 0 && !_setformat_requested) {
+                res = -1;
+            }
+            else {
+                UNLOCK;
+                usleep (10000);
+                continue;
+            }
         }
 
-        res = 0;
+        if (res != 0) {
+            format_failed = 1;
+            state = DDB_PLAYBACK_STATE_STOPPED;
+            // Everything is released before the unlock: the next play starts a new thread.
+            if (audio != NULL) {
+                snd_pcm_close (audio);
+                audio = NULL;
+            }
+            deadbeef->thread_detach (alsa_tid);
+            alsa_tid = 0;
+            UNLOCK;
+            playback_failed ();
+            return;
+        }
+
         // wait for buffer
         avail = snd_pcm_avail_update (audio);
         if (avail < 0) {
@@ -721,15 +884,23 @@ palsa_thread (void *context) {
             usleep (10000);
             continue;
         }
-        int maxwait = period_size * 1000 / plugin.fmt.samplerate;
+        // for the sleep below: without the mutex the format may change
+        const int samplerate = plugin.fmt.samplerate;
         if (avail >= period_size) {
             int sz = avail * (plugin.fmt.bps>>3) * plugin.fmt.channels;
             char buf[sz];
 
-            int br = palsa_callback (buf, sz);
+            int br = _streamer_read_unlocked (buf, sz);
+            if (br < 0) {
+                UNLOCK;
+                continue;
+            }
+            if (br < sz) {
+                memset (buf + br, 0, sz - br);
+            }
 
             int err = 0;
-            int frames = snd_pcm_bytes_to_frames(audio, br);
+            int frames = snd_pcm_bytes_to_frames (audio, sz);
 
             err = snd_pcm_writei (audio, buf, frames);
 
@@ -757,36 +928,9 @@ palsa_thread (void *context) {
         }
 
         int frames = period_size - avail;
-        int ms = frames * 1000 / plugin.fmt.samplerate;
+        int ms = frames * 1000 / samplerate;
         usleep (ms * 1000);
     }
-
-    LOCK;
-    if (audio != NULL) {
-        snd_pcm_close(audio);
-        audio = NULL;
-    }
-    alsa_terminate = 0;
-    alsa_tid = 0;
-    UNLOCK;
-}
-
-static int
-palsa_callback (char *stream, int len) {
-    if (state != DDB_PLAYBACK_STATE_PLAYING || !deadbeef->streamer_ok_to_read (-1)) {
-        memset (stream, 0, len);
-        return len;
-    }
-    int bytesread = deadbeef->streamer_read (stream, len);
-
-    if (bytesread < len) {
-        if (bytesread < 0) {
-            bytesread = 0;
-        }
-        memset (stream + bytesread, 0, len-bytesread);
-        bytesread = len;
-    }
-    return bytesread;
 }
 
 static int

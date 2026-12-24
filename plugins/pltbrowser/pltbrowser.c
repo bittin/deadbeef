@@ -28,7 +28,7 @@
 #include "../../config.h"
 #endif
 #include "../gtkui/gtkui_api.h"
-#include "../../gettext.h"
+#include "../../shared/localization.h"
 #include "support.h"
 
 DB_functions_t *deadbeef;
@@ -884,7 +884,7 @@ pltbrowser_connect (void) {
     if(!gtkui_plugin) {
         return -1;
     }
-    gtkui_plugin->w_reg_widget (_("Playlist browser"), 0, w_pltbrowser_create, "pltbrowser", NULL);
+    gtkui_plugin->w_reg_widget (_("Playlist Browser"), 0, w_pltbrowser_create, "pltbrowser", NULL);
 
     return 0;
 }

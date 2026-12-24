@@ -28,6 +28,7 @@
 #import "DesignModeState.h"
 #import "GuiPreferencesWindowController.h"
 #import "CustomToolbarItem.h"
+#import "Localization.h"
 #import "MainWindow.h"
 #import "MainWindowController.h"
 #import "DdbVolumeBar.h"
@@ -38,6 +39,9 @@
 #import "ScriptableErrorViewer.h"
 #import "ScriptableSelectViewController.h"
 #import "SidebarSplitViewController.h"
+#ifdef _WIN32
+#import "StatusItemController.h"
+#endif
 #import "TrackPositionFormatter.h"
 #import "Weakify.h"
 
@@ -99,20 +103,21 @@ static NSToolbarItemIdentifier const kToolbarVolumeBarItemIdentifier = @"DeaDBee
     window.releasedWhenClosed = NO;
     window.tabbingMode = NSWindowTabbingModeDisallowed;
     window.delegate = self;
+    DdbOpenWindowCentered (window);
 
     // Volume scale context menu
     NSMenu *volumeScaleMenu = [[NSMenu alloc] initWithTitle:@""];
     volumeScaleMenu.delegate = self;
 
-    NSMenuItem *dbItem = [[NSMenuItem alloc] initWithTitle:@"dB Scale" action:@selector(selectDbScaleAction:) keyEquivalent:@""];
+    NSMenuItem *dbItem = [[NSMenuItem alloc] initWithTitle:_(@"dB Scale") action:@selector(selectDbScaleAction:) keyEquivalent:@""];
     dbItem.target = self;
     [volumeScaleMenu addItem:dbItem];
 
-    NSMenuItem *linearItem = [[NSMenuItem alloc] initWithTitle:@"Linear Scale" action:@selector(selectLinearScaleAction:) keyEquivalent:@""];
+    NSMenuItem *linearItem = [[NSMenuItem alloc] initWithTitle:_(@"Linear Scale") action:@selector(selectLinearScaleAction:) keyEquivalent:@""];
     linearItem.target = self;
     [volumeScaleMenu addItem:linearItem];
 
-    NSMenuItem *cubicItem = [[NSMenuItem alloc] initWithTitle:@"Cubic Scale" action:@selector(selectCubicScaleAction:) keyEquivalent:@""];
+    NSMenuItem *cubicItem = [[NSMenuItem alloc] initWithTitle:_(@"Cubic Scale") action:@selector(selectCubicScaleAction:) keyEquivalent:@""];
     cubicItem.target = self;
     [volumeScaleMenu addItem:cubicItem];
 
@@ -168,6 +173,8 @@ static NSToolbarItemIdentifier const kToolbarVolumeBarItemIdentifier = @"DeaDBee
     statusBar.usesSingleLineMode = YES;
     statusBar.allowsEditingTextAttributes = NO;
     [statusBar setContentHuggingPriority:NSLayoutPriorityDefaultHigh forOrientation:NSLayoutConstraintOrientationVertical];
+    // A long text must neither widen the window nor keep it from getting narrower
+    [statusBar setContentCompressionResistancePriority:NSLayoutPriorityDefaultLow forOrientation:NSLayoutConstraintOrientationHorizontal];
 
     NSView *contentView = window.contentView;
     contentView.wantsLayer = YES;
@@ -269,6 +276,12 @@ static NSToolbarItemIdentifier const kToolbarVolumeBarItemIdentifier = @"DeaDBee
 // There is no menu bar or Dock to bring a closed main window back, so closing it (Close Window, the close
 // button) quits the application through the normal terminate path, also when auxiliary windows are open.
 - (BOOL)windowShouldClose:(NSWindow *)sender {
+#ifdef _WIN32
+    // (the icon in the system tray brings it back)
+    if ([self.statusItemController hideWindowInsteadOfClosing]) {
+        return NO;
+    }
+#endif
     [NSApp terminate:sender];
     return NO;
 }
@@ -405,8 +418,6 @@ static NSToolbarItemIdentifier const kToolbarVolumeBarItemIdentifier = @"DeaDBee
 // update status bar and window title
 static char sb_text[512];
 
-#define _(x) x
-
 - (void)updateSonginfo {
     DB_output_t *output = deadbeef->get_output ();
     char sbtext_new[512] = "-";
@@ -444,7 +455,10 @@ static char sb_text[512];
     char buffer[200];
     BOOL stopped = !output || output->state () == DDB_PLAYBACK_STATE_STOPPED || !track;
     deadbeef->tf_eval (&ctx, stopped ? _statusbar_stopped_script : _statusbar_playing_script, buffer, sizeof (buffer));
-    snprintf (sbtext_new, sizeof (sbtext_new), _("%s | %d tracks | %s total playtime"), buffer, deadbeef->pl_getcount (PL_MAIN), totaltime_str);
+    int trackCount = deadbeef->pl_getcount (PL_MAIN);
+    char tracks[100];
+    snprintf (tracks, sizeof (tracks), P_("%d track", "%d tracks", trackCount), trackCount);
+    snprintf (sbtext_new, sizeof (sbtext_new), "%s | %s | %s %s", buffer, tracks, totaltime_str, _("total playtime"));
 
     if (ctx.plt) {
         deadbeef->plt_unref (ctx.plt);
@@ -685,16 +699,20 @@ static char sb_text[512];
     deadbeef->conf_get_str ("cocoaui.titlebar_stopped", DEFAULT_TITLEBAR_STOPPED_VALUE, script, sizeof (script));
     _titlebar_stopped_script = deadbeef->tf_compile (script);
 
-    deadbeef->conf_get_str ("cocoaui.titlebar_stopped", DEFAULT_TITLEBAR_SUBTITLE_STOPPED_VALUE, script, sizeof (script));
+    deadbeef->conf_get_str ("cocoaui.titlebar_stopped", _("Stopped"), script, sizeof (script));
     _titlebar_stopped_subtitle_script = deadbeef->tf_compile (script);
 
+    // The same texts in the scripts as in gtkui
     if (deadbeef->conf_get_int ("cocoaui.statusbar_seltime", 0)) {
-        _statusbar_playing_script = deadbeef->tf_compile ("$if2($strcmp(%ispaused%,),Paused | )$if2($upper(%codec%),-) |[ %playback_bitrate% kbps |][ %samplerate%Hz |][ %:BPS% bit |][ %channels% |] %playback_time% / %length% | %selection_playback_time% selection playtime");
-        _statusbar_stopped_script = deadbeef->tf_compile ("Stopped | %selection_playback_time% selection playtime");
+        snprintf (script, sizeof (script), "$if2($strcmp(%%ispaused%%,),%s | )$if2($upper(%%codec%%),-) |[ %%playback_bitrate%% kbps |][ %%samplerate%%Hz |][ %%:BPS%% %s |][ %%channels%% |] %%playback_time%% / %%length%% | %%selection_playback_time%% %s", _("Paused"), _("bit"), _("selection playtime"));
+        _statusbar_playing_script = deadbeef->tf_compile (script);
+        snprintf (script, sizeof (script), "%s | %%selection_playback_time%% %s", _("Stopped"), _("selection playtime"));
+        _statusbar_stopped_script = deadbeef->tf_compile (script);
     }
     else {
-        _statusbar_playing_script = deadbeef->tf_compile ("$if2($strcmp(%ispaused%,),Paused | )$if2($upper(%codec%),-) |[ %playback_bitrate% kbps |][ %samplerate%Hz |][ %:BPS% bit |][ %channels% |] %playback_time% / %length%");
-        _statusbar_stopped_script = deadbeef->tf_compile ("Stopped");
+        snprintf (script, sizeof (script), "$if2($strcmp(%%ispaused%%,),%s | )$if2($upper(%%codec%%),-) |[ %%playback_bitrate%% kbps |][ %%samplerate%%Hz |][ %%:BPS%% %s |][ %%channels%% |] %%playback_time%% / %%length%%", _("Paused"), _("bit"));
+        _statusbar_playing_script = deadbeef->tf_compile (script);
+        _statusbar_stopped_script = deadbeef->tf_compile (_("Stopped"));
     }
 }
 
@@ -750,7 +768,7 @@ static char sb_text[512];
     if (_id == DB_EV_PLAYBACK_STATE_DID_CHANGE) {
         [self performSelectorOnMainThread:@selector(ensureRefresh) withObject:nil waitUntilDone:NO];
     }
-    else if (_id == DB_EV_PLAYLISTCHANGED) {
+    else if (_id == DB_EV_PLAYLISTCHANGED || _id == DB_EV_PLAYLISTSWITCHED) {
         [self performSelectorOnMainThread:@selector(updateSonginfo) withObject:nil waitUntilDone:NO];
     }
 }

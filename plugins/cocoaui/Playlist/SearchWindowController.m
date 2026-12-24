@@ -20,6 +20,8 @@
 
     3. This notice may not be removed or altered from any source distribution.
 */
+#import "DdbShared.h"
+#import "Localization.h"
 #import "SearchWindowController.h"
 
 @implementation SearchWindowController
@@ -34,19 +36,20 @@
                                                 styleMask:styleMask
                                                   backing:NSBackingStoreBuffered
                                                     defer:NO];
-    panel.title = @"Find";
+    panel.title = _(@"Find");
     panel.allowsToolTipsWhenApplicationIsInactive = NO;
     panel.autorecalculatesKeyViewLoop = NO;
     panel.hidesOnDeactivate = YES;
     panel.releasedWhenClosed = NO;
     panel.frameAutosaveName = @"searchwin";
+    DdbOpenWindowCentered (panel);
     panel.minSize = NSMakeSize (480, 272);
 
     SearchViewController *viewController = [SearchViewController new];
 
     NSSearchField *searchField = [[NSSearchField alloc] initWithFrame:NSMakeRect (5, 245, 470, 22)];
     searchField.translatesAutoresizingMaskIntoConstraints = NO;
-    searchField.placeholderString = @"Enter the search terms here";
+    searchField.placeholderString = _(@"Enter the search terms here");
     searchField.font = [NSFont systemFontOfSize:11];
     searchField.sendsSearchStringImmediately = YES;
     searchField.automaticTextCompletionEnabled = NO;

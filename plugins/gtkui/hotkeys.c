@@ -51,7 +51,7 @@ typedef struct
 #include <gtk/gtk.h>
 #include <string.h>
 #include <stdlib.h>
-#include "../../gettext.h"
+#include "../../shared/localization.h"
 #include "support.h"
 #include "gtkui.h"
 #include "interface.h"
@@ -822,7 +822,7 @@ hotkey_grab_focus (GtkWidget *widget) {
         gdk_display_keyboard_ungrab (display, GDK_CURRENT_TIME);
         return;
     }
-    gtk_button_set_label (GTK_BUTTON (widget), _("New key combination..."));
+    gtk_button_set_label (GTK_BUTTON (widget), _("New Key Combination…"));
     gtkui_hotkey_grabbing = 1;
 
     // disable the window accelerators temporarily

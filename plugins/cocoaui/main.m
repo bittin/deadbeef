@@ -26,6 +26,7 @@
 #import "DdbCocoaUI.h"
 #include <deadbeef/deadbeef.h>
 #import "DdbUndoBuffer.h"
+#import "Localization.h"
 #import "NSUndoManager+DdbUndoBuffer.h"
 #import "Undo/UndoIntegration.h"
 #include "scriptable_dsp.h"
@@ -48,6 +49,11 @@ int cocoaui_start(void) {
             [NSBundle addResourceDirectory:@(pixmapDir)];
             [NSBundle addResourceDirectory:[@(pixmapDir) stringByAppendingPathComponent:@"../cocoaui"]];
         }
+#if ENABLE_NLS
+        // ApeKitten's own texts are in the language which the core has loaded, English if there is none
+        const char *language = tinytext_language ();
+        [NSBundle crUseLanguage:language != NULL ? @(language) : nil];
+#endif
 #endif
         UndoIntegrationInit();
         // The DSP scriptable code in this plugin is its own copy of shared/scriptable (not the core's), and it
@@ -62,6 +68,23 @@ int cocoaui_start(void) {
     return 0;
 }
 
+// The preferences used to save the default device as "System Default", which the output plugins don't know. Called before
+// the playback of the last session is resumed.
+static int
+cocoaui_connect (void) {
+    DB_output_t **outputs = deadbeef->plug_get_output_list ();
+    for (int i = 0; outputs[i] != NULL; i++) {
+        char key[200];
+        char device[200];
+        snprintf (key, sizeof (key), "%s_soundcard", outputs[i]->plugin.id);
+        deadbeef->conf_get_str (key, "", device, sizeof (device));
+        if (!strcmp (device, "System Default")) {
+            deadbeef->conf_set_str (key, "default");
+        }
+    }
+    return 0;
+}
+
 int cocoaui_stop(void) {
 #ifndef __APPLE__
     // The run loop has already returned when the quit came from the UI: nothing would run the block below
@@ -69,9 +92,16 @@ int cocoaui_stop(void) {
         return 0;
     }
 #endif
+#ifdef _WIN32
+    // Not waited for: at a logoff the run loop may end by itself at this moment, and then the block never runs
+    dispatch_async(dispatch_get_main_queue(), ^{
+        [NSApp replyToApplicationShouldTerminate:YES];
+    });
+#else
     dispatch_sync(dispatch_get_main_queue(), ^{
         [NSApp replyToApplicationShouldTerminate:YES];
     });
+#endif
     return 0;
 }
 
@@ -111,6 +141,7 @@ ddb_cocoaui_api_t plugin = {
     .gui.plugin.name = COCOAUI_PLUGIN_NAME,
     .gui.plugin.start = cocoaui_start,
     .gui.plugin.stop = cocoaui_stop,
+    .gui.plugin.connect = cocoaui_connect,
     .gui.plugin.message = cocoaui_message,
 #ifndef DISABLE_METAL
     .gui.plugin.configdialog = settings_dlg,

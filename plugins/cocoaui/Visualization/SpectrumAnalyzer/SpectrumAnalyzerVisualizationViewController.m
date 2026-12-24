@@ -1,5 +1,6 @@
 #include <assert.h>
 #include <deadbeef/deadbeef.h>
+#import "Localization.h"
 #import "SoftwareView.h"
 #import "SpectrumAnalyzerPreferencesWindowController.h"
 #import "SpectrumAnalyzerPreferencesViewController.h"
@@ -100,13 +101,23 @@ static void vis_callback (void *ctx, const ddb_audio_data_t *data) {
 
 - (void)updateAnalyzerSettings:(SpectrumAnalyzerSettings * _Nonnull)settings {
     [self.labelsView updateSettings:settings];
+    BOOL barsDidChange = _analyzer.bar_gap_denominator != settings.distanceBetweenBars;
     if (_analyzer.mode != settings.mode || _analyzer.octave_bars_step != settings.barGranularity) {
         _analyzer.mode_did_change = 1;
+        barsDidChange = YES;
     }
     _analyzer.mode = settings.mode;
     _analyzer.bar_gap_denominator = settings.distanceBetweenBars;
     _analyzer.octave_bars_step = settings.barGranularity;
     _analyzer.enable_bar_index_lookup_table = 1;
+
+    // the view doesn't redraw by itself while the playback is stopped
+    if (barsDidChange) {
+        [self draw];
+    }
+    else {
+        self.visualizationView.needsDisplay = YES;
+    }
 }
 
 - (void)loadView {
@@ -212,29 +223,29 @@ static void vis_callback (void *ctx, const ddb_audio_data_t *data) {
 - (void)viewDidLoad {
     [super viewDidLoad];
     NSMenu *menu = [NSMenu new];
-    NSMenuItem *modeMenuItem = [menu addItemWithTitle:@"Mode" action:nil keyEquivalent:@""];
-    NSMenuItem *gapSizeMenuItem = [menu addItemWithTitle:@"Gap Size" action:nil keyEquivalent:@""];
+    NSMenuItem *modeMenuItem = [menu addItemWithTitle:_(@"Mode") action:nil keyEquivalent:@""];
+    NSMenuItem *gapSizeMenuItem = [menu addItemWithTitle:_(@"Gap Size") action:nil keyEquivalent:@""];
 
     modeMenuItem.submenu = [NSMenu new];
     gapSizeMenuItem.submenu = [NSMenu new];
 
-    [modeMenuItem.submenu addItemWithTitle:@"Discrete Frequencies" action:@selector(setDiscreteFrequenciesMode:) keyEquivalent:@""];
-    [modeMenuItem.submenu addItemWithTitle:@"1/12 Octave Bands" action:@selector(set12BarsPerOctaveMode:) keyEquivalent:@""];
-    [modeMenuItem.submenu addItemWithTitle:@"1/24 Octave Bands" action:@selector(set24BarsPerOctaveMode:) keyEquivalent:@""];
+    [modeMenuItem.submenu addItemWithTitle:_(@"Discrete Frequencies") action:@selector(setDiscreteFrequenciesMode:) keyEquivalent:@""];
+    [modeMenuItem.submenu addItemWithTitle:_(@"1/12 Octave Bands") action:@selector(set12BarsPerOctaveMode:) keyEquivalent:@""];
+    [modeMenuItem.submenu addItemWithTitle:_(@"1/24 Octave Bands") action:@selector(set24BarsPerOctaveMode:) keyEquivalent:@""];
 
-    [gapSizeMenuItem.submenu addItemWithTitle:@"None" action:@selector(setNoGap:) keyEquivalent:@""];
-    [gapSizeMenuItem.submenu addItemWithTitle:@"1/2 Bar" action:@selector(setHalfGap:) keyEquivalent:@""];
-    [gapSizeMenuItem.submenu addItemWithTitle:@"1/3 Bar" action:@selector(setThirdGap:) keyEquivalent:@""];
-    [gapSizeMenuItem.submenu addItemWithTitle:@"1/4 Bar" action:@selector(setFourthGap:) keyEquivalent:@""];
-    [gapSizeMenuItem.submenu addItemWithTitle:@"1/5 Bar" action:@selector(setFifthGap:) keyEquivalent:@""];
-    [gapSizeMenuItem.submenu addItemWithTitle:@"1/6 Bar" action:@selector(setSixthGap:) keyEquivalent:@""];
-    [gapSizeMenuItem.submenu addItemWithTitle:@"1/7 Bar" action:@selector(setSeventhGap:) keyEquivalent:@""];
-    [gapSizeMenuItem.submenu addItemWithTitle:@"1/8 Bar" action:@selector(setEighthGap:) keyEquivalent:@""];
-    [gapSizeMenuItem.submenu addItemWithTitle:@"1/9 Bar" action:@selector(setNinthGap:) keyEquivalent:@""];
-    [gapSizeMenuItem.submenu addItemWithTitle:@"1/10 Bar" action:@selector(setTenthGap:) keyEquivalent:@""];
+    [gapSizeMenuItem.submenu addItemWithTitle:_(@"None") action:@selector(setNoGap:) keyEquivalent:@""];
+    [gapSizeMenuItem.submenu addItemWithTitle:_(@"1/2 Bar") action:@selector(setHalfGap:) keyEquivalent:@""];
+    [gapSizeMenuItem.submenu addItemWithTitle:_(@"1/3 Bar") action:@selector(setThirdGap:) keyEquivalent:@""];
+    [gapSizeMenuItem.submenu addItemWithTitle:_(@"1/4 Bar") action:@selector(setFourthGap:) keyEquivalent:@""];
+    [gapSizeMenuItem.submenu addItemWithTitle:_(@"1/5 Bar") action:@selector(setFifthGap:) keyEquivalent:@""];
+    [gapSizeMenuItem.submenu addItemWithTitle:_(@"1/6 Bar") action:@selector(setSixthGap:) keyEquivalent:@""];
+    [gapSizeMenuItem.submenu addItemWithTitle:_(@"1/7 Bar") action:@selector(setSeventhGap:) keyEquivalent:@""];
+    [gapSizeMenuItem.submenu addItemWithTitle:_(@"1/8 Bar") action:@selector(setEighthGap:) keyEquivalent:@""];
+    [gapSizeMenuItem.submenu addItemWithTitle:_(@"1/9 Bar") action:@selector(setNinthGap:) keyEquivalent:@""];
+    [gapSizeMenuItem.submenu addItemWithTitle:_(@"1/10 Bar") action:@selector(setTenthGap:) keyEquivalent:@""];
 
     [menu addItem:NSMenuItem.separatorItem];
-    [menu addItemWithTitle:@"Preferences" action:@selector(preferences:) keyEquivalent:@""];
+    [menu addItemWithTitle:_(@"Preferences") action:@selector(preferences:) keyEquivalent:@""];
 
     self.view.menu = menu;
 
@@ -409,6 +420,8 @@ static void vis_callback (void *ctx, const ddb_audio_data_t *data) {
     if (_id == DB_EV_CONFIGCHANGED) {
         dispatch_async(dispatch_get_main_queue(), ^{
             self.labelsView.needsDisplay = YES;
+            // the colors may have changed
+            self.visualizationView.needsDisplay = YES;
         });
     }
     [super message:_id ctx:ctx p1:p1 p2:p2];

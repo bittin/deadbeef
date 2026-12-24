@@ -35,12 +35,17 @@
 #include "fakeout.h"
 #include "playmodes.h"
 #include <gtest/gtest.h>
+#include <atomic>
+#include <chrono>
 #include <mutex>
+#include <string>
+#include <thread>
 #include <unistd.h>
 #include <vector>
 
 extern "C" DB_plugin_t * fakein_load (DB_functions_t *api);
 extern "C" DB_plugin_t * fakeout_load (DB_functions_t *api);
+extern "C" DB_plugin_t * nullout_load (DB_functions_t *api);
 
 
 
@@ -96,6 +101,19 @@ protected:
     DB_playItem_t *switchtest_tracks[2];
     int switchtest_counts[2];
     int count_played;
+    std::atomic<int> count_configchanged { 0 };
+    std::atomic<int> count_activated { 0 };
+
+    // Waits until the main loop has handled everything which was sent before; false if it doesn't within 5 seconds.
+    bool
+    wait_for_mainloop (void) {
+        int count = count_activated;
+        messagepump_push (DB_EV_ACTIVATED, 0, 0, 0);
+        for (int i = 0; i < 5000 && count_activated == count; i++) {
+            usleep (1000);
+        }
+        return count_activated != count;
+    }
 
     struct SongEvent {
         uint32_t id;
@@ -183,6 +201,12 @@ protected:
                             }
                             streamer_set_seek (p1 / 1000.f);
                         }
+                        break;
+                    case DB_EV_CONFIGCHANGED:
+                        count_configchanged++;
+                        break;
+                    case DB_EV_ACTIVATED:
+                        count_activated++;
                         break;
                     case DB_EV_SONGSTARTED:
                         count_played++;
@@ -547,5 +571,323 @@ TEST_F(StreamerTests, test_PlayFewUnplayableThenPlayable_SkipsToPlayable) {
 
     plt_set_curr (NULL);
     plt_unref (plt);
+}
+
+// The stop of fakeout waits for its thread, and that thread needs the streamer lock for each read:
+// switching must not stop the output with that lock held.
+TEST_F(StreamerTests, test_SwitchAlbumsWhilePlaying_OutputStopWaitsForItsThread_EverySwitchPlays) {
+    const int num_albums = 3;
+    const int tracks_per_album = 2;
+
+    playlist_t *plt = plt_alloc ("testplt");
+    std::vector<playItem_t *> tracks;
+    DB_playItem_t *after = NULL;
+    for (int i = 0; i < num_albums * tracks_per_album; i++) {
+        after = deadbeef->plt_insert_file2 (0, (ddb_playlist_t *)plt, after, "/sine.fake", NULL, NULL, NULL);
+        ASSERT_NE (after, nullptr);
+        char album[20];
+        snprintf (album, sizeof (album), "album%d", i / tracks_per_album);
+        deadbeef->pl_replace_meta (after, "artist", "artist");
+        deadbeef->pl_replace_meta (after, "album", album);
+        tracks.push_back ((playItem_t *)after);
+    }
+
+    fakein_set_sleep (0);
+    fakeout_set_manual (0);
+    fakeout_set_realtime (0);
+
+    // the output reads as fast as it can: stay on the chosen track
+    streamer_set_repeat (DDB_REPEAT_SINGLE);
+    streamer_set_shuffle (DDB_SHUFFLE_OFF);
+
+    plt_set_curr (plt);
+    streamer_set_nextsong (0, 0);
+    streamer_yield ();
+
+    // a deadlock would also block the end of the test: abort instead
+    std::atomic<bool> done (false);
+    std::atomic<int> switches (0);
+    std::thread watchdog ([&] {
+        for (int ms = 0; !done; ms += 10) {
+            if (ms >= 60000) {
+                fprintf (stderr, "hang after %d album switches\n", switches.load ());
+                abort ();
+            }
+            usleep (10000);
+        }
+    });
+
+    int album = 0;
+    int lost = 0;
+    for (int i = 0; i < 60; i++) {
+        bool random = i % 3 == 2;
+        if (random) {
+            streamer_move_to_randomalbum (1);
+        }
+        else if (album < num_albums - 1 && (album == 0 || i % 2)) {
+            album++;
+            streamer_move_to_nextalbum (1);
+        }
+        else {
+            // from the first track of an album
+            album--;
+            streamer_move_to_prevalbum (1);
+        }
+        streamer_yield ();
+
+        bool playing = false;
+        for (int ms = 0; ms < 5000 && !playing; ms++) {
+            playItem_t *it = streamer_get_playing_track ();
+            if (random) {
+                for (int n = 0; n < num_albums; n++) {
+                    if (it == tracks[n * tracks_per_album]) {
+                        album = n;
+                    }
+                }
+            }
+            playing = it == tracks[album * tracks_per_album] && _fakeout->state () == DDB_PLAYBACK_STATE_PLAYING
+                && streamer_get_playpos () > 0;
+            if (it) {
+                pl_item_unref (it);
+            }
+            if (!playing) {
+                usleep (1000);
+            }
+        }
+        if (!playing) {
+            lost++;
+        }
+        switches++;
+    }
+    done = true;
+    watchdog.join ();
+
+    EXPECT_EQ (lost, 0);
+
+    streamer_set_nextsong (-1, 0);
+    streamer_yield ();
+    streamer_set_repeat (DDB_REPEAT_OFF);
+    plt_set_curr (NULL);
+    plt_unref (plt);
+}
+
+// Plays one track of fakein (5 seconds) with the null output, and pauses it for a moment.
+// Returns how long it was playing, without the pause.
+static double
+play_track_with_nullout (int realtime) {
+    const double pause_duration = 0.7;
+
+    DB_output_t *nullout = (DB_output_t *)nullout_load (plug_get_api ());
+    conf_set_int ("nullout.realtime", realtime);
+    nullout->plugin.message (DB_EV_CONFIGCHANGED, 0, 0, 0);
+    DB_output_t *prev_output = plug_get_output_plugin ();
+    streamer_set_output (nullout);
+
+    playlist_t *plt = plt_alloc ("testplt");
+    deadbeef->plt_insert_file2 (0, (ddb_playlist_t *)plt, NULL, "/sine.fake", NULL, NULL, NULL);
+    plt_set_curr (plt);
+    streamer_set_repeat (DDB_REPEAT_OFF);
+
+    auto start = std::chrono::steady_clock::now ();
+    streamer_set_nextsong (0, 0);
+    streamer_yield ();
+
+    double paused = 0;
+    if (realtime) {
+        usleep (1000000);
+        auto pause_start = std::chrono::steady_clock::now ();
+        nullout->pause ();
+        usleep ((useconds_t)(pause_duration * 1000000));
+        nullout->unpause ();
+        paused = std::chrono::duration<double> (std::chrono::steady_clock::now () - pause_start).count ();
+    }
+    for (int ms = 0; ms < 15000 && nullout->state () != DDB_PLAYBACK_STATE_STOPPED; ms++) {
+        usleep (1000);
+    }
+    std::chrono::duration<double> elapsed = std::chrono::steady_clock::now () - start;
+    EXPECT_EQ (nullout->state (), DDB_PLAYBACK_STATE_STOPPED);
+
+    streamer_set_output (prev_output);
+    conf_set_int ("nullout.realtime", 0);
+    nullout->plugin.message (DB_EV_CONFIGCHANGED, 0, 0, 0);
+    plt_set_curr (NULL);
+    plt_unref (plt);
+    return elapsed.count () - paused;
+}
+
+TEST_F(StreamerTests, test_NullOutput_RealtimePaceOn_TrackTakesItsDuration) {
+    fakein_set_sleep (0);
+    double duration = play_track_with_nullout (1);
+    EXPECT_GT (duration, 4.9);
+    EXPECT_LT (duration, 5.8);
+}
+
+TEST_F(StreamerTests, test_NullOutput_RealtimePaceOff_TrackIsReadAsFastAsPossible) {
+    fakein_set_sleep (0);
+    double duration = play_track_with_nullout (0);
+    EXPECT_LT (duration, 3);
+}
+
+static const int fakein_track_frames = 44100 * 5;
+static const int fakein_frame_size = 8;
+
+typedef struct {
+    int frames;           // how many frames streamer_read returned
+    int empty_reads;      // the reads without data after them, until the output was stopped
+    double empty_seconds; // how long that took
+    bool stopped;
+} end_of_playback_t;
+
+// Plays two tracks of fakein (5 seconds each, on two albums) to the end, reading in blocks of the given number of frames.
+// From the end of the input on it reads in real time, and with end_read_size, if that isn't 0.
+static end_of_playback_t
+play_to_the_end (int read_frames, int end_read_size) {
+    playlist_t *plt = plt_alloc ("testplt");
+    DB_playItem_t *track = NULL;
+    for (int i = 0; i < 2; i++) {
+        track = deadbeef->plt_insert_file2 (0, (ddb_playlist_t *)plt, track, "/sine.fake", NULL, NULL, NULL);
+        deadbeef->pl_replace_meta (track, "artist", "artist");
+        deadbeef->pl_replace_meta (track, "album", i ? "album2" : "album1");
+    }
+    plt_set_curr (plt);
+
+    fakein_set_sleep (0);
+    fakeout_set_manual (1);
+    fakeout_set_realtime (0);
+    streamer_set_repeat (DDB_REPEAT_OFF);
+    streamer_set_shuffle (DDB_SHUFFLE_OFF);
+
+    streamer_set_nextsong (0, 0);
+    streamer_yield ();
+
+    end_of_playback_t res = {};
+    std::vector<char> buffer (read_frames * fakein_frame_size);
+    int size = (int)buffer.size ();
+    DB_output_t *output = plug_get_output ();
+    bool ended = false;
+    auto start = std::chrono::steady_clock::now ();
+    auto last_data = start;
+    auto next_read = start;
+    while (std::chrono::steady_clock::now () - start < std::chrono::seconds (15)) {
+        if (output->state () == DDB_PLAYBACK_STATE_STOPPED) {
+            res.stopped = true;
+            break;
+        }
+        int bytes = 0;
+        if (deadbeef->streamer_ok_to_read (size)) {
+            bytes = deadbeef->streamer_read (buffer.data (), size);
+        }
+        auto now = std::chrono::steady_clock::now ();
+        if (bytes > 0) {
+            res.frames += bytes / fakein_frame_size;
+            res.empty_reads = 0;
+            last_data = now;
+        }
+        else {
+            res.empty_reads++;
+        }
+        if (!ended) {
+            playItem_t *playing_track = streamer_get_playing_track ();
+            playItem_t *streaming_track = streamer_get_streaming_track ();
+            ended = res.frames > 0 && !playing_track && !streaming_track;
+            if (playing_track) {
+                pl_item_unref (playing_track);
+            }
+            if (streaming_track) {
+                pl_item_unref (streaming_track);
+            }
+            next_read = now;
+            if (ended && end_read_size) {
+                size = end_read_size;
+            }
+        }
+        if (ended) {
+            next_read += std::chrono::microseconds ((int64_t)read_frames * 1000000 / 44100);
+            std::this_thread::sleep_until (next_read);
+        }
+        else if (bytes <= 0) {
+            usleep (1000);
+        }
+    }
+    res.empty_seconds = std::chrono::duration<double> (std::chrono::steady_clock::now () - last_data).count ();
+
+    streamer_set_nextsong (-1, 0);
+    streamer_yield ();
+    fakeout_set_manual (0);
+    plt_set_curr (NULL);
+    plt_unref (plt);
+    return res;
+}
+
+// The end of the last track must not be lost, however short the reads of the output are.
+TEST_F(StreamerTests, test_EndOfPlaylist_AnyReadSize_EverythingIsReadBeforeTheStop) {
+    static const int read_frames[] = { 128, 256, 1024, 4096 };
+    for (int frames : read_frames) {
+        end_of_playback_t end = play_to_the_end (frames, 0);
+        EXPECT_TRUE (end.stopped) << frames;
+        EXPECT_EQ (end.frames, fakein_track_frames * 2) << frames;
+        // the output gets time to play its own buffer, but not forever
+        EXPECT_GE (end.empty_reads, 19) << frames;
+        EXPECT_LT (end.empty_seconds, frames * 20 / 44100. + 0.5) << frames;
+    }
+}
+
+TEST_F(StreamerTests, test_StopAfterCurrentAlbumAndQueue_SmallReads_StopsAtTheEndOfTheTrack) {
+    static const char *const options[] = {
+        "playlist.stop_after_current",
+        "playlist.stop_after_album",
+        "playlist.stop_after_queue",
+    };
+    for (const char *option : options) {
+        conf_set_int (option, 1);
+        streamer_configchanged ();
+        end_of_playback_t end = play_to_the_end (128, 0);
+        conf_set_int (option, 0);
+        streamer_configchanged ();
+        EXPECT_TRUE (end.stopped) << option;
+        EXPECT_EQ (end.frames, fakein_track_frames) << option;
+        EXPECT_LT (end.empty_seconds, 0.6) << option;
+    }
+}
+
+// The option which stopped the playback is switched off again, and everybody is told of it once, not at every read until
+// the output is stopped.
+TEST_F(StreamerTests, test_StopAfterCurrentAlbumAndQueueWithReset_EndOfTrack_SendsConfigChangedOnce) {
+    static const char *const options[] = {
+        "playlist.stop_after_current",
+        "playlist.stop_after_album",
+        "playlist.stop_after_queue",
+    };
+    for (const char *option : options) {
+        conf_set_int ((std::string (option) + "_reset").c_str (), 1);
+    }
+    for (const char *option : options) {
+        conf_set_int (option, 1);
+        streamer_configchanged ();
+        ASSERT_TRUE (wait_for_mainloop ());
+        count_configchanged = 0;
+        end_of_playback_t end = play_to_the_end (128, 0);
+        ASSERT_TRUE (wait_for_mainloop ());
+        EXPECT_TRUE (end.stopped) << option;
+        EXPECT_EQ (end.frames, fakein_track_frames) << option;
+        EXPECT_EQ (conf_get_int (option, -1), 0) << option;
+        EXPECT_EQ (count_configchanged, 1) << option;
+
+        // off now: the next time everything is played, and there is nothing to tell
+        count_configchanged = 0;
+        end = play_to_the_end (128, 0);
+        ASSERT_TRUE (wait_for_mainloop ());
+        EXPECT_TRUE (end.stopped) << option;
+        EXPECT_EQ (end.frames, fakein_track_frames * 2) << option;
+        EXPECT_EQ (count_configchanged, 0) << option;
+    }
+}
+
+// An output whose reads are too short for a single frame never gets the rest: it is stopped nevertheless.
+TEST_F(StreamerTests, test_EndOfPlaylist_ReadsWithoutData_OutputIsStopped) {
+    end_of_playback_t end = play_to_the_end (128, fakein_frame_size - 1);
+    EXPECT_TRUE (end.stopped);
+    EXPECT_LT (end.frames, fakein_track_frames * 2);
+    EXPECT_LT (end.empty_seconds, 1);
 }
 

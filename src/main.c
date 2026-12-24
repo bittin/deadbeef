@@ -71,7 +71,7 @@
 #    include <execinfo.h>
 #endif
 #include <unistd.h>
-#include "gettext.h"
+#include "shared/localization.h"
 #include "playlist.h"
 #include "threading.h"
 #include "messagepump.h"
@@ -134,9 +134,6 @@ static int _previous_session_did_crash;
 
 static void
 print_help (void) {
-#ifdef ENABLE_NLS
-    bind_textdomain_codeset (PACKAGE, "");
-#endif
     fprintf (stdout, _ ("Usage: deadbeef [options] [--] [file(s)]\n"));
     fprintf (stdout, _ ("Options:\n"));
     // All option descriptions start at column 26 (2 spaces indent + 22 option column + 2 spaces gap).
@@ -191,9 +188,6 @@ print_help (void) {
     fprintf (
         stdout,
         _ ("  --plugin-list         List all available plugins including indication for plugins that support commands.\n"));
-#ifdef ENABLE_NLS
-    bind_textdomain_codeset (PACKAGE, "UTF-8");
-#endif
 }
 
 // Parse command line an return a single buffer with all
@@ -600,7 +594,8 @@ add_paths (const char *paths, int len, int queue, char *sendback, int sbsize) {
     }
     else if (conf_get_int ("cli_add_to_specific_playlist", 1)) {
         char str[200];
-        conf_get_str ("cli_add_playlist_name", "Default", str, sizeof (str));
+        // the same name as that of the first playlist, see pl_load_all
+        conf_get_str ("cli_add_playlist_name", _ ("Default"), str, sizeof (str));
         int idx = plt_find (str);
         if (idx < 0) {
             idx = plt_add2 (plt_get_count (), str);
@@ -1273,6 +1268,31 @@ mkdir_recursive(const char *path) {
     return 0;
 }
 
+#if ENABLE_NLS
+// Load the translations; language is NULL for the one of the environment (on macOS: of the system settings).
+// Only to be called at startup, before there are other threads which look up texts.
+static void
+_init_localization (int portable, const char *language) {
+    char localedir[PATH_MAX];
+#    ifdef OSX_APPBUNDLE
+    char preferred[1000];
+    if (language == NULL) {
+        cocoautil_get_preferred_languages (preferred, sizeof (preferred));
+        language = preferred;
+    }
+    char resourcedir[PATH_MAX];
+    cocoautil_get_resources_path (resourcedir, sizeof (resourcedir));
+    int size = snprintf (localedir, sizeof (localedir), "%s/locale", resourcedir);
+#    else
+    int size = portable ? snprintf (localedir, sizeof (localedir), "%s/locale", dbinstalldir)
+                        : snprintf (localedir, sizeof (localedir), "%s", LOCALEDIR);
+#    endif
+    if (size >= 0 && (size_t)size < sizeof (localedir)) {
+        tinytext_init (localedir, "deadbeef", language);
+    }
+}
+#endif
+
 int
 main (int argc, char *argv[]) {
 #if __MINGW32__
@@ -1360,18 +1380,8 @@ main (int argc, char *argv[]) {
 #endif
     setlocale (LC_ALL, "");
     setlocale (LC_NUMERIC, "C");
-#ifdef ENABLE_NLS
-    //    trace ("enabling gettext support: package=" PACKAGE ", dir=" LOCALEDIR "...\n");
-    if (portable) {
-        char localedir[PATH_MAX];
-        snprintf (localedir, sizeof (localedir), "%s/locale", dbinstalldir);
-        bindtextdomain (PACKAGE, localedir);
-    }
-    else {
-        bindtextdomain (PACKAGE, LOCALEDIR);
-    }
-    bind_textdomain_codeset (PACKAGE, "UTF-8");
-    textdomain (PACKAGE);
+#if ENABLE_NLS
+    _init_localization (portable, NULL);
 #endif
 
 // The Xcode app targets can't define VERSION on the command line,
@@ -1715,20 +1725,30 @@ main (int argc, char *argv[]) {
     conf_load (); // required by some plugins at startup
 
     // override the primary language: override language should occur after config_load() and before plug_load_all()
-    if (conf_get_int ("gtkui.override_language", 0)) {
-        const char *lang = conf_get_str_fast ("gtkui.language", NULL);
-        if (lang && *lang) {
-#ifdef _WIN32
-            _putenv_s ("LANGUAGE", lang);
-#else
-            setenv ("LANGUAGE", lang, 1);
-
-            // LC_MESSAGES needs a locale if one doesn't exist
-            if (!setlocale (LC_MESSAGES, lang)) {
-                setlocale (LC_MESSAGES, "en_US.UTF-8");
-            }
+    // "language" is what was chosen in the preferences, empty for the language of the system. Configurations of older
+    // versions only have the settings of gtkui.
+    const char *lang = conf_get_str_fast ("language", NULL);
+    if (lang == NULL && conf_get_int ("gtkui.override_language", 0)) {
+        lang = conf_get_str_fast ("gtkui.language", NULL);
+    }
+    if (lang && *lang) {
+#if ENABLE_NLS
+        _init_localization (portable, lang);
 #endif
+#ifdef OSX_APPBUNDLE
+        cocoautil_override_language (lang);
+#endif
+        // for the texts of GTK itself, which are translated with gettext
+#ifdef _WIN32
+        _putenv_s ("LANGUAGE", lang);
+#else
+        setenv ("LANGUAGE", lang, 1);
+
+        // LC_MESSAGES needs a locale if one doesn't exist
+        if (!setlocale (LC_MESSAGES, lang)) {
+            setlocale (LC_MESSAGES, "en_US.UTF-8");
         }
+#endif
     }
 
     if (use_gui_plugin[0]) {
