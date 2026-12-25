@@ -28,8 +28,8 @@ msgid "About DeaDBeeF"
 msgstr "Over DeaDBeeF"
 
 #: plugins/cocoaui/AppDelegate.m:327 plugins/cocoaui/AppDelegate.m:415
-msgid "Preferences…"
-msgstr "Voorkeuren…"
+msgid "Settings…"
+msgstr "Instellingen…"
 
 #: plugins/cocoaui/AppDelegate.m:328 plugins/cocoaui/AppDelegate.m:416
 msgid "Media Library Settings…"
@@ -2038,7 +2038,7 @@ msgstr ""
 #: plugins/cocoaui/Preferences/NetworkPreferencesViewController.m:242
 #: plugins/gtkui/ctmapping.c:130
 msgid "Content-Type"
-msgstr "Inhoudstype:"
+msgstr "Inhoudstype"
 
 #: plugins/cocoaui/Preferences/NetworkPreferencesViewController.m:250
 #: plugins/cocoaui/Preferences/PreferencesWindowController.m:240
@@ -2183,7 +2183,7 @@ msgstr "Instellingen"
 #: plugins/cocoaui/Preferences/PluginsPreferencesViewController.m:182
 #: plugins/gtkui/deadbeef.glade:7522 plugins/gtkui/interface.c:3263
 msgid "Version:"
-msgstr "Versie: "
+msgstr "Versie:"
 
 #: plugins/cocoaui/Preferences/PluginsPreferencesViewController.m:232
 #: plugins/gtkui/deadbeef.glade:7342 plugins/gtkui/deadbeef.glade:7643
@@ -3314,7 +3314,7 @@ msgstr "Modus"
 #: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:227
 #: plugins/gtkui/widgets/w_spectrum.c:629
 msgid "Gap Size"
-msgstr "Ruimte-overbrugging"
+msgstr "Tussenruimte"
 
 #: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:232
 #: plugins/gtkui/widgets/w_spectrum.c:616
@@ -3334,47 +3334,47 @@ msgstr "1/24 octaafbanden"
 #: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:237
 #: plugins/gtkui/widgets/w_spectrum.c:637
 msgid "1/2 Bar"
-msgstr "1/2 bar"
+msgstr "1/2 balk"
 
 #: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:238
 #: plugins/gtkui/widgets/w_spectrum.c:640
 msgid "1/3 Bar"
-msgstr "1/3 bar"
+msgstr "1/3 balk"
 
 #: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:239
 #: plugins/gtkui/widgets/w_spectrum.c:643
 msgid "1/4 Bar"
-msgstr "1/4 bar"
+msgstr "1/4 balk"
 
 #: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:240
 #: plugins/gtkui/widgets/w_spectrum.c:646
 msgid "1/5 Bar"
-msgstr "1/5 bar"
+msgstr "1/5 balk"
 
 #: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:241
 #: plugins/gtkui/widgets/w_spectrum.c:649
 msgid "1/6 Bar"
-msgstr "1/6 bar"
+msgstr "1/6 balk"
 
 #: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:242
 #: plugins/gtkui/widgets/w_spectrum.c:652
 msgid "1/7 Bar"
-msgstr "1/7 bar"
+msgstr "1/7 balk"
 
 #: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:243
 #: plugins/gtkui/widgets/w_spectrum.c:655
 msgid "1/8 Bar"
-msgstr "1/8 bar"
+msgstr "1/8 balk"
 
 #: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:244
 #: plugins/gtkui/widgets/w_spectrum.c:658
 msgid "1/9 Bar"
-msgstr "1/9 bar"
+msgstr "1/9 balk"
 
 #: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:245
 #: plugins/gtkui/widgets/w_spectrum.c:661
 msgid "1/10 Bar"
-msgstr "1/10 bar"
+msgstr "1/10 balk"
 
 #: plugins/cocoaui/Visualization/Vectorscope/Models/VectorscopeSettings.m:33
 #: plugins/gtkui/widgets/w_vectorscope.c:143
@@ -5399,7 +5399,7 @@ msgstr "Gedownloade bestanden opslaan in muziekmappen"
 #: translation/plugins.c:51
 #, no-c-format
 msgid "When no artwork is found"
-msgstr "Als er geen hoezen worden gevonden:"
+msgstr "Als er geen hoezen worden gevonden"
 
 #: translation/plugins.c:53
 #, no-c-format

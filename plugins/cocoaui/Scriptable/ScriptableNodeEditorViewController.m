@@ -144,7 +144,7 @@
     propertiesPanel.autorecalculatesKeyViewLoop = NO;
     propertiesPanel.hidesOnDeactivate = YES;
     propertiesPanel.releasedWhenClosed = NO;
-    propertiesPanel.minSize = NSMakeSize (541, 259);
+    propertiesPanel.contentMinSize = NSMakeSize (541, 259);
 
     NSScrollView *sheetScrollView = [[NSScrollView alloc] initWithFrame:NSMakeRect (20, 48, 551, 230)];
     sheetScrollView.translatesAutoresizingMaskIntoConstraints = NO;
@@ -342,8 +342,9 @@
     [_nodeList beginUpdates];
     NSIndexSet *is = [NSIndexSet indexSetWithIndex:index];
     [_nodeList removeRowsAtIndexes:is withAnimation:NSTableViewAnimationSlideUp];
-    [_nodeList endUpdates];
+    // endUpdates asks for the views of the rows which scroll in from below: the item must be gone by then
     [_dataSource removeItemAtIndex:(int)index];
+    [_nodeList endUpdates];
 
     if (index >= _nodeList.numberOfRows) {
         index--;

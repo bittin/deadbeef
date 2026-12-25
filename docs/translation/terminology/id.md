@@ -45,7 +45,7 @@ notes say which variants to avoid.
 | preamp | preamp | |
 | band | band | |
 | gain | penguatan | |
-| spectrum | spektrum | |
+| spectrum | spektrum | the "Bar" of the analyzer is "batang"; "bilah" is the seekbar, the volume bar and the status bar |
 | oscilloscope | osiloskop | |
 | visualization | visualisasi | "Spectrogram" - "Spektrogram", "Vectorscope" - "Vektorskop", its "Persistence" - "Persistensi" |
 
@@ -125,8 +125,8 @@ notes say which variants to avoid.
 
 | English | Bahasa Indonesia | Notes |
 |---|---|---|
-| preferences | preferensi | |
-| settings | pengaturan | |
+| preferences | preferensi | the main window and menu item in GTKUI |
+| settings | pengaturan | a plugin or a dialog; the main window and menu item in CocoaUI |
 | configure | konfigurasikan | "Tata" in the existing short buttons |
 | configuration | konfigurasi | |
 | default | bawaan | not "baku" |

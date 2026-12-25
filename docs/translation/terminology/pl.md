@@ -48,7 +48,7 @@ The older translations in `po/pl.po` are not consistent everywhere (for example 
 | preamp | preamp | |
 | band | pasmo | an EQ band; the metadata field "Band" is "Zespół" |
 | gain | wzmocnienie | |
-| spectrum | widmo | "Spectrum Analyzer" - "Analizator widma" |
+| spectrum | widmo | "Spectrum Analyzer" - "Analizator widma"; its "Bar" is "słupek"; "pasek" is the seekbar, the volume bar and the status bar |
 | oscilloscope | oscyloskop | |
 | visualization | wizualizacja | |
 
@@ -128,8 +128,8 @@ The older translations in `po/pl.po` are not consistent everywhere (for example 
 
 | English | Polski | Notes |
 |---|---|---|
-| preferences | preferencje | the main window and menu item; the preferences of a widget are "Ustawienia" |
-| settings | ustawienia | a plugin or a dialog |
+| preferences | preferencje | the main window and menu item in GTKUI; the preferences of a widget are "Ustawienia" |
+| settings | ustawienia | a plugin or a dialog; the main window and menu item in CocoaUI |
 | configure | konfiguruj | |
 | configuration | konfiguracja | |
 | default | domyślny | |

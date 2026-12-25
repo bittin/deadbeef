@@ -42,8 +42,13 @@ counts as third-party code is in [3RD_PARTY_CODE.md](3RD_PARTY_CODE.md).
 
 - Backlog items run in **batches of up to 5 parallel workers**, on disjoint areas where possible.
 - Workers run **only fast, scoped tests** for their item. No worker runs the full test suite.
+- **No stress tests without permission.** They are off by default, for workers and the main agent: no repeated runs of the
+  same test or application run to raise the odds of a failure, no long loops of actions, no load or endurance runs. One run
+  without the fix and one with it are enough evidence. If a problem seems to need a stress test, say why and how long it
+  would take, and run it only after the maintainer has agreed; a permission is for that one case.
 - After a batch: pause, merge everything, run **one full test suite** on the merged tree (all Windows/Wine, GTK3 and GTK4
-  suites), and post the table. If a regression or a problem shows up, **bisect and fix it as one task**, then resume.
+  suites: `--kind full` of the test queue, which runs the GTK suites in parallel), and post the table. If a regression or a
+  problem shows up, **bisect and fix it as one task**, then resume.
 - A regression caused by an already merged change is fixed as one task by one worker (reproduce, bisect by measurement, fix
   with a test that fails without the fix); the culprit is reported to the maintainer as soon as it is known.
 - Do not start new items after the current batch when the maintainer has said to stop; wait for the go.
@@ -120,6 +125,9 @@ counts as third-party code is in [3RD_PARTY_CODE.md](3RD_PARTY_CODE.md).
   ApeKitten does not depend on a C++ runtime library; its tracked text stays project-agnostic and new files carry the MIT header.
 - The Command/Control (and similar) key mapping lives in the application, not in ApeKitten; ApeKitten reports physical
   modifiers.
+- **UI layout changes: macOS first.** Implement every layout change in `plugins/cocoaui` on macOS and check it there in the
+  running application (a build alone is not enough). Then test the same layout on Linux and Windows. Only if something is
+  misaligned there while macOS is right, fix ApeKitten; do not bend the application's layout to suit a port.
 - Changes to `plugins/cocoaui` must keep macOS behaviour identical unless the item says otherwise, and must build with
   warnings as errors on macOS. Keep all build systems in sync when files are added (Makefiles, Meson lists, the Xcode project).
 - Fix what the item says; do not redesign. A fix needs a test that fails without it (or, for the real-app UI, before/after

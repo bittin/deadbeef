@@ -46,7 +46,7 @@ msgid "About DeaDBeeF"
 msgstr "Über DeaDBeeF"
 
 #: plugins/cocoaui/AppDelegate.m:327 plugins/cocoaui/AppDelegate.m:415
-msgid "Preferences…"
+msgid "Settings…"
 msgstr "Einstellungen…"
 
 #: plugins/cocoaui/AppDelegate.m:328 plugins/cocoaui/AppDelegate.m:416
@@ -2203,7 +2203,7 @@ msgstr "Konfiguration"
 #: plugins/cocoaui/Preferences/PluginsPreferencesViewController.m:182
 #: plugins/gtkui/deadbeef.glade:7522 plugins/gtkui/interface.c:3263
 msgid "Version:"
-msgstr "Version: "
+msgstr "Version:"
 
 #: plugins/cocoaui/Preferences/PluginsPreferencesViewController.m:232
 #: plugins/gtkui/deadbeef.glade:7342 plugins/gtkui/deadbeef.glade:7643
@@ -5439,7 +5439,7 @@ msgstr "Benutzerdefiniertes Titelbild anzeigen"
 #: translation/plugins.c:59
 #, no-c-format
 msgid "Custom image path"
-msgstr "Pfad zum Titelbild:"
+msgstr "Pfad zum Titelbild"
 
 #: translation/plugins.c:61
 #, no-c-format

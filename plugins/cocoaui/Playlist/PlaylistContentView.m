@@ -17,6 +17,7 @@
 #import "PlaylistLocalDragDropHolder.h"
 #include <deadbeef/deadbeef.h>
 #import "UndoIntegration.h"
+#import "Weakify.h"
 
 extern DB_functions_t *deadbeef;
 
@@ -52,6 +53,10 @@ static int grouptitleheight = 22;
 
 @property (nonatomic) NSLayoutConstraint *widthConstraint;
 @property (nonatomic) NSLayoutConstraint *heightConstraint;
+
+@property (nonatomic,readwrite) BOOL isRestoringVerticalPosition;
+@property (nonatomic) CGFloat verticalPositionToRestore;
+@property (nonatomic) int rowToShowWhenRestored; // -1: none
 
 @end
 
@@ -428,7 +433,7 @@ static int grouptitleheight = 22;
     return grp;
 }
 
-- (void)updatePinnedGroup {
+- (void)updatePinnedGroupTitle {
     NSScrollView *scrollView = self.enclosingScrollView;
     NSRect visibleRect = scrollView.documentVisibleRect;
 
@@ -454,9 +459,31 @@ static int grouptitleheight = 22;
         self.pinnedGroupTitleView.group = nil;
     }
 
-    if ([self.delegate respondsToSelector:@selector(scrollChanged:)]) {
+    // (the position is an intermediate one until the saved one is restored)
+    if (!self.isRestoringVerticalPosition && [self.delegate respondsToSelector:@selector(scrollChanged:)]) {
         [self.delegate scrollChanged:scrollPos];
     }
+}
+
+/// Draws the album art of the group again: that of the pinned group moves with its title, but never leaves the group.
+- (void)redrawAlbumArtOfGroup:(PlaylistGroup *)group {
+    if (group == nil) {
+        return;
+    }
+    int x = 0;
+    for (DdbListviewCol_t col = (self.delegate).firstColumn;
+         col != (self.delegate).invalidColumn;
+         col = [self.delegate nextColumn:col]) {
+        int w = [self.delegate columnWidth:col];
+        if ([self.delegate isAlbumArtColumn:col]) {
+            [self setNeedsDisplayInRect:NSMakeRect (x, group->y, w, group->height)];
+        }
+        x += w;
+    }
+}
+
+- (void)updatePinnedGroup {
+    [self updatePinnedGroupTitle];
 
     if (self.delegate.pinGroups) {
         for (DdbListviewCol_t col = (self.delegate).firstColumn;
@@ -464,7 +491,7 @@ static int grouptitleheight = 22;
              col = [self.delegate nextColumn:col]) {
 
             if ([self.delegate isAlbumArtColumn:col]) {
-                // Trigger full redraw, because album art can move with pinned group title when scrolling
+                // Trigger full redraw, because the pinned album art may be of a group which is not there any more
                 self.needsDisplay = YES;
                 break;
             }
@@ -478,7 +505,15 @@ static int grouptitleheight = 22;
 }
 
 - (void)scrollChanged:(NSRect)visibleRect {
-    [self updatePinnedGroup];
+    PlaylistGroup *previousGroup = self.pinnedGroupTitleView.group;
+    [self updatePinnedGroupTitle];
+
+    // Only the album art moves in the view when it scrolls: the rest of the list is not drawn again
+    PlaylistGroup *group = self.pinnedGroupTitleView.group;
+    [self redrawAlbumArtOfGroup:group];
+    if (previousGroup != group) {
+        [self redrawAlbumArtOfGroup:previousGroup];
+    }
 }
 
 - (BOOL)becomeFirstResponder {
@@ -1637,6 +1672,11 @@ static int grouptitleheight = 22;
 }
 
 - (void)scrollToRowWithIndex:(int)idx {
+    if (self.isRestoringVerticalPosition) {
+        // the row may be below the end of the view, as high as it is now
+        self.rowToShowWhenRestored = idx;
+        return;
+    }
     int pos = [self rowPosForIndex:idx];
     NSScrollView *sv = self.enclosingScrollView;
     NSRect vis = sv.documentVisibleRect;
@@ -1650,6 +1690,49 @@ static int grouptitleheight = 22;
     NSScrollView *sv = self.enclosingScrollView;
     NSRect vis = sv.documentVisibleRect;
     [self scrollPoint:NSMakePoint(vis.origin.x, verticalPosition)];
+}
+
+- (void)reloadDataWithVerticalPosition:(CGFloat)verticalPosition {
+    self.isRestoringVerticalPosition = YES;
+    self.verticalPositionToRestore = verticalPosition;
+    self.rowToShowWhenRestored = -1;
+    [self reloadData];
+    [self restoreVerticalPosition];
+}
+
+// The view can't be scrolled beyond the height it has, and it gets the height of new content only from the layout
+- (void)restoreVerticalPosition {
+    if (!self.isRestoringVerticalPosition) {
+        return;
+    }
+    NSScrollView *sv = self.enclosingScrollView;
+    CGFloat visibleHeight = sv.contentSize.height;
+    if (visibleHeight <= 1 || NSHeight (self.frame) < _contentSize.height - 1) {
+        return;
+    }
+    // (the playlist may have become shorter)
+    CGFloat position = MAX (MIN (self.verticalPositionToRestore, _contentSize.height - visibleHeight), 0);
+    [self scrollVerticalPosition:position];
+    if (fabs (sv.documentVisibleRect.origin.y - position) > 1) {
+        return;
+    }
+    self.isRestoringVerticalPosition = NO;
+    [self updatePinnedGroup];
+    if (self.rowToShowWhenRestored != -1) {
+        [self scrollToRowWithIndex:self.rowToShowWhenRestored];
+    }
+}
+
+- (void)layoutChanged {
+    if (!self.isRestoringVerticalPosition) {
+        return;
+    }
+    // not from inside of the layout
+    weakify(self);
+    dispatch_async(dispatch_get_main_queue(), ^{
+        strongify(self);
+        [self restoreVerticalPosition];
+    });
 }
 
 - (void)updateContentFrame:(CGSize)size {
@@ -1672,6 +1755,8 @@ static int grouptitleheight = 22;
 
     _contentSize = size;
     [self updatePinnedGroup];
+    // (the view may already be high enough for changed content, and keep its size)
+    [self layoutChanged];
 }
 
 - (void)columnsDidChange {

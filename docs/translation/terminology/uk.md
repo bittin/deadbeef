@@ -50,7 +50,7 @@ The Ukrainian translation of the terms in [en.md](en.md). The sections and the t
 | preamp | попереднє підсилення | |
 | band | смуга | an EQ band; "Zero Bands" - "Обнулити смуги" |
 | gain | підсилення | |
-| spectrum | спектр | |
+| spectrum | спектр | the "Bar" of the analyzer is "стовпчик", not "плитка" |
 | oscilloscope | осцилограф | |
 | visualization | візуалізація | |
 
@@ -130,8 +130,8 @@ The Ukrainian translation of the terms in [en.md](en.md). The sections and the t
 
 | English | Українська | Notes |
 |---|---|---|
-| preferences | параметри | the main window and menu item |
-| settings | налаштування | a plugin or a dialog |
+| preferences | параметри | the main window and menu item in GTKUI |
+| settings | налаштування | a plugin or a dialog; the main window and menu item in CocoaUI |
 | configure | налаштувати | |
 | configuration | конфігурація | |
 | default | типовий | "за замовчуванням" only where an adjective does not fit; not "замовчування" |

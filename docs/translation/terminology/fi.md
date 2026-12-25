@@ -44,7 +44,7 @@ The Finnish translation of the terms in [en.md](en.md). The sections and the ter
 | preamp | esivahvistin | |
 | band | kaista | an EQ band; the metadata field (a music group) is "Yhtye" |
 | gain | vahvistus | |
-| spectrum | spektri | "Spectrum Analyzer" - "Spektrianalysaattori" |
+| spectrum | spektri | "Spectrum Analyzer" - "Spektrianalysaattori"; its "Bar" is "palkki", not "tahti" |
 | oscilloscope | oskilloskooppi | |
 | visualization | visualisointi | |
 
@@ -124,8 +124,8 @@ The Finnish translation of the terms in [en.md](en.md). The sections and the ter
 
 | English | Suomi | Notes |
 |---|---|---|
-| preferences | asetukset | |
-| settings | asetukset | same as preferences |
+| preferences | asetukset | the main window and menu item in GTKUI |
+| settings | asetukset | same as preferences; a plugin or a dialog; the main window and menu item in CocoaUI |
 | configure | tee asetukset | |
 | configuration | määritykset | |
 | default | oletus | |
