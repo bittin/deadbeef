@@ -165,7 +165,7 @@ extern DB_functions_t *deadbeef;
         self.removeFromQueueItem = [self addItemWithTitle:_(@"Remove from Playback Queue") action:@selector(removeFromPlaybackQueue) keyEquivalent:@""];
         self.removeFromQueueItem.target = self;
 
-        self.removeFromPlaylistItem = [self addItemWithTitle:_(@"Delete") action:@selector(delete:) keyEquivalent:@"\b"];
+        self.removeFromPlaylistItem = [self addItemWithTitle:_(@"Remove From Playlist") action:@selector(delete:) keyEquivalent:DdbDeleteKeyEquivalent];
         self.removeFromPlaylistItem.target = self;
         self.removeFromPlaylistItem.keyEquivalentModifierMask = 0;
     }
@@ -533,18 +533,14 @@ _deleteCompleted (ddbDeleteFromDiskController_t ctl, int cancelled) {
             consequence = single ? _(@"The file will be deleted permanently.") : _(@"The files will be deleted permanently.");
         }
         else {
-#ifdef __APPLE__
-            consequence = single ? _(@"The file will be moved to the Trash.") : _(@"The files will be moved to the Trash.");
-#else
-            consequence = single ? _(@"The file will be moved to the Recycle Bin.") : _(@"The files will be moved to the Recycle Bin.");
-#endif
+            consequence = single ? _(DdbFileMovedToTrashText) : _(DdbFilesMovedToTrashText);
         }
 
         NSAlert *alert = [NSAlert new];
         alert.alertStyle = NSAlertStyleWarning;
         alert.messageText = _(@"Delete Files from Disk");
         if (question != nil) {
-            alert.informativeText = [NSString stringWithFormat:@"%@ %@\n\n%@", question, consequence, _(@"(This dialog can be turned off in the Preferences)")];
+            alert.informativeText = [NSString stringWithFormat:@"%@ %@\n\n%@", question, consequence, _(@"(This dialog can be turned off in the Settings)")];
         }
         // Escape is set explicitly: AppKit gives it only to a button with the English title "Cancel"
         [alert addButtonWithTitle:_(@"Cancel")].keyEquivalent = @"\033";

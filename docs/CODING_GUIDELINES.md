@@ -36,8 +36,11 @@ C / C++ / Obj-C common:
 - Memory/refcounting: playlist items and playlists are refcounted (`pl_item_ref`/`pl_item_unref`,
   `plt_ref`/`plt_unref`). Every get/alloc must be balanced. Use `pl_lock`/`pl_unlock` around playlist traversal.
   Metadata strings come from the metacache (`metacache_add_string`/`metacache_remove_string`) where applicable.
-- C code should stay portable (Linux/macOS/Windows via mingw). Guard platform code with `#ifdef __APPLE__`,
-  `#ifdef __linux__`, `#ifdef _WIN32`.
+- C code should stay portable (Linux/macOS/Windows via mingw). Keep `#ifdef __APPLE__`, `#ifdef __linux__` and
+  `#ifdef _WIN32` to a minimum, in Objective-C too: when the platforms need different code, declare one interface in a
+  shared header, and implement it in a separate source file for each platform. The build systems choose the file, and
+  the code which calls it has no conditionals. An `#ifdef` is fine where a separate file makes no sense, for example
+  around an `#include` or a single constant.
 - Every new 1st-party source file (C, C++, Obj-C, headers, ...) must contain the license header block from
   `shortlicense.zlib` in the repo root, copied verbatim, and it is the only file header: remove the default Xcode-template header
   (`//  File.m`, `//  Created by ...`) from new files. Plugins may be GPL/LGPL; check the plugin's `COPYING` and match the neighbors.
@@ -82,6 +85,10 @@ Meson:
   action runs the unit tests (`Tests` scheme). Other schemes: `Integration Tests`, `ddbcore`, `googletest`,
   `DeaDBeeF GTK2/GTK3`. CI equivalent:
   `xcodebuild test -project osx/deadbeef.xcodeproj -scheme deadbeef -configuration Release`.
+- Known issue, macOS: the application of the `DeaDBeeF GTK3` scheme doesn't work outside of Xcode, so run it from Xcode.
+  Started in another way (Finder, `open`), it keeps running without a window, because the GTK plugin is not loaded. The
+  probable cause: the plugin needs `libjansson.dylib`, which the target doesn't copy into the application. The
+  `DeaDBeeF GTK2` target doesn't copy it either.
 - Builds are fast (incremental builds often take only a few seconds), because the project is almost entirely C and
   Objective-C, with no Swift and very little C++. A build that finishes in 1-2 seconds is normal, not a sign that it
   was skipped or is broken.

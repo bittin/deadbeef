@@ -163,6 +163,9 @@ off_t oggedit_write_vorbis_metadata(DB_FILE *in, const char *fname, const off_t 
 
         fclose (out);
         out = NULL;
+        /* Windows doesn't replace an open file */
+        in->vfs->close(in);
+        in = NULL;
         if (rename(tempname, fname)) {
             res = OGGEDIT_RENAME_FAILED;
             goto cleanup;
@@ -175,6 +178,6 @@ cleanup:
     ogg_packet_clear(&codebooks);
     cleanup(in, out, &oy, vendor);
     if (res < OGGEDIT_OK)
-        unlink(tempname);
+        platform_unlink(tempname);
     return res;
 }

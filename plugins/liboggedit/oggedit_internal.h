@@ -31,6 +31,7 @@
 #include <ogg/ogg.h>
 #include <limits.h>
 #include <deadbeef/deadbeef.h>
+#include "../../shared/platformfile.h"
 #include "oggedit.h"
 
 #define OPUSNAME "Opus"

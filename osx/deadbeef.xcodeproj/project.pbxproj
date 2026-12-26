@@ -659,6 +659,7 @@
 		2D05A8D91B4BE63D004C913D /* sndfile.dylib in Copy Plugins */ = {isa = PBXBuildFile; fileRef = 2D05A8291B4BE59D004C913D /* sndfile.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		2D05A8DC1B4BE652004C913D /* libsndfilelib.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 2D05A8311B4BE5BC004C913D /* libsndfilelib.a */; };
 		2D061F7A19E9685000CE6C29 /* DdbShared.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D061F7919E9685000CE6C29 /* DdbShared.m */; };
+		2D7A3C1230F1A00100D1B0A5 /* DdbPlatform.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D7A3C1130F1A00100D1B0A5 /* DdbPlatform.m */; };
 		2D06573B309602FF00B72EF6 /* w_placeholder.h in Headers */ = {isa = PBXBuildFile; fileRef = 2D06573A309602FF00B72EF6 /* w_placeholder.h */; };
 		2D06573C309602FF00B72EF6 /* w_placeholder.h in Headers */ = {isa = PBXBuildFile; fileRef = 2D06573A309602FF00B72EF6 /* w_placeholder.h */; };
 		2D06573E3096031400B72EF6 /* w_placeholder.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D06573D3096031400B72EF6 /* w_placeholder.c */; };
@@ -744,6 +745,8 @@
 		2D11E8B21AA0E3DD00A67A20 /* MainWindowController.h in Headers */ = {isa = PBXBuildFile; fileRef = 2D11E8AF1AA0E3DD00A67A20 /* MainWindowController.h */; };
 		2D11E8B31AA0E3DD00A67A20 /* MainWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D11E8B01AA0E3DD00A67A20 /* MainWindowController.m */; };
 		2D135EF0226E47AA00BAAE84 /* scriptable.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D135EE8226E38AF00BAAE84 /* scriptable.c */; };
+		2D5C7B103100000100A0B0C1 /* ScriptableTableDataSource.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D71C2691DC88E5C00247CEF /* ScriptableTableDataSource.m */; };
+		2D5C7B103100000100A0B0C2 /* ScriptableTableDataSourceTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D5C7B103100000100A0B0C3 /* ScriptableTableDataSourceTests.m */; };
 		2D135EF4226E47CE00BAAE84 /* ScriptableTests.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2D135EF3226E47CE00BAAE84 /* ScriptableTests.cpp */; };
 		2D15721623785BD900985E47 /* VfsCurlTests.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2D15721523785BD900985E47 /* VfsCurlTests.cpp */; };
 		2D15722423785BEC00985E47 /* vfs_curl.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DA24B5019E724E100E34920 /* vfs_curl.c */; };
@@ -1141,6 +1144,7 @@
 		2D60EB07277238E000C28A44 /* searchplaylist.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D60EB03277238E000C28A44 /* searchplaylist.c */; };
 		2D61723119B7A1BE008D4A26 /* DdbTabStrip.h in Headers */ = {isa = PBXBuildFile; fileRef = 2D61722F19B7A1BE008D4A26 /* DdbTabStrip.h */; };
 		2D61723219B7A1BE008D4A26 /* DdbTabStrip.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D61723019B7A1BE008D4A26 /* DdbTabStrip.m */; };
+		2D7A3C2230F1A00200D1B0A5 /* DdbPlatformKeys.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D7A3C2130F1A00200D1B0A5 /* DdbPlatformKeys.m */; };
 		2D621FCD1CD92CCA00EB6D22 /* artwork.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D621FA91CD92CC500EB6D22 /* artwork.c */; };
 		2D621FCE1CD92CCA00EB6D22 /* artwork.h in Headers */ = {isa = PBXBuildFile; fileRef = 2D621FAA1CD92CC500EB6D22 /* artwork.h */; };
 		2D621FD01CD92CCA00EB6D22 /* artwork_internal.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D621FAE1CD92CC500EB6D22 /* artwork_internal.c */; };
@@ -2111,6 +2115,12 @@
 		2DAA4C141AAF88FF00519559 /* TitleFormattingTests.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2DAA4C131AAF88FF00519559 /* TitleFormattingTests.cpp */; };
 		2DAB1A3026A5FB9C00EA8B8F /* PreferencesPluginEntry.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DAB1A2E26A5FB9C00EA8B8F /* PreferencesPluginEntry.h */; };
 		2DAB1A3126A5FB9C00EA8B8F /* PreferencesPluginEntry.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DAB1A2F26A5FB9C00EA8B8F /* PreferencesPluginEntry.m */; };
+		2D5E7A1130FA000100C0A181 /* PreferencesFormView.h in Headers */ = {isa = PBXBuildFile; fileRef = 2D5E7A0130FA000100C0A181 /* PreferencesFormView.h */; };
+		2D5E7A1230FA000100C0A181 /* PreferencesFormView.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D5E7A0230FA000100C0A181 /* PreferencesFormView.m */; };
+		2D5E7A1330FA000100C0A181 /* PreferencesPageView.h in Headers */ = {isa = PBXBuildFile; fileRef = 2D5E7A0330FA000100C0A181 /* PreferencesPageView.h */; };
+		2D5E7A1430FA000100C0A181 /* PreferencesPageView.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D5E7A0430FA000100C0A181 /* PreferencesPageView.m */; };
+		2D5E7A1530FA000100C0A181 /* WrappingCheckbox.h in Headers */ = {isa = PBXBuildFile; fileRef = 2D5E7A0530FA000100C0A181 /* WrappingCheckbox.h */; };
+		2D5E7A1630FA000100C0A181 /* WrappingCheckbox.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D5E7A0630FA000100C0A181 /* WrappingCheckbox.m */; };
 		2DAC162126B9C0AF0080F8E6 /* samplerate.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DAC162026B9C0AF0080F8E6 /* samplerate.h */; };
 		2DACBB241A40CEB100CCF401 /* mp3.dylib in Copy Plugins */ = {isa = PBXBuildFile; fileRef = 4D32FA5019A64577000FFDE0 /* mp3.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		2DAD80A12416DBB100EB3075 /* CustomToolbarItem.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DAD809F2416DBB100EB3075 /* CustomToolbarItem.h */; };
@@ -2547,6 +2557,31 @@
 		2DD8865D2B72362E000434FB /* KeyboardShortcutManager+ViewController.h in Sources */ = {isa = PBXBuildFile; fileRef = 2DD8865C2B72362E000434FB /* KeyboardShortcutManager+ViewController.h */; };
 		2DD886A12B71056E000434FB /* KeyboardShortcutConverterTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DD886A02B71056E000434FB /* KeyboardShortcutConverterTests.m */; };
 		2DD886A22B71056E000434FB /* KeyboardShortcutConverter.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DD886592B71056E000434FB /* KeyboardShortcutConverter.m */; };
+		2DA1C10131A0000000D1B0A5 /* AddShortcutActionWindowController.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DA1C00131A0000000D1B0A5 /* AddShortcutActionWindowController.h */; };
+		2DA1C10231A0000000D1B0A5 /* AddShortcutActionWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DA1C00231A0000000D1B0A5 /* AddShortcutActionWindowController.m */; };
+		2DA1C10331A0000000D1B0A5 /* KeyboardShortcutActions.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DA1C00331A0000000D1B0A5 /* KeyboardShortcutActions.h */; };
+		2DA1C10431A0000000D1B0A5 /* KeyboardShortcutActions.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DA1C00431A0000000D1B0A5 /* KeyboardShortcutActions.m */; };
+		2DA1C10531A0000000D1B0A5 /* KeyboardShortcutDispatcher.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DA1C00531A0000000D1B0A5 /* KeyboardShortcutDispatcher.h */; };
+		2DA1C10631A0000000D1B0A5 /* KeyboardShortcutDispatcher.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DA1C00631A0000000D1B0A5 /* KeyboardShortcutDispatcher.m */; };
+		2DA1C10731A0000000D1B0A5 /* ActionDisplayName.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DA1C00731A0000000D1B0A5 /* ActionDisplayName.h */; };
+		2DA1C10831A0000000D1B0A5 /* ActionDisplayName.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DA1C00831A0000000D1B0A5 /* ActionDisplayName.m */; };
+		2DA1C20131A0000000D1B0A5 /* AddShortcutActionWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DA1C00231A0000000D1B0A5 /* AddShortcutActionWindowController.m */; };
+		2DA1C20231A0000000D1B0A5 /* KeyboardShortcutActions.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DA1C00431A0000000D1B0A5 /* KeyboardShortcutActions.m */; };
+		2DA1C20331A0000000D1B0A5 /* KeyboardShortcutDispatcher.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DA1C00631A0000000D1B0A5 /* KeyboardShortcutDispatcher.m */; };
+		2DA1C20431A0000000D1B0A5 /* ActionDisplayName.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DA1C00831A0000000D1B0A5 /* ActionDisplayName.m */; };
+		2DA1C20531A0000000D1B0A5 /* keyboard_shortcut_serializer.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D29ADF82B72473B001648B0 /* keyboard_shortcut_serializer.c */; };
+		2DA1C20631A0000000D1B0A5 /* keyboard_shortcuts.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D9EF30E2B6FAF5C0042F6D8 /* keyboard_shortcuts.c */; };
+		2DA1C20731A0000000D1B0A5 /* KeyboardShortcutEditorViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D9EF3162B6FB86F0042F6D8 /* KeyboardShortcutEditorViewController.m */; };
+		2DA1C20831A0000000D1B0A5 /* KeyboardShortcutManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D9EF3122B6FB0800042F6D8 /* KeyboardShortcutManager.m */; };
+		2DA1C20931A0000000D1B0A5 /* KeyboardShortcutTextField.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DD886552B70D83B000434FB /* KeyboardShortcutTextField.m */; };
+		2DA1C20A31A0000000D1B0A5 /* KeyboardShortcutViewItem.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DD886512B6FD4C2000434FB /* KeyboardShortcutViewItem.m */; };
+		2DA1C20B31A0000000D1B0A5 /* DdbPlatformKeys.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D7A3C2130F1A00200D1B0A5 /* DdbPlatformKeys.m */; };
+		2DA1C20C31A0000000D1B0A5 /* PluginActionMenuItem.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DDF87D824027DA500CA8E91 /* PluginActionMenuItem.m */; };
+		2DA1C20D31A0000000D1B0A5 /* BorderedTableRowView.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D29AE002B7288C9001648B0 /* BorderedTableRowView.m */; };
+		2DA1C30131A0000000D1B0A5 /* KeyboardShortcutActionsTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DA1C00931A0000000D1B0A5 /* KeyboardShortcutActionsTests.m */; };
+		2DA1C30231A0000000D1B0A5 /* KeyboardShortcutDispatcherTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DA1C00A31A0000000D1B0A5 /* KeyboardShortcutDispatcherTests.m */; };
+		2DA1C30331A0000000D1B0A5 /* KeyboardShortcutEditorTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DA1C00B31A0000000D1B0A5 /* KeyboardShortcutEditorTests.m */; };
+		2DA1C30431A0000000D1B0A5 /* KeyboardShortcutManagerTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DA1C00C31A0000000D1B0A5 /* KeyboardShortcutManagerTests.m */; };
 		2DD9F4E92A7A65FD00BC76DC /* TrackPropertiesManager.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DD9F4E72A7A65FD00BC76DC /* TrackPropertiesManager.h */; };
 		2DD9F4EA2A7A65FD00BC76DC /* TrackPropertiesManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DD9F4E82A7A65FD00BC76DC /* TrackPropertiesManager.m */; };
 		2DDBA24D23E5E66D00051320 /* PlaylistContentView.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DDBA24B23E5E66D00051320 /* PlaylistContentView.h */; };
@@ -2785,6 +2820,18 @@
 		2DFF261730960002004C03E7 /* relocate.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF260030960001004C03E7 /* relocate.c */; };
 		2DFF270330960001004C03E7 /* ShellExecWindowController.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DFF270130960001004C03E7 /* ShellExecWindowController.h */; };
 		2DFF270430960001004C03E7 /* ShellExecWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF270230960001004C03E7 /* ShellExecWindowController.m */; };
+		2DFF281030980001004C03E7 /* platformfile.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF280230980001004C03E7 /* platformfile.c */; };
+		2DFF281130980001004C03E7 /* platformfile.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF280230980001004C03E7 /* platformfile.c */; };
+		2DFF281230980001004C03E7 /* platformfile.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF280230980001004C03E7 /* platformfile.c */; };
+		2DFF281330980001004C03E7 /* platformfile.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF280230980001004C03E7 /* platformfile.c */; };
+		2DFF281430980001004C03E7 /* platformfile.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF280230980001004C03E7 /* platformfile.c */; };
+		2DFF281530980001004C03E7 /* platformfile.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF280230980001004C03E7 /* platformfile.c */; };
+		2DFF281630980001004C03E7 /* platformprocess.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF280330980001004C03E7 /* platformprocess.c */; };
+		2DFF281730980001004C03E7 /* platformfile.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF280230980001004C03E7 /* platformfile.c */; };
+		2DFF2A1030990001004C03E7 /* commonfolder.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF2A0030990001004C03E7 /* commonfolder.c */; };
+		2DFF2A1130990001004C03E7 /* commonfolder.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF2A0030990001004C03E7 /* commonfolder.c */; };
+		2DFF2B1130A00001004C03E7 /* MessagePumpTests.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF2B1030A00001004C03E7 /* MessagePumpTests.cpp */; };
+		2DFF2B2130A00001004C03E7 /* PlayQueueTests.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF2B2030A00001004C03E7 /* PlayQueueTests.cpp */; };
 		4D0B0CEE20162D95004162DA /* FormatConversionTests.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4D0B0CED20162D95004162DA /* FormatConversionTests.cpp */; };
 		4D1B3E7E18379829003E6066 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4D1B3E7D18379829003E6066 /* Cocoa.framework */; };
 		4D1B4A8F1837EC49003E6066 /* main.c in Sources */ = {isa = PBXBuildFile; fileRef = 4D1B3F831837EC44003E6066 /* main.c */; };
@@ -5477,6 +5524,9 @@
 		2D05A8291B4BE59D004C913D /* sndfile.dylib */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.dylib"; includeInIndex = 0; path = sndfile.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
 		2D05A8311B4BE5BC004C913D /* libsndfilelib.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libsndfilelib.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		2D05A8D51B4BE616004C913D /* sndfile.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = sndfile.c; sourceTree = "<group>"; };
+		2D7A3C1030F1A00100D1B0A5 /* DdbPlatform.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DdbPlatform.h; sourceTree = "<group>"; };
+		2D7A3C1130F1A00100D1B0A5 /* DdbPlatform.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DdbPlatform.m; sourceTree = "<group>"; };
+		2D7A3C1530F1A00100D1B0A5 /* StatusItemController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = StatusItemController.h; sourceTree = "<group>"; };
 		2D061F7919E9685000CE6C29 /* DdbShared.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DdbShared.m; sourceTree = "<group>"; };
 		2D061F7B19E9685E00CE6C29 /* DdbShared.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DdbShared.h; sourceTree = "<group>"; };
 		2D06573A309602FF00B72EF6 /* w_placeholder.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = w_placeholder.h; sourceTree = "<group>"; };
@@ -5536,6 +5586,7 @@
 		2D77A1C32F0B4E1000C5D901 /* scriptable_localized.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = scriptable_localized.h; sourceTree = "<group>"; };
 		2D135EE7226E38AF00BAAE84 /* scriptable.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = scriptable.h; sourceTree = "<group>"; };
 		2D135EE8226E38AF00BAAE84 /* scriptable.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = scriptable.c; sourceTree = "<group>"; };
+		2D5C7B103100000100A0B0C3 /* ScriptableTableDataSourceTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ScriptableTableDataSourceTests.m; sourceTree = "<group>"; };
 		2D135EF3226E47CE00BAAE84 /* ScriptableTests.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ScriptableTests.cpp; sourceTree = "<group>"; };
 		2D15721523785BD900985E47 /* VfsCurlTests.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = VfsCurlTests.cpp; sourceTree = "<group>"; };
 		2D15722523785C0500985E47 /* vfs_curl.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = vfs_curl.h; sourceTree = "<group>"; };
@@ -5836,6 +5887,8 @@
 		2D60EB03277238E000C28A44 /* searchplaylist.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = searchplaylist.c; sourceTree = "<group>"; };
 		2D61722F19B7A1BE008D4A26 /* DdbTabStrip.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DdbTabStrip.h; sourceTree = "<group>"; };
 		2D61723019B7A1BE008D4A26 /* DdbTabStrip.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DdbTabStrip.m; sourceTree = "<group>"; };
+		2D7A3C2030F1A00200D1B0A5 /* DdbPlatformKeys.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DdbPlatformKeys.h; sourceTree = "<group>"; };
+		2D7A3C2130F1A00200D1B0A5 /* DdbPlatformKeys.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DdbPlatformKeys.m; sourceTree = "<group>"; };
 		2D621F831CD92C9000EB6D22 /* artwork.dylib */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.dylib"; includeInIndex = 0; path = artwork.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
 		2D621FA51CD92CC500EB6D22 /* albumartorg.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = albumartorg.c; sourceTree = "<group>"; };
 		2D621FA61CD92CC500EB6D22 /* albumartorg.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = albumartorg.h; sourceTree = "<group>"; };
@@ -6858,6 +6911,12 @@
 		2DAA4C131AAF88FF00519559 /* TitleFormattingTests.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = TitleFormattingTests.cpp; sourceTree = "<group>"; };
 		2DAB1A2E26A5FB9C00EA8B8F /* PreferencesPluginEntry.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PreferencesPluginEntry.h; sourceTree = "<group>"; };
 		2DAB1A2F26A5FB9C00EA8B8F /* PreferencesPluginEntry.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PreferencesPluginEntry.m; sourceTree = "<group>"; };
+		2D5E7A0130FA000100C0A181 /* PreferencesFormView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PreferencesFormView.h; sourceTree = "<group>"; };
+		2D5E7A0230FA000100C0A181 /* PreferencesFormView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PreferencesFormView.m; sourceTree = "<group>"; };
+		2D5E7A0330FA000100C0A181 /* PreferencesPageView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PreferencesPageView.h; sourceTree = "<group>"; };
+		2D5E7A0430FA000100C0A181 /* PreferencesPageView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PreferencesPageView.m; sourceTree = "<group>"; };
+		2D5E7A0530FA000100C0A181 /* WrappingCheckbox.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = WrappingCheckbox.h; sourceTree = "<group>"; };
+		2D5E7A0630FA000100C0A181 /* WrappingCheckbox.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = WrappingCheckbox.m; sourceTree = "<group>"; };
 		2DAC162026B9C0AF0080F8E6 /* samplerate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = samplerate.h; path = "deps/libsamplerate-0.2.1/include/samplerate.h"; sourceTree = "<group>"; };
 		2DAD809F2416DBB100EB3075 /* CustomToolbarItem.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CustomToolbarItem.h; sourceTree = "<group>"; };
 		2DAD80A02416DBB100EB3075 /* CustomToolbarItem.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CustomToolbarItem.m; sourceTree = "<group>"; };
@@ -7125,6 +7184,18 @@
 		2DD886592B71056E000434FB /* KeyboardShortcutConverter.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = KeyboardShortcutConverter.m; sourceTree = "<group>"; };
 		2DD8865C2B72362E000434FB /* KeyboardShortcutManager+ViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "KeyboardShortcutManager+ViewController.h"; sourceTree = "<group>"; };
 		2DD886A02B71056E000434FB /* KeyboardShortcutConverterTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = KeyboardShortcutConverterTests.m; sourceTree = "<group>"; };
+		2DA1C00131A0000000D1B0A5 /* AddShortcutActionWindowController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AddShortcutActionWindowController.h; sourceTree = "<group>"; };
+		2DA1C00231A0000000D1B0A5 /* AddShortcutActionWindowController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AddShortcutActionWindowController.m; sourceTree = "<group>"; };
+		2DA1C00331A0000000D1B0A5 /* KeyboardShortcutActions.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = KeyboardShortcutActions.h; sourceTree = "<group>"; };
+		2DA1C00431A0000000D1B0A5 /* KeyboardShortcutActions.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = KeyboardShortcutActions.m; sourceTree = "<group>"; };
+		2DA1C00531A0000000D1B0A5 /* KeyboardShortcutDispatcher.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = KeyboardShortcutDispatcher.h; sourceTree = "<group>"; };
+		2DA1C00631A0000000D1B0A5 /* KeyboardShortcutDispatcher.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = KeyboardShortcutDispatcher.m; sourceTree = "<group>"; };
+		2DA1C00731A0000000D1B0A5 /* ActionDisplayName.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ActionDisplayName.h; sourceTree = "<group>"; };
+		2DA1C00831A0000000D1B0A5 /* ActionDisplayName.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ActionDisplayName.m; sourceTree = "<group>"; };
+		2DA1C00931A0000000D1B0A5 /* KeyboardShortcutActionsTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = KeyboardShortcutActionsTests.m; sourceTree = "<group>"; };
+		2DA1C00A31A0000000D1B0A5 /* KeyboardShortcutDispatcherTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = KeyboardShortcutDispatcherTests.m; sourceTree = "<group>"; };
+		2DA1C00B31A0000000D1B0A5 /* KeyboardShortcutEditorTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = KeyboardShortcutEditorTests.m; sourceTree = "<group>"; };
+		2DA1C00C31A0000000D1B0A5 /* KeyboardShortcutManagerTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = KeyboardShortcutManagerTests.m; sourceTree = "<group>"; };
 		2DD9EF0419A5089F00189344 /* cocoautil.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = cocoautil.h; sourceTree = "<group>"; };
 		2DD9EF0519A5089F00189344 /* cocoautil.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = cocoautil.m; sourceTree = "<group>"; };
 		2DD9F4E72A7A65FD00BC76DC /* TrackPropertiesManager.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TrackPropertiesManager.h; sourceTree = "<group>"; };
@@ -7325,6 +7396,16 @@
 		2DFF261330960002004C03E7 /* relocatedlg.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = relocatedlg.h; sourceTree = "<group>"; };
 		2DFF270130960001004C03E7 /* ShellExecWindowController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ShellExecWindowController.h; sourceTree = "<group>"; };
 		2DFF270230960001004C03E7 /* ShellExecWindowController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ShellExecWindowController.m; sourceTree = "<group>"; };
+		2DFF280030980001004C03E7 /* platformfile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = platformfile.h; sourceTree = "<group>"; };
+		2DFF280130980001004C03E7 /* platformprocess.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = platformprocess.h; sourceTree = "<group>"; };
+		2DFF280230980001004C03E7 /* platformfile.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = platformfile.c; sourceTree = "<group>"; };
+		2DFF280330980001004C03E7 /* platformprocess.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = platformprocess.c; sourceTree = "<group>"; };
+		2DFF280530980001004C03E7 /* platformfile.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = platformfile.c; sourceTree = "<group>"; };
+		2DFF280630980001004C03E7 /* platformprocess.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = platformprocess.c; sourceTree = "<group>"; };
+		2DFF2A0030990001004C03E7 /* commonfolder.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = commonfolder.c; sourceTree = "<group>"; };
+		2DFF2A0130990001004C03E7 /* commonfolder.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = commonfolder.h; sourceTree = "<group>"; };
+		2DFF2B1030A00001004C03E7 /* MessagePumpTests.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = MessagePumpTests.cpp; sourceTree = "<group>"; };
+		2DFF2B2030A00001004C03E7 /* PlayQueueTests.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = PlayQueueTests.cpp; sourceTree = "<group>"; };
 		4D0B0CED20162D95004162DA /* FormatConversionTests.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = FormatConversionTests.cpp; sourceTree = "<group>"; };
 		4D1B3E7A18379829003E6066 /* DeaDBeeF.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DeaDBeeF.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		4D1B3E7D18379829003E6066 /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
@@ -7718,6 +7799,7 @@
 		4DC96E6D1E4CC9670093CFD3 /* dsp.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = dsp.c; sourceTree = "<group>"; };
 		4DC96E6E1E4CC9670093CFD3 /* dsp.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = dsp.h; sourceTree = "<group>"; };
 		7A1C0DE02F0000010000AAA1 /* convpresets_macos */ = {isa = PBXFileReference; lastKnownFileType = folder; path = convpresets_macos; sourceTree = "<group>"; };
+		7A1C0DE02F0000010000AAA2 /* convpresets_posix */ = {isa = PBXFileReference; lastKnownFileType = folder; path = convpresets_posix; sourceTree = "<group>"; };
 		83BA8E4F1D542D0D00D345EE /* VideoToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = VideoToolbox.framework; path = System/Library/Frameworks/VideoToolbox.framework; sourceTree = SDKROOT; };
 		83BA8E5E1D542D2700D345EE /* CoreMedia.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMedia.framework; path = System/Library/Frameworks/CoreMedia.framework; sourceTree = SDKROOT; };
 		A1B2C3D4E5F60718293A4B01 /* QuickLookViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = QuickLookViewController.h; sourceTree = "<group>"; };
@@ -9510,6 +9592,7 @@
 			children = (
 				2DF622B81B335DF400C70C7D /* convpresets */,
 				7A1C0DE02F0000010000AAA1 /* convpresets_macos */,
+				7A1C0DE02F0000010000AAA2 /* convpresets_posix */,
 				2D2351231B138F3200A62936 /* converter.c */,
 				2D2351241B138F3200A62936 /* converter.h */,
 			);
@@ -9750,15 +9833,35 @@
 			path = plugins/vfs_zip;
 			sourceTree = "<group>";
 		};
+		2D7A3C1330F1A00100D1B0A5 /* Platform */ = {
+			isa = PBXGroup;
+			children = (
+				2D7A3C1430F1A00100D1B0A5 /* apple */,
+			);
+			path = Platform;
+			sourceTree = "<group>";
+		};
+		2D7A3C1430F1A00100D1B0A5 /* apple */ = {
+			isa = PBXGroup;
+			children = (
+				2D7A3C1130F1A00100D1B0A5 /* DdbPlatform.m */,
+				2D7A3C2130F1A00200D1B0A5 /* DdbPlatformKeys.m */,
+			);
+			path = apple;
+			sourceTree = "<group>";
+		};
 		2D46220D226DBA2A003997E9 /* Utility */ = {
 			isa = PBXGroup;
 			children = (
+				2DA1C00731A0000000D1B0A5 /* ActionDisplayName.h */,
+				2DA1C00831A0000000D1B0A5 /* ActionDisplayName.m */,
 				2D9FD9E12607C68500F406D1 /* AlbumArtImageView.h */,
 				2D9FD9E22607C68500F406D1 /* AlbumArtImageView.m */,
 				2D29ADFF2B7288C9001648B0 /* BorderedTableRowView.h */,
 				2D29AE002B7288C9001648B0 /* BorderedTableRowView.m */,
 				2D986140226C815F00BAACB1 /* BrowseButton.h */,
 				2D986141226C816000BAACB1 /* BrowseButton.m */,
+				2D7A3C1030F1A00100D1B0A5 /* DdbPlatform.h */,
 				2D061F7B19E9685E00CE6C29 /* DdbShared.h */,
 				2D061F7919E9685000CE6C29 /* DdbShared.m */,
 				2D6D81ED1CCF9E0B00028788 /* DdbTableViewRightClickActivate.h */,
@@ -9791,6 +9894,8 @@
 				2D31044F2D7B51C300B2E846 /* Weakify.h */,
 				2D3992DF25C2038700CFA936 /* WeakRefWrapper.h */,
 				2D3992E025C2038700CFA936 /* WeakRefWrapper.m */,
+				2D5E7A0530FA000100C0A181 /* WrappingCheckbox.h */,
+				2D5E7A0630FA000100C0A181 /* WrappingCheckbox.m */,
 			);
 			path = Utility;
 			sourceTree = "<group>";
@@ -11062,10 +11167,13 @@
 				2D92D4B02F2A000300AAAAAA /* spectrogram */,
 				2D92D4E02F2D000300AAAAAA /* vectorscope */,
 				2DF15E000000000000000000 /* visrender */,
+				2DFF280430980001004C03E7 /* posix */,
 				2DB4E1382AE2D4FA00028624 /* windows */,
 				2D92D1FB29B92DF900218F1D /* README */,
 				2DAC71E03100000100A0B0C1 /* actiontitle.c */,
 				2DAC71E03100000100A0B0C2 /* actiontitle.h */,
+				2DFF2A0030990001004C03E7 /* commonfolder.c */,
+				2DFF2A0130990001004C03E7 /* commonfolder.h */,
 				2D92D21E29B92DF900218F1D /* ctmap.c */,
 				2D92D1F429B92DF900218F1D /* ctmap.h */,
 				2D92D1F029B92DF900218F1D /* deletefromdisk.c */,
@@ -11076,6 +11184,8 @@
 				2D92D21D29B92DF900218F1D /* growableBuffer.h */,
 				2D92D1FE29B92DF900218F1D /* mp4tagutil.c */,
 				2D92D1EE29B92DF900218F1D /* mp4tagutil.h */,
+				2DFF280030980001004C03E7 /* platformfile.h */,
+				2DFF280130980001004C03E7 /* platformprocess.h */,
 				2DFF259030953000004C03E7 /* plpaste.c */,
 				2DFF259230953000004C03E7 /* plpaste.h */,
 				2D92D21729B92DF900218F1D /* pluginsettings.c */,
@@ -11339,12 +11449,19 @@
 		2D9EF30C2B6FAEFB0042F6D8 /* KeyboardShortcuts */ = {
 			isa = PBXGroup;
 			children = (
+				2DA1C00131A0000000D1B0A5 /* AddShortcutActionWindowController.h */,
+				2DA1C00231A0000000D1B0A5 /* AddShortcutActionWindowController.m */,
+				2D7A3C2030F1A00200D1B0A5 /* DdbPlatformKeys.h */,
 				2D9EF30D2B6FAF5C0042F6D8 /* keyboard_shortcuts.h */,
 				2D9EF30E2B6FAF5C0042F6D8 /* keyboard_shortcuts.c */,
 				2D29ADF72B72473B001648B0 /* keyboard_shortcut_serializer.h */,
 				2D29ADF82B72473B001648B0 /* keyboard_shortcut_serializer.c */,
+				2DA1C00331A0000000D1B0A5 /* KeyboardShortcutActions.h */,
+				2DA1C00431A0000000D1B0A5 /* KeyboardShortcutActions.m */,
 				2DD886582B71056E000434FB /* KeyboardShortcutConverter.h */,
 				2DD886592B71056E000434FB /* KeyboardShortcutConverter.m */,
+				2DA1C00531A0000000D1B0A5 /* KeyboardShortcutDispatcher.h */,
+				2DA1C00631A0000000D1B0A5 /* KeyboardShortcutDispatcher.m */,
 				2D9EF3152B6FB86F0042F6D8 /* KeyboardShortcutEditorViewController.h */,
 				2D9EF3162B6FB86F0042F6D8 /* KeyboardShortcutEditorViewController.m */,
 				2D9EF31B2B6FBC380042F6D8 /* KeyboardShortcutEditorWindowController.h */,
@@ -11377,6 +11494,10 @@
 				2DA30E782403292D001BAB8A /* PlaybackPreferencesViewController.m */,
 				2DB2F73D240466AF00F7C000 /* PluginsPreferencesViewController.h */,
 				2DB2F73E240466AF00F7C000 /* PluginsPreferencesViewController.m */,
+				2D5E7A0130FA000100C0A181 /* PreferencesFormView.h */,
+				2D5E7A0230FA000100C0A181 /* PreferencesFormView.m */,
+				2D5E7A0330FA000100C0A181 /* PreferencesPageView.h */,
+				2D5E7A0430FA000100C0A181 /* PreferencesPageView.m */,
 				2DAB1A2E26A5FB9C00EA8B8F /* PreferencesPluginEntry.h */,
 				2DAB1A2F26A5FB9C00EA8B8F /* PreferencesPluginEntry.m */,
 				2DCF73B21A952F8900495740 /* PreferencesWindowController.h */,
@@ -11812,20 +11933,27 @@
 				2D04C3D02433B3B9003C2AAC /* GrowableBufferTests.cpp */,
 				2DFF256C30952990004C03E7 /* GtkLayoutManagerTests.cpp */,
 				2D7F38021B2858AC00692A7B /* JunklibTests.cpp */,
+				2DA1C00931A0000000D1B0A5 /* KeyboardShortcutActionsTests.m */,
 				2DD886A02B71056E000434FB /* KeyboardShortcutConverterTests.m */,
+				2DA1C00A31A0000000D1B0A5 /* KeyboardShortcutDispatcherTests.m */,
+				2DA1C00B31A0000000D1B0A5 /* KeyboardShortcutEditorTests.m */,
+				2DA1C00C31A0000000D1B0A5 /* KeyboardShortcutManagerTests.m */,
 				2DFF2560309524A6004C03E7 /* LayoutManagerTests.m */,
 				2DD6A3F03100C4A2004C03E7 /* SplitterWidgetTests.m */,
 				2DA59D9025D00A8E00947C19 /* M3UTests.cpp */,
 				2DAA405A269B6308006D2754 /* MediaLibTests.m */,
+				2DFF2B1030A00001004C03E7 /* MessagePumpTests.cpp */,
 				2D0214072DA12CA300BAEA12 /* MetacacheTests.cpp */,
 				4D6CF18C20EB788A00811034 /* MP3DecoderTests.cpp */,
 				4D6CF17D20EB783900811034 /* MP3ParserTests.cpp */,
 				4DC416FD2180919D0056133E /* PlaylistTests.cpp */,
+				2DFF2B2030A00001004C03E7 /* PlayQueueTests.cpp */,
 				4DF1A0E1275A0B1C00A1B2C3 /* FileURITests.cpp */,
 				2DFF260630960001004C03E7 /* RelocateTests.cpp */,
 				4D31BECD1E9FB194001D1B89 /* ResamplerTests.cpp */,
 				2D92D4A02F1A000300AAAAAA /* AnalyzerTests.cpp */,
 				2DA21F4C298680990077BD4C /* RingBufTests.cpp */,
+				2D5C7B103100000100A0B0C3 /* ScriptableTableDataSourceTests.m */,
 				2D135EF3226E47CE00BAAE84 /* ScriptableTests.cpp */,
 				2DA04EF123B6A81A0070AC01 /* ShellexecTests.cpp */,
 				2D51DB1530F0000100A0B0C0 /* SidSongLengthsTests.cpp */,
@@ -11871,6 +11999,8 @@
 				2DB4E13A2AE2D4FA00028624 /* rename.c */,
 				2DB4E13B2AE2D4FA00028624 /* fopen.c */,
 				2DB4E13C2AE2D4FA00028624 /* mmap.c */,
+				2DFF280530980001004C03E7 /* platformfile.c */,
+				2DFF280630980001004C03E7 /* platformprocess.c */,
 				2DB4E13D2AE2D4FA00028624 /* Resources.rc */,
 				2DB4E13E2AE2D4FA00028624 /* include */,
 				2DB4E1442AE2D4FA00028624 /* scandir.c */,
@@ -12504,7 +12634,7 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
-		2DE1D3DF19B11286009B5BC6 /* Widgets */ = {
+		2DE1D3DF19B11286009B5BC6 /* widgets */ = {
 			isa = PBXGroup;
 			children = (
 				2DAD809F2416DBB100EB3075 /* CustomToolbarItem.h */,
@@ -12516,7 +12646,7 @@
 				2D72F6FD277BA9D800868136 /* DdbVolumeBar.h */,
 				2D72F6FE277BA9D800868136 /* DdbVolumeBar.m */,
 			);
-			path = Widgets;
+			path = widgets;
 			sourceTree = "<group>";
 		};
 		2DE3B5772269BB4300AFF9AE /* gtkui */ = {
@@ -12798,6 +12928,15 @@
 			path = plugins/psf;
 			sourceTree = "<group>";
 		};
+		2DFF280430980001004C03E7 /* posix */ = {
+			isa = PBXGroup;
+			children = (
+				2DFF280230980001004C03E7 /* platformfile.c */,
+				2DFF280330980001004C03E7 /* platformprocess.c */,
+			);
+			path = posix;
+			sourceTree = "<group>";
+		};
 		4D1B3E7118379829003E6066 = {
 			isa = PBXGroup;
 			children = (
@@ -13061,7 +13200,7 @@
 			path = plugins/coreaudio;
 			sourceTree = "<group>";
 		};
-		4D2362B218395D0300C9E818 /* Images */ = {
+		4D2362B218395D0300C9E818 /* images */ = {
 			isa = PBXGroup;
 			children = (
 				2D3E0E1B1B39AAC20007ECC3 /* btnBrowseTemplate.pdf */,
@@ -13083,7 +13222,7 @@
 				2DB05E26252E3CF10090635E /* iconSoundTemplate.pdf */,
 				2D8D96B01D1091F900A5C7E6 /* noartwork.png */,
 			);
-			path = Images;
+			path = images;
 			sourceTree = "<group>";
 		};
 		4D32F99619A62F03000FFDE0 /* flac */ = {
@@ -13525,9 +13664,10 @@
 				2DBCA69727944B0B00D7432F /* Assets */,
 				2DC657D92749607600583E14 /* DdbTabStrip */,
 				2D30D13625E2A6B40023A299 /* DesignMode */,
-				4D2362B218395D0300C9E818 /* Images */,
+				4D2362B218395D0300C9E818 /* images */,
 				2D76285224CB29F20029C98C /* MediaLibrary */,
 				2DA3720B2370B7C3005E64A3 /* NowPlayable */,
+				2D7A3C1330F1A00100D1B0A5 /* Platform */,
 				2DDBA26623E5FBA000051320 /* Playlist */,
 				2D9FA3862404515500276E00 /* Preferences */,
 				A1B2C3D4E5F60718293A4B04 /* QuickLook */,
@@ -13538,7 +13678,7 @@
 				2D95F71E293BA390002D8499 /* Undo */,
 				2D46220D226DBA2A003997E9 /* Utility */,
 				2DBC62D324CCDEE800AA20BF /* Visualization */,
-				2DE1D3DF19B11286009B5BC6 /* Widgets */,
+				2DE1D3DF19B11286009B5BC6 /* widgets */,
 				4DA72BD91838EAAB00A98C62 /* AppDelegate.h */,
 				4DA72BDA1838EAAB00A98C62 /* AppDelegate.m */,
 				2D932AA03092896C00933201 /* cocoaui_api.h */,
@@ -13574,6 +13714,7 @@
 				2D1A56491D9FFB10005E5CDD /* ReplayGainScannerController.m */,
 				2DFF270130960001004C03E7 /* ShellExecWindowController.h */,
 				2DFF270230960001004C03E7 /* ShellExecWindowController.m */,
+				2D7A3C1530F1A00100D1B0A5 /* StatusItemController.h */,
 			);
 			name = cocoaui;
 			path = plugins/cocoaui;
@@ -15131,6 +15272,10 @@
 				2DFF270330960001004C03E7 /* ShellExecWindowController.h in Headers */,
 				2DA5E341238DB1A8005832B7 /* EditColumnWindowController.h in Headers */,
 				2DD8865A2B71056E000434FB /* KeyboardShortcutConverter.h in Headers */,
+				2DA1C10131A0000000D1B0A5 /* AddShortcutActionWindowController.h in Headers */,
+				2DA1C10331A0000000D1B0A5 /* KeyboardShortcutActions.h in Headers */,
+				2DA1C10531A0000000D1B0A5 /* KeyboardShortcutDispatcher.h in Headers */,
+				2DA1C10731A0000000D1B0A5 /* ActionDisplayName.h in Headers */,
 				2D72F6FF277BA9D800868136 /* DdbVolumeBar.h in Headers */,
 				2DD6D0A519AE609F009308A5 /* DdbSeekBar.h in Headers */,
 				2D208EB02CE8D5FA002E4892 /* MetalBufferLoop.h in Headers */,
@@ -15172,7 +15317,10 @@
 				2D92F37C2B6D226F00BD07E8 /* UndoIntegration.h in Headers */,
 				2DB951CB26B1E05300602876 /* SpectrumAnalyzerSettings.h in Headers */,
 				2D9EF3132B6FB0800042F6D8 /* KeyboardShortcutManager.h in Headers */,
+				2D5E7A1130FA000100C0A181 /* PreferencesFormView.h in Headers */,
+				2D5E7A1330FA000100C0A181 /* PreferencesPageView.h in Headers */,
 				2DAB1A3026A5FB9C00EA8B8F /* PreferencesPluginEntry.h in Headers */,
+				2D5E7A1530FA000100C0A181 /* WrappingCheckbox.h in Headers */,
 				2D60108D1A9CDF06000136AF /* SearchWindowController.h in Headers */,
 				2DDD7ABB25E1831000FA6FE5 /* PlaylistDataModel.h in Headers */,
 				2DF7D39330CBDD2D0036A807 /* PlaylistDropHandler.h in Headers */,
@@ -17200,6 +17348,7 @@
 			);
 			inputPaths = (
 				"$(SRCROOT)/../plugins/converter/convpresets_macos",
+				"$(SRCROOT)/../plugins/converter/convpresets_posix",
 				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/convpresets",
 			);
 			name = "Copy macOS Converter Presets";
@@ -17209,10 +17358,12 @@
 				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/convpresets/AAC_VBR_192Kbps_(Apple_afconvert).txt",
 				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/convpresets/AAC_VBR_256Kbps_(Apple_afconvert).txt",
 				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/convpresets/AAC_VBR_320Kbps_(Apple_afconvert).txt",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/convpresets/File_Copy.txt",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/convpresets/File_Move.txt",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "mkdir -p \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/convpresets\"\ncp -R \"$SRCROOT/../plugins/converter/convpresets_macos/.\" \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/convpresets/\"\n";
+			shellScript = "mkdir -p \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/convpresets\"\ncp -R \"$SRCROOT/../plugins/converter/convpresets_macos/.\" \"$SRCROOT/../plugins/converter/convpresets_posix/.\" \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/convpresets/\"\n";
 		};
 		7A1C0DE02F00000300000042 /* Copy macOS Converter Presets */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -17223,6 +17374,7 @@
 			);
 			inputPaths = (
 				"$(SRCROOT)/../plugins/converter/convpresets_macos",
+				"$(SRCROOT)/../plugins/converter/convpresets_posix",
 				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/convpresets",
 			);
 			name = "Copy macOS Converter Presets";
@@ -17232,10 +17384,12 @@
 				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/convpresets/AAC_VBR_192Kbps_(Apple_afconvert).txt",
 				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/convpresets/AAC_VBR_256Kbps_(Apple_afconvert).txt",
 				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/convpresets/AAC_VBR_320Kbps_(Apple_afconvert).txt",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/convpresets/File_Copy.txt",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/convpresets/File_Move.txt",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "mkdir -p \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/convpresets\"\ncp -R \"$SRCROOT/../plugins/converter/convpresets_macos/.\" \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/convpresets/\"\n";
+			shellScript = "mkdir -p \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/convpresets\"\ncp -R \"$SRCROOT/../plugins/converter/convpresets_macos/.\" \"$SRCROOT/../plugins/converter/convpresets_posix/.\" \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/convpresets/\"\n";
 		};
 		7A1C0DE02F00000300000043 /* Copy macOS Converter Presets */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -17246,6 +17400,7 @@
 			);
 			inputPaths = (
 				"$(SRCROOT)/../plugins/converter/convpresets_macos",
+				"$(SRCROOT)/../plugins/converter/convpresets_posix",
 				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/convpresets",
 			);
 			name = "Copy macOS Converter Presets";
@@ -17255,10 +17410,12 @@
 				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/convpresets/AAC_VBR_192Kbps_(Apple_afconvert).txt",
 				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/convpresets/AAC_VBR_256Kbps_(Apple_afconvert).txt",
 				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/convpresets/AAC_VBR_320Kbps_(Apple_afconvert).txt",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/convpresets/File_Copy.txt",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/convpresets/File_Move.txt",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "mkdir -p \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/convpresets\"\ncp -R \"$SRCROOT/../plugins/converter/convpresets_macos/.\" \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/convpresets/\"\n";
+			shellScript = "mkdir -p \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/convpresets\"\ncp -R \"$SRCROOT/../plugins/converter/convpresets_macos/.\" \"$SRCROOT/../plugins/converter/convpresets_posix/.\" \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/convpresets/\"\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -17415,6 +17572,7 @@
 				2D01D7D71AB2219C00BCD3C4 /* handler.c in Sources */,
 				2DCA17A81B8F4F8400C0C6AE /* nullout.c in Sources */,
 				2DAC71E03100000100A0B0C4 /* actiontitle.c in Sources */,
+				2DFF2A1030990001004C03E7 /* commonfolder.c in Sources */,
 				2D92D33329B931C600218F1D /* deletefromdisk.c in Sources */,
 				2D01D7CF1AB2219C00BCD3C4 /* ConvertUTF.c in Sources */,
 				2D01D7E41AB2219C00BCD3C4 /* utf8.c in Sources */,
@@ -17437,6 +17595,7 @@
 				2D01D7E61AB2219C00BCD3C4 /* vfs_stdio.c in Sources */,
 				2D01D7D91AB2219C00BCD3C4 /* messagepump.c in Sources */,
 				2D01D7D81AB2219C00BCD3C4 /* junklib.c in Sources */,
+				2DFF281030980001004C03E7 /* platformfile.c in Sources */,
 				2D01D7D31AB2219C00BCD3C4 /* escape.c in Sources */,
 				2D01D7DA1AB2219C00BCD3C4 /* metacache.c in Sources */,
 				2D92D1D429B92A8300218F1D /* viz.c in Sources */,
@@ -17631,6 +17790,8 @@
 			files = (
 				2D92D30E29B92F7B00218F1D /* mp4tagutil.c in Sources */,
 				2D2351251B138F3200A62936 /* converter.c in Sources */,
+				2DFF281130980001004C03E7 /* platformfile.c in Sources */,
+				2DFF281630980001004C03E7 /* platformprocess.c in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -17647,6 +17808,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				2D92D31029B92F7D00218F1D /* mp4tagutil.c in Sources */,
+				2DFF281330980001004C03E7 /* platformfile.c in Sources */,
 				2D28F0481C283BF7004A6E7B /* aac_parser.c in Sources */,
 				2D28F04A1C283BF7004A6E7B /* aac.c in Sources */,
 				2DDFABEE2438F20400E13E85 /* aac_decoder_wrap.c in Sources */,
@@ -17921,6 +18083,7 @@
 				2D621FCD1CD92CCA00EB6D22 /* artwork.c in Sources */,
 				2DAF900526A4533600C1CA25 /* coverinfo.c in Sources */,
 				2D92D31129B92F8000218F1D /* mp4tagutil.c in Sources */,
+				2DFF281430980001004C03E7 /* platformfile.c in Sources */,
 				2DF489A830C1FC4700955F39 /* musicbrainz.c in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -18136,6 +18299,7 @@
 				2D88EA091B2AF6DD0072FD43 /* oggedit_utils.c in Sources */,
 				2D88EA041B2AF6DD0072FD43 /* oggedit_art.c in Sources */,
 				2D88EA061B2AF6DD0072FD43 /* oggedit_internal.c in Sources */,
+				2DFF281530980001004C03E7 /* platformfile.c in Sources */,
 				2D88EA051B2AF6DD0072FD43 /* oggedit_flac.c in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -18145,6 +18309,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				2D92D30F29B92F7C00218F1D /* mp4tagutil.c in Sources */,
+				2DFF281230980001004C03E7 /* platformfile.c in Sources */,
 				2DF1ED6A1DAA376B00E23298 /* alac.c in Sources */,
 				2D1DC09F1DCB3B7500441A08 /* alac_plugin.c in Sources */,
 				2D9177391A0E8966004BC222 /* m3u.c in Sources */,
@@ -18513,11 +18678,31 @@
 				2D78C55527568B0800F96F9D /* medialibsource.c in Sources */,
 				2DD3BC5C2F3D0A33002A9B62 /* UTF8Tests.cpp in Sources */,
 				2DA66EC81EDF4EF800E20989 /* StreamerTests.cpp in Sources */,
+				2DFF2B1130A00001004C03E7 /* MessagePumpTests.cpp in Sources */,
 				2D0214082DA12CA900BAEA12 /* MetacacheTests.cpp in Sources */,
+				2D5C7B103100000100A0B0C1 /* ScriptableTableDataSource.m in Sources */,
+				2D5C7B103100000100A0B0C2 /* ScriptableTableDataSourceTests.m in Sources */,
 				2D135EF4226E47CE00BAAE84 /* ScriptableTests.cpp in Sources */,
 				2DA80C7426C0708200E8EC7F /* CuesheetTests.cpp in Sources */,
 				2DD886A22B71056E000434FB /* KeyboardShortcutConverter.m in Sources */,
 				2DD886A12B71056E000434FB /* KeyboardShortcutConverterTests.m in Sources */,
+				2DA1C20131A0000000D1B0A5 /* AddShortcutActionWindowController.m in Sources */,
+				2DA1C20231A0000000D1B0A5 /* KeyboardShortcutActions.m in Sources */,
+				2DA1C20331A0000000D1B0A5 /* KeyboardShortcutDispatcher.m in Sources */,
+				2DA1C20431A0000000D1B0A5 /* ActionDisplayName.m in Sources */,
+				2DA1C20531A0000000D1B0A5 /* keyboard_shortcut_serializer.c in Sources */,
+				2DA1C20631A0000000D1B0A5 /* keyboard_shortcuts.c in Sources */,
+				2DA1C20731A0000000D1B0A5 /* KeyboardShortcutEditorViewController.m in Sources */,
+				2DA1C20831A0000000D1B0A5 /* KeyboardShortcutManager.m in Sources */,
+				2DA1C20931A0000000D1B0A5 /* KeyboardShortcutTextField.m in Sources */,
+				2DA1C20A31A0000000D1B0A5 /* KeyboardShortcutViewItem.m in Sources */,
+				2DA1C20B31A0000000D1B0A5 /* DdbPlatformKeys.m in Sources */,
+				2DA1C20C31A0000000D1B0A5 /* PluginActionMenuItem.m in Sources */,
+				2DA1C20D31A0000000D1B0A5 /* BorderedTableRowView.m in Sources */,
+				2DA1C30131A0000000D1B0A5 /* KeyboardShortcutActionsTests.m in Sources */,
+				2DA1C30231A0000000D1B0A5 /* KeyboardShortcutDispatcherTests.m in Sources */,
+				2DA1C30331A0000000D1B0A5 /* KeyboardShortcutEditorTests.m in Sources */,
+				2DA1C30431A0000000D1B0A5 /* KeyboardShortcutManagerTests.m in Sources */,
 				2DFF25623095260AA04C03E7 /* LayoutManager.m in Sources */,
 				2DFF2561309524A6004C03E7 /* LayoutManagerTests.m in Sources */,
 				2DD6A3F03100C4A1004C03E7 /* SplitterWidgetTests.m in Sources */,
@@ -18541,6 +18726,7 @@
 				2D92D4B02F2A000600AAAAAA /* SpectrogramTests.cpp in Sources */,
 				2D92D4E02F2D000600AAAAAA /* VectorscopeTests.cpp in Sources */,
 				4DC416FE2180919D0056133E /* PlaylistTests.cpp in Sources */,
+				2DFF2B2130A00001004C03E7 /* PlayQueueTests.cpp in Sources */,
 				4DF1A0E2275A0B1C00A1B2C3 /* FileURITests.cpp in Sources */,
 				2DFF260730960001004C03E7 /* RelocateTests.cpp in Sources */,
 				2D78C56027568FA100F96F9D /* medialibscanner.c in Sources */,
@@ -18853,7 +19039,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				2DE7748C275E89DF00890350 /* callbacks.c in Sources */,
+				2DFF2A1130990001004C03E7 /* commonfolder.c in Sources */,
 				2DE77486275E89DF00890350 /* convgui.c in Sources */,
+				2DFF281730980001004C03E7 /* platformfile.c in Sources */,
 				2DE7748A275E89DF00890350 /* support.c in Sources */,
 				2DE77488275E89DF00890350 /* interface.c in Sources */,
 			);
@@ -18981,6 +19169,7 @@
 				2D9EF3102B6FAF5C0042F6D8 /* keyboard_shortcuts.c in Sources */,
 				2D20D12523F099F4008ACBE6 /* NSImage+Additions.m in Sources */,
 				4DA72BED1838EAAB00A98C62 /* main.m in Sources */,
+				2D7A3C2230F1A00200D1B0A5 /* DdbPlatformKeys.m in Sources */,
 				2D1E215824F9826C00E2895D /* DdbPlayItemPasteboardSerializer.m in Sources */,
 				2D651D18227227C300375AE2 /* ScriptableNodeEditorWindowController.m in Sources */,
 				AA17A9000000000000000001 /* applemusictap.m in Sources */,
@@ -19008,6 +19197,10 @@
 				2DC657FA274A7C4600583E14 /* RenamePlaylistViewController.m in Sources */,
 				2DD062E12EC14A1A006F3223 /* EditMultipleValuesWindowController.m in Sources */,
 				2DD8865B2B71056E000434FB /* KeyboardShortcutConverter.m in Sources */,
+				2DA1C10231A0000000D1B0A5 /* AddShortcutActionWindowController.m in Sources */,
+				2DA1C10431A0000000D1B0A5 /* KeyboardShortcutActions.m in Sources */,
+				2DA1C10631A0000000D1B0A5 /* KeyboardShortcutDispatcher.m in Sources */,
+				2DA1C10831A0000000D1B0A5 /* ActionDisplayName.m in Sources */,
 				2DC657C82748502F00583E14 /* SegmentedTabView.m in Sources */,
 				2DDD779025E153D000FA6FE5 /* WidgetFactory.m in Sources */,
 				2DA30B8023F1C9A3003D22E3 /* PropertySheetContentView.m in Sources */,
@@ -19046,7 +19239,10 @@
 				2DFF25413095219D004C03E7 /* LayoutManager.m in Sources */,
 				2DDD789E25E15C9E00FA6FE5 /* WidgetBase.m in Sources */,
 				2DA2738A2406FBD800FB9BE1 /* DspPreferencesViewController.m in Sources */,
+				2D5E7A1230FA000100C0A181 /* PreferencesFormView.m in Sources */,
+				2D5E7A1430FA000100C0A181 /* PreferencesPageView.m in Sources */,
 				2DAB1A3126A5FB9C00EA8B8F /* PreferencesPluginEntry.m in Sources */,
+				2D5E7A1630FA000100C0A181 /* WrappingCheckbox.m in Sources */,
 				2DB2F740240466AF00F7C000 /* PluginsPreferencesViewController.m in Sources */,
 				4DA72BE71838EAAB00A98C62 /* AppDelegate.m in Sources */,
 				2DC657C12746F67600583E14 /* RenameTabViewController.m in Sources */,
@@ -19086,6 +19282,7 @@
 				2DC657CE2749544000583E14 /* PlaylistWithTabsWidget.m in Sources */,
 				2DF55C442270FF7E002C44DC /* ScriptablePropertySheetDataSource.m in Sources */,
 				2DE0072E1B30B5FE0016DA68 /* ConverterWindowController.m in Sources */,
+				2D7A3C1230F1A00100D1B0A5 /* DdbPlatform.m in Sources */,
 				2D061F7A19E9685000CE6C29 /* DdbShared.m in Sources */,
 				2D29AE022B7288C9001648B0 /* BorderedTableRowView.m in Sources */,
 				2DDBA24E23E5E66D00051320 /* PlaylistContentView.m in Sources */,

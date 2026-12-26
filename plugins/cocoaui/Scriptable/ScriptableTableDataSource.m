@@ -41,18 +41,19 @@ extern DB_functions_t *deadbeef;
 - (void)removeItemAtIndex:(NSInteger)index {
     scriptableItem_t *item = scriptableItemChildAtIndex(_scriptable, (unsigned int)index);
     if (item) {
-        [self.delegate scriptableItemDidChange:_scriptable change:ScriptableItemChangeDelete];
         scriptableItemRemoveSubItem(_scriptable, item);
         scriptableItemFree (item);
+        [self.delegate scriptableItemDidChange:_scriptable change:ScriptableItemChangeDelete];
     }
 }
 
 - (void)duplicateItem:(scriptableItem_t *)item atIndex:(NSInteger)index {
     scriptableItem_t *duplicate = scriptableItemClone(item);
+    // before the name is set, which saves the item: read-only items are not saved
+    scriptableItemFlagsRemove(duplicate, SCRIPTABLE_FLAG_IS_READONLY);
     char name[100];
     snprintf (name, sizeof (name), _("%s (Copy)"), scriptableItemLocalizedName(item));
     scriptableItemSetUniqueNameUsingPrefixAndRoot(duplicate, name, self.scriptable);
-    scriptableItemFlagsRemove(duplicate, SCRIPTABLE_FLAG_IS_READONLY);
     [self insertItem:duplicate atIndex:index];
 }
 

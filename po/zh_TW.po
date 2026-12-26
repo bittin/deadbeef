@@ -12,13 +12,13 @@
 # Louis Chen <louistw@uab.edu>, 2019
 # PCMan <pcman.tw@gmail.com>, 2010
 # 鍾宏慶 <earlycat@gmail.com>, 2019-2020,2022
-#: plugins/gtkui/hotkeys.c:751
+#: plugins/gtkui/hotkeys.c:728
 msgid ""
 msgstr ""
 "Project-Id-Version: DeaDBeeF Player\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 03:54+0100\n"
-"PO-Revision-Date: 2013-08-15 06:35+0000\n"
+"POT-Creation-Date: 2026-12-25 21:10+0100\n"
+"PO-Revision-Date: 2026-12-25 19:30+0800\n"
 "Last-Translator: 鍾宏慶 <earlycat@gmail.com>, 2019-2020,2022\n"
 "Language-Team: Chinese (Taiwan) (http://app.transifex.com/deadbeef-player/"
 "deadbeef-player/language/zh_TW/)\n"
@@ -28,85 +28,84 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: plugins/cocoaui/AppDelegate.m:325 plugins/cocoaui/AppDelegate.m:524
+#: plugins/cocoaui/AppDelegate.m:318 plugins/cocoaui/AppDelegate.m:505
 msgid "About DeaDBeeF"
-msgstr ""
+msgstr "關於 DeaDBeeF"
 
-#: plugins/cocoaui/AppDelegate.m:327 plugins/cocoaui/AppDelegate.m:415
+#: plugins/cocoaui/AppDelegate.m:320 plugins/cocoaui/AppDelegate.m:404
 msgid "Settings…"
 msgstr "設定…"
 
-#: plugins/cocoaui/AppDelegate.m:328 plugins/cocoaui/AppDelegate.m:416
+#: plugins/cocoaui/AppDelegate.m:321 plugins/cocoaui/AppDelegate.m:405
 msgid "Media Library Settings…"
-msgstr ""
+msgstr "媒體庫設定…"
 
-#: plugins/cocoaui/AppDelegate.m:329 plugins/cocoaui/AppDelegate.m:417
+#: plugins/cocoaui/AppDelegate.m:322 plugins/cocoaui/AppDelegate.m:406
 msgid "Hotkey Settings…"
-msgstr ""
+msgstr "快速鍵設定…"
 
-#: plugins/cocoaui/AppDelegate.m:330 plugins/cocoaui/AppDelegate.m:418
+#: plugins/cocoaui/AppDelegate.m:323 plugins/cocoaui/AppDelegate.m:407
 msgid "DSP Settings…"
-msgstr ""
+msgstr "DSP 設定…"
 
-#: plugins/cocoaui/AppDelegate.m:331 plugins/cocoaui/AppDelegate.m:419
+#: plugins/cocoaui/AppDelegate.m:324 plugins/cocoaui/AppDelegate.m:408
 msgid "Custom Shell Commands…"
 msgstr "自訂 Shell 指令…"
 
-#: plugins/cocoaui/AppDelegate.m:334
+#: plugins/cocoaui/AppDelegate.m:327
 msgid "Services"
-msgstr ""
+msgstr "服務"
 
-#: plugins/cocoaui/AppDelegate.m:337
+#: plugins/cocoaui/AppDelegate.m:330
 msgid "Hide DeaDBeeF"
-msgstr ""
+msgstr "隱藏 DeaDBeeF"
 
-#: plugins/cocoaui/AppDelegate.m:338
+#: plugins/cocoaui/AppDelegate.m:331
 msgid "Hide Others"
-msgstr ""
+msgstr "隱藏其他"
 
-#: plugins/cocoaui/AppDelegate.m:339
+#: plugins/cocoaui/AppDelegate.m:332
 msgid "Show All"
-msgstr ""
+msgstr "顯示全部"
 
-#: plugins/cocoaui/AppDelegate.m:341 plugins/cocoaui/AppDelegate.m:370
+#: plugins/cocoaui/AppDelegate.m:334 plugins/cocoaui/AppDelegate.m:359
 msgid "Quit DeaDBeeF"
-msgstr ""
+msgstr "結束 DeaDBeeF"
 
 #. Off Apple there is no application menu: its items are the last ones of the File, Edit and Help menus
 #. File menu
-#: plugins/cocoaui/AppDelegate.m:346 translation/plugins.c:80
+#: plugins/cocoaui/AppDelegate.m:339 translation/plugins.c:80
 #, no-c-format
 msgid "File"
 msgstr "檔案"
 
-#: plugins/cocoaui/AppDelegate.m:347 translation/plugins.c:191
+#: plugins/cocoaui/AppDelegate.m:340 translation/plugins.c:191
 #, no-c-format
 msgid "Open File(s)"
 msgstr "開啟檔案"
 
-#. The Mac's Control+Command+W has no counterpart here: Ctrl+W closes the tab, Ctrl+Shift+W the window
-#: plugins/cocoaui/AppDelegate.m:351 plugins/cocoaui/AppDelegate.m:354
+#: plugins/cocoaui/AppDelegate.m:342
 msgid "Close Window"
-msgstr ""
+msgstr "關閉視窗"
 
-#: plugins/cocoaui/AppDelegate.m:352 plugins/cocoaui/AppDelegate.m:355
+#: plugins/cocoaui/AppDelegate.m:343
 msgid "Close Tab"
-msgstr ""
+msgstr "關閉分頁"
 
-#: plugins/cocoaui/AppDelegate.m:358 plugins/gtkui/deadbeef.glade:83
+#: plugins/cocoaui/AppDelegate.m:345 plugins/gtkui/deadbeef.glade:83
 #: plugins/gtkui/interface.c:158 translation/plugins.c:189
 #, no-c-format
 msgid "Add File(s)"
 msgstr "加入檔案"
 
-#: plugins/cocoaui/AppDelegate.m:359 plugins/gtkui/deadbeef.glade:104
+#: plugins/cocoaui/AppDelegate.m:346 plugins/gtkui/deadbeef.glade:104
 #: plugins/gtkui/interface.c:166 translation/plugins.c:187
 #, no-c-format
 msgid "Add Folder(s)"
 msgstr "加入資料夾"
 
-#: plugins/cocoaui/AppDelegate.m:360 plugins/cocoaui/AppDelegate.m:585
-#: plugins/cocoaui/AppDelegate.m:1265 plugins/gtkui/deadbeef.glade:125
+#: plugins/cocoaui/AppDelegate.m:347 plugins/cocoaui/AppDelegate.m:566
+#: plugins/cocoaui/AppDelegate.m:1238 plugins/gtkui/deadbeef.glade:125
 #: plugins/gtkui/deadbeef.glade:8037 plugins/gtkui/fileman.c:215
 #: plugins/gtkui/interface.c:174 plugins/gtkui/interface.c:4097
 #: translation/plugins.c:185
@@ -114,37 +113,37 @@ msgstr "加入資料夾"
 msgid "Add Location"
 msgstr "加入位置"
 
-#: plugins/cocoaui/AppDelegate.m:361 plugins/cocoaui/AppDelegate.m:1297
+#: plugins/cocoaui/AppDelegate.m:349 plugins/cocoaui/AppDelegate.m:1270
 msgid "Add Apple Music Visualization Tap"
-msgstr ""
+msgstr "加入 Apple Music 視覺化擷取"
 
-#: plugins/cocoaui/AppDelegate.m:363 plugins/cocoaui/AppDelegate.m:1199
+#: plugins/cocoaui/AppDelegate.m:352 plugins/cocoaui/AppDelegate.m:1172
 #: plugins/gtkui/deadbeef.glade:140 plugins/gtkui/fileman.c:84
-#: plugins/gtkui/interface.c:183 src/playlist.c:432 translation/plugins.c:249
+#: plugins/gtkui/interface.c:183 src/playlist.c:439 translation/plugins.c:249
 #, no-c-format
 msgid "New Playlist"
 msgstr "新播放清單"
 
-#: plugins/cocoaui/AppDelegate.m:364 plugins/gtkui/actionhandlers.c:528
+#: plugins/cocoaui/AppDelegate.m:353 plugins/gtkui/actionhandlers.c:528
 #: plugins/gtkui/deadbeef.glade:149 plugins/gtkui/interface.c:187
 #: translation/plugins.c:245
 #, no-c-format
 msgid "Load Playlist"
 msgstr "載入播放清單"
 
-#: plugins/cocoaui/AppDelegate.m:365 plugins/cocoaui/AppDelegate.m:1648
+#: plugins/cocoaui/AppDelegate.m:354 plugins/cocoaui/AppDelegate.m:1624
 #: plugins/gtkui/deadbeef.glade:158 plugins/gtkui/interface.c:191
 #: translation/plugins.c:243
 #, no-c-format
 msgid "Save Playlist"
 msgstr "儲存播放清單"
 
-#: plugins/cocoaui/AppDelegate.m:367 plugins/gtkui/relocatedlg.c:296
+#: plugins/cocoaui/AppDelegate.m:356 plugins/gtkui/relocatedlg.c:296
 msgid "Relocate…"
-msgstr ""
+msgstr "重新定位…"
 
 #. Edit menu
-#: plugins/cocoaui/AppDelegate.m:374
+#: plugins/cocoaui/AppDelegate.m:363
 #: plugins/cocoaui/ShellExecWindowController.m:107
 #: plugins/cocoaui/TrackProperties/TrackPropertiesListViewController.m:233
 #: plugins/gtkui/deadbeef.glade:10831 plugins/gtkui/interface.c:5402
@@ -154,69 +153,68 @@ msgstr ""
 msgid "Edit"
 msgstr "編輯"
 
-#: plugins/cocoaui/AppDelegate.m:375 plugins/cocoaui/MainWindow.m:117
-#: plugins/gtkui/undointegration.c:74 translation/plugins.c:269
+#: plugins/cocoaui/AppDelegate.m:364 plugins/gtkui/undointegration.c:74
+#: translation/plugins.c:269
 #, no-c-format
 msgid "Undo"
 msgstr "復原"
 
-#: plugins/cocoaui/AppDelegate.m:376 plugins/cocoaui/MainWindow.m:121
-#: plugins/gtkui/undointegration.c:81 translation/plugins.c:271
+#: plugins/cocoaui/AppDelegate.m:365 plugins/gtkui/undointegration.c:81
+#: translation/plugins.c:271
 #, no-c-format
 msgid "Redo"
 msgstr "重做"
 
-#: plugins/cocoaui/AppDelegate.m:378
+#: plugins/cocoaui/AppDelegate.m:367
 #: plugins/cocoaui/DesignMode/WidgetMenuBuilder.m:127
 #: plugins/gtkui/widgets.c:801
 msgid "Cut"
 msgstr "剪下"
 
-#: plugins/cocoaui/AppDelegate.m:379
+#: plugins/cocoaui/AppDelegate.m:368
 #: plugins/cocoaui/DesignMode/WidgetMenuBuilder.m:133
 #: plugins/gtkui/selpropertieswidget.c:342 plugins/gtkui/widgets.c:806
 msgid "Copy"
 msgstr "複製"
 
-#: plugins/cocoaui/AppDelegate.m:380
+#: plugins/cocoaui/AppDelegate.m:369
 #: plugins/cocoaui/DesignMode/WidgetMenuBuilder.m:139
 #: plugins/gtkui/widgets.c:812
 msgid "Paste"
 msgstr "貼上"
 
-#: plugins/cocoaui/AppDelegate.m:382
+#: plugins/cocoaui/AppDelegate.m:371
 msgid "Paste and Match Style"
-msgstr ""
+msgstr "貼上並符合樣式"
 
-#: plugins/cocoaui/AppDelegate.m:384
+#: plugins/cocoaui/AppDelegate.m:373
 #: plugins/cocoaui/DesignMode/WidgetMenuBuilder.m:121
 #: plugins/cocoaui/ShellExecWindowController.m:249
-#: plugins/cocoaui/Utility/TrackContextMenu.m:168
-#: plugins/cocoaui/Utility/TrackContextMenu.m:551
+#: plugins/cocoaui/Utility/TrackContextMenu.m:547
 #: plugins/gtkui/gtkui_deletefromdisk.c:68 plugins/gtkui/widgets.c:796
 #: plugins/shellexecui/shellexecui.c:139
 msgid "Delete"
 msgstr "刪除"
 
-#: plugins/cocoaui/AppDelegate.m:385 plugins/gtkui/deadbeef.glade:246
+#: plugins/cocoaui/AppDelegate.m:374 plugins/gtkui/deadbeef.glade:246
 #: plugins/gtkui/interface.c:231 translation/plugins.c:179
 #, no-c-format
 msgid "Select All"
 msgstr "全選"
 
-#: plugins/cocoaui/AppDelegate.m:386 plugins/gtkui/deadbeef.glade:255
+#: plugins/cocoaui/AppDelegate.m:375 plugins/gtkui/deadbeef.glade:255
 #: plugins/gtkui/interface.c:235 translation/plugins.c:177
 #, no-c-format
 msgid "Deselect All"
 msgstr "取消全選"
 
-#: plugins/cocoaui/AppDelegate.m:387 plugins/gtkui/deadbeef.glade:264
+#: plugins/cocoaui/AppDelegate.m:376 plugins/gtkui/deadbeef.glade:264
 #: plugins/gtkui/interface.c:239 translation/plugins.c:529
 #, no-c-format
 msgid "Invert Selection"
 msgstr "反向選取"
 
-#: plugins/cocoaui/AppDelegate.m:389
+#: plugins/cocoaui/AppDelegate.m:378
 #: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:158
 #: plugins/cocoaui/Utility/TrackContextMenu.m:207
 #: plugins/gtkui/deadbeef.glade:1195 plugins/gtkui/interface.c:1081
@@ -225,23 +223,23 @@ msgstr "反向選取"
 msgid "Track Properties"
 msgstr "曲目屬性"
 
-#: plugins/cocoaui/AppDelegate.m:391
+#: plugins/cocoaui/AppDelegate.m:380
 msgid "Clear Current Playlist"
-msgstr ""
+msgstr "清除目前播放清單"
 
-#: plugins/cocoaui/AppDelegate.m:393
+#: plugins/cocoaui/AppDelegate.m:382
 msgid "Sort Current Playlist By"
-msgstr ""
+msgstr "目前播放清單排序方式"
 
-#: plugins/cocoaui/AppDelegate.m:394 plugins/gtkui/interface.c:4407
+#: plugins/cocoaui/AppDelegate.m:383 plugins/gtkui/interface.c:4407
 msgid "Descending"
 msgstr "遞減"
 
-#: plugins/cocoaui/AppDelegate.m:396
+#: plugins/cocoaui/AppDelegate.m:385
 #: plugins/cocoaui/EditColumnWindowController.m:73
 #: plugins/cocoaui/ShellExecWindowController.m:90
-#: plugins/converter/converter.glade:1403 plugins/converter/convgui.c:1195
-#: plugins/converter/convgui.c:1763 plugins/converter/interface.c:653
+#: plugins/converter/converter.glade:1403 plugins/converter/convgui.c:1215
+#: plugins/converter/convgui.c:1783 plugins/converter/interface.c:653
 #: plugins/gtkui/deadbeef.glade:334 plugins/gtkui/interface.c:273
 #: plugins/gtkui/playlist/mainplaylist.c:263
 #: plugins/gtkui/playlist/plcommon.c:80
@@ -251,16 +249,16 @@ msgstr "遞減"
 msgid "Title"
 msgstr "標題"
 
-#: plugins/cocoaui/AppDelegate.m:397
+#: plugins/cocoaui/AppDelegate.m:386
 #: plugins/cocoaui/EditColumnWindowController.m:75
 #: plugins/gtkui/deadbeef.glade:343 plugins/gtkui/interface.c:277
 #: plugins/gtkui/playlist/plcommon.c:83 translation/extra.c:12
 msgid "Track Number"
 msgstr "曲目編號"
 
-#: plugins/cocoaui/AppDelegate.m:398
+#: plugins/cocoaui/AppDelegate.m:387
 #: plugins/cocoaui/EditColumnWindowController.m:72
-#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:60
+#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:73
 #: plugins/gtkui/deadbeef.glade:352 plugins/gtkui/interface.c:281
 #: plugins/gtkui/interface.c:2057 plugins/gtkui/playlist/plcommon.c:79
 #: translation/extra.c:7
@@ -268,9 +266,9 @@ msgid "Album"
 msgstr "專輯"
 
 #. Track properties dialog (shared/trkproperties_shared.c)
-#: plugins/cocoaui/AppDelegate.m:399
+#: plugins/cocoaui/AppDelegate.m:388
 #: plugins/cocoaui/EditColumnWindowController.m:71
-#: plugins/cocoaui/Playlist/PlaylistViewController.m:638
+#: plugins/cocoaui/Playlist/PlaylistViewController.m:658
 #: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:650
 #: plugins/gtkui/deadbeef.glade:361 plugins/gtkui/interface.c:285
 #: plugins/gtkui/playlist/plcommon.c:78 plugins/gtkui/playlist/plcommon.c:941
@@ -278,317 +276,314 @@ msgstr "專輯"
 msgid "Artist"
 msgstr "藝人"
 
-#: plugins/cocoaui/AppDelegate.m:400 plugins/gtkui/deadbeef.glade:370
+#: plugins/cocoaui/AppDelegate.m:389 plugins/gtkui/deadbeef.glade:370
 #: plugins/gtkui/interface.c:289 translation/extra.c:11
 msgid "Date"
 msgstr "日期"
 
-#: plugins/cocoaui/AppDelegate.m:401 plugins/gtkui/deadbeef.glade:379
+#: plugins/cocoaui/AppDelegate.m:390 plugins/gtkui/deadbeef.glade:379
 #: plugins/gtkui/interface.c:293
 msgid "Random"
 msgstr "隨機"
 
-#: plugins/cocoaui/AppDelegate.m:402
+#: plugins/cocoaui/AppDelegate.m:391
 #: plugins/cocoaui/EditColumnWindowController.m:77
-#: plugins/cocoaui/Playlist/PlaylistViewController.m:639
+#: plugins/cocoaui/Playlist/PlaylistViewController.m:659
 #: plugins/gtkui/deadbeef.glade:388 plugins/gtkui/interface.c:297
 #: plugins/gtkui/playlist/plcommon.c:87 plugins/gtkui/playlist/plcommon.c:945
 msgid "Custom"
 msgstr "自訂"
 
-#: plugins/cocoaui/AppDelegate.m:406
+#: plugins/cocoaui/AppDelegate.m:395
 #: plugins/cocoaui/Playlist/SearchWindowController.m:39
 #: translation/plugins.c:265
 #, no-c-format
 msgid "Find"
 msgstr "尋找"
 
-#: plugins/cocoaui/AppDelegate.m:407
+#: plugins/cocoaui/AppDelegate.m:396
 msgid "Find…"
 msgstr "尋找…"
 
-#: plugins/cocoaui/AppDelegate.m:408
+#: plugins/cocoaui/AppDelegate.m:397
 msgid "Find Next"
-msgstr ""
+msgstr "尋找下一個"
 
-#: plugins/cocoaui/AppDelegate.m:409
+#: plugins/cocoaui/AppDelegate.m:398
 msgid "Find Previous"
-msgstr ""
+msgstr "尋找上一個"
 
-#: plugins/cocoaui/AppDelegate.m:410
+#: plugins/cocoaui/AppDelegate.m:399
 msgid "Use Selection for Find"
-msgstr ""
+msgstr "使用選取範圍尋找"
 
-#: plugins/cocoaui/AppDelegate.m:411
+#: plugins/cocoaui/AppDelegate.m:400
 msgid "Jump to Selection"
-msgstr ""
+msgstr "跳至選取項目"
 
 #. Spelling, substitutions, transformations and speech are services of macOS text views
-#: plugins/cocoaui/AppDelegate.m:423
+#: plugins/cocoaui/AppDelegate.m:412
 msgid "Spelling and Grammar"
-msgstr ""
+msgstr "拼字與文法"
+
+#: plugins/cocoaui/AppDelegate.m:413
+msgid "Spelling"
+msgstr "拼字"
+
+#: plugins/cocoaui/AppDelegate.m:414
+msgid "Show Spelling and Grammar"
+msgstr "顯示拼字與文法"
+
+#: plugins/cocoaui/AppDelegate.m:415
+msgid "Check Document Now"
+msgstr "立即檢查文件"
+
+#: plugins/cocoaui/AppDelegate.m:417
+msgid "Check Spelling While Typing"
+msgstr "輸入時檢查拼字"
+
+#: plugins/cocoaui/AppDelegate.m:418
+msgid "Check Grammar with Spelling"
+msgstr "檢查文法與拼字"
+
+#: plugins/cocoaui/AppDelegate.m:419
+msgid "Correct Spelling Automatically"
+msgstr "自動修正拼字"
+
+#: plugins/cocoaui/AppDelegate.m:421
+msgid "Substitutions"
+msgstr "替代"
+
+#: plugins/cocoaui/AppDelegate.m:422
+msgid "Show Substitutions"
+msgstr "顯示替代"
 
 #: plugins/cocoaui/AppDelegate.m:424
-msgid "Spelling"
-msgstr ""
+msgid "Smart Copy/Paste"
+msgstr "智慧複製／貼上"
 
 #: plugins/cocoaui/AppDelegate.m:425
-msgid "Show Spelling and Grammar"
-msgstr ""
+msgid "Smart Quotes"
+msgstr "智慧引號"
 
 #: plugins/cocoaui/AppDelegate.m:426
-msgid "Check Document Now"
-msgstr ""
+msgid "Smart Dashes"
+msgstr "智慧破折號"
+
+#: plugins/cocoaui/AppDelegate.m:427
+msgid "Smart Links"
+msgstr "智慧連結"
 
 #: plugins/cocoaui/AppDelegate.m:428
-msgid "Check Spelling While Typing"
-msgstr ""
+msgid "Data Detectors"
+msgstr "資料偵測器"
 
 #: plugins/cocoaui/AppDelegate.m:429
-msgid "Check Grammar with Spelling"
-msgstr ""
+msgid "Text Replacement"
+msgstr "文字替代"
 
-#: plugins/cocoaui/AppDelegate.m:430
-msgid "Correct Spelling Automatically"
-msgstr ""
+#: plugins/cocoaui/AppDelegate.m:431
+msgid "Transformations"
+msgstr "轉換"
 
 #: plugins/cocoaui/AppDelegate.m:432
-msgid "Substitutions"
-msgstr ""
+msgid "Make Upper Case"
+msgstr "轉為大寫"
 
 #: plugins/cocoaui/AppDelegate.m:433
-msgid "Show Substitutions"
-msgstr ""
-
-#: plugins/cocoaui/AppDelegate.m:435
-msgid "Smart Copy/Paste"
-msgstr ""
-
-#: plugins/cocoaui/AppDelegate.m:436
-msgid "Smart Quotes"
-msgstr ""
-
-#: plugins/cocoaui/AppDelegate.m:437
-msgid "Smart Dashes"
-msgstr ""
-
-#: plugins/cocoaui/AppDelegate.m:438
-msgid "Smart Links"
-msgstr ""
-
-#: plugins/cocoaui/AppDelegate.m:439
-msgid "Data Detectors"
-msgstr ""
-
-#: plugins/cocoaui/AppDelegate.m:440
-msgid "Text Replacement"
-msgstr ""
-
-#: plugins/cocoaui/AppDelegate.m:442
-msgid "Transformations"
-msgstr ""
-
-#: plugins/cocoaui/AppDelegate.m:443
-msgid "Make Upper Case"
-msgstr ""
-
-#: plugins/cocoaui/AppDelegate.m:444
 msgid "Make Lower Case"
-msgstr ""
+msgstr "轉為小寫"
 
-#: plugins/cocoaui/AppDelegate.m:445
+#: plugins/cocoaui/AppDelegate.m:434
 #: plugins/cocoaui/TrackProperties/TrackPropertiesListViewController.m:258
 msgid "Capitalize"
-msgstr ""
+msgstr "字首大寫"
 
-#: plugins/cocoaui/AppDelegate.m:447
+#: plugins/cocoaui/AppDelegate.m:436
 msgid "Speech"
-msgstr ""
+msgstr "語音"
 
-#: plugins/cocoaui/AppDelegate.m:448
+#: plugins/cocoaui/AppDelegate.m:437
 msgid "Start Speaking"
-msgstr ""
+msgstr "開始朗讀"
 
-#: plugins/cocoaui/AppDelegate.m:449
+#: plugins/cocoaui/AppDelegate.m:438
 msgid "Stop Speaking"
-msgstr ""
+msgstr "停止朗讀"
 
 #. View menu
-#: plugins/cocoaui/AppDelegate.m:453 translation/plugins.c:223
+#: plugins/cocoaui/AppDelegate.m:442 translation/plugins.c:223
 #, no-c-format
 msgid "View"
 msgstr "檢視"
 
-#. Ctrl+Alt+T is "open a terminal" on many Linux desktops; the Mac's Control+Command items are F9 and F11 here
-#: plugins/cocoaui/AppDelegate.m:456 plugins/cocoaui/AppDelegate.m:461
-#: plugins/cocoaui/MainWindow.m:103
+#: plugins/cocoaui/AppDelegate.m:443
 msgid "Show Toolbar"
-msgstr ""
+msgstr "顯示工具列"
 
-#: plugins/cocoaui/AppDelegate.m:458 plugins/cocoaui/AppDelegate.m:463
-#: plugins/cocoaui/SplitViewMainWindow/SidebarSplitViewController.m:62
+#: plugins/cocoaui/AppDelegate.m:445
 msgid "Show Sidebar"
-msgstr ""
+msgstr "顯示側邊欄"
 
-#. The window doesn't tell its state otherwise: look up the title it has set
-#: plugins/cocoaui/AppDelegate.m:459 plugins/cocoaui/AppDelegate.m:464
-#: plugins/cocoaui/MainWindow.m:107
+#: plugins/cocoaui/AppDelegate.m:446
 msgid "Enter Full Screen"
-msgstr ""
+msgstr "進入全螢幕"
 
-#: plugins/cocoaui/AppDelegate.m:467 plugins/cocoaui/AppDelegate.m:1864
+#: plugins/cocoaui/AppDelegate.m:448 plugins/cocoaui/AppDelegate.m:1899
 #: plugins/gtkui/deadbeef.glade:449 plugins/gtkui/interface.c:325
 msgid "Design Mode"
 msgstr "設計模式"
 
 #. Playback menu
-#: plugins/cocoaui/AppDelegate.m:470
-#: plugins/cocoaui/Preferences/PreferencesWindowController.m:204
+#: plugins/cocoaui/AppDelegate.m:451
+#: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutActions.m:265
 #: plugins/cocoaui/Preferences/PreferencesWindowController.m:205
+#: plugins/cocoaui/Preferences/PreferencesWindowController.m:206
 #: plugins/gtkui/deadbeef.glade:3615 plugins/gtkui/interface.c:2200
 #: translation/plugins.c:199
 #, no-c-format
 msgid "Playback"
 msgstr "播放"
 
-#: plugins/cocoaui/AppDelegate.m:472 plugins/cocoaui/AppDelegate.m:545
+#: plugins/cocoaui/AppDelegate.m:453 plugins/cocoaui/AppDelegate.m:526
 #: plugins/gtkui/deadbeef.glade:937 plugins/gtkui/interface.c:850
 #: translation/plugins.c:553
 #, no-c-format
 msgid "Previous"
 msgstr "上一首"
 
-#: plugins/cocoaui/AppDelegate.m:473 plugins/cocoaui/AppDelegate.m:546
+#: plugins/cocoaui/AppDelegate.m:454 plugins/cocoaui/AppDelegate.m:527
 #: plugins/gtkui/deadbeef.glade:895 plugins/gtkui/interface.c:834
 #: translation/plugins.c:549
 #, no-c-format
 msgid "Play"
 msgstr "播放"
 
-#: plugins/cocoaui/AppDelegate.m:474 plugins/cocoaui/AppDelegate.m:547
+#: plugins/cocoaui/AppDelegate.m:455 plugins/cocoaui/AppDelegate.m:528
 #: plugins/gtkui/deadbeef.glade:916 plugins/gtkui/interface.c:842
 msgid "Pause"
 msgstr "暫停"
 
-#: plugins/cocoaui/AppDelegate.m:475 plugins/cocoaui/AppDelegate.m:548
+#: plugins/cocoaui/AppDelegate.m:456 plugins/cocoaui/AppDelegate.m:529
 #: plugins/gtkui/deadbeef.glade:874 plugins/gtkui/interface.c:826
 #: translation/plugins.c:551
 #, no-c-format
 msgid "Stop"
 msgstr "停止"
 
-#: plugins/cocoaui/AppDelegate.m:476 plugins/cocoaui/AppDelegate.m:549
+#: plugins/cocoaui/AppDelegate.m:457 plugins/cocoaui/AppDelegate.m:530
 #: plugins/gtkui/deadbeef.glade:958 plugins/gtkui/interface.c:858
 #: translation/plugins.c:555
 #, no-c-format
 msgid "Next"
 msgstr "下一首"
 
-#: plugins/cocoaui/AppDelegate.m:477
+#: plugins/cocoaui/AppDelegate.m:458
 msgid "Play Random Track"
-msgstr ""
+msgstr "播放隨機曲目"
 
-#: plugins/cocoaui/AppDelegate.m:480 plugins/gtkui/deadbeef.glade:482
+#: plugins/cocoaui/AppDelegate.m:461 plugins/gtkui/deadbeef.glade:482
 #: plugins/gtkui/interface.c:340
 msgid "Shuffle"
 msgstr "隨機排序"
 
-#: plugins/cocoaui/AppDelegate.m:481 plugins/cocoaui/AppDelegate.m:487
+#: plugins/cocoaui/AppDelegate.m:462 plugins/cocoaui/AppDelegate.m:468
 #: plugins/gtkui/deadbeef.glade:491 plugins/gtkui/deadbeef.glade:568
 #: plugins/gtkui/interface.c:347 plugins/gtkui/interface.c:390
 msgid "Off"
 msgstr "關閉"
 
-#: plugins/cocoaui/AppDelegate.m:482
-#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:130
+#: plugins/cocoaui/AppDelegate.m:463
+#: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutActions.m:267
+#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:83
 #: plugins/gtkui/deadbeef.glade:501 plugins/gtkui/interface.c:353
 #: translation/plugins.c:293
 #, no-c-format
 msgid "Tracks"
 msgstr "曲目"
 
-#: plugins/cocoaui/AppDelegate.m:483 plugins/gtkui/deadbeef.glade:512
+#: plugins/cocoaui/AppDelegate.m:464 plugins/gtkui/deadbeef.glade:512
 #: plugins/gtkui/interface.c:359
 msgid "Albums"
 msgstr "專輯"
 
-#: plugins/cocoaui/AppDelegate.m:484 plugins/gtkui/deadbeef.glade:523
+#: plugins/cocoaui/AppDelegate.m:465 plugins/gtkui/deadbeef.glade:523
 #: plugins/gtkui/interface.c:365
 msgid "Random Tracks"
 msgstr "隨機曲目"
 
-#: plugins/cocoaui/AppDelegate.m:486 plugins/gtkui/deadbeef.glade:538
+#: plugins/cocoaui/AppDelegate.m:467 plugins/gtkui/deadbeef.glade:538
 #: plugins/gtkui/interface.c:371
 msgid "Repeat"
 msgstr "重複播放"
 
-#: plugins/cocoaui/AppDelegate.m:488 plugins/gtkui/deadbeef.glade:547
+#: plugins/cocoaui/AppDelegate.m:469 plugins/gtkui/deadbeef.glade:547
 #: plugins/gtkui/interface.c:378
 msgid "All Tracks"
 msgstr "全部曲目"
 
-#: plugins/cocoaui/AppDelegate.m:489 plugins/gtkui/deadbeef.glade:557
+#: plugins/cocoaui/AppDelegate.m:470 plugins/gtkui/deadbeef.glade:557
 #: plugins/gtkui/interface.c:384
 msgid "One Track"
 msgstr "單一曲目"
 
-#: plugins/cocoaui/AppDelegate.m:491 plugins/gtkui/deadbeef.glade:593
+#: plugins/cocoaui/AppDelegate.m:472 plugins/gtkui/deadbeef.glade:593
 #: plugins/gtkui/interface.c:401
 msgid "Cursor Follows Playback"
 msgstr "隨播放移動游標"
 
-#: plugins/cocoaui/AppDelegate.m:492 plugins/gtkui/deadbeef.glade:583
+#: plugins/cocoaui/AppDelegate.m:473 plugins/gtkui/deadbeef.glade:583
 #: plugins/gtkui/interface.c:396
 msgid "Scroll Follows Playback"
 msgstr "隨播放捲動"
 
-#: plugins/cocoaui/AppDelegate.m:493 plugins/gtkui/deadbeef.glade:603
+#: plugins/cocoaui/AppDelegate.m:474 plugins/gtkui/deadbeef.glade:603
 #: plugins/gtkui/interface.c:405
 msgid "Stop After Current Track"
 msgstr "播放目前曲目後停止"
 
-#: plugins/cocoaui/AppDelegate.m:494 plugins/gtkui/deadbeef.glade:613
+#: plugins/cocoaui/AppDelegate.m:475 plugins/gtkui/deadbeef.glade:613
 #: plugins/gtkui/interface.c:409
 msgid "Stop After Current Album"
 msgstr "播放完目前專輯後停止"
 
-#: plugins/cocoaui/AppDelegate.m:495 plugins/gtkui/deadbeef.glade:623
+#: plugins/cocoaui/AppDelegate.m:476 plugins/gtkui/deadbeef.glade:623
 #: plugins/gtkui/interface.c:413
 msgid "Stop After Playback Queue"
 msgstr "播放佇列結束後停止"
 
 #. Window menu
-#: plugins/cocoaui/AppDelegate.m:498
+#: plugins/cocoaui/AppDelegate.m:479
 msgid "Window"
-msgstr ""
+msgstr "視窗"
 
-#: plugins/cocoaui/AppDelegate.m:502
+#: plugins/cocoaui/AppDelegate.m:483
 msgid "Minimize"
-msgstr ""
+msgstr "最小化"
 
-#: plugins/cocoaui/AppDelegate.m:503
+#: plugins/cocoaui/AppDelegate.m:484
 msgid "Zoom"
-msgstr ""
+msgstr "縮放"
 
-#: plugins/cocoaui/AppDelegate.m:506
+#: plugins/cocoaui/AppDelegate.m:487
 msgid "Bring All to Front"
-msgstr ""
+msgstr "全部置於最前"
 
-#: plugins/cocoaui/AppDelegate.m:509
+#: plugins/cocoaui/AppDelegate.m:490
 msgid "Main Window"
-msgstr ""
+msgstr "主視窗"
 
-#: plugins/cocoaui/AppDelegate.m:511
+#: plugins/cocoaui/AppDelegate.m:492
 msgid "Equalizer Window"
-msgstr ""
+msgstr "等化器視窗"
 
-#: plugins/cocoaui/AppDelegate.m:512
+#: plugins/cocoaui/AppDelegate.m:493
 msgid "Log Window"
-msgstr ""
+msgstr "日誌視窗"
 
 #. Help menu
-#: plugins/cocoaui/AppDelegate.m:515 plugins/cocoaui/HelpWindowController.m:32
-#: plugins/converter/convgui.c:1792 plugins/converter/convgui.c:1800
+#: plugins/cocoaui/AppDelegate.m:496 plugins/cocoaui/HelpWindowController.m:32
+#: plugins/converter/convgui.c:1812 plugins/converter/convgui.c:1820
 #: plugins/gtkui/actionhandlers.c:311 plugins/gtkui/callbacks.c:569
 #: plugins/gtkui/deadbeef.glade:1144 plugins/gtkui/interface.c:1008
 #: translation/plugins.c:195
@@ -596,50 +591,51 @@ msgstr ""
 msgid "Help"
 msgstr "說明"
 
-#: plugins/cocoaui/AppDelegate.m:517
+#: plugins/cocoaui/AppDelegate.m:498
 msgid "DeaDBeeF Help"
-msgstr ""
+msgstr "DeaDBeeF 說明"
 
-#: plugins/cocoaui/AppDelegate.m:518
+#: plugins/cocoaui/AppDelegate.m:499
 msgid "ChangeLog"
 msgstr "更新日誌"
 
-#: plugins/cocoaui/AppDelegate.m:520
+#: plugins/cocoaui/AppDelegate.m:501
 msgid "GPLv2"
 msgstr "GPLv2"
 
-#: plugins/cocoaui/AppDelegate.m:521
+#: plugins/cocoaui/AppDelegate.m:502
 msgid "LGPLv2.1"
 msgstr "LGPLv2.1"
 
-#: plugins/cocoaui/AppDelegate.m:537 plugins/gtkui/deadbeef.glade:1021
+#: plugins/cocoaui/AppDelegate.m:518 plugins/gtkui/deadbeef.glade:1021
 #: plugins/gtkui/interface.c:888 translation/plugins.c:181
 #, no-c-format
 msgid "Quit"
 msgstr "結束"
 
-#: plugins/cocoaui/AppDelegate.m:565 plugins/gtkui/hotkeys.c:338
-#: plugins/gtkui/hotkeys.c:449
+#: plugins/cocoaui/AppDelegate.m:546 plugins/gtkui/hotkeys.c:325
+#: plugins/gtkui/hotkeys.c:424
 msgid "Now playing"
-msgstr ""
+msgstr "正在播放"
 
-#: plugins/cocoaui/AppDelegate.m:592 plugins/gtkui/deadbeef.glade:1239
+#: plugins/cocoaui/AppDelegate.m:573 plugins/gtkui/deadbeef.glade:1239
 #: plugins/gtkui/interface.c:1099
 msgid "Location:"
 msgstr "位置："
 
-#: plugins/cocoaui/AppDelegate.m:598
+#: plugins/cocoaui/AppDelegate.m:579
 msgid "Type URL here"
-msgstr ""
+msgstr "在此輸入 URL"
 
 #. Escape is set explicitly: AppKit gives it only to a button with the English title "Cancel"
-#: plugins/cocoaui/AppDelegate.m:603 plugins/cocoaui/AppDelegate.m:651
-#: plugins/cocoaui/AppDelegate.m:699
-#: plugins/cocoaui/ConverterWindowController.m:242
-#: plugins/cocoaui/ConverterWindowController.m:917
+#: plugins/cocoaui/AppDelegate.m:584 plugins/cocoaui/AppDelegate.m:632
+#: plugins/cocoaui/AppDelegate.m:680 plugins/cocoaui/AppDelegate.m:1718
+#: plugins/cocoaui/ConverterWindowController.m:254
+#: plugins/cocoaui/ConverterWindowController.m:896
 #: plugins/cocoaui/EditColumnWindowController.m:125
 #: plugins/cocoaui/GroupByCustomWindowController.m:58
-#: plugins/cocoaui/Preferences/DspPreferencesViewController.m:97
+#: plugins/cocoaui/KeyboardShortcuts/AddShortcutActionWindowController.m:106
+#: plugins/cocoaui/Preferences/DspPreferencesViewController.m:111
 #: plugins/cocoaui/RelocateWindowController.m:108
 #: plugins/cocoaui/ReplayGainScannerController.m:156
 #: plugins/cocoaui/ReplayGainScannerController.m:257
@@ -652,45 +648,47 @@ msgstr ""
 #: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:266
 #: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:1148
 #: plugins/cocoaui/Utility/RenamePlaylistViewController.m:40
-#: plugins/cocoaui/Utility/TrackContextMenu.m:550
-#: plugins/gtkui/deadbeef.glade:11335 plugins/gtkui/deadbeef.glade:11463
-#: plugins/gtkui/gtkui_deletefromdisk.c:67 plugins/gtkui/interface.c:5666
-#: plugins/gtkui/interface.c:5730 plugins/gtkui/relocatedlg.c:85
-#: plugins/gtkui/relocatedlg.c:117
+#: plugins/cocoaui/Utility/TrackContextMenu.m:546
+#: plugins/gtkui/actionhandlers.c:609 plugins/gtkui/deadbeef.glade:11335
+#: plugins/gtkui/deadbeef.glade:11463 plugins/gtkui/gtkui_deletefromdisk.c:67
+#: plugins/gtkui/interface.c:5666 plugins/gtkui/interface.c:5730
+#: plugins/gtkui/relocatedlg.c:85 plugins/gtkui/relocatedlg.c:117
 msgid "Cancel"
 msgstr "取消"
 
-#: plugins/cocoaui/AppDelegate.m:607
-#: plugins/cocoaui/Preferences/MediaLibraryPreferencesViewController.m:99
-#: plugins/cocoaui/Preferences/NetworkPreferencesViewController.m:275
-#: plugins/cocoaui/Scriptable/ScriptableNodeEditorViewController.m:87
+#: plugins/cocoaui/AppDelegate.m:588
+#: plugins/cocoaui/KeyboardShortcuts/AddShortcutActionWindowController.m:108
+#: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutEditorViewController.m:139
+#: plugins/cocoaui/Preferences/MediaLibraryPreferencesViewController.m:95
+#: plugins/cocoaui/Preferences/NetworkPreferencesViewController.m:168
+#: plugins/cocoaui/Scriptable/ScriptableNodeEditorViewController.m:99
 #: plugins/cocoaui/ShellExecWindowController.m:105
 #: plugins/converter/converter.glade:1467 plugins/converter/interface.c:672
 #: plugins/shellexecui/interface.c:62 plugins/shellexecui/shellexec.glade:74
 msgid "Add"
 msgstr "加入"
 
-#: plugins/cocoaui/AppDelegate.m:638 plugins/gtkui/progress.c:62
+#: plugins/cocoaui/AppDelegate.m:619 plugins/gtkui/progress.c:62
 msgid "Adding Files…"
 msgstr "正在加入檔案…"
 
-#: plugins/cocoaui/AppDelegate.m:676
+#: plugins/cocoaui/AppDelegate.m:657
 msgid "Custom Sort"
-msgstr ""
+msgstr "自訂排序"
 
-#: plugins/cocoaui/AppDelegate.m:684
+#: plugins/cocoaui/AppDelegate.m:665
 msgid "Sort pattern:"
-msgstr ""
+msgstr "排序模式："
 
-#: plugins/cocoaui/AppDelegate.m:696
+#: plugins/cocoaui/AppDelegate.m:677
 msgid "Sort in descending order"
-msgstr ""
+msgstr "遞減排序"
 
-#: plugins/cocoaui/AppDelegate.m:703
-#: plugins/cocoaui/ConverterWindowController.m:759
+#: plugins/cocoaui/AppDelegate.m:684 plugins/cocoaui/AppDelegate.m:1676
+#: plugins/cocoaui/ConverterWindowController.m:780
 #: plugins/cocoaui/EditColumnWindowController.m:129
 #: plugins/cocoaui/GroupByCustomWindowController.m:63
-#: plugins/cocoaui/Preferences/DspPreferencesViewController.m:101
+#: plugins/cocoaui/Preferences/DspPreferencesViewController.m:115
 #: plugins/cocoaui/RelocateWindowController.m:112
 #: plugins/cocoaui/Scriptable/ScriptableErrorViewer.m:28
 #: plugins/cocoaui/Scriptable/ScriptableErrorViewer.m:38
@@ -704,41 +702,41 @@ msgstr ""
 msgid "OK"
 msgstr "確定"
 
-#: plugins/cocoaui/AppDelegate.m:787 plugins/cocoaui/AppDelegate.m:791
+#: plugins/cocoaui/AppDelegate.m:771 plugins/cocoaui/AppDelegate.m:775
 #: plugins/gtkui/layoutmenu.c:304
 msgid "UI Layouts"
 msgstr "介面版面配置"
 
-#: plugins/cocoaui/AppDelegate.m:821 plugins/gtkui/layoutmenu.c:262
+#: plugins/cocoaui/AppDelegate.m:805 plugins/gtkui/layoutmenu.c:262
 msgid "No Layouts Found"
 msgstr "找不到版面配置"
 
-#: plugins/cocoaui/AppDelegate.m:824 plugins/gtkui/layoutmenu.c:265
+#: plugins/cocoaui/AppDelegate.m:808 plugins/gtkui/layoutmenu.c:265
 msgid "Built-in Layouts:"
 msgstr "內建版面配置："
 
-#: plugins/cocoaui/AppDelegate.m:831 plugins/gtkui/layoutmenu.c:271
+#: plugins/cocoaui/AppDelegate.m:815 plugins/gtkui/layoutmenu.c:271
 msgid "User Layouts:"
 msgstr "使用者版面配置："
 
-#: plugins/cocoaui/AppDelegate.m:837 plugins/gtkui/layoutmenu.c:275
+#: plugins/cocoaui/AppDelegate.m:821 plugins/gtkui/layoutmenu.c:275
 msgid "Load from File…"
 msgstr "從檔案載入…"
 
-#: plugins/cocoaui/AppDelegate.m:841 plugins/gtkui/layoutmenu.c:276
+#: plugins/cocoaui/AppDelegate.m:825 plugins/gtkui/layoutmenu.c:276
 msgid "Save to File…"
 msgstr "儲存至檔案…"
 
-#: plugins/cocoaui/AppDelegate.m:845
+#: plugins/cocoaui/AppDelegate.m:829
 #, objc-format
 msgid "Browse User Layouts in %@"
-msgstr ""
+msgstr "在 %@ 中瀏覽使用者版面配置"
 
-#: plugins/cocoaui/AppDelegate.m:872
+#: plugins/cocoaui/AppDelegate.m:856
 msgid "Do you really want to quit now?"
-msgstr ""
+msgstr "確定要現在結束嗎？"
 
-#: plugins/cocoaui/AppDelegate.m:873 plugins/gtkui/gtkui.c:1786
+#: plugins/cocoaui/AppDelegate.m:857 plugins/gtkui/gtkui.c:1786
 msgid ""
 "The player is currently running background tasks. If you quit now, the tasks "
 "will be cancelled or interrupted. This may result in data loss."
@@ -746,239 +744,272 @@ msgstr ""
 "播放器目前正在執行背景工作。如果現在結束，這些工作將被取消或中斷，可能導致資"
 "料遺失。"
 
-#: plugins/cocoaui/AppDelegate.m:874
-#: plugins/cocoaui/ConverterWindowController.m:914
+#: plugins/cocoaui/AppDelegate.m:858
+#: plugins/cocoaui/ConverterWindowController.m:893
 #: plugins/cocoaui/ShellExecWindowController.m:252
 #: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:1146
 #: plugins/cocoaui/Utility/DeletePlaylistConfirmationController.m:19
-#: src/playlist.c:4154
+#: src/playlist.c:4164
 msgid "No"
 msgstr "否"
 
-#: plugins/cocoaui/AppDelegate.m:875
-#: plugins/cocoaui/ConverterWindowController.m:915
+#: plugins/cocoaui/AppDelegate.m:859
+#: plugins/cocoaui/ConverterWindowController.m:894
 #: plugins/cocoaui/Scriptable/ScriptableNodeEditorWindowController.m:121
 #: plugins/cocoaui/ShellExecWindowController.m:251
 #: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:1145
 #: plugins/cocoaui/Utility/DeletePlaylistConfirmationController.m:20
-#: src/playlist.c:4154
+#: src/playlist.c:4164
 msgid "Yes"
 msgstr "是"
 
-#: plugins/cocoaui/AppDelegate.m:893
+#: plugins/cocoaui/AppDelegate.m:876
 msgid ""
 "DeaDBeeF is currently running background tasks, which would be cancelled or "
 "interrupted."
-msgstr ""
+msgstr "DeaDBeeF 正在執行背景工作，結束會取消或中斷這些工作。"
 
-#: plugins/cocoaui/AppDelegate.m:1139
-#: plugins/cocoaui/MediaLibrary/MediaLibraryOutlineViewController.m:562
-#: plugins/gtkui/fileman.c:137 plugins/gtkui/medialib/medialibwidget.c:678
+#: plugins/cocoaui/AppDelegate.m:1112
+#: plugins/cocoaui/MediaLibrary/MediaLibraryOutlineViewController.m:532
+#: plugins/gtkui/fileman.c:137 plugins/gtkui/medialib/medialibwidget.c:682
 #: plugins/gtkui/playlist/mainplaylist.c:118
 #: plugins/gtkui/playlist/mainplaylist.c:161
 msgid "Add Files"
 msgstr "加入檔案"
 
-#: plugins/cocoaui/AppDelegate.m:1228 plugins/gtkui/fileman.c:106
+#: plugins/cocoaui/AppDelegate.m:1201 plugins/gtkui/fileman.c:106
 msgid "Add Folders"
 msgstr "加入資料夾"
 
-#: plugins/cocoaui/AppDelegate.m:1672
+#: plugins/cocoaui/AppDelegate.m:1648
 #, objc-format
 msgid "Supported file types: %@"
-msgstr ""
+msgstr "支援的檔案類型：%@"
 
-#: plugins/cocoaui/AppDelegate.m:1723 plugins/gtkui/relocatedlg.c:242
+#: plugins/cocoaui/AppDelegate.m:1671 plugins/gtkui/actionhandlers.c:551
+msgid "Failed to save the playlist"
+msgstr "無法儲存播放清單"
+
+#: plugins/cocoaui/AppDelegate.m:1674 plugins/gtkui/actionhandlers.c:552
+#, c-format
+msgid "Couldn't write to %s"
+msgstr "無法寫入 %s"
+
+#: plugins/cocoaui/AppDelegate.m:1714 plugins/gtkui/actionhandlers.c:598
+#, c-format
+msgid "Some tracks can't be saved to \"%s\""
+msgstr "部分曲目無法儲存至「%s」"
+
+#: plugins/cocoaui/AppDelegate.m:1716 plugins/gtkui/actionhandlers.c:602
+#, c-format
+msgid ""
+"%d track in this playlist comes from a CUE sheet or a file with several "
+"tracks. This playlist format can only store whole files, so the track will "
+"be left out. To keep it, save the playlist as .dbpl instead."
+msgid_plural ""
+"%d tracks in this playlist come from CUE sheets or files with several "
+"tracks. This playlist format can only store whole files, so the tracks will "
+"be left out. To keep them, save the playlist as .dbpl instead."
+msgstr[0] ""
+"此播放清單中有 %d 個曲目來自 CUE 曲目表或包含多個曲目的檔案。這種播放清單格式"
+"只能儲存完整的檔案，因此這些曲目將被略過。若要保留，請將播放清單儲存"
+"為 .dbpl。"
+
+#: plugins/cocoaui/AppDelegate.m:1719 plugins/gtkui/actionhandlers.c:610
+msgid "Save Anyway"
+msgstr "仍要儲存"
+
+#: plugins/cocoaui/AppDelegate.m:1758 plugins/gtkui/relocatedlg.c:242
 msgid "No Matching Tracks Found"
-msgstr ""
+msgstr "找不到相符的曲目"
 
-#: plugins/cocoaui/AppDelegate.m:1724 plugins/gtkui/relocatedlg.c:246
+#: plugins/cocoaui/AppDelegate.m:1759 plugins/gtkui/relocatedlg.c:246
 msgid "No playlist entries matched the specified source path."
-msgstr ""
+msgstr "沒有播放清單項目符合指定的來源路徑。"
 
-#: plugins/cocoaui/AppDelegate.m:1727 plugins/gtkui/relocatedlg.c:255
+#: plugins/cocoaui/AppDelegate.m:1762 plugins/gtkui/relocatedlg.c:255
 msgid "Relocation Complete"
-msgstr ""
+msgstr "重新定位完成"
 
 #. Two sentences: a text can have the plural forms of one number only
-#: plugins/cocoaui/AppDelegate.m:1729 plugins/gtkui/relocatedlg.c:262
+#: plugins/cocoaui/AppDelegate.m:1764 plugins/gtkui/relocatedlg.c:262
 #, c-format
 msgid "%zu track was updated."
 msgid_plural "%zu tracks were updated."
-msgstr[0] ""
+msgstr[0] "已更新 %zu 首曲目。"
 
-#: plugins/cocoaui/AppDelegate.m:1730 plugins/gtkui/relocatedlg.c:267
+#: plugins/cocoaui/AppDelegate.m:1765 plugins/gtkui/relocatedlg.c:267
 #, c-format
 msgid "%zu playlist was changed."
 msgid_plural "%zu playlists were changed."
-msgstr[0] ""
+msgstr[0] "已變更 %zu 個播放清單。"
 
-#: plugins/cocoaui/AppDelegate.m:1865
+#: plugins/cocoaui/AppDelegate.m:1900
 msgid ""
 "Use the right click menu to customize UI elements. Use Splitter and Tabs "
 "elements to place multiple elements."
-msgstr ""
+msgstr "使用右鍵選單自訂介面元件。使用分隔器與分頁元件來放置多個元件。"
 
-#: plugins/cocoaui/AppDelegate.m:1867
+#: plugins/cocoaui/AppDelegate.m:1902
 msgid "Do not show this message again"
-msgstr ""
+msgstr "不要再顯示此訊息"
 
-#: plugins/cocoaui/AppDelegate.m:1896 plugins/gtkui/layoutmenu.c:90
+#: plugins/cocoaui/AppDelegate.m:1931 plugins/gtkui/layoutmenu.c:90
 msgid "Failed to load the layout"
 msgstr "無法載入版面配置"
 
-#: plugins/cocoaui/AppDelegate.m:1900 plugins/gtkui/layoutmenu.c:98
+#: plugins/cocoaui/AppDelegate.m:1935 plugins/gtkui/layoutmenu.c:98
 msgid "The layout contains invalid widgets."
 msgstr "版面配置包含無效的元件。"
 
-#: plugins/cocoaui/AppDelegate.m:1901 plugins/gtkui/layoutmenu.c:98
+#: plugins/cocoaui/AppDelegate.m:1936 plugins/gtkui/layoutmenu.c:98
 msgid "Failed to apply the layout"
 msgstr "無法套用版面配置"
 
-#: plugins/cocoaui/AppDelegate.m:1931
+#: plugins/cocoaui/AppDelegate.m:1966
 msgid "Layout"
-msgstr ""
+msgstr "版面配置"
 
-#: plugins/cocoaui/AppDelegate.m:1945 plugins/gtkui/layoutmenu.c:185
+#: plugins/cocoaui/AppDelegate.m:1980 plugins/gtkui/layoutmenu.c:185
 msgid "Failed to save the layout"
 msgstr "無法儲存版面配置"
 
-#: plugins/cocoaui/ConverterWindowController.m:140
+#: plugins/cocoaui/ConverterWindowController.m:152
 msgid "Converter"
-msgstr ""
+msgstr "轉檔器"
 
 #. Left column labels
-#: plugins/cocoaui/ConverterWindowController.m:150
+#: plugins/cocoaui/ConverterWindowController.m:162
 #: plugins/converter/converter.glade:91 plugins/converter/interface.c:103
 msgid "Output folder:"
 msgstr "輸出資料夾："
 
-#: plugins/cocoaui/ConverterWindowController.m:151
+#: plugins/cocoaui/ConverterWindowController.m:163
 msgid "Output path format:"
-msgstr ""
+msgstr "輸出路徑格式："
 
-#: plugins/cocoaui/ConverterWindowController.m:152
+#: plugins/cocoaui/ConverterWindowController.m:164
 #: plugins/converter/converter.glade:345 plugins/converter/interface.c:164
 msgid "Encoder:"
 msgstr "編碼器："
 
-#: plugins/cocoaui/ConverterWindowController.m:153
-#: plugins/cocoaui/Preferences/DspPreferencesViewController.m:51
+#: plugins/cocoaui/ConverterWindowController.m:165
+#: plugins/cocoaui/Preferences/DspPreferencesViewController.m:60
 #: plugins/converter/converter.glade:437 plugins/converter/interface.c:188
-#: plugins/gtkui/dspconfig.c:196
+#: plugins/gtkui/dspconfig.c:236
 msgid "DSP preset:"
 msgstr "DSP 預設集："
 
-#: plugins/cocoaui/ConverterWindowController.m:154
+#: plugins/cocoaui/ConverterWindowController.m:166
 #: plugins/converter/converter.glade:587 plugins/converter/interface.c:224
 msgid "Output sample format:"
 msgstr "輸出取樣格式："
 
-#: plugins/cocoaui/ConverterWindowController.m:155
+#: plugins/cocoaui/ConverterWindowController.m:167
 #: plugins/converter/converter.glade:645 plugins/converter/interface.c:242
 msgid "When file exists:"
 msgstr "有同名檔案時："
 
-#: plugins/cocoaui/ConverterWindowController.m:171
+#: plugins/cocoaui/ConverterWindowController.m:183
 #: plugins/converter/converter.glade:174 plugins/converter/interface.c:120
 msgid "Write to source track folder"
 msgstr "寫入來源曲目資料夾"
 
-#: plugins/cocoaui/ConverterWindowController.m:172
+#: plugins/cocoaui/ConverterWindowController.m:184
 #: plugins/converter/converter.glade:193 plugins/converter/interface.c:124
 msgid "Preserve folder structure"
 msgstr "保持資料夾結構"
 
-#: plugins/cocoaui/ConverterWindowController.m:173
+#: plugins/cocoaui/ConverterWindowController.m:185
 #: plugins/converter/converter.glade:213 plugins/converter/interface.c:128
 msgid "Copy if the format is not changing"
 msgstr "當格式沒改變時複製來源"
 
-#: plugins/cocoaui/ConverterWindowController.m:174
+#: plugins/cocoaui/ConverterWindowController.m:186
 #: plugins/converter/converter.glade:233 plugins/converter/interface.c:132
 msgid "Re-tag after copy"
 msgstr "複製後重新標注"
 
-#: plugins/cocoaui/ConverterWindowController.m:179
+#: plugins/cocoaui/ConverterWindowController.m:191
 #, objc-format
 msgid "Default value: %@"
-msgstr ""
+msgstr "預設值：%@"
 
-#: plugins/cocoaui/ConverterWindowController.m:197
+#: plugins/cocoaui/ConverterWindowController.m:209
 #: plugins/converter/interface.c:231
 msgid "Keep source format"
 msgstr "保持來源格式"
 
-#: plugins/cocoaui/ConverterWindowController.m:198
+#: plugins/cocoaui/ConverterWindowController.m:210
 #: plugins/converter/interface.c:232
 msgid "8-bit signed int"
 msgstr "8 位元帶正負整數"
 
-#: plugins/cocoaui/ConverterWindowController.m:199
+#: plugins/cocoaui/ConverterWindowController.m:211
 #: plugins/converter/interface.c:233
 msgid "16-bit signed int"
 msgstr "16 位元帶正負整數"
 
-#: plugins/cocoaui/ConverterWindowController.m:200
+#: plugins/cocoaui/ConverterWindowController.m:212
 #: plugins/converter/interface.c:234
 msgid "24-bit signed int"
 msgstr "24 位元帶正負整數"
 
-#: plugins/cocoaui/ConverterWindowController.m:201
+#: plugins/cocoaui/ConverterWindowController.m:213
 #: plugins/converter/interface.c:235
 msgid "32-bit signed int"
 msgstr "32 位元帶正負整數"
 
-#: plugins/cocoaui/ConverterWindowController.m:202
+#: plugins/cocoaui/ConverterWindowController.m:214
 #: plugins/converter/interface.c:236 plugins/gtkui/interface.c:1925
 msgid "32-bit float"
 msgstr "32 位元浮點數"
 
-#: plugins/cocoaui/ConverterWindowController.m:209
+#: plugins/cocoaui/ConverterWindowController.m:221
 #: plugins/converter/interface.c:249
 msgid "Skip"
 msgstr "略過"
 
-#: plugins/cocoaui/ConverterWindowController.m:209
+#: plugins/cocoaui/ConverterWindowController.m:221
 #: plugins/converter/interface.c:250
 msgid "Prompt"
 msgstr "提示"
 
-#: plugins/cocoaui/ConverterWindowController.m:209
+#: plugins/cocoaui/ConverterWindowController.m:221
 #: plugins/converter/interface.c:251
 msgid "Overwrite"
 msgstr "覆寫"
 
-#: plugins/cocoaui/ConverterWindowController.m:232
+#: plugins/cocoaui/ConverterWindowController.m:244
 msgid "Preview"
-msgstr ""
+msgstr "預覽"
 
 #. plugins/converter/convgui.c
-#: plugins/cocoaui/ConverterWindowController.m:246
+#: plugins/cocoaui/ConverterWindowController.m:258
 #: plugins/cocoaui/Utility/TrackContextMenu.m:175 translation/plugins.c:113
 #, no-c-format
 msgid "Convert"
 msgstr "轉檔"
 
-#: plugins/cocoaui/ConverterWindowController.m:362
-#: plugins/converter/convgui.c:348
+#: plugins/cocoaui/ConverterWindowController.m:374
+#: plugins/converter/convgui.c:366
 msgid "Converting…"
 msgstr "正在轉檔…"
 
-#: plugins/cocoaui/ConverterWindowController.m:694
+#: plugins/cocoaui/ConverterWindowController.m:704
 msgid "Choose Output Folder"
-msgstr ""
+msgstr "選擇輸出資料夾"
 
-#: plugins/cocoaui/ConverterWindowController.m:760
+#: plugins/cocoaui/ConverterWindowController.m:781
 msgid "Encoder is not selected."
-msgstr ""
+msgstr "尚未選取編碼器。"
 
-#: plugins/cocoaui/ConverterWindowController.m:761
+#: plugins/cocoaui/ConverterWindowController.m:782
 msgid "Please select one of the encoders from the list."
-msgstr ""
+msgstr "請從清單中選取一個編碼器。"
 
-#: plugins/cocoaui/ConverterWindowController.m:918
-#: plugins/converter/convgui.c:146
+#: plugins/cocoaui/ConverterWindowController.m:897
+#: plugins/converter/convgui.c:159
 msgid "The file already exists. Overwrite?"
 msgstr "已有該檔案。是否覆寫？"
 
@@ -1000,7 +1031,7 @@ msgstr "此檔案不是 DeaDBeeF 版面配置檔案。"
 
 #: plugins/cocoaui/DesignMode/LayoutManager.m:193
 msgid "The layout file has an invalid version."
-msgstr ""
+msgstr "版面配置檔案的版本無效。"
 
 #: plugins/cocoaui/DesignMode/LayoutManager.m:200 plugins/gtkui/layoutmenu.c:77
 msgid ""
@@ -1010,16 +1041,16 @@ msgstr "此版面配置檔案由較新版本的 DeaDBeeF 建立，請更新 DeaD
 
 #: plugins/cocoaui/DesignMode/LayoutManager.m:208
 msgid "The layout file doesn't contain a layout."
-msgstr ""
+msgstr "版面配置檔案不包含版面配置。"
 
 #: plugins/cocoaui/DesignMode/WidgetFactory.m:75
 msgid "Placeholder"
-msgstr ""
+msgstr "預留位置"
 
 #: plugins/cocoaui/DesignMode/WidgetFactory.m:78
-#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:367
+#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:193
 #: plugins/gtkui/deadbeef.glade:4411 plugins/gtkui/deadbeef.glade:5993
-#: plugins/gtkui/gtkui.c:1514 plugins/gtkui/hotkeys.c:448
+#: plugins/gtkui/gtkui.c:1514 plugins/gtkui/hotkeys.c:423
 #: plugins/gtkui/interface.c:2380 plugins/gtkui/interface.c:2825
 msgid "Playlist"
 msgstr "播放清單"
@@ -1040,7 +1071,7 @@ msgstr "分隔器（左與右）"
 #: plugins/cocoaui/DesignMode/WidgetFactory.m:90
 #: plugins/cocoaui/Visualization/SpectrumAnalyzer/Preferences/SpectrumAnalyzerPreferencesWindowController.m:31
 msgid "Spectrum Analyzer"
-msgstr ""
+msgstr "頻譜分析器"
 
 #: plugins/cocoaui/DesignMode/WidgetFactory.m:93
 #: plugins/cocoaui/Visualization/Scope/Preferences/ScopePreferencesWindowController.m:31
@@ -1050,11 +1081,11 @@ msgstr "示波器"
 
 #: plugins/cocoaui/DesignMode/WidgetFactory.m:96 plugins/gtkui/gtkui.c:1531
 msgid "Spectrogram"
-msgstr ""
+msgstr "聲譜圖"
 
 #: plugins/cocoaui/DesignMode/WidgetFactory.m:99 plugins/gtkui/gtkui.c:1532
 msgid "Vectorscope"
-msgstr ""
+msgstr "向量示波器"
 
 #: plugins/cocoaui/DesignMode/WidgetFactory.m:102
 #: plugins/cocoaui/EditColumnWindowController.m:68
@@ -1097,7 +1128,7 @@ msgstr "插入…"
 #: plugins/cocoaui/DesignMode/WidgetMenuBuilder.m:156
 #: plugins/gtkui/widgets.c:859
 msgid "Parent"
-msgstr ""
+msgstr "父層"
 
 #: plugins/cocoaui/DesignMode/WidgetMenuBuilder.m:198
 #: plugins/gtkui/widgets.c:624
@@ -1143,7 +1174,7 @@ msgstr "元件 \"%s\" 不被允許"
 #: plugins/cocoaui/DesignMode/Widgets/HolderWidget.m:70
 #, objc-format
 msgid "Unavailable: %@"
-msgstr ""
+msgstr "無法使用：%@"
 
 #: plugins/cocoaui/DesignMode/Widgets/Lyrics/LyricsViewController.m:15
 #: plugins/lyrics/lyrics.c:62
@@ -1169,7 +1200,7 @@ msgstr "項目"
 #: plugins/cocoaui/DesignMode/Widgets/PlaylistBrowser/PlaylistBrowserViewController.m:94
 #: plugins/cocoaui/DesignMode/Widgets/PlaylistBrowser/PlaylistBrowserViewController.m:115
 #: plugins/cocoaui/EditColumnWindowController.m:74
-#: plugins/cocoaui/Playlist/PlaylistViewController.m:450
+#: plugins/cocoaui/Playlist/PlaylistViewController.m:452
 #: plugins/cocoaui/Playlist/SearchViewController.m:46
 #: plugins/gtkui/playlist/mainplaylist.c:264
 #: plugins/gtkui/playlist/plcommon.c:82
@@ -1186,7 +1217,7 @@ msgstr "資料欄："
 
 #: plugins/cocoaui/DesignMode/Widgets/PlaylistBrowser/PlaylistBrowserViewController.m:107
 #: plugins/cocoaui/EditColumnWindowController.m:67
-#: plugins/cocoaui/Playlist/PlaylistViewController.m:442
+#: plugins/cocoaui/Playlist/PlaylistViewController.m:444
 #: plugins/gtkui/playlist/plcommon.c:74 plugins/pltbrowser/pltbrowser.c:381
 msgid "Playing"
 msgstr "播放中"
@@ -1215,11 +1246,11 @@ msgstr "%d 天 %d:%02d:%02d"
 
 #: plugins/cocoaui/DesignMode/Widgets/SplitterWidget.m:370
 msgid "Hold First"
-msgstr ""
+msgstr "保留第一個"
 
 #: plugins/cocoaui/DesignMode/Widgets/SplitterWidget.m:374
 msgid "Hold Second"
-msgstr ""
+msgstr "保留第二個"
 
 #: plugins/cocoaui/DesignMode/Widgets/SplitterWidget.m:378
 #: plugins/gtkui/widgets/w_splitter.c:159
@@ -1228,11 +1259,11 @@ msgstr "等比例縮放"
 
 #: plugins/cocoaui/DesignMode/Widgets/SplitterWidget.m:382
 msgid "Lock Splitter Position"
-msgstr ""
+msgstr "鎖定分隔器位置"
 
 #: plugins/cocoaui/DesignMode/Widgets/SplitterWidget.m:386
 msgid "Thick Splitter"
-msgstr ""
+msgstr "粗分隔器"
 
 #: plugins/cocoaui/DesignMode/Widgets/SplitterWidget.m:408
 #: plugins/gtkui/widgets/w_splitter.c:122
@@ -1243,11 +1274,11 @@ msgstr "變更分隔器模式"
 
 #: plugins/cocoaui/DesignMode/Widgets/SplitterWidget.m:425
 msgid "Lock Splitter"
-msgstr ""
+msgstr "鎖定分隔器"
 
 #: plugins/cocoaui/DesignMode/Widgets/SplitterWidget.m:431
 msgid "Change Splitter Size"
-msgstr ""
+msgstr "變更分隔器大小"
 
 #: plugins/cocoaui/DesignMode/Widgets/SplitterWidget.m:471
 #: plugins/gtkui/widgets/w_splitter.c:149
@@ -1295,12 +1326,12 @@ msgstr "分頁右移"
 #: plugins/cocoaui/DesignMode/Widgets/Tabs/TabsWidget.m:80
 #, objc-format
 msgid "Tab %d"
-msgstr ""
+msgstr "分頁 %d"
 
 #: plugins/cocoaui/DesignMode/Widgets/Tabs/TabsWidget.m:191
 #, objc-format
 msgid "New Tab %d"
-msgstr ""
+msgstr "新分頁 %d"
 
 #: plugins/cocoaui/DesignMode/Widgets/Tabs/TabsWidget.m:207
 #: plugins/gtkui/widgets/w_tabs.c:213
@@ -1315,10 +1346,10 @@ msgstr "移動分頁"
 
 #: plugins/cocoaui/DesignMode/Widgets/Tabs/TabsWidget.m:279
 msgid "<Missing Label>"
-msgstr ""
+msgstr "<缺少標籤>"
 
 #: plugins/cocoaui/EditColumnWindowController.m:39
-#: plugins/cocoaui/Playlist/PlaylistViewController.m:622
+#: plugins/cocoaui/Playlist/PlaylistViewController.m:642
 #: plugins/gtkui/playlist/plcommon.c:758 plugins/gtkui/playlist/plcommon.c:898
 msgid "Add Column"
 msgstr "加入資料欄"
@@ -1361,7 +1392,7 @@ msgstr "藝人 - 專輯"
 
 #: plugins/cocoaui/EditColumnWindowController.m:76 translation/extra.c:9
 msgid "Album Artist"
-msgstr ""
+msgstr "專輯藝人"
 
 #: plugins/cocoaui/EditColumnWindowController.m:82
 #: plugins/cocoaui/GroupByCustomWindowController.m:41
@@ -1373,7 +1404,7 @@ msgstr "格式："
 #: plugins/cocoaui/EditColumnWindowController.m:88
 #: plugins/cocoaui/EditColumnWindowController.m:103
 msgid "Title formatting script"
-msgstr ""
+msgstr "標題格式指令碼"
 
 #: plugins/cocoaui/EditColumnWindowController.m:97
 #: plugins/gtkui/deadbeef.glade:2157 plugins/gtkui/interface.c:1421
@@ -1406,170 +1437,225 @@ msgstr "右"
 msgid "Text color:"
 msgstr "文字色彩："
 
-#: plugins/cocoaui/EqualizerWindowController.m:116
+#: plugins/cocoaui/EqualizerWindowController.m:127
 #: plugins/gtkui/deadbeef.glade:439 plugins/gtkui/interface.c:321
 msgid "Equalizer"
 msgstr "等化器"
 
 #. plugins/notify/notify.c
-#: plugins/cocoaui/EqualizerWindowController.m:126 plugins/gtkui/eq.c:311
-#: translation/plugins.c:333
+#: plugins/cocoaui/EqualizerWindowController.m:137
+#: plugins/cocoaui/Scriptable/ScriptableNodeEditorViewController.m:569
+#: plugins/gtkui/eq.c:320 translation/plugins.c:333
 #, no-c-format
 msgid "Enable"
 msgstr "啟用"
 
-#: plugins/cocoaui/EqualizerWindowController.m:130 plugins/gtkui/eq.c:320
+#: plugins/cocoaui/EqualizerWindowController.m:141 plugins/gtkui/eq.c:329
 msgid "Zero All"
 msgstr "全部歸零"
 
-#: plugins/cocoaui/EqualizerWindowController.m:134 plugins/gtkui/eq.c:327
+#: plugins/cocoaui/EqualizerWindowController.m:145 plugins/gtkui/eq.c:336
 msgid "Zero Preamp"
 msgstr "前級放大歸零"
 
-#: plugins/cocoaui/EqualizerWindowController.m:138 plugins/gtkui/eq.c:334
+#: plugins/cocoaui/EqualizerWindowController.m:149 plugins/gtkui/eq.c:343
 msgid "Zero Bands"
 msgstr "頻段歸零"
 
-#: plugins/cocoaui/EqualizerWindowController.m:142
+#: plugins/cocoaui/EqualizerWindowController.m:153
 #: plugins/converter/converter.glade:1764 plugins/converter/interface.c:852
-#: plugins/gtkui/eq.c:341
+#: plugins/gtkui/eq.c:350
 msgid "Presets"
 msgstr "預設集"
 
-#: plugins/cocoaui/EqualizerWindowController.m:156 plugins/gtkui/eq.c:277
+#: plugins/cocoaui/EqualizerWindowController.m:167 plugins/gtkui/eq.c:286
 msgid "Load Preset"
 msgstr "載入預設集"
 
-#: plugins/cocoaui/EqualizerWindowController.m:159 plugins/gtkui/eq.c:269
+#: plugins/cocoaui/EqualizerWindowController.m:170 plugins/gtkui/eq.c:278
 msgid "Save Preset"
 msgstr "儲存預設集"
 
-#: plugins/cocoaui/EqualizerWindowController.m:162 plugins/gtkui/eq.c:285
+#: plugins/cocoaui/EqualizerWindowController.m:173 plugins/gtkui/eq.c:294
 msgid "Import Foobar2000 Preset"
 msgstr "匯入 Foobar2000 預設集"
 
-#: plugins/cocoaui/EqualizerWindowController.m:313 plugins/gtkui/eq.c:136
+#: plugins/cocoaui/EqualizerWindowController.m:334 plugins/gtkui/eq.c:145
 msgid "Save DeaDBeeF EQ Preset"
 msgstr "儲存 DeaDBeeF 等化器預設集"
 
 #: plugins/cocoaui/GroupByCustomWindowController.m:31
-#: plugins/cocoaui/Playlist/PlaylistViewController.m:632
-#: plugins/cocoaui/Playlist/PlaylistViewController.m:641
+#: plugins/cocoaui/Playlist/PlaylistViewController.m:652
+#: plugins/cocoaui/Playlist/PlaylistViewController.m:661
 #: plugins/gtkui/playlist/plcommon.c:926
 msgid "Group By"
 msgstr "分組依據："
+
+#: plugins/cocoaui/KeyboardShortcuts/AddShortcutActionWindowController.m:63
+#: plugins/cocoaui/KeyboardShortcuts/AddShortcutActionWindowController.m:67
+msgid "Add Action"
+msgstr "加入動作"
+
+#: plugins/cocoaui/KeyboardShortcuts/AddShortcutActionWindowController.m:71
+#: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutEditorViewController.m:75
+#: plugins/gtkui/deadbeef.glade:806 plugins/gtkui/interface.c:754
+#: plugins/gtkui/medialib/medialibwidget.c:1137
+msgid "Search"
+msgstr "搜尋"
+
+#: plugins/cocoaui/KeyboardShortcuts/AddShortcutActionWindowController.m:102
+msgid "Apply to"
+msgstr "套用至"
+
+#: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutActions.m:266
+msgid "Playlists"
+msgstr "播放清單"
+
+#: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutActions.m:268
+msgid "Shell Commands"
+msgstr "Shell 指令"
+
+#: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutActions.m:298
+#: plugins/gtkui/hotkeys.c:464
+msgid "Selected tracks"
+msgstr "選取的曲目"
+
+#: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutActions.m:300
+#: plugins/gtkui/hotkeys.c:322
+msgid "Current playlist"
+msgstr "目前播放清單"
+
+#: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutActions.m:302
+msgid "Playing track"
+msgstr "播放中的曲目"
+
+#: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutActions.m:318
+msgid "Shell command, selected tracks"
+msgstr "Shell 指令，選取的曲目"
+
+#: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutActions.m:320
+msgid "Shell command, current playlist"
+msgstr "Shell 指令，目前播放清單"
+
+#: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutActions.m:322
+msgid "Shell command, playing track"
+msgstr "Shell 指令，播放中的曲目"
+
+#: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutActions.m:324
+msgid "Shell command"
+msgstr "Shell 指令"
 
 #. a recorded Backspace, and the one of a menu item
 #: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutConverter.m:55
 msgctxt "key"
 msgid "Backspace"
-msgstr ""
+msgstr "Backspace"
 
 #: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutConverter.m:58
 msgctxt "key"
 msgid "Del"
-msgstr ""
+msgstr "Del"
 
 #: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutConverter.m:62
 msgctxt "key"
 msgid "Esc"
-msgstr ""
+msgstr "Esc"
 
 #: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutConverter.m:65
 msgctxt "key"
 msgid "Enter"
-msgstr ""
+msgstr "Enter"
 
 #: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutConverter.m:68
 msgctxt "key"
 msgid "Keypad Enter"
-msgstr ""
+msgstr "數字鍵盤 Enter"
 
 #: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutConverter.m:71
 msgctxt "key"
 msgid "PgUp"
-msgstr ""
+msgstr "PgUp"
 
 #: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutConverter.m:75
 msgctxt "key"
 msgid "PgDn"
-msgstr ""
+msgstr "PgDn"
 
 #: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutConverter.m:79
 msgctxt "key"
 msgid "Home"
-msgstr ""
+msgstr "Home"
 
 #: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutConverter.m:83
 msgctxt "key"
 msgid "End"
-msgstr ""
+msgstr "End"
 
 #: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutConverter.m:87
 msgctxt "key"
 msgid "Up"
-msgstr ""
+msgstr "上"
 
 #: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutConverter.m:91
 msgctxt "key"
 msgid "Down"
-msgstr ""
+msgstr "下"
 
 #: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutConverter.m:95
 msgctxt "key"
 msgid "Left"
-msgstr ""
+msgstr "左"
 
 #: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutConverter.m:99
 msgctxt "key"
 msgid "Right"
-msgstr ""
+msgstr "右"
 
 #: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutConverter.m:103
 msgctxt "key"
 msgid "Clear"
-msgstr ""
+msgstr "清除"
 
 #. backtab: Shift is among the modifiers
 #: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutConverter.m:106
 #: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutConverter.m:109
 msgctxt "key"
 msgid "Tab"
-msgstr ""
+msgstr "Tab"
 
 #: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutConverter.m:112
 msgctxt "key"
 msgid "Space"
-msgstr ""
+msgstr "Space"
 
 #: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutConverter.m:125
 msgctxt "key"
 msgid "Ctrl"
-msgstr ""
+msgstr "Ctrl"
 
 #: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutConverter.m:128
 msgctxt "key"
 msgid "Alt"
-msgstr ""
+msgstr "Alt"
 
 #: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutConverter.m:131
 msgctxt "key"
 msgid "Shift"
-msgstr ""
+msgstr "Shift"
 
 #: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutConverter.m:135
 msgctxt "key"
 msgid "Win"
-msgstr ""
+msgstr "Win"
 
 #: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutConverter.m:137
 msgctxt "key"
 msgid "Super"
-msgstr ""
+msgstr "Super"
 
-#: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutEditorViewController.m:42
+#: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutEditorViewController.m:78
 #: plugins/cocoaui/Preferences/PluginsPreferencesViewController.m:159
-#: plugins/cocoaui/Scriptable/ScriptableNodeEditorViewController.m:172
+#: plugins/cocoaui/Scriptable/ScriptableNodeEditorViewController.m:184
 #: plugins/cocoaui/Visualization/Scope/Preferences/ScopePreferencesViewController.m:52
 #: plugins/cocoaui/Visualization/Spectrogram/Preferences/SpectrogramPreferencesViewController.m:119
 #: plugins/cocoaui/Visualization/SpectrumAnalyzer/Preferences/SpectrumAnalyzerPreferencesViewController.m:64
@@ -1581,14 +1667,39 @@ msgstr ""
 msgid "Reset to Defaults"
 msgstr "重設為預設值"
 
-#: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutEditorViewController.m:212
+#: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutEditorViewController.m:140
+#: plugins/cocoaui/Preferences/MediaLibraryPreferencesViewController.m:96
+#: plugins/cocoaui/Preferences/NetworkPreferencesViewController.m:169
+#: plugins/cocoaui/Scriptable/ScriptableNodeEditorViewController.m:102
+#: plugins/cocoaui/ShellExecWindowController.m:106
+#: plugins/cocoaui/TrackProperties/TrackPropertiesListViewController.m:239
+#: plugins/converter/converter.glade:1484 plugins/converter/interface.c:676
+#: plugins/gtkui/deadbeef.glade:10849 plugins/gtkui/interface.c:5410
+#: plugins/shellexecui/interface.c:66 plugins/shellexecui/shellexec.glade:91
+msgid "Remove"
+msgstr "移除"
+
+#: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutEditorViewController.m:153
+msgid "Show"
+msgstr "顯示"
+
+#: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutEditorViewController.m:345
 #, objc-format
-msgid "%@ Menu"
-msgstr ""
+msgid "%@ is also used by %@"
+msgstr "%@ 也由 %@ 使用"
 
 #: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutEditorWindowController.m:44
 msgid "Keyboard Shortcut Editor"
-msgstr ""
+msgstr "鍵盤快速鍵編輯器"
+
+#: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutManager.m:306
+msgid "Other Actions"
+msgstr "其他動作"
+
+#: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutManager.m:321
+#, objc-format
+msgid "%@ Menu"
+msgstr "%@ 選單"
 
 #: plugins/cocoaui/LogWindowController.m:55 plugins/gtkui/deadbeef.glade:459
 #: plugins/gtkui/interface.c:329
@@ -1605,171 +1716,189 @@ msgstr "發生錯誤時自動開啟此視窗"
 msgid "Clear"
 msgstr "清除"
 
-#: plugins/cocoaui/MainWindow.m:103
-msgid "Hide Toolbar"
-msgstr ""
-
-#: plugins/cocoaui/MainWindow.m:107
-msgid "Exit Full Screen"
-msgstr ""
-
-#: plugins/cocoaui/MainWindow.m:117 plugins/gtkui/undointegration.c:70
-#, c-format
-msgid "Undo %s"
-msgstr "復原 %s"
-
-#: plugins/cocoaui/MainWindow.m:121 plugins/gtkui/undointegration.c:77
-#, c-format
-msgid "Redo %s"
-msgstr "重做 %s"
-
-#: plugins/cocoaui/MainWindowController.m:112
+#: plugins/cocoaui/MainWindowController.m:110
 msgid "dB Scale"
-msgstr ""
+msgstr "dB 刻度"
 
-#: plugins/cocoaui/MainWindowController.m:116
+#: plugins/cocoaui/MainWindowController.m:114
 msgid "Linear Scale"
-msgstr ""
+msgstr "線性刻度"
 
-#: plugins/cocoaui/MainWindowController.m:120
+#: plugins/cocoaui/MainWindowController.m:118
 msgid "Cubic Scale"
-msgstr ""
+msgstr "立方刻度"
 
-#: plugins/cocoaui/MainWindowController.m:436 plugins/gtkui/gtkui.c:197
+#: plugins/cocoaui/MainWindowController.m:432 plugins/gtkui/gtkui.c:197
 #: src/tf.c:2943
 #, c-format
 msgid "1 day %d:%02d:%02d"
 msgstr "1 天 %d:%02d:%02d"
 
-#: plugins/cocoaui/MainWindowController.m:439 plugins/gtkui/gtkui.c:200
+#: plugins/cocoaui/MainWindowController.m:435 plugins/gtkui/gtkui.c:200
 #: src/tf.c:2946
 #, c-format
 msgid "%d days %d:%02d:%02d"
 msgstr "%d 天 %d:%02d:%02d"
 
-#: plugins/cocoaui/MainWindowController.m:460
+#: plugins/cocoaui/MainWindowController.m:456
 #, c-format
 msgid "%d track"
 msgid_plural "%d tracks"
-msgstr[0] ""
+msgstr[0] "%d 首曲目"
 
-#: plugins/cocoaui/MainWindowController.m:461 plugins/gtkui/gtkui.c:245
+#: plugins/cocoaui/MainWindowController.m:457 plugins/gtkui/gtkui.c:245
 msgid "total playtime"
 msgstr "總播放時數"
 
-#: plugins/cocoaui/MainWindowController.m:702
-#: plugins/cocoaui/MainWindowController.m:709
-#: plugins/cocoaui/MainWindowController.m:715 plugins/gtkui/gtkui.c:460
+#: plugins/cocoaui/MainWindowController.m:698
+#: plugins/cocoaui/MainWindowController.m:705
+#: plugins/cocoaui/MainWindowController.m:711 plugins/gtkui/gtkui.c:460
 #: plugins/gtkui/gtkui.c:465
 msgid "Stopped"
 msgstr "已停止"
 
-#: plugins/cocoaui/MainWindowController.m:707
-#: plugins/cocoaui/MainWindowController.m:713 plugins/gtkui/gtkui.c:453
+#: plugins/cocoaui/MainWindowController.m:703
+#: plugins/cocoaui/MainWindowController.m:709 plugins/gtkui/gtkui.c:453
 #: plugins/gtkui/gtkui.c:464
 msgid "Paused"
 msgstr "已暫停"
 
-#: plugins/cocoaui/MainWindowController.m:707
-#: plugins/cocoaui/MainWindowController.m:713 plugins/gtkui/gtkui.c:454
+#: plugins/cocoaui/MainWindowController.m:703
+#: plugins/cocoaui/MainWindowController.m:709 plugins/gtkui/gtkui.c:454
 #: plugins/gtkui/gtkui.c:464
 msgid "bit"
 msgstr "位元"
 
-#: plugins/cocoaui/MainWindowController.m:707
-#: plugins/cocoaui/MainWindowController.m:709 plugins/gtkui/gtkui.c:455
+#: plugins/cocoaui/MainWindowController.m:703
+#: plugins/cocoaui/MainWindowController.m:705 plugins/gtkui/gtkui.c:455
 #: plugins/gtkui/gtkui.c:461
 msgid "selection playtime"
 msgstr "已選項目的播放長度"
 
-#: plugins/cocoaui/MediaLibrary/MediaLibraryOutlineViewController.m:413
+#: plugins/cocoaui/MediaLibrary/MediaLibraryOutlineViewController.m:383
 #: plugins/gtkui/medialib/medialibwidget.c:175
 msgid "All Music"
 msgstr "所有音樂"
 
-#: plugins/cocoaui/MediaLibrary/MediaLibraryOutlineViewController.m:413
+#: plugins/cocoaui/MediaLibrary/MediaLibraryOutlineViewController.m:383
 #: plugins/gtkui/medialib/medialibwidget.c:179
 msgid "Media library is disabled"
 msgstr "媒體庫已停用"
 
-#: plugins/cocoaui/MediaLibrary/MediaLibraryOutlineViewController.m:416
+#: plugins/cocoaui/MediaLibrary/MediaLibraryOutlineViewController.m:386
 #: plugins/gtkui/medialib/medialibwidget.c:183
 #: plugins/gtkui/trkproperties_artwork.c:526
 msgid "Loading…"
 msgstr "正在載入…"
 
-#: plugins/cocoaui/MediaLibrary/MediaLibraryOutlineViewController.m:419
+#: plugins/cocoaui/MediaLibrary/MediaLibraryOutlineViewController.m:389
 #: plugins/gtkui/medialib/medialibwidget.c:186
 msgid "Scanning…"
 msgstr "正在掃描…"
 
-#: plugins/cocoaui/MediaLibrary/MediaLibraryOutlineViewController.m:422
+#: plugins/cocoaui/MediaLibrary/MediaLibraryOutlineViewController.m:392
 #: plugins/gtkui/medialib/medialibwidget.c:189
 msgid "Indexing…"
 msgstr "正在建立索引…"
 
-#: plugins/cocoaui/MediaLibrary/MediaLibraryOutlineViewController.m:425
+#: plugins/cocoaui/MediaLibrary/MediaLibraryOutlineViewController.m:395
 #: plugins/gtkui/medialib/medialibwidget.c:192
 msgid "Saving…"
 msgstr "正在儲存…"
 
 #. the same name as that of the first playlist, see pl_load_all
-#: plugins/cocoaui/MediaLibrary/MediaLibraryOutlineViewController.m:492
-#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:330
-#: plugins/gtkui/medialib/medialibwidget.c:693
-#: plugins/gtkui/prefwin/prefwinplayback.c:90 src/main.c:598 src/playlist.c:556
-#: src/playlist.c:2926
+#: plugins/cocoaui/MediaLibrary/MediaLibraryOutlineViewController.m:462
+#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:159
+#: plugins/gtkui/medialib/medialibwidget.c:697
+#: plugins/gtkui/prefwin/prefwinplayback.c:90 src/main.c:599 src/playlist.c:563
+#: src/playlist.c:2936
 msgid "Default"
 msgstr "預設"
 
-#: plugins/cocoaui/MediaLibrary/MediaLibraryOutlineViewController.m:698
+#: plugins/cocoaui/MediaLibrary/MediaLibraryOutlineViewController.m:668
 #, c-format
 msgid "+ %ld more item"
 msgid_plural "+ %ld more items"
-msgstr[0] ""
+msgstr[0] "+ 另外 %ld 個項目"
 
-#: plugins/cocoaui/Playlist/PlaylistContentView.m:189
+#: plugins/cocoaui/Platform/apple/DdbPlatform.m:39 translation/extra.c:44
+msgid "Finder"
+msgstr "Finder"
+
+#: plugins/cocoaui/Platform/apple/DdbPlatform.m:41
+#: plugins/cocoaui/Platform/linux/DdbPlatform.m:42
+msgid "Use Trash"
+msgstr "使用垃圾桶"
+
+#: plugins/cocoaui/Platform/apple/DdbPlatform.m:42
+#: plugins/cocoaui/Platform/linux/DdbPlatform.m:43
+msgid "The file will be moved to the Trash."
+msgstr "檔案將被移至垃圾桶。"
+
+#: plugins/cocoaui/Platform/apple/DdbPlatform.m:43
+#: plugins/cocoaui/Platform/linux/DdbPlatform.m:44
+msgid "The files will be moved to the Trash."
+msgstr "檔案將被移至垃圾桶。"
+
+#: plugins/cocoaui/Platform/linux/DdbPlatform.m:40
+#: plugins/cocoaui/Platform/windows/DdbPlatform.m:41 translation/extra.c:45
+msgid "File Manager"
+msgstr "檔案管理員"
+
+#: plugins/cocoaui/Platform/windows/DdbPlatform.m:43
+msgid "Use Recycle Bin"
+msgstr "使用資源回收筒"
+
+#: plugins/cocoaui/Platform/windows/DdbPlatform.m:44
+msgid "The file will be moved to the Recycle Bin."
+msgstr "檔案將被移至資源回收筒。"
+
+#: plugins/cocoaui/Platform/windows/DdbPlatform.m:45
+msgid "The files will be moved to the Recycle Bin."
+msgstr "檔案將被移至資源回收筒。"
+
+#: plugins/cocoaui/Playlist/PlaylistContentView.m:195
 #: plugins/cocoaui/Playlist/PlaylistDropHandler.m:63
 #: plugins/cocoaui/Playlist/PlaylistDropHandler.m:208
 #: plugins/gtkui/fileman.c:375
 msgid "Drag & Drop"
-msgstr ""
+msgstr "拖放"
 
-#: plugins/cocoaui/Playlist/PlaylistViewController.m:444
+#: plugins/cocoaui/Playlist/PlaylistViewController.m:446
 #: plugins/gtkui/playlist/mainplaylist.c:261
 #: plugins/gtkui/playlist/searchplaylist.c:191
 msgid "Artist / Album"
 msgstr "藝人 / 專輯"
 
-#: plugins/cocoaui/Playlist/PlaylistViewController.m:448
+#: plugins/cocoaui/Playlist/PlaylistViewController.m:450
 #: plugins/cocoaui/Playlist/SearchViewController.m:44
 #: plugins/gtkui/playlist/mainplaylist.c:262
 #: plugins/gtkui/playlist/searchplaylist.c:192
 msgid "Track No"
 msgstr "曲目編號"
 
-#: plugins/cocoaui/Playlist/PlaylistViewController.m:449
+#: plugins/cocoaui/Playlist/PlaylistViewController.m:451
 msgid "Title / Track Artist"
-msgstr ""
+msgstr "標題／曲目藝人"
 
-#: plugins/cocoaui/Playlist/PlaylistViewController.m:624
+#: plugins/cocoaui/Playlist/PlaylistViewController.m:644
 #: plugins/gtkui/playlist/plcommon.c:800 plugins/gtkui/playlist/plcommon.c:902
 msgid "Edit Column"
 msgstr "編輯資料欄"
 
-#: plugins/cocoaui/Playlist/PlaylistViewController.m:625
+#: plugins/cocoaui/Playlist/PlaylistViewController.m:645
 #: plugins/gtkui/playlist/plcommon.c:906
 msgid "Remove Column"
 msgstr "移除資料欄"
 
-#: plugins/cocoaui/Playlist/PlaylistViewController.m:626
+#: plugins/cocoaui/Playlist/PlaylistViewController.m:646
 #: plugins/gtkui/playlist/plcommon.c:921
 msgid "Pin Groups When Scrolling"
 msgstr "當滾動頁面時鎖定群組"
 
-#: plugins/cocoaui/Playlist/PlaylistViewController.m:636
-#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:130
-#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:72
+#: plugins/cocoaui/Playlist/PlaylistViewController.m:656
+#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:83
+#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:79
 #: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:236
 #: plugins/gtkui/interface.c:2072 plugins/gtkui/playlist/plcommon.c:933
 #: plugins/gtkui/widgets/w_button.c:303 plugins/gtkui/widgets/w_spectrum.c:634
@@ -1778,7 +1907,7 @@ msgstr "當滾動頁面時鎖定群組"
 msgid "None"
 msgstr "無"
 
-#: plugins/cocoaui/Playlist/PlaylistViewController.m:637
+#: plugins/cocoaui/Playlist/PlaylistViewController.m:657
 #: plugins/gtkui/playlist/plcommon.c:937
 msgid "Artist/Date/Album"
 msgstr "藝人/日期/專輯"
@@ -1789,7 +1918,7 @@ msgstr "曲目標題"
 
 #: plugins/cocoaui/Playlist/SearchWindowController.m:52
 msgid "Enter the search terms here"
-msgstr ""
+msgstr "在此輸入搜尋詞"
 
 #: plugins/cocoaui/Preferences/AppearancePreferencesViewController.m:32
 #: plugins/gtkui/deadbeef.glade:6027 plugins/gtkui/interface.c:2836
@@ -1801,146 +1930,143 @@ msgstr "自訂視覺化基本色彩"
 msgid "Custom visualization background color"
 msgstr "自訂視覺化背景色彩"
 
-#: plugins/cocoaui/Preferences/DspPreferencesViewController.m:84
-#: plugins/gtkui/dspconfig.c:77 plugins/gtkui/dspconfig.c:82
+#: plugins/cocoaui/Preferences/DspPreferencesViewController.m:48
+#: plugins/gtkui/dspconfig.c:187
+msgid "This is the active DSP chain. Changes here affect playback immediately."
+msgstr "這是目前使用的 DSP 處理鏈。此處的變更會立即影響播放。"
+
+#: plugins/cocoaui/Preferences/DspPreferencesViewController.m:98
+#: plugins/gtkui/dspconfig.c:79 plugins/gtkui/dspconfig.c:84
 msgid "New Preset"
 msgstr "新增預設集"
 
-#: plugins/cocoaui/Preferences/DspPreferencesViewController.m:89
-#: plugins/gtkui/dspconfig.c:80 plugins/gtkui/trkproperties.c:1237
+#: plugins/cocoaui/Preferences/DspPreferencesViewController.m:103
+#: plugins/gtkui/dspconfig.c:82 plugins/gtkui/trkproperties.c:1237
 msgid "Name:"
 msgstr "名稱："
 
-#: plugins/cocoaui/Preferences/DspPreferencesViewController.m:181
-#: plugins/gtkui/dspconfig.c:99
+#: plugins/cocoaui/Preferences/DspPreferencesViewController.m:207
+#: plugins/gtkui/dspconfig.c:101
 msgid "Save as Preset"
 msgstr "另存為預設集"
 
-#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:84
+#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:72
 #: plugins/gtkui/deadbeef.glade:3790 plugins/gtkui/interface.c:2243
 msgid "Enable Japanese SHIFT-JIS detection and recoding"
 msgstr "啟用日文 SHIFT-JIS 偵測與重新編碼"
 
-#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:88
+#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:73
 #: plugins/gtkui/deadbeef.glade:3810 plugins/gtkui/interface.c:2247
 msgid "Enable cyrillic CP1251 detection and recoding"
-msgstr ""
+msgstr "啟用西里爾字母 CP1251 偵測與轉碼"
 
-#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:92
+#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:74
 #: plugins/gtkui/deadbeef.glade:3830 plugins/gtkui/interface.c:2251
 msgid "Enable Chinese CP936 detection and recoding"
 msgstr "啟用中文 CP936 偵測與重新編碼"
 
-#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:96
+#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:75
 #: plugins/gtkui/deadbeef.glade:3850 plugins/gtkui/interface.c:2255
 msgid "Treat ID3v2 TPE2 frame as album artist instead of band"
-msgstr ""
+msgstr "將 ID3v2 TPE2 訊框視為專輯藝人而非樂團"
 
-#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:100
-#: plugins/gtkui/deadbeef.glade:4004 plugins/gtkui/interface.c:2293
-msgid "Titlebar text while playing:"
-msgstr "播放時標題列文字："
+#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:77
+msgid "Titlebar text while playing"
+msgstr "播放時標題列文字"
 
-#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:110
-#: plugins/gtkui/deadbeef.glade:4062 plugins/gtkui/interface.c:2307
-msgid "Titlebar text while stopped:"
-msgstr "停止時標題列文字："
+#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:78
+msgid "Titlebar text while stopped"
+msgstr "停止時標題列文字"
 
-#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:120
+#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:80
 #: plugins/gtkui/deadbeef.glade:4167 plugins/gtkui/interface.c:2329
 msgid "Display selection playback time in status bar"
 msgstr "在狀態列顯示選取項目的總播放時間"
 
-#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:124
-msgid "Show album art in media library:"
-msgstr "在媒體庫中顯示專輯封面："
+#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:82
+#: translation/plugins.c:289
+#, no-c-format
+msgid "Show album art in media library"
+msgstr "在媒體庫中顯示專輯封面"
 
-#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:130
+#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:83
 #: shared/scriptable/scriptable_localized.h:55 translation/plugins.c:291
 #, no-c-format
 msgid "Folders"
 msgstr "資料夾"
 
-#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:130
+#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:83
 #: translation/plugins.c:295
 #, no-c-format
 msgid "Folders and tracks"
 msgstr "資料夾與曲目"
 
-#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:192
-#: plugins/gtkui/deadbeef.glade:3895 plugins/gtkui/interface.c:2267
-msgid "Language:"
-msgstr "語言："
-
-#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:200
+#. The first item is the language of the system, the others are the entries of the languages array
+#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:89
 msgid "System Default"
-msgstr ""
+msgstr "系統預設"
 
-#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:206
-#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:237
+#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:93
+msgid "Language"
+msgstr "語言"
+
+#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:94
+#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:101
 msgid "Takes effect after restarting the player"
-msgstr ""
+msgstr "重新啟動播放器後生效"
 
-#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:227
-msgid "GUI plugin:"
-msgstr ""
+#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:100
+msgid "GUI plugin"
+msgstr "GUI 外掛程式"
 
-#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:255
+#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:105
 msgid "Show icon in the system tray"
-msgstr ""
+msgstr "在系統匣顯示圖示"
 
-#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:259
+#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:106
 msgid "Close to the system tray"
-msgstr ""
+msgstr "關閉至系統匣"
 
-#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:261
+#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:107
 msgid "Closing the main window hides it, and playback goes on"
-msgstr ""
+msgstr "關閉主視窗會將其隱藏，播放會繼續"
 
-#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:279
+#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:110
 #: plugins/gtkui/deadbeef.glade:4192 plugins/gtkui/interface.c:2333
 msgid "Player"
 msgstr "播放器"
 
-#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:286
+#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:117
 #: plugins/gtkui/deadbeef.glade:4223 plugins/gtkui/interface.c:2342
 msgid "Close playlist tabs with middle mouse button"
 msgstr "用滑鼠中鍵關閉播放清單分頁"
 
-#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:290
+#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:121
 #: plugins/gtkui/deadbeef.glade:4243 plugins/gtkui/interface.c:2346
 msgid "Hide \"Delete from Disk\" context menu item"
 msgstr "隱藏「從磁碟刪除」右鍵選單項目"
 
-#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:294
+#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:125
 #: plugins/gtkui/deadbeef.glade:4283 plugins/gtkui/interface.c:2354
 msgid "Auto-name playlists when adding a single folder"
 msgstr "加入單一資料夾時自動為播放清單命名"
 
-#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:302
+#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:133
 #: plugins/cocoaui/Utility/TrackContextMenu.m:181 plugins/gtkui/plmenu.c:622
 #: translation/plugins.c:183
 #, no-c-format
 msgid "Delete from Disk"
 msgstr "從磁碟刪除"
 
-#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:307
-msgid "Use Trash"
-msgstr ""
-
-#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:309
-msgid "Use Recycle Bin"
-msgstr ""
-
-#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:315
+#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:141
 msgid "Display confirmation dialog"
-msgstr ""
+msgstr "顯示確認對話框"
 
-#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:319
+#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:145
 msgid "Skip the currently playing track if it's deleted"
-msgstr ""
+msgstr "若正在播放的曲目被刪除則跳過"
 
-#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:376
+#: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:202
 #: plugins/gtkui/deadbeef.glade:6143 plugins/gtkui/interface.c:2864
 msgid "Appearance"
 msgstr "外觀"
@@ -1955,64 +2081,45 @@ msgstr "啟用媒體庫"
 msgid "Add / remove music folders"
 msgstr "加入 / 移除音樂資料夾"
 
-#: plugins/cocoaui/Preferences/MediaLibraryPreferencesViewController.m:100
-#: plugins/cocoaui/Preferences/NetworkPreferencesViewController.m:276
-#: plugins/cocoaui/Scriptable/ScriptableNodeEditorViewController.m:90
-#: plugins/cocoaui/ShellExecWindowController.m:106
-#: plugins/cocoaui/TrackProperties/TrackPropertiesListViewController.m:239
-#: plugins/converter/converter.glade:1484 plugins/converter/interface.c:676
-#: plugins/gtkui/deadbeef.glade:282 plugins/gtkui/deadbeef.glade:10849
-#: plugins/gtkui/interface.c:250 plugins/gtkui/interface.c:5410
-#: plugins/gtkui/plmenu.c:609 plugins/shellexecui/interface.c:66
-#: plugins/shellexecui/shellexec.glade:91
-msgid "Remove"
-msgstr "移除"
-
-#: plugins/cocoaui/Preferences/MediaLibraryPreferencesViewController.m:227
+#: plugins/cocoaui/Preferences/MediaLibraryPreferencesViewController.m:237
 #: plugins/gtkui/prefwin/prefwinmedialib.c:70
 msgid "Select Music Folders to Add"
 msgstr "選取要加入的音樂資料夾"
 
-#: plugins/cocoaui/Preferences/NetworkPreferencesViewController.m:73
+#: plugins/cocoaui/Preferences/NetworkPreferencesViewController.m:68
 #: plugins/gtkui/deadbeef.glade:6375 plugins/gtkui/interface.c:2932
 msgid "Enable proxy server"
 msgstr "啟用代理伺服器"
 
-#: plugins/cocoaui/Preferences/NetworkPreferencesViewController.m:77
-#: plugins/gtkui/deadbeef.glade:6400 plugins/gtkui/interface.c:2940
-msgid "Proxy server address:"
-msgstr "代理伺服器位址："
+#: plugins/cocoaui/Preferences/NetworkPreferencesViewController.m:69
+msgid "Proxy server address"
+msgstr "代理伺服器位址"
 
-#: plugins/cocoaui/Preferences/NetworkPreferencesViewController.m:87
-#: plugins/gtkui/deadbeef.glade:6458 plugins/gtkui/interface.c:2954
-msgid "Proxy server port:"
-msgstr "代理伺服器連接埠："
+#: plugins/cocoaui/Preferences/NetworkPreferencesViewController.m:71
+msgid "Proxy server port"
+msgstr "代理伺服器連接埠"
+
+#: plugins/cocoaui/Preferences/NetworkPreferencesViewController.m:84
+msgid "Proxy type"
+msgstr "代理類型"
+
+#: plugins/cocoaui/Preferences/NetworkPreferencesViewController.m:88
+msgid "Proxy username"
+msgstr "代理使用者名稱"
+
+#: plugins/cocoaui/Preferences/NetworkPreferencesViewController.m:100
+msgid "Proxy password"
+msgstr "代理密碼"
+
+#: plugins/cocoaui/Preferences/NetworkPreferencesViewController.m:105
+msgid "HTTP user agent"
+msgstr "HTTP 使用者代理"
 
 #: plugins/cocoaui/Preferences/NetworkPreferencesViewController.m:107
-#: plugins/gtkui/deadbeef.glade:6516 plugins/gtkui/interface.c:2968
-msgid "Proxy type:"
-msgstr "代理類型："
-
-#: plugins/cocoaui/Preferences/NetworkPreferencesViewController.m:118
-#: plugins/gtkui/deadbeef.glade:6574 plugins/gtkui/interface.c:2987
-msgid "Proxy username:"
-msgstr "代理使用者名稱："
-
-#: plugins/cocoaui/Preferences/NetworkPreferencesViewController.m:128
-#: plugins/gtkui/deadbeef.glade:6632 plugins/gtkui/interface.c:3000
-msgid "Proxy password:"
-msgstr "代理密碼："
-
-#: plugins/cocoaui/Preferences/NetworkPreferencesViewController.m:149
-#: plugins/gtkui/deadbeef.glade:6701 plugins/gtkui/interface.c:3018
-msgid "HTTP user agent:"
-msgstr "HTTP 使用者代理："
-
-#: plugins/cocoaui/Preferences/NetworkPreferencesViewController.m:214
 msgid "General"
-msgstr ""
+msgstr "一般"
 
-#: plugins/cocoaui/Preferences/NetworkPreferencesViewController.m:221
+#: plugins/cocoaui/Preferences/NetworkPreferencesViewController.m:114
 #: plugins/gtkui/deadbeef.glade:9813 plugins/gtkui/interface.c:4906
 msgid ""
 "This table defines the binding between network stream content types and "
@@ -2024,144 +2131,137 @@ msgstr ""
 "案的內容類型可以是 audio/x-mpeg，需要使用 DeadBeeF 本身的 stdmpg 外掛或 "
 "ffmpeg 外掛來解碼。"
 
-#: plugins/cocoaui/Preferences/NetworkPreferencesViewController.m:242
+#: plugins/cocoaui/Preferences/NetworkPreferencesViewController.m:135
 #: plugins/gtkui/ctmapping.c:130
 msgid "Content-Type"
 msgstr "內容類型"
 
-#: plugins/cocoaui/Preferences/NetworkPreferencesViewController.m:250
-#: plugins/cocoaui/Preferences/PreferencesWindowController.m:240
+#: plugins/cocoaui/Preferences/NetworkPreferencesViewController.m:143
 #: plugins/cocoaui/Preferences/PreferencesWindowController.m:241
+#: plugins/cocoaui/Preferences/PreferencesWindowController.m:242
 #: plugins/gtkui/ctmapping.c:132 plugins/gtkui/deadbeef.glade:7745
 #: plugins/gtkui/interface.c:3315
 msgid "Plugins"
 msgstr "外掛程式"
 
-#: plugins/cocoaui/Preferences/NetworkPreferencesViewController.m:278
+#: plugins/cocoaui/Preferences/NetworkPreferencesViewController.m:171
 #: plugins/cocoaui/Scriptable/ScriptableNodeEditorWindowController.m:52
 #: plugins/gtkui/scriptable/gtkScriptableListEditWindowController.c:103
 #: plugins/gtkui/scriptable/gtkScriptablePropertySheetEditWindowController.c:104
 msgid "Reset"
 msgstr "重設"
 
-#: plugins/cocoaui/Preferences/NetworkPreferencesViewController.m:314
+#: plugins/cocoaui/Preferences/NetworkPreferencesViewController.m:207
 msgid "Content Types"
-msgstr ""
+msgstr "內容類型"
 
-#. ReplayGain section
-#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:50
+#. ReplayGain
+#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:70
 #: plugins/cocoaui/Utility/TrackContextMenu.m:138
 #: plugins/cocoaui/Utility/TrackContextMenu.m:154 translation/plugins.c:163
 #, no-c-format
 msgid "ReplayGain"
 msgstr "ReplayGain"
 
-#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:54
-#: plugins/gtkui/deadbeef.glade:2970 plugins/gtkui/interface.c:2046
-msgid "Source mode:"
-msgstr "來源模式："
+#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:72
+msgid "Source mode"
+msgstr "來源模式"
 
-#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:60
+#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:73
 #: plugins/gtkui/interface.c:2055
 msgid "By playback order"
 msgstr "依播放順序"
 
-#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:60
+#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:73
 #: plugins/gtkui/interface.c:2056
 msgid "Track"
 msgstr "曲目"
 
-#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:65
-#: plugins/gtkui/deadbeef.glade:3026 plugins/gtkui/interface.c:2063
-msgid "Processing:"
-msgstr "處理方式："
+#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:77
+msgid "Processing"
+msgstr "處理方式"
 
-#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:73
+#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:80
 #: plugins/gtkui/interface.c:2073
 msgid "Apply gain"
 msgstr "套用增益"
 
-#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:74
+#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:81
 #: plugins/gtkui/interface.c:2074
 msgid "Apply gain and prevent clipping according to peak"
 msgstr "套用增益並依峰值防止削波"
 
-#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:75
+#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:82
 #: plugins/gtkui/interface.c:2075
 msgid "Only prevent clipping"
 msgstr "只防止削波"
 
-#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:81
-#: plugins/gtkui/deadbeef.glade:3169 plugins/gtkui/interface.c:2102
-msgid "Preamp with RG info:"
-msgstr "有 ReplayGain 資訊時的前級放大："
+#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:88
+msgid "Preamp with RG info"
+msgstr "有 ReplayGain 資訊時的前級放大"
 
+#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:92
+msgid "Preamp without RG info"
+msgstr "無 ReplayGain 資訊時的前級放大"
+
+#. Incoming files
 #: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:98
-#: plugins/gtkui/deadbeef.glade:3197 plugins/gtkui/interface.c:2109
-msgid "Preamp without RG info:"
-msgstr "無 ReplayGain 資訊時的前級放大："
+msgid "Incoming files playlist"
+msgstr "傳入檔案的播放清單"
 
-#. Incoming files section
-#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:120
-#: plugins/gtkui/deadbeef.glade:3357 plugins/gtkui/interface.c:2145
-msgid "Incoming files playlist:"
-msgstr "傳入檔案的播放清單："
-
-#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:127
+#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:100
 #: plugins/gtkui/interface.c:2152
 msgid "Default playlist specified below"
 msgstr "使用下方指定的預設播放清單"
 
-#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:128
+#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:101
 #: plugins/gtkui/interface.c:2153
 msgid "Create new playlist each time"
 msgstr "每次建立新的播放清單"
 
-#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:134
-#: plugins/gtkui/deadbeef.glade:3412 plugins/gtkui/interface.c:2159
-msgid "Default playlist name:"
-msgstr "預設播放清單名稱："
+#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:105
+msgid "Default playlist name"
+msgstr "預設播放清單名稱"
 
-#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:145
+#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:107
 #: plugins/gtkui/deadbeef.glade:3459 plugins/gtkui/interface.c:2168
 msgid "Enqueue incoming files by default"
 msgstr "預設將傳入檔案加入播放佇列"
 
-#. Session & playback checkboxes
-#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:154
+#. Session & playback
+#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:112
 #: plugins/gtkui/deadbeef.glade:3490 plugins/gtkui/interface.c:2176
 msgid "Resume previous session on startup"
 msgstr "啟動時繼續前一作業"
 
-#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:158
+#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:113
 #: plugins/gtkui/deadbeef.glade:3510 plugins/gtkui/interface.c:2180
 msgid "Always resume session in paused state"
-msgstr ""
+msgstr "一律以暫停狀態恢復工作階段"
 
-#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:162
+#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:114
 #: plugins/gtkui/deadbeef.glade:3530 plugins/gtkui/interface.c:2184
 msgid "Don't add from archives when adding folders"
 msgstr "加入資料夾時不要加入壓縮檔"
 
-#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:166
+#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:115
 #: plugins/gtkui/deadbeef.glade:3550 plugins/gtkui/interface.c:2188
 msgid "\"Stop After Current Track\" option will switch off after triggering"
 msgstr "「播放目前曲目後停止」選項在觸發後將會自動關閉"
 
-#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:170
+#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:116
 #: plugins/gtkui/deadbeef.glade:3590 plugins/gtkui/interface.c:2196
 msgid "\"Stop After Current Album\" option will switch off after triggering"
 msgstr "「播放完目前專輯後停止」選項在觸發後將會自動關閉"
 
-#. Visualization buffer
-#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:179
-msgid "Visualization buffer size:"
-msgstr ""
+#: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:125
+msgid "Visualization buffer size"
+msgstr "視覺化緩衝區大小"
 
 #. Right placeholder text
 #: plugins/cocoaui/Preferences/PluginsPreferencesViewController.m:126
 msgid "Select a plugin from the sidebar."
-msgstr ""
+msgstr "從側邊欄選取外掛程式。"
 
 #: plugins/cocoaui/Preferences/PluginsPreferencesViewController.m:175
 #: plugins/gtkui/deadbeef.glade:7327 plugins/gtkui/deadbeef.glade:7487
@@ -2189,60 +2289,61 @@ msgstr "授權條款"
 #: plugins/cocoaui/Preferences/PluginsPreferencesViewController.m:298
 #: plugins/gtkui/deadbeef.glade:11490 plugins/gtkui/interface.c:5757
 msgid "Copy Report"
-msgstr ""
+msgstr "複製報告"
 
 #: plugins/cocoaui/Preferences/PluginsPreferencesViewController.m:299
 #: plugins/gtkui/deadbeef.glade:11511 plugins/gtkui/interface.c:5765
 msgid "Only show plugins with configuration"
-msgstr ""
+msgstr "只顯示有設定選項的外掛程式"
 
-#: plugins/cocoaui/Preferences/PreferencesWindowController.m:76
+#: plugins/cocoaui/Preferences/PreferencesWindowController.m:77
 #: plugins/cocoaui/Visualization/Scope/ScopeVisualizationViewController.m:175
 #: plugins/cocoaui/Visualization/Spectrogram/SpectrogramVisualizationViewController.m:297
 #: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:248
 #: plugins/cocoaui/Visualization/Vectorscope/VectorscopeVisualizationViewController.m:252
-#: plugins/gtkui/deadbeef.glade:407 plugins/gtkui/deadbeef.glade:2343
-#: plugins/gtkui/interface.c:306 plugins/gtkui/interface.c:1856
-#: plugins/gtkui/widgets/w_scope.c:623
+#: plugins/gtkui/deadbeef.glade:407 plugins/gtkui/deadbeef.glade:1370
+#: plugins/gtkui/deadbeef.glade:2343 plugins/gtkui/deadbeefapp.c:101
+#: plugins/gtkui/interface.c:306 plugins/gtkui/interface.c:1140
+#: plugins/gtkui/interface.c:1856 plugins/gtkui/widgets/w_scope.c:623
 #: plugins/gtkui/widgets/w_spectrogram.c:1051
 #: plugins/gtkui/widgets/w_spectrum.c:678
 #: plugins/gtkui/widgets/w_vectorscope.c:1204 translation/plugins.c:231
 #, no-c-format
-msgid "Preferences"
-msgstr "偏好設定"
+msgid "Settings"
+msgstr "設定"
 
-#: plugins/cocoaui/Preferences/PreferencesWindowController.m:198
 #: plugins/cocoaui/Preferences/PreferencesWindowController.m:199
+#: plugins/cocoaui/Preferences/PreferencesWindowController.m:200
 #: plugins/gtkui/deadbeef.glade:2909 plugins/gtkui/interface.c:2019
 msgid "Sound"
 msgstr "聲音"
 
-#: plugins/cocoaui/Preferences/PreferencesWindowController.m:210
 #: plugins/cocoaui/Preferences/PreferencesWindowController.m:211
+#: plugins/cocoaui/Preferences/PreferencesWindowController.m:212
 #: plugins/gtkui/deadbeef.glade:3668 plugins/gtkui/interface.c:2213
 msgid "DSP"
 msgstr "DSP"
 
-#: plugins/cocoaui/Preferences/PreferencesWindowController.m:216
 #: plugins/cocoaui/Preferences/PreferencesWindowController.m:217
+#: plugins/cocoaui/Preferences/PreferencesWindowController.m:218
 #: plugins/gtkui/deadbeef.glade:4440 plugins/gtkui/interface.c:2384
 msgid "GUI/Misc"
 msgstr "圖形介面 / 雜項"
 
-#: plugins/cocoaui/Preferences/PreferencesWindowController.m:222
 #: plugins/cocoaui/Preferences/PreferencesWindowController.m:223
+#: plugins/cocoaui/Preferences/PreferencesWindowController.m:224
 #: plugins/gtkui/deadbeef.glade:6344 plugins/gtkui/interface.c:2923
 msgid "Media Library"
 msgstr "媒體庫"
 
-#: plugins/cocoaui/Preferences/PreferencesWindowController.m:228
 #: plugins/cocoaui/Preferences/PreferencesWindowController.m:229
+#: plugins/cocoaui/Preferences/PreferencesWindowController.m:230
 #: plugins/gtkui/deadbeef.glade:6787 plugins/gtkui/interface.c:3035
 msgid "Network"
 msgstr "網路"
 
-#: plugins/cocoaui/Preferences/PreferencesWindowController.m:234
 #: plugins/cocoaui/Preferences/PreferencesWindowController.m:235
+#: plugins/cocoaui/Preferences/PreferencesWindowController.m:236
 #: plugins/gtkui/deadbeef.glade:7208 plugins/gtkui/interface.c:3154
 msgid "Hotkeys"
 msgstr "快速鍵"
@@ -2289,7 +2390,7 @@ msgstr "預設音訊裝置"
 
 #: plugins/cocoaui/PropertySheetViewController.m:823
 msgid "No properties available"
-msgstr ""
+msgstr "沒有可用的屬性"
 
 #: plugins/cocoaui/QuickLook/QuickLookViewController.m:395
 msgid "Artist:"
@@ -2301,61 +2402,61 @@ msgstr "專輯："
 
 #: plugins/cocoaui/QuickLook/QuickLookViewController.m:397
 msgid "Time:"
-msgstr ""
+msgstr "時間："
 
 #: plugins/cocoaui/RelocateWindowController.m:43
 #: plugins/gtkui/relocatedlg.c:114 translation/plugins.c:241
 #, no-c-format
 msgid "Relocate"
-msgstr ""
+msgstr "重新定位"
 
 #: plugins/cocoaui/RelocateWindowController.m:84
 #: plugins/gtkui/relocatedlg.c:131
 msgid ""
 "Performing this operation will replace the source path with the destination "
 "path in matching playlist entries."
-msgstr ""
+msgstr "執行此操作會將相符播放清單項目中的來源路徑取代為目的地路徑。"
 
 #: plugins/cocoaui/RelocateWindowController.m:90
 #: plugins/gtkui/relocatedlg.c:145
 msgid "Source Path:"
-msgstr ""
+msgstr "來源路徑："
 
 #: plugins/cocoaui/RelocateWindowController.m:92
 #: plugins/cocoaui/RelocateWindowController.m:98
 #: plugins/gtkui/relocatedlg.c:151 plugins/gtkui/relocatedlg.c:165
 msgid "Browse…"
-msgstr ""
+msgstr "瀏覽…"
 
 #: plugins/cocoaui/RelocateWindowController.m:96
 #: plugins/gtkui/relocatedlg.c:159
 msgid "Destination Path:"
-msgstr ""
+msgstr "目的地路徑："
 
 #: plugins/cocoaui/RelocateWindowController.m:102
 #: plugins/gtkui/relocatedlg.c:173
 msgid "Scope:"
-msgstr ""
+msgstr "範圍："
 
 #: plugins/cocoaui/RelocateWindowController.m:105
 #: plugins/gtkui/relocatedlg.c:177
 msgid "Active playlist only"
-msgstr ""
+msgstr "僅目前播放清單"
 
 #: plugins/cocoaui/RelocateWindowController.m:105
 #: plugins/gtkui/relocatedlg.c:178
 msgid "All playlists"
-msgstr ""
+msgstr "所有播放清單"
 
 #: plugins/cocoaui/RelocateWindowController.m:214
 #: plugins/gtkui/relocatedlg.c:189
 msgid "Choose Source Folder"
-msgstr ""
+msgstr "選擇來源資料夾"
 
 #: plugins/cocoaui/RelocateWindowController.m:218
 #: plugins/gtkui/relocatedlg.c:195
 msgid "Choose Destination Folder"
-msgstr ""
+msgstr "選擇目的地資料夾"
 
 #: plugins/cocoaui/ReplayGainScannerController.m:131
 #: plugins/gtkui/deadbeef.glade:11237 plugins/gtkui/interface.c:5641
@@ -2408,12 +2509,12 @@ msgstr "更新檔案標籤進度"
 #, objc-format
 msgid "Time elapsed: %@, estimated: %@, speed: %0.2fx (%i of %i file)"
 msgid_plural "Time elapsed: %@, estimated: %@, speed: %0.2fx (%i of %i files)"
-msgstr[0] ""
+msgstr[0] "已用時間：%@，預估：%@，速度：%0.2fx（%i / %i 個檔案）"
 
 #: plugins/cocoaui/ReplayGainScannerController.m:499
 #, objc-format
 msgid "Calculated in: %@, speed: %0.2fx"
-msgstr ""
+msgstr "計算時間：%@，速度：%0.2fx"
 
 #: plugins/cocoaui/ReplayGainScannerController.m:569 plugins/gtkui/rg.c:317
 msgid "Success"
@@ -2429,39 +2530,39 @@ msgstr "無效的檔案"
 
 #: plugins/cocoaui/ReplayGainScannerController.m:587
 msgid "Unknown error"
-msgstr ""
+msgstr "未知錯誤"
 
 #: plugins/cocoaui/Scriptable/ScriptableErrorViewer.m:25
-#: plugins/gtkui/scriptable/gtkScriptableListEditViewController.c:687
+#: plugins/gtkui/scriptable/gtkScriptableListEditViewController.c:774
 msgid "Preset with this name already exists."
 msgstr "已有同名預設集。"
 
 #: plugins/cocoaui/Scriptable/ScriptableErrorViewer.m:26
 #: plugins/cocoaui/Scriptable/ScriptableErrorViewer.m:36
-#: plugins/gtkui/scriptable/gtkScriptableListEditViewController.c:688
-#: plugins/gtkui/scriptable/gtkScriptableListEditViewController.c:695
+#: plugins/gtkui/scriptable/gtkScriptableListEditViewController.c:775
+#: plugins/gtkui/scriptable/gtkScriptableListEditViewController.c:782
 msgid "Try a different name."
 msgstr "請嘗試其他名稱。"
 
 #: plugins/cocoaui/Scriptable/ScriptableErrorViewer.m:35
-#: plugins/gtkui/scriptable/gtkScriptableListEditViewController.c:694
+#: plugins/gtkui/scriptable/gtkScriptableListEditViewController.c:781
 msgid "This name is not allowed."
 msgstr "不允許使用此名稱。"
 
-#: plugins/cocoaui/Scriptable/ScriptableNodeEditorViewController.m:93
+#: plugins/cocoaui/Scriptable/ScriptableNodeEditorViewController.m:105
 #: plugins/cocoaui/SplitViewMainWindow/MainWindowSidebarViewController.m:29
 #: plugins/cocoaui/SplitViewMainWindow/MainWindowSidebarViewController.m:31
 #: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:197
 #: plugins/converter/converter.glade:1501 plugins/converter/interface.c:680
-#: plugins/gtkui/medialib/medialibwidget.c:1123
+#: plugins/gtkui/medialib/medialibwidget.c:1127
 msgid "Configure"
 msgstr "設定"
 
-#: plugins/cocoaui/Scriptable/ScriptableNodeEditorViewController.m:96
+#: plugins/cocoaui/Scriptable/ScriptableNodeEditorViewController.m:108
 msgid "Duplicate"
-msgstr ""
+msgstr "建立複本"
 
-#: plugins/cocoaui/Scriptable/ScriptableNodeEditorViewController.m:142
+#: plugins/cocoaui/Scriptable/ScriptableNodeEditorViewController.m:154
 #: plugins/cocoaui/TrackProperties/TrackPropertiesListViewController.m:331
 #: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:191
 #: plugins/gtkui/deadbeef.glade:1736 plugins/gtkui/interface.c:1237
@@ -2470,7 +2571,7 @@ msgstr ""
 msgid "Properties"
 msgstr "屬性"
 
-#: plugins/cocoaui/Scriptable/ScriptableNodeEditorViewController.m:167
+#: plugins/cocoaui/Scriptable/ScriptableNodeEditorViewController.m:179
 #: plugins/cocoaui/Scriptable/ScriptableNodeEditorWindowController.m:56
 #: plugins/cocoaui/ShellExecWindowController.m:108
 #: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:364
@@ -2488,14 +2589,14 @@ msgstr "編輯 %s"
 
 #: plugins/cocoaui/Scriptable/ScriptableNodeEditorWindowController.m:124
 msgid "Reset to default settings?"
-msgstr ""
+msgstr "重設為預設設定？"
 
 #: plugins/cocoaui/Scriptable/ScriptableNodeEditorWindowController.m:125
 msgid "Selecting Yes will discard your local changes."
-msgstr ""
+msgstr "選取「是」會捨棄本機變更。"
 
-#: plugins/cocoaui/Scriptable/ScriptableTableDataSource.m:53
-#: plugins/gtkui/scriptable/gtkScriptableListEditViewController.c:621
+#: plugins/cocoaui/Scriptable/ScriptableTableDataSource.m:55
+#: plugins/gtkui/scriptable/gtkScriptableListEditViewController.c:709
 #, c-format
 msgid "%s (Copy)"
 msgstr "%s（副本）"
@@ -2512,7 +2613,7 @@ msgstr "加入指令"
 
 #: plugins/cocoaui/ShellExecWindowController.m:232
 msgid "New Command"
-msgstr ""
+msgstr "新增指令"
 
 #: plugins/cocoaui/ShellExecWindowController.m:250
 #: plugins/shellexecui/shellexecui.c:141
@@ -2548,6 +2649,8 @@ msgid ""
 "main application was started from. Title formatting can be used. Example: "
 "xdg-open %D"
 msgstr ""
+"任意 Shell 指令。會在啟動主應用程式的 Shell 環境中執行。可使用標題格式。範"
+"例：xdg-open %D"
 
 #: plugins/cocoaui/ShellExecWindowController.m:323
 #: plugins/shellexecui/interface.c:208 plugins/shellexecui/shellexec.glade:404
@@ -2605,6 +2708,8 @@ msgid ""
 "the menu path like this: \"File/My Command\", where File is the menu name in "
 "the English version."
 msgstr ""
+"若要將指令加入主選單，請確保標題包含選單路徑，例如：\"File/My Command\"，其"
+"中 File 是英文版的選單名稱。"
 
 #: plugins/cocoaui/ShellExecWindowController.m:409
 #: plugins/shellexecui/interface.c:149 plugins/shellexecui/shellexec.glade:171
@@ -2631,13 +2736,9 @@ msgstr "指令不能留白\n"
 msgid "Invalid Values"
 msgstr "無效的數值"
 
-#: plugins/cocoaui/SplitViewMainWindow/SidebarSplitViewController.m:62
-msgid "Hide Sidebar"
-msgstr ""
-
 #: plugins/cocoaui/TrackProperties/AddField/AddNewFieldWindowController.m:50
 msgid "New Field"
-msgstr ""
+msgstr "新增欄位"
 
 #: plugins/cocoaui/TrackProperties/AddField/AddNewFieldWindowController.m:58
 #: plugins/cocoaui/TrackProperties/EditMultipleValues/EditMultipleValuesWindowController.m:52
@@ -2648,7 +2749,7 @@ msgstr "欄位名稱:"
 
 #: plugins/cocoaui/TrackProperties/AddField/AddNewFieldWindowController.m:71
 msgid "The field already exists."
-msgstr ""
+msgstr "此欄位已存在。"
 
 #: plugins/cocoaui/TrackProperties/EditMultipleValues/EditMultipleValuesWindowController.m:43
 #: plugins/cocoaui/TrackProperties/EditSingleValue/EditSingleValueWindowController.m:43
@@ -2664,7 +2765,7 @@ msgstr "單一值"
 #: plugins/cocoaui/TrackProperties/EditMultipleValues/EditMultipleValuesWindowController.m:105
 #: plugins/gtkui/deadbeef.glade:11732 plugins/gtkui/interface.c:5856
 msgid "Individual Values"
-msgstr ""
+msgstr "個別值"
 
 #: plugins/cocoaui/TrackProperties/EditMultipleValues/EditMultipleValuesWindowController.m:132
 #: plugins/gtkui/trkproperties.c:1020
@@ -2726,7 +2827,7 @@ msgstr "[多重值] "
 
 #: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:200
 msgid "Reload"
-msgstr ""
+msgstr "重新載入"
 
 #: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:203
 msgid "Apply"
@@ -2734,7 +2835,7 @@ msgstr "套用"
 
 #: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:254
 msgid "Writing Progress"
-msgstr ""
+msgstr "寫入進度"
 
 #: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:289
 #: plugins/gtkui/deadbeef.glade:8986 plugins/gtkui/interface.c:4567
@@ -2825,7 +2926,7 @@ msgstr "其他"
 #: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:636
 #: plugins/gtkui/trkproperties_artwork.c:95
 msgid "File Icon (32x32 PNG)"
-msgstr ""
+msgstr "檔案圖示（32x32 PNG）"
 
 #: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:638
 #: plugins/gtkui/trkproperties_artwork.c:97
@@ -2845,12 +2946,12 @@ msgstr "封底"
 #: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:644
 #: plugins/gtkui/trkproperties_artwork.c:103
 msgid "Leaflet Page"
-msgstr ""
+msgstr "小冊子頁面"
 
 #: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:646
 #: plugins/gtkui/trkproperties_artwork.c:105
 msgid "Media"
-msgstr ""
+msgstr "媒體"
 
 #: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:648
 #: plugins/gtkui/trkproperties_artwork.c:107
@@ -2865,7 +2966,7 @@ msgstr "指揮"
 #: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:654
 #: plugins/gtkui/trkproperties_artwork.c:113
 msgid "Band / Orchestra"
-msgstr ""
+msgstr "樂團／管弦樂團"
 
 #: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:656
 #: plugins/gtkui/trkproperties_artwork.c:115 translation/extra.c:15
@@ -2890,17 +2991,17 @@ msgstr "錄音期間"
 #: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:664
 #: plugins/gtkui/trkproperties_artwork.c:123
 msgid "During Performance"
-msgstr ""
+msgstr "演出期間"
 
 #: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:666
 #: plugins/gtkui/trkproperties_artwork.c:125
 msgid "Video Screen Capture"
-msgstr ""
+msgstr "影片畫面擷取"
 
 #: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:668
 #: plugins/gtkui/trkproperties_artwork.c:127
 msgid "A Bright Coloured Fish"
-msgstr ""
+msgstr "色彩鮮豔的魚"
 
 #: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:670
 #: plugins/gtkui/trkproperties_artwork.c:129
@@ -2915,7 +3016,7 @@ msgstr "樂團 / 藝人標誌"
 #: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:674
 #: plugins/gtkui/trkproperties_artwork.c:133
 msgid "Publisher / Studio Logotype"
-msgstr ""
+msgstr "發行者／工作室標誌"
 
 #: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:678
 #: plugins/gtkui/trkproperties_artwork.c:137
@@ -2925,7 +3026,7 @@ msgstr "封面"
 #: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:733
 #: plugins/gtkui/trkproperties_artwork.c:425
 msgid "Artwork can't be shown for multiple tracks. Select a single track."
-msgstr ""
+msgstr "無法顯示多首曲目的封面。請選取單一曲目。"
 
 #: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:739
 #: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:786
@@ -2943,13 +3044,13 @@ msgstr "[多重值]"
 
 #: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:965
 msgid "[Nothing Selected]"
-msgstr ""
+msgstr "[未選取任何項目]"
 
 #: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:1149
 msgid "Save changes?"
-msgstr ""
+msgstr "儲存變更？"
 
-#: plugins/cocoaui/Utility/BrowseButton.m:35 plugins/converter/convgui.c:703
+#: plugins/cocoaui/Utility/BrowseButton.m:35 plugins/converter/convgui.c:720
 msgid "Select Folder…"
 msgstr "選取資料夾…"
 
@@ -2978,7 +3079,7 @@ msgstr "重新命名播放清單"
 
 #: plugins/cocoaui/Utility/PlaylistContextMenu.m:55
 msgid "Delete Playlist"
-msgstr ""
+msgstr "刪除播放清單"
 
 #: plugins/cocoaui/Utility/PlaylistContextMenu.m:58 plugins/gtkui/pltmenu.c:157
 msgid "Enable Autosort"
@@ -2988,11 +3089,11 @@ msgstr "啟用自動排序"
 msgid ""
 "Re-apply the last sort you chose every time when adding new files to this "
 "playlist"
-msgstr ""
+msgstr "每次將新檔案加入此播放清單時，重新套用上次選取的排序"
 
 #: plugins/cocoaui/Utility/RenamePlaylistViewController.m:23
 msgid "Rename playlist:"
-msgstr ""
+msgstr "重新命名播放清單："
 
 #: plugins/cocoaui/Utility/TrackContextMenu.m:135 plugins/gtkui/plmenu.c:534
 #: translation/plugins.c:471
@@ -3039,69 +3140,59 @@ msgstr "稍後播放"
 msgid "Remove from Playback Queue"
 msgstr "從播放佇列移除"
 
+#: plugins/cocoaui/Utility/TrackContextMenu.m:168
+#: plugins/gtkui/deadbeef.glade:282 plugins/gtkui/interface.c:250
+#: plugins/gtkui/plmenu.c:609
+msgid "Remove From Playlist"
+msgstr "從播放清單移除"
+
 #: plugins/cocoaui/Utility/TrackContextMenu.m:178
 #, objc-format
 msgid "Show in %@"
-msgstr ""
+msgstr "在 %@ 中顯示"
 
 #: plugins/cocoaui/Utility/TrackContextMenu.m:517
 msgid "Do you really want to delete the selected file?"
-msgstr ""
+msgstr "確定要刪除選取的檔案嗎？"
 
 #: plugins/cocoaui/Utility/TrackContextMenu.m:519
 #, c-format
 msgid "Do you really want to delete %u selected file?"
 msgid_plural "Do you really want to delete all %u selected files?"
-msgstr[0] ""
+msgstr[0] "確定要刪除 %u 個選取的檔案嗎？"
 
 #: plugins/cocoaui/Utility/TrackContextMenu.m:523
 #, c-format
 msgid "Do you really want to delete %u file from the current playlist?"
 msgid_plural ""
 "Do you really want to delete all %u files from the current playlist?"
-msgstr[0] ""
+msgstr[0] "確定要刪除目前播放清單中的 %u 個檔案嗎？"
 
 #: plugins/cocoaui/Utility/TrackContextMenu.m:526
 msgid "Do you really want to delete the currently playing file?"
-msgstr ""
+msgstr "確定要刪除正在播放的檔案嗎？"
 
 #: plugins/cocoaui/Utility/TrackContextMenu.m:533
 msgid "The file will be deleted permanently."
-msgstr ""
+msgstr "檔案將被永久刪除。"
 
 #: plugins/cocoaui/Utility/TrackContextMenu.m:533
 msgid "The files will be deleted permanently."
-msgstr ""
+msgstr "檔案將被永久刪除。"
 
-#: plugins/cocoaui/Utility/TrackContextMenu.m:537
-msgid "The file will be moved to the Trash."
-msgstr ""
-
-#: plugins/cocoaui/Utility/TrackContextMenu.m:537
-msgid "The files will be moved to the Trash."
-msgstr ""
-
-#: plugins/cocoaui/Utility/TrackContextMenu.m:539
-msgid "The file will be moved to the Recycle Bin."
-msgstr ""
-
-#: plugins/cocoaui/Utility/TrackContextMenu.m:539
-msgid "The files will be moved to the Recycle Bin."
-msgstr ""
-
-#: plugins/cocoaui/Utility/TrackContextMenu.m:545
+#: plugins/cocoaui/Utility/TrackContextMenu.m:541
 #: plugins/gtkui/gtkui_deletefromdisk.c:65
 msgid "Delete Files from Disk"
 msgstr "從磁碟刪除檔案"
 
-#: plugins/cocoaui/Utility/TrackContextMenu.m:547
-msgid "(This dialog can be turned off in the Preferences)"
-msgstr ""
+#: plugins/cocoaui/Utility/TrackContextMenu.m:543
+msgid "(This dialog can be turned off in the Settings)"
+msgstr "（可在設定中關閉此對話框）"
 
 #: plugins/cocoaui/Visualization/Scope/Preferences/ScopePreferencesViewController.m:28
 #: plugins/gtkui/widgets/w_scope.c:329
-msgid "Scope Preferences"
-msgstr "示波器偏好設定"
+msgid "Scope Settings"
+msgstr "示波器設定"
 
 #: plugins/cocoaui/Visualization/Scope/Preferences/ScopePreferencesViewController.m:34
 #: plugins/gtkui/widgets/w_scope.c:326
@@ -3117,17 +3208,17 @@ msgstr "使用自訂背景色彩"
 #: plugins/cocoaui/Visualization/Scope/ScopeVisualizationViewController.m:151
 #: plugins/gtkui/widgets/w_scope.c:562 plugins/gtkui/widgets/w_spectrum.c:611
 msgid "Rendering Mode"
-msgstr ""
+msgstr "算繪模式"
 
 #: plugins/cocoaui/Visualization/Scope/ScopeVisualizationViewController.m:152
 #: plugins/gtkui/widgets/w_scope.c:576
 msgid "Scale"
-msgstr ""
+msgstr "刻度"
 
 #: plugins/cocoaui/Visualization/Scope/ScopeVisualizationViewController.m:153
 #: plugins/gtkui/widgets/w_scope.c:598
 msgid "Fragment Duration"
-msgstr ""
+msgstr "片段持續時間"
 
 #: plugins/cocoaui/Visualization/Scope/ScopeVisualizationViewController.m:159
 #: plugins/gtkui/widgets/w_scope.c:567
@@ -3135,7 +3226,7 @@ msgid "Multichannel"
 msgstr "多聲道"
 
 #: plugins/cocoaui/Visualization/Scope/ScopeVisualizationViewController.m:160
-#: plugins/gtkui/widgets/w_scope.c:570 src/playlist.c:3599
+#: plugins/gtkui/widgets/w_scope.c:570 src/playlist.c:3609
 msgid "Mono"
 msgstr "單聲道"
 
@@ -3150,36 +3241,36 @@ msgstr "自動"
 #: plugins/cocoaui/Visualization/Spectrogram/Models/SpectrogramSettings.m:33
 #: plugins/gtkui/widgets/w_spectrogram.c:135
 msgid "Magma"
-msgstr ""
+msgstr "Magma"
 
 #: plugins/cocoaui/Visualization/Spectrogram/Models/SpectrogramSettings.m:35
 #: plugins/gtkui/widgets/w_spectrogram.c:137
 msgid "Viridis"
-msgstr ""
+msgstr "Viridis"
 
 #: plugins/cocoaui/Visualization/Spectrogram/Models/SpectrogramSettings.m:37
 #: plugins/gtkui/widgets/w_spectrogram.c:139
 msgid "Grayscale"
-msgstr ""
+msgstr "灰階"
 
 #: plugins/cocoaui/Visualization/Spectrogram/Models/SpectrogramSettings.m:39
 #: plugins/gtkui/widgets/w_spectrogram.c:141
 msgid "Rainbow"
-msgstr ""
+msgstr "彩虹"
 
 #: plugins/cocoaui/Visualization/Spectrogram/Preferences/SpectrogramPreferencesViewController.m:86
 #: plugins/cocoaui/Visualization/Spectrogram/SpectrogramVisualizationViewController.m:287
 #: plugins/gtkui/widgets/w_spectrogram.c:760
 #: plugins/gtkui/widgets/w_spectrogram.c:1039
 msgid "Logarithmic"
-msgstr ""
+msgstr "對數"
 
 #: plugins/cocoaui/Visualization/Spectrogram/Preferences/SpectrogramPreferencesViewController.m:86
 #: plugins/cocoaui/Visualization/Spectrogram/SpectrogramVisualizationViewController.m:288
 #: plugins/gtkui/widgets/w_spectrogram.c:761
 #: plugins/gtkui/widgets/w_spectrogram.c:1040
 msgid "Linear"
-msgstr ""
+msgstr "線性"
 
 #: plugins/cocoaui/Visualization/Spectrogram/Preferences/SpectrogramPreferencesViewController.m:107
 #: plugins/cocoaui/Visualization/Vectorscope/Preferences/VectorscopePreferencesViewController.m:114
@@ -3188,78 +3279,78 @@ msgstr ""
 #: plugins/gtkui/widgets/w_vectorscope.c:890
 #: plugins/gtkui/widgets/w_vectorscope.c:892
 msgid "Use custom"
-msgstr ""
+msgstr "使用自訂"
 
 #: plugins/cocoaui/Visualization/Spectrogram/Preferences/SpectrogramPreferencesViewController.m:125
 #: plugins/gtkui/widgets/w_spectrogram.c:796
 msgid "Palette:"
-msgstr ""
+msgstr "調色盤："
 
 #: plugins/cocoaui/Visualization/Spectrogram/Preferences/SpectrogramPreferencesViewController.m:126
 #: plugins/gtkui/widgets/w_spectrogram.c:797
 msgid "Frequency scale:"
-msgstr ""
+msgstr "頻率刻度："
 
 #: plugins/cocoaui/Visualization/Spectrogram/Preferences/SpectrogramPreferencesViewController.m:127
 msgid "Scroll speed:"
-msgstr ""
+msgstr "捲動速度："
 
 #: plugins/cocoaui/Visualization/Spectrogram/Preferences/SpectrogramPreferencesViewController.m:128
 #: plugins/gtkui/widgets/w_spectrogram.c:799
 msgid "Frequency range:"
-msgstr ""
+msgstr "頻率範圍："
 
 #: plugins/cocoaui/Visualization/Spectrogram/Preferences/SpectrogramPreferencesViewController.m:129
 #: plugins/gtkui/widgets/w_spectrogram.c:800
 msgid "Level range:"
-msgstr ""
+msgstr "電平範圍："
 
 #: plugins/cocoaui/Visualization/Spectrogram/Preferences/SpectrogramPreferencesViewController.m:130
 #: plugins/cocoaui/Visualization/Vectorscope/Preferences/VectorscopePreferencesViewController.m:133
 #: plugins/gtkui/widgets/w_spectrogram.c:801
 #: plugins/gtkui/widgets/w_vectorscope.c:925
 msgid "Background color:"
-msgstr ""
+msgstr "背景色彩："
 
 #: plugins/cocoaui/Visualization/Spectrogram/SpectrogramVisualizationViewController.m:51
 #: plugins/gtkui/widgets/w_spectrogram.c:152
 msgid "Slow"
-msgstr ""
+msgstr "慢"
 
 #: plugins/cocoaui/Visualization/Spectrogram/SpectrogramVisualizationViewController.m:51
 #: plugins/gtkui/widgets/w_spectrogram.c:154
 msgid "Normal"
-msgstr ""
+msgstr "正常"
 
 #: plugins/cocoaui/Visualization/Spectrogram/SpectrogramVisualizationViewController.m:51
 #: plugins/gtkui/widgets/w_spectrogram.c:156
 msgid "Fast"
-msgstr ""
+msgstr "快"
 
 #: plugins/cocoaui/Visualization/Spectrogram/SpectrogramVisualizationViewController.m:51
 #: plugins/gtkui/widgets/w_spectrogram.c:158
 msgid "Very Fast"
-msgstr ""
+msgstr "非常快"
 
 #: plugins/cocoaui/Visualization/Spectrogram/SpectrogramVisualizationViewController.m:274
 #: plugins/gtkui/widgets/w_spectrogram.c:1033
 msgid "Palette"
-msgstr ""
+msgstr "調色盤"
 
 #: plugins/cocoaui/Visualization/Spectrogram/SpectrogramVisualizationViewController.m:275
 #: plugins/gtkui/widgets/w_spectrogram.c:1038
 msgid "Frequency Scale"
-msgstr ""
+msgstr "頻率刻度"
 
 #: plugins/cocoaui/Visualization/Spectrogram/SpectrogramVisualizationViewController.m:276
 #: plugins/gtkui/widgets/w_spectrogram.c:1042
 msgid "Scroll Speed"
-msgstr ""
+msgstr "捲動速度"
 
 #: plugins/cocoaui/Visualization/SpectrumAnalyzer/Preferences/SpectrumAnalyzerPreferencesViewController.m:31
 #: plugins/gtkui/widgets/w_spectrum.c:409
-msgid "Spectrum Analyzer Preferences"
-msgstr "頻譜分析器偏好設定"
+msgid "Spectrum Analyzer Settings"
+msgstr "頻譜分析器設定"
 
 #: plugins/cocoaui/Visualization/SpectrumAnalyzer/Preferences/SpectrumAnalyzerPreferencesViewController.m:37
 #: plugins/gtkui/widgets/w_spectrum.c:405
@@ -3275,160 +3366,160 @@ msgstr "使用自訂長條色彩"
 #: plugins/cocoaui/Visualization/Vectorscope/VectorscopeVisualizationViewController.m:219
 #: plugins/gtkui/widgets/w_vectorscope.c:1176
 msgid "Mode"
-msgstr ""
+msgstr "模式"
 
 #: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:227
 #: plugins/gtkui/widgets/w_spectrum.c:629
 msgid "Gap Size"
-msgstr ""
+msgstr "間隙大小"
 
 #: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:232
 #: plugins/gtkui/widgets/w_spectrum.c:616
 msgid "Discrete Frequencies"
-msgstr ""
+msgstr "離散頻率"
 
 #: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:233
 #: plugins/gtkui/widgets/w_spectrum.c:619
 msgid "1/12 Octave Bands"
-msgstr ""
+msgstr "1/12 八度頻段"
 
 #: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:234
 #: plugins/gtkui/widgets/w_spectrum.c:622
 msgid "1/24 Octave Bands"
-msgstr ""
+msgstr "1/24 八度頻段"
 
 #: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:237
 #: plugins/gtkui/widgets/w_spectrum.c:637
 msgid "1/2 Bar"
-msgstr ""
+msgstr "1/2 條"
 
 #: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:238
 #: plugins/gtkui/widgets/w_spectrum.c:640
 msgid "1/3 Bar"
-msgstr ""
+msgstr "1/3 條"
 
 #: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:239
 #: plugins/gtkui/widgets/w_spectrum.c:643
 msgid "1/4 Bar"
-msgstr ""
+msgstr "1/4 條"
 
 #: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:240
 #: plugins/gtkui/widgets/w_spectrum.c:646
 msgid "1/5 Bar"
-msgstr ""
+msgstr "1/5 條"
 
 #: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:241
 #: plugins/gtkui/widgets/w_spectrum.c:649
 msgid "1/6 Bar"
-msgstr ""
+msgstr "1/6 條"
 
 #: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:242
 #: plugins/gtkui/widgets/w_spectrum.c:652
 msgid "1/7 Bar"
-msgstr ""
+msgstr "1/7 條"
 
 #: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:243
 #: plugins/gtkui/widgets/w_spectrum.c:655
 msgid "1/8 Bar"
-msgstr ""
+msgstr "1/8 條"
 
 #: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:244
 #: plugins/gtkui/widgets/w_spectrum.c:658
 msgid "1/9 Bar"
-msgstr ""
+msgstr "1/9 條"
 
 #: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:245
 #: plugins/gtkui/widgets/w_spectrum.c:661
 msgid "1/10 Bar"
-msgstr ""
+msgstr "1/10 條"
 
 #: plugins/cocoaui/Visualization/Vectorscope/Models/VectorscopeSettings.m:33
 #: plugins/gtkui/widgets/w_vectorscope.c:143
 msgid "Lissajous"
-msgstr ""
+msgstr "李薩如圖形"
 
 #: plugins/cocoaui/Visualization/Vectorscope/Models/VectorscopeSettings.m:35
 #: plugins/gtkui/widgets/w_vectorscope.c:145
 msgid "Goniometer"
-msgstr ""
+msgstr "測角器"
 
 #: plugins/cocoaui/Visualization/Vectorscope/Preferences/VectorscopePreferencesViewController.m:93
 #: plugins/gtkui/widgets/w_vectorscope.c:873
 msgid "Enabled"
-msgstr ""
+msgstr "啟用"
 
 #: plugins/cocoaui/Visualization/Vectorscope/Preferences/VectorscopePreferencesViewController.m:111
 #: plugins/cocoaui/Visualization/Vectorscope/VectorscopeVisualizationViewController.m:249
 #: plugins/gtkui/widgets/w_vectorscope.c:887
 #: plugins/gtkui/widgets/w_vectorscope.c:1197
 msgid "Graticule"
-msgstr ""
+msgstr "刻度線"
 
 #: plugins/cocoaui/Visualization/Vectorscope/Preferences/VectorscopePreferencesViewController.m:112
 #: plugins/gtkui/widgets/w_vectorscope.c:888
 msgid "Correlation meter"
-msgstr ""
+msgstr "相關性表"
 
 #: plugins/cocoaui/Visualization/Vectorscope/Preferences/VectorscopePreferencesViewController.m:126
 #: plugins/gtkui/widgets/w_vectorscope.c:918
 msgid "Mode:"
-msgstr ""
+msgstr "模式："
 
 #: plugins/cocoaui/Visualization/Vectorscope/Preferences/VectorscopePreferencesViewController.m:127
 #: plugins/gtkui/widgets/w_vectorscope.c:919
 msgid "Gain:"
-msgstr ""
+msgstr "增益："
 
 #: plugins/cocoaui/Visualization/Vectorscope/Preferences/VectorscopePreferencesViewController.m:128
 #: plugins/gtkui/widgets/w_vectorscope.c:920
 msgid "Persistence:"
-msgstr ""
+msgstr "殘影："
 
 #: plugins/cocoaui/Visualization/Vectorscope/Preferences/VectorscopePreferencesViewController.m:129
 msgid "Persistence time:"
-msgstr ""
+msgstr "殘影時間："
 
 #: plugins/cocoaui/Visualization/Vectorscope/Preferences/VectorscopePreferencesViewController.m:130
 #: plugins/gtkui/widgets/w_vectorscope.c:922
 msgid "Line width:"
-msgstr ""
+msgstr "線寬："
 
 #: plugins/cocoaui/Visualization/Vectorscope/Preferences/VectorscopePreferencesViewController.m:131
 #: plugins/gtkui/widgets/w_vectorscope.c:923
 msgid "Show:"
-msgstr ""
+msgstr "顯示："
 
 #: plugins/cocoaui/Visualization/Vectorscope/Preferences/VectorscopePreferencesViewController.m:132
 #: plugins/gtkui/widgets/w_vectorscope.c:924
 msgid "Trace color:"
-msgstr ""
+msgstr "軌跡色彩："
 
 #. Auto is 1 logical pixel: show what it comes to on this display
 #: plugins/cocoaui/Visualization/Vectorscope/Preferences/VectorscopePreferencesViewController.m:203
 #: plugins/gtkui/widgets/w_vectorscope.c:681
 #, c-format, objc-format
 msgid "Auto (%d px)"
-msgstr ""
+msgstr "自動（%d px）"
 
 #: plugins/cocoaui/Visualization/Vectorscope/VectorscopeVisualizationViewController.m:220
 #: plugins/gtkui/widgets/w_vectorscope.c:1181
 msgid "Gain"
-msgstr ""
+msgstr "增益"
 
 #: plugins/cocoaui/Visualization/Vectorscope/VectorscopeVisualizationViewController.m:221
 #: plugins/gtkui/widgets/w_vectorscope.c:1187
 msgid "Line Width"
-msgstr ""
+msgstr "線寬"
 
 #: plugins/cocoaui/Visualization/Vectorscope/VectorscopeVisualizationViewController.m:248
 #: plugins/gtkui/widgets/w_vectorscope.c:1196
 msgid "Persistence"
-msgstr ""
+msgstr "殘影"
 
 #: plugins/cocoaui/Visualization/Vectorscope/VectorscopeVisualizationViewController.m:250
 #: plugins/gtkui/widgets/w_vectorscope.c:1198
 msgid "Correlation Meter"
-msgstr ""
+msgstr "相關性表"
 
 #: plugins/converter/converter.glade:258 plugins/converter/interface.c:140
 msgid "Output file name:"
@@ -3455,6 +3546,12 @@ msgid ""
 "32-bit signed int\n"
 "32-bit float"
 msgstr ""
+"保留來源格式\n"
+"8 位元有號整數\n"
+"16 位元有號整數\n"
+"24 位元有號整數\n"
+"32 位元有號整數\n"
+"32 位元浮點數"
 
 #: plugins/converter/converter.glade:670
 msgid ""
@@ -3559,93 +3656,94 @@ msgstr "未命名 DSP 預設集"
 msgid "Select DSP Plugin"
 msgstr "選取 DSP 外掛程式"
 
-#: plugins/converter/converter.glade:1707 plugins/converter/convgui.c:1499
+#: plugins/converter/converter.glade:1707 plugins/converter/convgui.c:1519
 #: plugins/converter/interface.c:797 plugins/gtkui/deadbeef.glade:8932
 #: plugins/gtkui/interface.c:4482
 msgid "Plugin"
 msgstr "外掛程式"
 
-#: plugins/converter/convgui.c:92 shared/scriptable/scriptable_localized.h:106
+#: plugins/converter/convgui.c:97 shared/scriptable/scriptable_localized.h:106
 #, c-format
 msgid "[Built-in] %s"
 msgstr "[ 內建 ] %s"
 
-#: plugins/converter/convgui.c:148
+#: plugins/converter/convgui.c:161
 msgid "Converter Warning"
 msgstr "轉檔器警告"
 
-#: plugins/converter/convgui.c:322
+#: plugins/converter/convgui.c:340
 msgid "Please select encoder"
 msgstr "請選取編碼器"
 
-#: plugins/converter/convgui.c:324
+#: plugins/converter/convgui.c:342
 msgid "Converter Error"
 msgstr "轉檔器出錯"
 
-#: plugins/converter/convgui.c:969
+#: plugins/converter/convgui.c:989
 msgid "Failed to save encoder preset"
 msgstr "無法儲存編碼器預設集"
 
-#: plugins/converter/convgui.c:971 plugins/converter/convgui.c:1542
+#: plugins/converter/convgui.c:991 plugins/converter/convgui.c:1562
 msgid ""
 "Check preset folder permissions, try to pick different title, or free up "
 "some disk space"
 msgstr "請檢查預設集資料夾的權限、嘗試選擇其他名稱，或釋出一些磁碟空間"
 
-#: plugins/converter/convgui.c:971 plugins/converter/convgui.c:1542
+#: plugins/converter/convgui.c:991 plugins/converter/convgui.c:1562
 msgid "Preset with the same name already exists. Try to pick another title."
 msgstr "已有同名預設集。請選擇另一個名稱。"
 
-#: plugins/converter/convgui.c:972 plugins/converter/convgui.c:1543
+#: plugins/converter/convgui.c:992 plugins/converter/convgui.c:1563
 #: plugins/gtkui/actionhandlers.c:553 plugins/gtkui/ctmapping.c:203
 #: plugins/gtkui/ctmapping.c:231 plugins/gtkui/ctmapping.c:263
 msgid "Error"
 msgstr "錯誤"
 
-#: plugins/converter/convgui.c:1026 plugins/converter/convgui.c:1170
+#: plugins/converter/convgui.c:1046 plugins/converter/convgui.c:1190
 msgid "Add New Encoder"
 msgstr "加入新編碼器"
 
-#: plugins/converter/convgui.c:1056
+#: plugins/converter/convgui.c:1076
 msgid "Edit Encoder"
 msgstr "編輯編碼器"
 
-#: plugins/converter/convgui.c:1088 plugins/converter/convgui.c:1684
+#: plugins/converter/convgui.c:1108 plugins/converter/convgui.c:1704
 msgid "Remove Preset"
 msgstr "移除預設集"
 
-#: plugins/converter/convgui.c:1090 plugins/converter/convgui.c:1686
+#: plugins/converter/convgui.c:1110 plugins/converter/convgui.c:1706
 msgid "This action will delete the selected preset. Are you sure?"
 msgstr "此動作將刪除所選的預設集。確定嗎？"
 
-#: plugins/converter/convgui.c:1091 plugins/converter/convgui.c:1687
-#: plugins/gtkui/gtkui.c:665 plugins/gtkui/gtkui.c:1789
-#: plugins/gtkui/gtkui_deletefromdisk.c:71 plugins/gtkui/hotkeys.c:863
-#: plugins/gtkui/prefwin/prefwin.c:141 plugins/gtkui/trkproperties.c:121
+#: plugins/converter/convgui.c:1111 plugins/converter/convgui.c:1707
+#: plugins/gtkui/actionhandlers.c:608 plugins/gtkui/gtkui.c:665
+#: plugins/gtkui/gtkui.c:1789 plugins/gtkui/gtkui_deletefromdisk.c:71
+#: plugins/gtkui/hotkeys.c:840 plugins/gtkui/prefwin/prefwin.c:141
+#: plugins/gtkui/trkproperties.c:121
 msgid "Warning"
 msgstr "警告"
 
-#: plugins/converter/convgui.c:1185
+#: plugins/converter/convgui.c:1205
 msgid "Encoders"
 msgstr "編碼器"
 
-#: plugins/converter/convgui.c:1260
+#: plugins/converter/convgui.c:1280
 msgid "Add Plugin to DSP Chain"
 msgstr "將外掛程式加入 DSP 處理鏈"
 
-#: plugins/converter/convgui.c:1541
+#: plugins/converter/convgui.c:1561
 msgid "Failed to save DSP preset"
 msgstr "無法儲存 DSP 預設集"
 
-#: plugins/converter/convgui.c:1605 plugins/converter/convgui.c:1650
+#: plugins/converter/convgui.c:1625 plugins/converter/convgui.c:1670
 msgid "New DSP Preset"
 msgstr "新增 DSP 預設集"
 
-#: plugins/converter/convgui.c:1734
+#: plugins/converter/convgui.c:1754
 msgid "Edit DSP Preset"
 msgstr "編輯 DSP 預設集"
 
-#: plugins/converter/convgui.c:1754 shared/scriptable/scriptable_localized.h:80
+#: plugins/converter/convgui.c:1774 shared/scriptable/scriptable_localized.h:80
 msgid "DSP Presets"
 msgstr "DSP 預設集"
 
@@ -3686,16 +3784,7 @@ msgstr "加入資料夾至播放清單…"
 msgid "help.txt"
 msgstr "help.txt"
 
-#: plugins/gtkui/actionhandlers.c:551
-msgid "Failed to save the playlist"
-msgstr ""
-
-#: plugins/gtkui/actionhandlers.c:552
-#, c-format
-msgid "Couldn't write to %s"
-msgstr ""
-
-#: plugins/gtkui/actionhandlers.c:561
+#: plugins/gtkui/actionhandlers.c:619
 msgid "Save Playlist As"
 msgstr "儲存播放清單"
 
@@ -3760,7 +3849,7 @@ msgstr "編輯 (_E)"
 msgid "_Clear"
 msgstr "清除 (_C)"
 
-#: plugins/gtkui/deadbeef.glade:273 plugins/gtkui/hotkeys.c:447
+#: plugins/gtkui/deadbeef.glade:273 plugins/gtkui/hotkeys.c:422
 #: plugins/gtkui/interface.c:243
 msgid "Selection"
 msgstr "選取項目"
@@ -3814,11 +3903,6 @@ msgstr "關於 (_A)"
 msgid "_Translators"
 msgstr "翻譯者 (_T)"
 
-#: plugins/gtkui/deadbeef.glade:806 plugins/gtkui/interface.c:754
-#: plugins/gtkui/medialib/medialibwidget.c:1133
-msgid "Search"
-msgstr "搜尋"
-
 #: plugins/gtkui/deadbeef.glade:979 plugins/gtkui/interface.c:866
 #: translation/plugins.c:567
 #, no-c-format
@@ -3828,10 +3912,6 @@ msgstr "隨機播放"
 #: plugins/gtkui/deadbeef.glade:994 plugins/gtkui/interface.c:875
 msgid "About"
 msgstr "關於"
-
-#: plugins/gtkui/deadbeef.glade:1370 plugins/gtkui/interface.c:1140
-msgid "Settings"
-msgstr "設定"
 
 #: plugins/gtkui/deadbeef.glade:1456 plugins/gtkui/interface.c:1166
 msgid "_Apply"
@@ -3892,6 +3972,16 @@ msgid ""
 "32-bit\n"
 "32-bit float"
 msgstr ""
+"停用\n"
+"8 位元\n"
+"16 位元\n"
+"24 位元\n"
+"32 位元\n"
+"32 位元浮點數"
+
+#: plugins/gtkui/deadbeef.glade:2970 plugins/gtkui/interface.c:2046
+msgid "Source mode:"
+msgstr "來源模式："
 
 #: plugins/gtkui/deadbeef.glade:2996
 msgid ""
@@ -3902,6 +3992,10 @@ msgstr ""
 "播放順序依照\n"
 "曲目\n"
 "專輯"
+
+#: plugins/gtkui/deadbeef.glade:3026 plugins/gtkui/interface.c:2063
+msgid "Processing:"
+msgstr "處理方式："
 
 #: plugins/gtkui/deadbeef.glade:3052
 msgid ""
@@ -3925,9 +4019,21 @@ msgstr "-12 dB"
 msgid "+12 dB"
 msgstr "+12 dB"
 
+#: plugins/gtkui/deadbeef.glade:3169 plugins/gtkui/interface.c:2102
+msgid "Preamp with RG info:"
+msgstr "有 ReplayGain 資訊時的前級放大："
+
+#: plugins/gtkui/deadbeef.glade:3197 plugins/gtkui/interface.c:2109
+msgid "Preamp without RG info:"
+msgstr "無 ReplayGain 資訊時的前級放大："
+
 #: plugins/gtkui/deadbeef.glade:3321 plugins/gtkui/interface.c:2136
 msgid "<b>ReplayGain</b>"
 msgstr "<b>ReplayGain</b>"
+
+#: plugins/gtkui/deadbeef.glade:3357 plugins/gtkui/interface.c:2145
+msgid "Incoming files playlist:"
+msgstr "傳入檔案的播放清單："
 
 #: plugins/gtkui/deadbeef.glade:3382
 msgid ""
@@ -3936,6 +4042,10 @@ msgid ""
 msgstr ""
 "使用下方指定的預設播放清單\n"
 "每次建立新的播放清單"
+
+#: plugins/gtkui/deadbeef.glade:3412 plugins/gtkui/interface.c:2159
+msgid "Default playlist name:"
+msgstr "預設播放清單名稱："
 
 #: plugins/gtkui/deadbeef.glade:3570 plugins/gtkui/interface.c:2192
 msgid "\"Stop After Playback Queue\" option will switch off after triggering"
@@ -3961,9 +4071,21 @@ msgstr "從磁碟刪除時使用垃圾桶"
 msgid "Override language"
 msgstr "覆蓋語言"
 
+#: plugins/gtkui/deadbeef.glade:3895 plugins/gtkui/interface.c:2267
+msgid "Language:"
+msgstr "語言："
+
 #: plugins/gtkui/deadbeef.glade:3947 plugins/gtkui/interface.c:2279
 msgid "Interface refresh rate (times per second):"
 msgstr "介面重刷率（每秒次數）："
+
+#: plugins/gtkui/deadbeef.glade:4004 plugins/gtkui/interface.c:2293
+msgid "Titlebar text while playing:"
+msgstr "播放時標題列文字："
+
+#: plugins/gtkui/deadbeef.glade:4062 plugins/gtkui/interface.c:2307
+msgid "Titlebar text while stopped:"
+msgstr "停止時標題列文字："
 
 #: plugins/gtkui/deadbeef.glade:4120 plugins/gtkui/interface.c:2321
 msgid "GUI Plugin (changing requires restart):"
@@ -4099,6 +4221,30 @@ msgstr "覆蓋（會失去 GTK 樹狀目錄佈景，但加速繪製）"
 msgid "Visualizations"
 msgstr "視覺化"
 
+#: plugins/gtkui/deadbeef.glade:6400 plugins/gtkui/interface.c:2940
+msgid "Proxy server address:"
+msgstr "代理伺服器位址："
+
+#: plugins/gtkui/deadbeef.glade:6458 plugins/gtkui/interface.c:2954
+msgid "Proxy server port:"
+msgstr "代理伺服器連接埠："
+
+#: plugins/gtkui/deadbeef.glade:6516 plugins/gtkui/interface.c:2968
+msgid "Proxy type:"
+msgstr "代理類型："
+
+#: plugins/gtkui/deadbeef.glade:6574 plugins/gtkui/interface.c:2987
+msgid "Proxy username:"
+msgstr "代理使用者名稱："
+
+#: plugins/gtkui/deadbeef.glade:6632 plugins/gtkui/interface.c:3000
+msgid "Proxy password:"
+msgstr "代理密碼："
+
+#: plugins/gtkui/deadbeef.glade:6701 plugins/gtkui/interface.c:3018
+msgid "HTTP user agent:"
+msgstr "HTTP 使用者代理："
+
 #: plugins/gtkui/deadbeef.glade:6765 plugins/gtkui/deadbeef.glade:10022
 #: plugins/gtkui/interface.c:3031 plugins/gtkui/interface.c:5033
 msgid "Edit Content-Type Mapping"
@@ -4114,10 +4260,10 @@ msgid "Action:"
 msgstr "動作："
 
 #: plugins/gtkui/deadbeef.glade:6957 plugins/gtkui/deadbeef.glade:7012
-#: plugins/gtkui/deadbeef.glade:10531 plugins/gtkui/hotkeys.c:508
-#: plugins/gtkui/hotkeys.c:541 plugins/gtkui/hotkeys.c:558
-#: plugins/gtkui/hotkeys.c:579 plugins/gtkui/hotkeys.c:621
-#: plugins/gtkui/hotkeys.c:658 plugins/gtkui/hotkeys.c:707
+#: plugins/gtkui/deadbeef.glade:10531 plugins/gtkui/hotkeys.c:486
+#: plugins/gtkui/hotkeys.c:519 plugins/gtkui/hotkeys.c:536
+#: plugins/gtkui/hotkeys.c:557 plugins/gtkui/hotkeys.c:598
+#: plugins/gtkui/hotkeys.c:635 plugins/gtkui/hotkeys.c:684
 #: plugins/gtkui/interface.c:3088 plugins/gtkui/interface.c:3101
 #: plugins/gtkui/interface.c:5198
 msgid "<Not set>"
@@ -4237,35 +4383,31 @@ msgstr "編輯多個曲目"
 msgid "Field Name:"
 msgstr "欄位名稱："
 
-#: plugins/gtkui/deadbeefapp.c:101
-msgid "_Preferences"
-msgstr ""
-
 #: plugins/gtkui/deadbeefapp.c:102
 msgid "_Show Log Window"
-msgstr ""
+msgstr "顯示日誌視窗 (_S)"
 
 #: plugins/gtkui/deadbeefapp.c:105
 msgid "_About DeaDBeeF"
-msgstr ""
+msgstr "關於 DeaDBeeF (_A)"
 
-#: plugins/gtkui/eq.c:143
+#: plugins/gtkui/eq.c:152
 msgid "DeaDBeeF EQ preset files (*.ddbeq)"
 msgstr "DeaDBeeF 等化器預設集檔案（*.ddbeq）"
 
-#: plugins/gtkui/eq.c:183
+#: plugins/gtkui/eq.c:192
 msgid "Load DeaDBeeF EQ Preset…"
 msgstr "載入 DeaDBeeF 等化器預設集…"
 
-#: plugins/gtkui/eq.c:187
+#: plugins/gtkui/eq.c:196
 msgid "DeaDBeeF EQ presets (*.ddbeq)"
 msgstr "DeaDBeeF 等化器預設集（*.ddbeq）"
 
-#: plugins/gtkui/eq.c:224
+#: plugins/gtkui/eq.c:233
 msgid "Import Foobar2000 EQ Preset…"
 msgstr "匯入 Foobar2000 等化器預設集…"
 
-#: plugins/gtkui/eq.c:228
+#: plugins/gtkui/eq.c:237
 msgid "Foobar2000 EQ presets (*.feq)"
 msgstr "Foobar2000 等化器預設集（*.feq）"
 
@@ -4365,6 +4507,9 @@ msgid ""
 "\n"
 "(This dialog can be turned off in GTKUI plugin settings)"
 msgstr ""
+" 檔案將被移至垃圾桶。\n"
+"\n"
+"（可在 GTKUI 外掛程式設定中關閉此對話框）"
 
 #: plugins/gtkui/gtkui_deletefromdisk.c:47
 msgid ""
@@ -4372,6 +4517,9 @@ msgid ""
 "\n"
 "(This dialog can be turned off in GTKUI plugin settings)"
 msgstr ""
+" 檔案將遺失。\n"
+"\n"
+"（可在 GTKUI 外掛程式設定中關閉此對話框）"
 
 #: plugins/gtkui/gtkui_deletefromdisk.c:52
 #, c-format
@@ -4393,59 +4541,51 @@ msgstr "確定要刪除目前播放清單中全部 %d 個檔案嗎？%s"
 msgid "Do you really want to delete the currently playing file?%s"
 msgstr "確定要刪除目前播放的檔案嗎？%s"
 
-#: plugins/gtkui/hotkeys.c:318 plugins/gtkui/hotkeys.c:457
+#: plugins/gtkui/hotkeys.c:304 plugins/gtkui/hotkeys.c:432
 msgid "Action"
 msgstr "動作"
 
-#: plugins/gtkui/hotkeys.c:328 plugins/gtkui/hotkeys.c:446
+#: plugins/gtkui/hotkeys.c:315 plugins/gtkui/hotkeys.c:421
 msgid "Main"
-msgstr ""
+msgstr "主要"
 
-#: plugins/gtkui/hotkeys.c:332
+#: plugins/gtkui/hotkeys.c:319
 msgid "Selected track(s)"
 msgstr "選擇的曲目"
 
-#: plugins/gtkui/hotkeys.c:335
-msgid "Current playlist"
-msgstr ""
-
 #. setup hotkeys list
-#: plugins/gtkui/hotkeys.c:455
+#: plugins/gtkui/hotkeys.c:430
 msgid "Key combination"
 msgstr "按鍵組合"
 
-#: plugins/gtkui/hotkeys.c:459
+#: plugins/gtkui/hotkeys.c:434
 msgid "Context"
-msgstr ""
+msgstr "情境"
 
-#: plugins/gtkui/hotkeys.c:489
-msgid "Selected tracks"
-msgstr ""
-
-#: plugins/gtkui/hotkeys.c:492
+#: plugins/gtkui/hotkeys.c:467
 msgid "Tracks in current playlist"
-msgstr ""
+msgstr "目前播放清單中的曲目"
 
-#: plugins/gtkui/hotkeys.c:495
+#: plugins/gtkui/hotkeys.c:470
 msgid "Currently playing track"
-msgstr ""
+msgstr "正在播放的曲目"
 
 #. duplicate
-#: plugins/gtkui/hotkeys.c:780
+#: plugins/gtkui/hotkeys.c:757
 msgid "Duplicate key combination!"
-msgstr ""
+msgstr "按鍵組合重複！"
 
-#: plugins/gtkui/hotkeys.c:825
+#: plugins/gtkui/hotkeys.c:802
 msgid "New Key Combination…"
-msgstr ""
+msgstr "新增按鍵組合…"
 
-#: plugins/gtkui/hotkeys.c:860
+#: plugins/gtkui/hotkeys.c:837
 msgid "All your custom-defined hotkeys will be lost."
-msgstr ""
+msgstr "所有自訂快速鍵將遺失。"
 
-#: plugins/gtkui/hotkeys.c:862
+#: plugins/gtkui/hotkeys.c:839
 msgid "This operation cannot be undone. Proceed?"
-msgstr ""
+msgstr "此操作無法復原。要繼續嗎？"
 
 #: plugins/gtkui/interface.c:1920
 msgid "Disabled"
@@ -4501,9 +4641,9 @@ msgstr "無法開啟檔案管理員"
 
 #: plugins/gtkui/layoutmenu.c:277
 msgid "Browse User Layouts in File Manager"
-msgstr ""
+msgstr "在檔案管理員中瀏覽使用者版面配置"
 
-#: plugins/gtkui/medialib/medialibwidget.c:1096
+#: plugins/gtkui/medialib/medialibwidget.c:1100
 msgid "Media Library plugin is unavailable."
 msgstr "媒體庫外掛程式無法使用。"
 
@@ -4558,12 +4698,12 @@ msgstr "正在初始化…"
 
 #: plugins/gtkui/relocatedlg.c:87
 msgid "Select"
-msgstr ""
+msgstr "選取"
 
-#: plugins/gtkui/scriptable/gtkScriptableListEditViewController.c:686
-#: plugins/gtkui/scriptable/gtkScriptableListEditViewController.c:693
+#: plugins/gtkui/scriptable/gtkScriptableListEditViewController.c:773
+#: plugins/gtkui/scriptable/gtkScriptableListEditViewController.c:780
 msgid "Can't Do That"
-msgstr ""
+msgstr "無法執行"
 
 #: plugins/gtkui/search.c:484
 msgid "Search [(%list_total% results)]"
@@ -4606,6 +4746,16 @@ msgstr "無法加入欄位"
 msgid "Field with such name already exists, please try different name."
 msgstr "已有同名欄位，請改用其他名稱。"
 
+#: plugins/gtkui/undointegration.c:70
+#, c-format
+msgid "Undo %s"
+msgstr "復原 %s"
+
+#: plugins/gtkui/undointegration.c:77
+#, c-format
+msgid "Redo %s"
+msgstr "重做 %s"
+
 #: plugins/gtkui/widgets.c:672
 msgid "Cut Widget"
 msgstr "剪下元件"
@@ -4624,7 +4774,7 @@ msgstr "擴充容器"
 
 #: plugins/gtkui/widgets/w_hvbox.c:227
 msgid "Shrink Box"
-msgstr ""
+msgstr "縮小容器"
 
 #: plugins/gtkui/widgets/w_hvbox.c:235
 msgid "Toggle Homogeneous"
@@ -4632,11 +4782,11 @@ msgstr "切換均等"
 
 #: plugins/gtkui/widgets/w_hvbox.c:241
 msgid "Expand Box by 1 Item"
-msgstr ""
+msgstr "將容器擴大 1 個項目"
 
 #: plugins/gtkui/widgets/w_hvbox.c:246
 msgid "Shrink Box by 1 Item"
-msgstr ""
+msgstr "將容器縮小 1 個項目"
 
 #: plugins/gtkui/widgets/w_hvbox.c:251
 msgid "Homogeneous"
@@ -4678,7 +4828,7 @@ msgstr "2 倍"
 
 #: plugins/gtkui/widgets/w_scope.c:587
 msgid "3x"
-msgstr ""
+msgstr "3x"
 
 #: plugins/gtkui/widgets/w_scope.c:589 translation/plugins.c:102
 #, no-c-format
@@ -4687,43 +4837,43 @@ msgstr "4 倍"
 
 #: plugins/gtkui/widgets/w_scope.c:603
 msgid "50 ms"
-msgstr ""
+msgstr "50 ms"
 
 #: plugins/gtkui/widgets/w_scope.c:605
 msgid "100 ms"
-msgstr ""
+msgstr "100 ms"
 
 #: plugins/gtkui/widgets/w_scope.c:607
 msgid "200 ms"
-msgstr ""
+msgstr "200 ms"
 
 #: plugins/gtkui/widgets/w_scope.c:609
 msgid "300 ms"
-msgstr ""
+msgstr "300 ms"
 
 #: plugins/gtkui/widgets/w_scope.c:611
 msgid "500 ms"
-msgstr ""
+msgstr "500 ms"
 
 #: plugins/gtkui/widgets/w_spectrogram.c:741
-msgid "Spectrogram Preferences"
-msgstr ""
+msgid "Spectrogram Settings"
+msgstr "聲譜圖設定"
 
 #: plugins/gtkui/widgets/w_spectrogram.c:798
 msgid "Scroll speed (pixels per second):"
-msgstr ""
+msgstr "捲動速度（像素／秒）："
 
 #: plugins/gtkui/widgets/w_spectrogram.c:799
 msgid "Hz"
-msgstr ""
+msgstr "Hz"
 
 #: plugins/gtkui/widgets/w_spectrogram.c:800
 msgid "dB"
-msgstr ""
+msgstr "dB"
 
 #: plugins/gtkui/widgets/w_spectrogram.c:863
 msgid "Change Spectrogram Settings"
-msgstr ""
+msgstr "變更聲譜圖設定"
 
 #: plugins/gtkui/widgets/w_spectrum.c:469
 msgid "Change Spectrum Settings"
@@ -4731,62 +4881,62 @@ msgstr "變更頻譜設定"
 
 #: plugins/gtkui/widgets/w_splitter.c:169
 msgid "Lock Top Pane Height"
-msgstr ""
+msgstr "鎖定上方面板高度"
 
 #: plugins/gtkui/widgets/w_splitter.c:172
 msgid "Lock Left Pane Width"
-msgstr ""
+msgstr "鎖定左方面板寬度"
 
 #: plugins/gtkui/widgets/w_splitter.c:183
 msgid "Lock Bottom Pane Height"
-msgstr ""
+msgstr "鎖定下方面板高度"
 
 #: plugins/gtkui/widgets/w_splitter.c:186
 msgid "Lock Right Pane Width"
-msgstr ""
+msgstr "鎖定右方面板寬度"
 
 #: plugins/gtkui/widgets/w_vectorscope.c:677
 #, c-format
 msgid "%d px"
-msgstr ""
+msgstr "%d px"
 
 #: plugins/gtkui/widgets/w_vectorscope.c:852
-msgid "Vectorscope Preferences"
-msgstr ""
+msgid "Vectorscope Settings"
+msgstr "向量示波器設定"
 
 #: plugins/gtkui/widgets/w_vectorscope.c:921
 msgid "Persistence time (ms):"
-msgstr ""
+msgstr "殘影時間（ms）："
 
 #: plugins/gtkui/widgets/w_vectorscope.c:1000
 msgid "Change Vectorscope Settings"
-msgstr ""
+msgstr "變更向量示波器設定"
 
 #: plugins/gtkui/widgets/w_vectorscope.c:1189
 msgid "1 px"
-msgstr ""
+msgstr "1 px"
 
 #: plugins/gtkui/widgets/w_vectorscope.c:1190
 msgid "2 px"
-msgstr ""
+msgstr "2 px"
 
 #: plugins/gtkui/widgets/w_volumebar.c:77
 #: plugins/gtkui/widgets/w_volumebar.c:87
 #: plugins/gtkui/widgets/w_volumebar.c:97
 msgid "Change Volume Scale"
-msgstr ""
+msgstr "變更音量刻度"
 
 #: plugins/gtkui/widgets/w_volumebar.c:107
 msgid "_dB Scale"
-msgstr ""
+msgstr "dB 刻度 (_D)"
 
 #: plugins/gtkui/widgets/w_volumebar.c:116
 msgid "_Linear Scale"
-msgstr ""
+msgstr "線性刻度 (_L)"
 
 #: plugins/gtkui/widgets/w_volumebar.c:125
 msgid "_Cubic Scale"
-msgstr ""
+msgstr "立方刻度 (_C)"
 
 #: plugins/pltbrowser/pltbrowser.c:829
 msgid "♫"
@@ -4810,31 +4960,33 @@ msgid ""
 "wildmidi: freepats config file not found. Please install timidity-freepats "
 "package, or specify path to freepats.cfg in the plugin settings.\n"
 msgstr ""
+"wildmidi：找不到 freepats 設定檔。請安裝 timidity-freepats 套件，或在外掛程式"
+"設定中指定 freepats.cfg 的路徑。\n"
 
 #: shared/scriptable/scriptable_localized.h:46
 msgctxt "Media library preset"
 msgid "Albums"
-msgstr ""
+msgstr "專輯"
 
 #: shared/scriptable/scriptable_localized.h:49
 msgid "Artists"
-msgstr ""
+msgstr "藝人"
 
 #: shared/scriptable/scriptable_localized.h:52
 msgid "Genres"
-msgstr ""
+msgstr "曲風"
 
 #: shared/scriptable/scriptable_localized.h:64
 msgid "New"
-msgstr ""
+msgstr "新增"
 
 #: shared/scriptable/scriptable_localized.h:77
 msgid "Media Library Presets"
-msgstr ""
+msgstr "媒體庫預設集"
 
 #: shared/scriptable/scriptable_localized.h:83
 msgid "Encoder Presets"
-msgstr ""
+msgstr "編碼器預設集"
 
 #: src/actionhandlers.c:825
 #, c-format
@@ -4846,90 +4998,90 @@ msgstr "%s 的副本"
 msgid "Copy of %s (%d)"
 msgstr "%s 的副本 (%d)"
 
-#: src/main.c:137
+#: src/main.c:138
 #, c-format
 msgid "Usage: deadbeef [options] [--] [file(s)]\n"
 msgstr "使用方法：deadbeef [選項] [--] [檔案（複數）]\n"
 
-#: src/main.c:138
+#: src/main.c:139
 #, c-format
 msgid "Options:\n"
 msgstr "選項：\n"
 
 #. All option descriptions start at column 26 (2 spaces indent + 22 option column + 2 spaces gap).
-#: src/main.c:141
+#: src/main.c:142
 #, c-format
 msgid "  --help, -h            Print help (this message) and exit\n"
 msgstr "  --help, -h            顯示說明（本訊息）並結束\n"
 
-#: src/main.c:142
+#: src/main.c:143
 #, c-format
 msgid "  --quit                Quit player\n"
 msgstr "  --quit                結束播放器\n"
 
-#: src/main.c:143
+#: src/main.c:144
 #, c-format
 msgid "  --version             Print version info and exit\n"
 msgstr "  --version             顯示版本資料並結束\n"
 
-#: src/main.c:144
+#: src/main.c:145
 #, c-format
 msgid "  --play                Start playback\n"
 msgstr "  --play                開始播放\n"
 
-#: src/main.c:145
+#: src/main.c:146
 #, c-format
 msgid "  --stop                Stop playback\n"
 msgstr "  --stop                停止播放\n"
 
-#: src/main.c:146
+#: src/main.c:147
 #, c-format
 msgid "  --pause               Pause playback\n"
 msgstr "  --pause               暫停播放\n"
 
-#: src/main.c:147
+#: src/main.c:148
 #, c-format
 msgid "  --toggle-pause        Toggle pause\n"
 msgstr "  --toggle-pause        切換暫停狀態\n"
 
-#: src/main.c:148
+#: src/main.c:149
 #, c-format
 msgid ""
 "  --play-pause          Start playback if stopped, toggle pause otherwise\n"
 msgstr "  --play-pause          如停止則開始播放，否則切換暫停狀態\n"
 
-#: src/main.c:149
+#: src/main.c:150
 #, c-format
 msgid "  --next                Next song in playlist\n"
 msgstr "  --next                播放清單的下一個曲目\n"
 
-#: src/main.c:150
+#: src/main.c:151
 #, c-format
 msgid "  --prev                Previous song in playlist\n"
 msgstr "  --prev                播放清單的上一個曲目\n"
 
-#: src/main.c:151
+#: src/main.c:152
 #, c-format
 msgid "  --random              Random song in playlist\n"
 msgstr "  --random              播放清單的隨機曲目\n"
 
-#: src/main.c:152
+#: src/main.c:153
 #, c-format
 msgid "  --queue               Append file(s) to existing playlist\n"
 msgstr "  --queue               將檔案附加至播放清單\n"
 
-#: src/main.c:153
+#: src/main.c:154
 #, c-format
 msgid ""
 "  --gui PLUGIN          Tells which GUI plugin to use, default is \"GTK3\"\n"
-msgstr ""
+msgstr "  --gui PLUGIN          指定要使用的 GUI 外掛程式，預設為 \"GTK3\"\n"
 
-#: src/main.c:154
+#: src/main.c:155
 #, c-format
 msgid "  --nowplaying FMT      Print formatted track name to stdout\n"
 msgstr "  --nowplaying FMT      將格式化的歌曲名輸出至 stdout\n"
 
-#: src/main.c:157
+#: src/main.c:158
 #, c-format
 msgid ""
 "                        FMT %%-syntax: [a]rtist, [t]itle, al[b]um,\n"
@@ -4940,7 +5092,7 @@ msgstr ""
 "                        [l]長度, [n]曲目, [y]年份, [c]評語,\n"
 "                        [r]版權, [e]已過時間\n"
 
-#: src/main.c:160
+#: src/main.c:161
 #, c-format
 msgid ""
 "                        example: --nowplaying \"%%a - %%t\" should print "
@@ -4948,17 +5100,17 @@ msgid ""
 msgstr ""
 "                        --nowplaying \"%%a - %%t\" 會顯示 \"藝人 - 歌名\"\n"
 
-#: src/main.c:163
+#: src/main.c:164
 #, c-format
 msgid "                        for more info, see %s\n"
 msgstr "                        更多資訊請見 %s\n"
 
-#: src/main.c:165
+#: src/main.c:166
 #, c-format
 msgid "                        NOTE: --nowplaying is deprecated.\n"
 msgstr "                        注意：--nowplaying 已棄用。\n"
 
-#: src/main.c:168
+#: src/main.c:169
 #, c-format
 msgid ""
 "  --nowplaying-tf FMT   Print formatted track name to stdout, using the new "
@@ -4966,7 +5118,7 @@ msgid ""
 msgstr ""
 "  --nowplaying-tf FMT   會使用新的標題格式將格式化的歌名輸出至 stdout\n"
 
-#: src/main.c:171
+#: src/main.c:172
 #, c-format
 msgid ""
 "                        FMT syntax: http://github.com/DeaDBeeF-Player/"
@@ -4975,7 +5127,7 @@ msgstr ""
 "                        FMT 語法：http://github.com/DeaDBeeF-Player/deadbeef/"
 "wiki/Title-formatting-2.0\n"
 
-#: src/main.c:174
+#: src/main.c:175
 #, c-format
 msgid ""
 "                        example: --nowplaying-tf \"%%artist%% - %%title%%\" "
@@ -4984,77 +5136,84 @@ msgstr ""
 "                        例如：--nowplaying-tf \"%%artist%% - %%title%%\" 會顯"
 "示 \"藝人 - 歌名\"\n"
 
-#: src/main.c:175
+#: src/main.c:176
 #, c-format
 msgid "  --volume [NUM]        Print or set deadbeef volume level.\n"
 msgstr "  --volume [NUM]        顯示或設定 deadbeef 的音量\n"
 
-#: src/main.c:178
+#: src/main.c:179
 #, c-format
 msgid ""
 "                        The NUM parameter can be specified in percents "
 "(absolute value or increment/decrement)\n"
-msgstr ""
-
-#: src/main.c:179
-#, c-format
-msgid "                        or in dB [-50, 0] (if with suffix).\n"
-msgstr ""
+msgstr "                        NUM 參數可以百分比指定（絕對值或增減）\n"
 
 #: src/main.c:180
+#, c-format
+msgid "                        or in dB [-50, 0] (if with suffix).\n"
+msgstr "                        或以 dB 指定 [-50, 0]（若有後綴）。\n"
+
+#: src/main.c:181
 #, c-format
 msgid ""
 "                        Examples: --volume 80, --volume +10, --volume -5 or "
 "--volume -20dB\n"
 msgstr ""
-
-#: src/main.c:181
-#, c-format
-msgid "  --actions             List all available actions.\n"
-msgstr ""
+"                        範例：--volume 80、--volume +10、--volume -5 或 --"
+"volume -20dB\n"
 
 #: src/main.c:182
 #, c-format
-msgid "  --perform-action=ACT  Perform an action.\n"
-msgstr ""
+msgid "  --actions             List all available actions.\n"
+msgstr "  --actions             列出所有可用動作。\n"
 
 #: src/main.c:183
 #, c-format
-msgid "                        Example: --perform-action=skip_to_next_album.\n"
-msgstr ""
+msgid "  --perform-action=ACT  Perform an action.\n"
+msgstr "  --perform-action=ACT  執行動作。\n"
 
-#: src/main.c:186
+#: src/main.c:184
+#, c-format
+msgid "                        Example: --perform-action=skip_to_next_album.\n"
+msgstr "                        範例：--perform-action=skip_to_next_album。\n"
+
+#: src/main.c:187
 #, c-format
 msgid ""
 "  --plugin=[PLUG]       Send commands to a specific plugin. Use PLUG=main to "
 "send commands to deadbeef itself.\n"
 msgstr ""
+"  --plugin=[PLUG]       將指令傳送至指定外掛程式。使用 PLUG=main 將指令傳送"
+"至 deadbeef 本身。\n"
 
-#: src/main.c:187
+#: src/main.c:188
 #, c-format
 msgid ""
 "                        To get plugin-specific commands use --plugin=[PLUG] "
 "--help\n"
 msgstr ""
+"                        若要取得外掛程式專屬指令，請使用 --plugin=[PLUG] --"
+"help\n"
 
-#: src/main.c:190
+#: src/main.c:191
 #, c-format
 msgid ""
 "  --plugin-list         List all available plugins including indication for "
 "plugins that support commands.\n"
 msgstr ""
+"  --plugin-list         列出所有可用外掛程式，包括支援指令的外掛程式指示。\n"
 
-#: src/main.c:488
+#: src/main.c:489
 #, c-format
 msgid "Failed to perform action \"%s\"\n"
 msgstr "無法執行動作 \"%s\"\n"
 
-#: src/playlist.c:434
+#: src/playlist.c:441
 #, c-format
 msgid "New Playlist (%d)"
 msgstr "新播放清單（%d）"
 
-#: src/playlist.c:3599
+#: src/playlist.c:3609
 msgid "Stereo"
 msgstr "立體聲"
 
@@ -5068,7 +5227,7 @@ msgstr "立體聲"
 
 #: translation/extra.c:3
 msgid "Artist Name"
-msgstr ""
+msgstr "藝人名稱"
 
 #: translation/extra.c:5
 msgid "Performer"
@@ -5076,11 +5235,11 @@ msgstr "演唱"
 
 #: translation/extra.c:8
 msgid "Album Title"
-msgstr ""
+msgstr "專輯標題"
 
 #: translation/extra.c:10
 msgid "Band"
-msgstr ""
+msgstr "樂團"
 
 #: translation/extra.c:13
 msgid "Total Tracks"
@@ -5100,7 +5259,7 @@ msgstr "總碟數"
 
 #: translation/extra.c:18
 msgid "Disc ID"
-msgstr ""
+msgstr "光碟 ID"
 
 #: translation/extra.c:19
 msgid "Comment"
@@ -5136,44 +5295,44 @@ msgstr "內置曲目表（Cuesheet）"
 
 #: translation/extra.c:30
 msgid "File Type"
-msgstr ""
+msgstr "檔案類型"
 
 #: translation/extra.c:31
 msgid "Codec Profile"
-msgstr ""
+msgstr "編解碼器設定檔"
 
 #: translation/extra.c:32
 msgid "Start Sample"
-msgstr ""
+msgstr "起始取樣"
 
 #: translation/extra.c:33
 msgid "End Sample"
-msgstr ""
+msgstr "結束取樣"
 
 #: translation/extra.c:34
 msgid "File Size"
-msgstr ""
+msgstr "檔案大小"
 
 #: translation/extra.c:35
 msgid "Bits Per Sample"
-msgstr ""
+msgstr "每取樣位元數"
 
 #: translation/extra.c:36
 msgid "Channels"
-msgstr ""
+msgstr "聲道"
 
 #: translation/extra.c:37
 msgid "Sample Rate"
-msgstr ""
+msgstr "取樣率"
 
 #: translation/extra.c:39
 msgid "Medialib Scan Time"
-msgstr ""
+msgstr "媒體庫掃描時間"
 
 #. CocoaUI: settings of its plugins, which plugins.c does not have, and the name of the file manager (DdbShared.h)
 #: translation/extra.c:42
 msgid "Use Metal for visualizations"
-msgstr ""
+msgstr "使用 Metal 進行視覺化"
 
 #. plugins/supereq/supereq.c
 #: translation/extra.c:43 translation/plugins.c:413
@@ -5181,76 +5340,68 @@ msgstr ""
 msgid "Preamp"
 msgstr "前級放大"
 
-#: translation/extra.c:44
-msgid "Finder"
-msgstr ""
-
-#: translation/extra.c:45
-msgid "File Manager"
-msgstr ""
-
 #. external/ddb_output_pw/pw.c
 #: translation/plugins.c:3
 #, no-c-format
 msgid "PipeWire remote daemon name (empty for default)"
-msgstr ""
+msgstr "PipeWire 遠端常駐程式名稱（留空為預設）"
 
 #: translation/plugins.c:5
 #, no-c-format
 msgid "Custom properties (overrides existing ones):"
-msgstr ""
+msgstr "自訂屬性（覆寫現有屬性）："
 
 #: translation/plugins.c:7
 #, no-c-format
 msgid "Use PipeWire volume control"
-msgstr ""
+msgstr "使用 PipeWire 音量控制"
 
 #: translation/plugins.c:9
 #, no-c-format
 msgid "Buffer length (ms)"
-msgstr ""
+msgstr "緩衝區長度（ms）"
 
 #. plugins/aac/aac.c
 #: translation/plugins.c:12
 #, no-c-format
 msgid "Ignore corrupt frames"
-msgstr ""
+msgstr "忽略損壞的音框"
 
 #. plugins/adplug/plugin.c
 #: translation/plugins.c:15
 #, no-c-format
 msgid "Sample rate (real OPL is 49716Hz)"
-msgstr ""
+msgstr "取樣率（真正的 OPL 為 49716Hz）"
 
 #: translation/plugins.c:17
 #, no-c-format
 msgid "Synth engine"
-msgstr ""
+msgstr "合成引擎"
 
 #: translation/plugins.c:19
 #, no-c-format
 msgid "Nuked OPL3"
-msgstr ""
+msgstr "Nuked OPL3"
 
 #: translation/plugins.c:21
 #, no-c-format
 msgid "DOSBox OPL3 emulator"
-msgstr ""
+msgstr "DOSBox OPL3 模擬器"
 
 #: translation/plugins.c:23
 #, no-c-format
 msgid "Tatsuyuki Satoh's OPL2 emulator"
-msgstr ""
+msgstr "Tatsuyuki Satoh 的 OPL2 模擬器"
 
 #: translation/plugins.c:25
 #, no-c-format
 msgid "Ken Silverman's OPL emulator"
-msgstr ""
+msgstr "Ken Silverman 的 OPL 模擬器"
 
 #: translation/plugins.c:27
 #, no-c-format
 msgid "Simon Peter's OPL emulator"
-msgstr ""
+msgstr "Simon Peter 的 OPL 模擬器"
 
 #. plugins/alsa/alsa.c
 #: translation/plugins.c:30
@@ -5272,7 +5423,7 @@ msgstr "偏好的間隔大小"
 #: translation/plugins.c:37
 #, no-c-format
 msgid "Refresh Cover Art"
-msgstr ""
+msgstr "重新整理封面"
 
 #: translation/plugins.c:39
 #, no-c-format
@@ -5297,12 +5448,12 @@ msgstr "從 Albumart.org 取得"
 #: translation/plugins.c:47
 #, no-c-format
 msgid "Fetch from World of Spectrum (AY files)"
-msgstr ""
+msgstr "從 World of Spectrum 取得（AY 檔案）"
 
 #: translation/plugins.c:49
 #, no-c-format
 msgid "Save downloaded files to music folders"
-msgstr ""
+msgstr "將下載的檔案儲存至音樂資料夾"
 
 #: translation/plugins.c:51
 #, no-c-format
@@ -5332,32 +5483,32 @@ msgstr "自訂影像路徑"
 #: translation/plugins.c:61
 #, no-c-format
 msgid "Save to file name"
-msgstr ""
+msgstr "儲存至檔案名稱"
 
 #: translation/plugins.c:63
 #, no-c-format
 msgid "Search masks (; separated)"
-msgstr ""
+msgstr "搜尋遮罩（以 ; 分隔）"
 
 #: translation/plugins.c:65
 #, no-c-format
 msgid "Search folders (; separated)"
-msgstr ""
+msgstr "搜尋資料夾（以 ; 分隔）"
 
 #: translation/plugins.c:67
 #, no-c-format
 msgid "Cache refresh (hrs)"
-msgstr ""
+msgstr "快取重新整理（小時）"
 
 #: translation/plugins.c:69
 #, no-c-format
 msgid "Simplified cache file names"
-msgstr ""
+msgstr "簡化快取檔案名稱"
 
 #: translation/plugins.c:71
 #, no-c-format
 msgid "Image size"
-msgstr ""
+msgstr "影像大小"
 
 #: translation/plugins.c:73
 #, no-c-format
@@ -5383,7 +5534,7 @@ msgstr "加入音訊 CD"
 #: translation/plugins.c:84
 #, no-c-format
 msgid "Use CDDB/GnuDb"
-msgstr ""
+msgstr "使用 CDDB/GnuDb"
 
 #: translation/plugins.c:86
 #, no-c-format
@@ -5393,12 +5544,12 @@ msgstr "優先使用 CD-Text 而非 CDDB"
 #: translation/plugins.c:88
 #, no-c-format
 msgid "CDDB url (e.g. 'gnudb.gnudb.org')"
-msgstr ""
+msgstr "CDDB URL（例如 'gnudb.gnudb.org'）"
 
 #: translation/plugins.c:90
 #, no-c-format
 msgid "CDDB port number (e.g. '8880')"
-msgstr ""
+msgstr "CDDB 連接埠號碼（例如 '8880'）"
 
 #: translation/plugins.c:92
 #, no-c-format
@@ -5460,12 +5611,12 @@ msgstr "重新取樣品質"
 #: translation/plugins.c:125
 #, no-c-format
 msgid "Internal DUMB volume"
-msgstr ""
+msgstr "內部 DUMB 音量"
 
 #: translation/plugins.c:127
 #, no-c-format
 msgid "Volume ramping"
-msgstr ""
+msgstr "音量漸變"
 
 #: translation/plugins.c:131
 #, no-c-format
@@ -5496,12 +5647,12 @@ msgstr "檔案副檔名（以 ; 分隔）"
 #: translation/plugins.c:142
 #, no-c-format
 msgid "Enable DoP output"
-msgstr ""
+msgstr "啟用 DoP 輸出"
 
 #: translation/plugins.c:144
 #, no-c-format
 msgid "Enable network streams"
-msgstr ""
+msgstr "啟用網路串流"
 
 #. plugins/flac/flac.c
 #: translation/plugins.c:147
@@ -5533,7 +5684,7 @@ msgstr "循環播放次數（若支援）"
 #: translation/plugins.c:158
 #, no-c-format
 msgid "ColecoVision BIOS (for SGC file format)"
-msgstr ""
+msgstr "ColecoVision BIOS（用於 SGC 檔案格式）"
 
 #. plugins/gtkui/gtkui.c
 #: translation/plugins.c:161
@@ -5618,8 +5769,8 @@ msgstr "切換為設計模式"
 
 #: translation/plugins.c:233
 #, no-c-format
-msgid "DSP Preferences"
-msgstr "DSP 偏好設定"
+msgid "DSP Settings"
+msgstr "DSP 設定"
 
 #: translation/plugins.c:235
 #, no-c-format
@@ -5704,7 +5855,7 @@ msgstr "自訂狀態圖示"
 #: translation/plugins.c:281
 #, no-c-format
 msgid "Misc:"
-msgstr ""
+msgstr "其他："
 
 #: translation/plugins.c:283
 #, no-c-format
@@ -5721,16 +5872,11 @@ msgstr "以萬國碼取代圖片顯示曲目狀態"
 msgid "Disable seekbar overlay text"
 msgstr "停用進度條的覆蓋文字"
 
-#: translation/plugins.c:289
-#, no-c-format
-msgid "Show album art in media library"
-msgstr "在媒體庫中顯示專輯封面"
-
 #. plugins/lastfm/lastfm.c
 #: translation/plugins.c:298
 #, no-c-format
 msgid "Lookup on Last.fm"
-msgstr ""
+msgstr "在 Last.fm 查詢"
 
 #: translation/plugins.c:300
 #, no-c-format
@@ -5770,13 +5916,13 @@ msgstr "送出 MusicBrainz ID"
 #: translation/plugins.c:314
 #, no-c-format
 msgid "Submit tracks shorter than 30 seconds (not recommended)"
-msgstr ""
+msgstr "提交短於 30 秒的曲目（不建議）"
 
 #. plugins/lyrics/lyrics.c
 #: translation/plugins.c:317
 #, no-c-format
 msgid "Search in metadata fields (; separated)"
-msgstr ""
+msgstr "在中繼資料欄位中搜尋（以 ; 分隔）"
 
 #. plugins/mono2stereo/mono2stereo.c
 #: translation/plugins.c:320
@@ -5829,13 +5975,13 @@ msgstr "專輯封面尺寸（像素）"
 #: translation/plugins.c:343
 #, no-c-format
 msgid "Don't reuse notifications (KDE quirk)"
-msgstr ""
+msgstr "不要重用通知（KDE 特性）"
 
 #. plugins/nullout/nullout.c
 #: translation/plugins.c:346
 #, no-c-format
 msgid "Realtime pace"
-msgstr ""
+msgstr "即時節奏"
 
 #. plugins/oss/oss.c
 #: translation/plugins.c:349
@@ -5863,7 +6009,7 @@ msgstr "雙擊播放"
 #: translation/plugins.c:359
 #, no-c-format
 msgid "Buffer size (0 = auto, -1 = portaudio default)"
-msgstr ""
+msgstr "緩衝區大小（0 = 自動，-1 = portaudio 預設）"
 
 #: translation/plugins.c:361
 #, no-c-format
@@ -5963,73 +6109,73 @@ msgstr "單聲道合成器"
 #: translation/plugins.c:402
 #, no-c-format
 msgid "Clock speed"
-msgstr ""
+msgstr "時鐘速度"
 
 #: translation/plugins.c:406
 #, no-c-format
 msgid "Emulation engine"
-msgstr ""
+msgstr "模擬引擎"
 
 #: translation/plugins.c:408
 #, no-c-format
 msgid "reSIDfp (accurate)"
-msgstr ""
+msgstr "reSIDfp（準確）"
 
 #: translation/plugins.c:410
 #, no-c-format
 msgid "SIDLite (faster)"
-msgstr ""
+msgstr "SIDLite（較快）"
 
 #: translation/plugins.c:415
 #, no-c-format
 msgid "1.2K"
-msgstr ""
+msgstr "1.2K"
 
 #: translation/plugins.c:417
 #, no-c-format
 msgid "1.8K"
-msgstr ""
+msgstr "1.8K"
 
 #: translation/plugins.c:419
 #, no-c-format
 msgid "2.5K"
-msgstr ""
+msgstr "2.5K"
 
 #: translation/plugins.c:421
 #, no-c-format
 msgid "3.5K"
-msgstr ""
+msgstr "3.5K"
 
 #: translation/plugins.c:423
 #, no-c-format
 msgid "5K"
-msgstr ""
+msgstr "5K"
 
 #: translation/plugins.c:425
 #, no-c-format
 msgid "7K"
-msgstr ""
+msgstr "7K"
 
 #: translation/plugins.c:427
 #, no-c-format
 msgid "10K"
-msgstr ""
+msgstr "10K"
 
 #: translation/plugins.c:429
 #, no-c-format
 msgid "14K"
-msgstr ""
+msgstr "14K"
 
 #: translation/plugins.c:431
 #, no-c-format
 msgid "20K"
-msgstr ""
+msgstr "20K"
 
 #. plugins/wavpack/wavpack.c
 #: translation/plugins.c:434
 #, no-c-format
 msgid "Enable DoP output for DSD"
-msgstr ""
+msgstr "啟用 DSD 的 DoP 輸出"
 
 #. plugins/wildmidi/wildmidiplug.c
 #: translation/plugins.c:437
@@ -6051,7 +6197,7 @@ msgstr "編碼器命令列"
 #: translation/plugins.c:444
 #, no-c-format
 msgid "Data transfer method"
-msgstr ""
+msgstr "資料傳輸方式"
 
 #: translation/plugins.c:446
 #, no-c-format
@@ -6262,12 +6408,12 @@ msgstr "加入播放佇列"
 #: translation/plugins.c:537
 #, no-c-format
 msgid "Add to Front of Playback Queue"
-msgstr ""
+msgstr "加入播放佇列最前"
 
 #: translation/plugins.c:539
 #, no-c-format
 msgid "Toggle in Playback Queue"
-msgstr ""
+msgstr "切換播放佇列"
 
 #: translation/plugins.c:541
 #, no-c-format
@@ -6302,12 +6448,12 @@ msgstr "播放/暫停"
 #: translation/plugins.c:561
 #, no-c-format
 msgid "Play Next Album"
-msgstr ""
+msgstr "播放下一張專輯"
 
 #: translation/plugins.c:563
 #, no-c-format
 msgid "Play Previous Album"
-msgstr ""
+msgstr "播放上一張專輯"
 
 #: translation/plugins.c:565
 #, no-c-format
@@ -6378,6 +6524,27 @@ msgstr "切換播放佇列結束後停止"
 #, no-c-format
 msgid "Toggle Stop After Current Album"
 msgstr "切換播放完目前專輯後停止"
+
+#~ msgid "Show album art in media library:"
+#~ msgstr "在媒體庫中顯示專輯封面："
+
+#~ msgid "GUI plugin:"
+#~ msgstr "GUI 外掛程式："
+
+#~ msgid "Visualization buffer size:"
+#~ msgstr "視覺化緩衝區大小："
+
+#~ msgid "Hide Toolbar"
+#~ msgstr "隱藏工具列"
+
+#~ msgid "Exit Full Screen"
+#~ msgstr "離開全螢幕"
+
+#~ msgid "Hide Sidebar"
+#~ msgstr "隱藏側邊欄"
+
+#~ msgid "_Settings"
+#~ msgstr "偏好設定 (_P)"
 
 #~ msgid ""
 #~ "Keep source format\n"

@@ -45,6 +45,8 @@ enum scriptableFlags_t {
     SCRIPTABLE_FLAG_CAN_RESET = 1 << 5,
     /// whether non-unique keys are allowed
     SCRIPTABLE_FLAG_ALLOW_NON_UNIQUE_KEYS = 1 << 6,
+    /// whether the items of the list can be switched on and off by the user, see @c scriptableItemIsEnabled
+    SCRIPTABLE_FLAG_CAN_DISABLE_ITEMS = 1 << 7,
 };
 
 struct scriptableOverrides_t {
@@ -145,8 +147,23 @@ scriptableItemCreateItemOfType (scriptableItem_t *item, const char *type);
 void
 scriptableItemAddSubItem (scriptableItem_t *item, scriptableItem_t *subItem);
 
+/// The clone has no saved name (see @c scriptableItemSavedName), even if the original has one.
 scriptableItem_t *
 scriptableItemClone (scriptableItem_t *item);
+
+/// The name (without the extension) of the file which belongs to the item, or NULL if the item was never saved.
+/// This is for the items which are saved to a file of their own; it's set by the code which loads and saves them.
+/// Only this file may be deleted when the item is renamed or removed.
+const char *
+scriptableItemSavedName (scriptableItem_t *item);
+
+void
+scriptableItemSetSavedName (scriptableItem_t *item, const char *savedName);
+
+/// Creates a folder for the files of saved items, with all missing parent folders.
+/// Returns 0 if the folder exists afterwards, or -1.
+int
+scriptableCreateFolder (const char *path);
 
 scriptableItem_t *
 scriptableItemParent (scriptableItem_t *item);
@@ -187,6 +204,14 @@ scriptableItemPropertyValueForKey (scriptableItem_t *item, const char *key);
 
 void
 scriptableItemSetPropertyValueForKey (scriptableItem_t *item, const char *value, const char *key);
+
+/// Whether the item is switched on, for the items of lists with @c SCRIPTABLE_FLAG_CAN_DISABLE_ITEMS.
+/// The state is in the property "enabled"; an item without this property is switched on.
+int
+scriptableItemIsEnabled (scriptableItem_t *item);
+
+void
+scriptableItemSetEnabled (scriptableItem_t *item, int enabled);
 
 void
 scriptableItemSetUniqueNameUsingPrefixAndRoot (scriptableItem_t *item, const char *prefix, scriptableItem_t *root);

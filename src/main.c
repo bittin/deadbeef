@@ -72,6 +72,7 @@
 #endif
 #include <unistd.h>
 #include "shared/localization.h"
+#include "shared/platformfile.h"
 #include "playlist.h"
 #include "threading.h"
 #include "messagepump.h"
@@ -1145,15 +1146,17 @@ _async_exit_handler(void) {
     // at this point we can simply do exit(0), but let's clean up for debugging
     scriptableDeinitShared ();
 
-    pl_free (); // may access conf_*
-    ddb_undomanager_free(ddb_undomanager_shared());
+    // The plugins have stopped, but may have sent events meanwhile. These can hold the last reference to a track, and
+    // releasing it needs the mutex of the playlists. The messages which pl_free sends are ignored.
+    trace ("messagepump_free\n");
+    messagepump_free ();
+
+    pl_free (); // may access conf_*, frees the shared undo manager too
 
     conf_free ();
 
     tf_deinit ();
 
-    trace ("messagepump_free\n");
-    messagepump_free ();
     trace ("plug_cleanup\n");
     plug_cleanup ();
     trace ("logger_free\n");
@@ -1235,37 +1238,14 @@ mainloop_thread (void *ctx) {
 
 static int
 mkdir_recursive(const char *path) {
+    // a copy, which can be cut after a failure
     char *tmp = strdup(path);
     if (tmp == NULL) {
         return -1;
     }
-
-    char *p = tmp;
-
-    do {
-        while (*p == '/') {
-            p++;
-        }
-
-        p = strchr(p, '/');
-
-        if (p != NULL) {
-            *p = '\0';
-        }
-
-        if (mkdir(tmp, 0755) != 0 && errno != EEXIST) {
-            free(tmp);
-            return -1;
-        }
-
-        if (p != NULL) {
-            *p = '/';
-        }
-
-    } while (p != NULL);
-
+    int res = platform_make_dirs (tmp);
     free(tmp);
-    return 0;
+    return res;
 }
 
 #if ENABLE_NLS
@@ -1400,7 +1380,7 @@ main (int argc, char *argv[]) {
     prctl (PR_SET_NAME, "deadbeef-main", 0, 0, 0, 0);
 #endif
 
-    char *homedir = getenv (HOMEDIR);
+    char *homedir = platform_getenv_path (HOMEDIR);
     if (!homedir) {
         trace_err ("unable to find home directory. stopping.\n");
         return -1;
@@ -1415,7 +1395,7 @@ main (int argc, char *argv[]) {
         strcpy (dbconfdir, confdir);
     }
     else {
-        char *xdg_conf_dir = getenv (CONFIGDIR);
+        char *xdg_conf_dir = platform_getenv_path (CONFIGDIR);
         if (xdg_conf_dir) {
             if (snprintf (confdir, sizeof (confdir), "%s", xdg_conf_dir) > (int)sizeof (confdir)) {
                 trace_err ("fatal: XDG_CONFIG_HOME value is too long: %s\n", xdg_conf_dir);
@@ -1428,6 +1408,7 @@ main (int argc, char *argv[]) {
                 return -1;
             }
         }
+        free (xdg_conf_dir);
 
         if (snprintf (dbconfdir, sizeof (dbconfdir), "%s/deadbeef", confdir) > (int)sizeof (dbconfdir)) {
             trace_err ("fatal: config path is too long: %s\n", dbconfdir);
@@ -1452,7 +1433,7 @@ main (int argc, char *argv[]) {
         }
     }
     else {
-        const char *xdg_cache = getenv (CACHEDIR);
+        char *xdg_cache = platform_getenv_path (CACHEDIR);
         if (xdg_cache) {
             if (snprintf (dbcachedir, sizeof (dbcachedir), "%s/deadbeef/", xdg_cache) > (int)sizeof (dbcachedir)) {
                 trace_err ("fatal: cache path is too long: %s\n", dbcachedir);
@@ -1465,11 +1446,12 @@ main (int argc, char *argv[]) {
                 return -1;
             }
         }
+        free (xdg_cache);
     }
 #endif
 
     // Get runtime directory
-    const char *xdg_runtime = getenv (RUNTIMEDIR);
+    char *xdg_runtime = platform_getenv_path (RUNTIMEDIR);
     if (xdg_runtime) {
         if (snprintf (dbruntimedir, sizeof (dbruntimedir), "%s/deadbeef", xdg_runtime) >= (int)sizeof (dbruntimedir)) {
             trace_err ("fatal: cache path is too long: %s\n", dbruntimedir);
@@ -1480,9 +1462,10 @@ main (int argc, char *argv[]) {
     else {
         strcpy (dbruntimedir, dbconfdir);
     }
+    free (xdg_runtime);
 
     // Get plugins dir from environment variable, portable directory or library dir
-    char *env_plugin_dir = getenv ("DEADBEEF_PLUGIN_DIR");
+    char *env_plugin_dir = platform_getenv_path ("DEADBEEF_PLUGIN_DIR");
     if (env_plugin_dir) {
         strncpy (dbplugindir, env_plugin_dir, sizeof (dbplugindir));
         if (dbplugindir[sizeof (dbplugindir) - 1] != 0) {
@@ -1507,6 +1490,7 @@ main (int argc, char *argv[]) {
             return -1;
         }
     }
+    free (env_plugin_dir);
 
     if (portable) {
 #ifdef OSX_APPBUNDLE
@@ -1566,7 +1550,7 @@ main (int argc, char *argv[]) {
         return -1;
     }
 #else
-    const char *xdg_state = getenv (STATEDIR);
+    char *xdg_state = platform_getenv_path (STATEDIR);
     if (xdg_state != NULL) {
         if (snprintf (dbstatedir, sizeof (dbstatedir), "%s/deadbeef", xdg_state) > (int)sizeof (dbstatedir)) {
             trace_err ("fatal: state path is too long: %s\n", dbstatedir);
@@ -1579,7 +1563,9 @@ main (int argc, char *argv[]) {
             return -1;
         }
     }
+    free (xdg_state);
 #endif
+    free (homedir);
     (void)mkdir_recursive (dbstatedir);
 
     const char *plugname = "main";
@@ -1615,22 +1601,6 @@ main (int argc, char *argv[]) {
     //    trace ("docdir: %s\n", dbdocdir);
     //    trace ("plugindir: %s\n", dbplugindir);
     //    trace ("pixmapdir: %s\n", dbpixmapdir);
-
-#ifdef __MINGW32__
-    char *directories[] = {
-        dbconfdir, dbinstalldir, dbdocdir, dbplugindir, dbpixmapdir, dbcachedir, dbresourcedir, NULL
-    };
-    for (int i = 0; directories[i] != NULL; i++) {
-        // replace backslashes with normal slashes
-        if (strchr (directories[i], '\\')) {
-            char *slash_p = directories[i];
-            while (slash_p = strchr (slash_p, '\\')) {
-                *slash_p = '/';
-                slash_p++;
-            }
-        }
-    }
-#endif
 
     (void)mkdir_recursive (dbconfdir);
 

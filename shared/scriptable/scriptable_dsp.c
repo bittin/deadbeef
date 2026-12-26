@@ -9,6 +9,11 @@
 #include "../pluginsettings.h"
 #include "scriptable_dsp.h"
 
+// The line which marks a switched-off plugin in the file of a preset; plugins which are switched on have no such line.
+// It's written after the parameters: older versions pass it to set_param with an index past the last parameter, which
+// plugins ignore. The same format is read and written in src/dsppreset.c.
+#define DISABLED_VALUE "enabled=0"
+
 static DB_functions_t *deadbeef;
 
 static scriptableStringListItem_t *
@@ -51,9 +56,6 @@ static char *
 scriptableDspPresetNodeSaveToString (scriptableItem_t *item);
 
 static void
-scriptableDspPropertyValueWillChangeForKey (scriptableItem_t *item, const char *key);
-
-static void
 scriptableDspPresetNodePropertyValueDidChangeForKey (scriptableItem_t *item, const char *key);
 
 static int
@@ -86,7 +88,6 @@ scriptableDspPresetCallbacks = {
     .didUpdateItem = scriptableDspPresetUpdateItem,
     .didUpdateChildItem = scriptableDspPresetUpdateItemForSubItem,
     .save = scriptableDspPresetSave,
-    .propertyValueWillChangeForKey = scriptableDspPropertyValueWillChangeForKey,
 };
 
 static scriptableOverrides_t scriptableDspPresetListCallbacks = {
@@ -169,6 +170,11 @@ scriptableItemLoadDspPreset (scriptableItem_t *preset, const char *fname) {
                 fprintf (stderr, "error loading param %d\n", n);
                 goto error;
             }
+            if (!strcmp (value, DISABLED_VALUE)) {
+                // not a parameter, wherever it is
+                scriptableItemSetPropertyValueForKey(plugin, "0", "enabled");
+                continue;
+            }
             char key[100];
             snprintf (key, sizeof (key), "%d", n);
             scriptableItemSetPropertyValueForKey(plugin, value, key);
@@ -220,8 +226,60 @@ scriptableDspCreateItemOfType (scriptableItem_t *root, const char *type) {
     return item;
 }
 
+// Finds the plugin of the playing chain which belongs to the item of the list
+static ddb_dsp_context_t *
+scriptableDspPlayingContextForNode (scriptableItem_t *list, scriptableItem_t *item) {
+    ddb_dsp_context_t *ctx = deadbeef->streamer_get_dsp_chain ();
+
+    // The streamer adds an equalizer in front of a chain which has none
+    int hasEqualizer = 0;
+    for (scriptableItem_t *node = scriptableItemChildren(list); node; node = scriptableItemNext(node)) {
+        const char *pluginId = scriptableItemPropertyValueForKey(node, "pluginId");
+        if (pluginId && !strcmp (pluginId, "supereq")) {
+            hasEqualizer = 1;
+            break;
+        }
+    }
+    if (!hasEqualizer && ctx && !strcmp (ctx->plugin->plugin.id, "supereq")) {
+        ctx = ctx->next;
+    }
+
+    for (scriptableItem_t *node = scriptableItemChildren(list); node && ctx; node = scriptableItemNext(node)) {
+        const char *pluginId = scriptableItemPropertyValueForKey(node, "pluginId");
+        if (!pluginId || !dspPluginForId(pluginId)) {
+            continue; // a missing plugin is not in the playing chain
+        }
+        if (strcmp (ctx->plugin->plugin.id, pluginId)) {
+            return NULL; // the playing chain is a different one
+        }
+        if (node == item) {
+            return ctx;
+        }
+        ctx = ctx->next;
+    }
+    return NULL;
+}
+
+static int
+isParameterKey (const char *key) {
+    if (!*key) {
+        return 0;
+    }
+    for (; *key; key++) {
+        if (*key < '0' || *key > '9') {
+            return 0;
+        }
+    }
+    return 1;
+}
+
 static void
 scriptableDspPresetNodePropertyValueDidChangeForKey (scriptableItem_t *item, const char *key) {
+    int isEnabledKey = !strcmp (key, "enabled");
+    if (!isEnabledKey && !isParameterKey(key)) {
+        return;
+    }
+
     scriptableItem_t *parent = scriptableItemParent(item);
     if (parent == NULL) {
         return;
@@ -234,28 +292,22 @@ scriptableDspPresetNodePropertyValueDidChangeForKey (scriptableItem_t *item, con
 
     // Set as current dsp chain
 
-    ddb_dsp_context_t *chain = deadbeef->streamer_get_dsp_chain ();
-
-    for (scriptableItem_t *node = scriptableItemChildren(parent); node; node = scriptableItemNext(node)) {
-        if (node == item) {
-            int param = atoi (key);
-            const char *value = scriptableItemPropertyValueForKey(item, key);
-            chain->plugin->set_param (chain, param, value);
-            break;
-        }
-        chain = chain->next;
-    }
-}
-
-static void
-scriptableDspPropertyValueWillChangeForKey (scriptableItem_t *item, const char *key) {
-    if (scriptableItemFlags(item) & SCRIPTABLE_FLAG_IS_LOADING) {
+    ddb_dsp_context_t *ctx = scriptableDspPlayingContextForNode(parent, item);
+    if (!ctx) {
         return;
     }
-    if (!strcmp (key, "name")) {
-        // FIXME: this deletes the preset during rename.
-        // If the next save operation fails - data loss will occur.
-        scriptableDspPresetDelete(item);
+
+    if (isEnabledKey) {
+        ctx->enabled = scriptableItemIsEnabled(item);
+        // the streamer skips the whole chain when all plugins are switched off, and must look again
+        deadbeef->streamer_dsp_refresh ();
+        deadbeef->streamer_dsp_chain_save ();
+        return;
+    }
+
+    const char *value = scriptableItemPropertyValueForKey(item, key);
+    if (value && ctx->plugin->set_param) {
+        ctx->plugin->set_param (ctx, atoi (key), value);
     }
 }
 
@@ -315,6 +367,10 @@ scriptableDspPresetNodeSaveToString (scriptableItem_t *node) {
             }
         }
         dsp->close (ctx);
+    }
+
+    if (!scriptableItemIsEnabled(node)) {
+        growableBufferPrintf(&buffer, "\t%s\n", DISABLED_VALUE);
     }
     return strdup(buffer.buffer);
 }
@@ -381,8 +437,31 @@ scriptableDspPresetSave(scriptableItem_t *item) {
         return -1;
     }
 
+    // Renamed: move the file, and replace its contents afterwards, so that there's a complete file at any time.
+    // Deleting the old file after saving the new one could delete the new one, if the file system takes both names for
+    // the same (upper and lower case).
+    const char *savedName = scriptableItemSavedName(item);
+    if (savedName && strcmp (savedName, presetName)) {
+        char savedPath[PATH_MAX];
+        if (snprintf (fname, sizeof (fname), "%s.txt", savedName) < sizeof (fname)
+            && !getDspPresetFullPathName (fname, savedPath, sizeof (savedPath))
+            && !rename (savedPath, path)) {
+            scriptableItemSetSavedName(item, presetName);
+        }
+    }
 
-    return scriptableDspPresetSaveAtPath(item, path);
+    // In a new profile there's no folder for the presets.
+    // Not made from the path of the file: a slash in the name of the preset must not create more folders.
+    char folder[PATH_MAX];
+    if (snprintf (folder, sizeof (folder), "%s/presets/dsp", deadbeef->get_system_dir (DDB_SYS_DIR_CONFIG)) < sizeof (folder)) {
+        scriptableCreateFolder (folder);
+    }
+
+    int res = scriptableDspPresetSaveAtPath(item, path);
+    if (!res) {
+        scriptableItemSetSavedName(item, presetName);
+    }
+    return res;
 }
 
 static int
@@ -411,7 +490,7 @@ scriptableDspPresetItemTypes (scriptableItem_t *item) {
 
 static scriptableItem_t *scriptableDspCreateBlankPreset (void) {
     scriptableItem_t *item = scriptableItemAlloc();
-    scriptableItemFlagsSet(item, SCRIPTABLE_FLAG_IS_LIST | SCRIPTABLE_FLAG_IS_REORDABLE);
+    scriptableItemFlagsSet(item, SCRIPTABLE_FLAG_IS_LIST | SCRIPTABLE_FLAG_IS_REORDABLE | SCRIPTABLE_FLAG_CAN_DISABLE_ITEMS);
     scriptableItemSetOverrides (item, &scriptableDspPresetCallbacks);
     return item;
 }
@@ -427,7 +506,8 @@ scriptableDspCreatePresetWithType (scriptableItem_t *root, const char *type) {
 
 static int
 scriptableDspPresetDelete(scriptableItem_t *subItem) {
-    const char *name = scriptableItemPropertyValueForKey(subItem, "name");
+    // Not the "name" property: a preset with this name can have a file which belongs to another item
+    const char *name = scriptableItemSavedName(subItem);
     if (!name) {
         return -1;
     }
@@ -442,7 +522,11 @@ scriptableDspPresetDelete(scriptableItem_t *subItem) {
         return -1;
     }
 
-    return unlink (path);
+    int res = unlink (path);
+    if (!res) {
+        scriptableItemSetSavedName(subItem, NULL);
+    }
+    return res;
 }
 
 static int
@@ -518,6 +602,10 @@ scriptableDspLoadPresets (scriptableItem_t *scriptableRoot) {
                 scriptableItemFree (preset);
             }
             else {
+                const char *presetName = scriptableItemPropertyValueForKey(preset, "name");
+                if (presetName && !strcasecmp (presetName, name)) {
+                    scriptableItemSetSavedName(preset, name);
+                }
                 scriptableItemAddSubItem(root, preset);
             }
             scriptableItemFlagsRemove(preset, SCRIPTABLE_FLAG_IS_LOADING);
@@ -549,7 +637,6 @@ scriptableDspNodeItemInitFromDspContext(scriptableItem_t *node, ddb_dsp_context_
             scriptableItemSetPropertyValueForKey(node, value, key);
         }
     }
-    scriptableItemSetPropertyValueForKey(node, context->enabled ? "1" : "0", "enabled");
 }
 
 scriptableItem_t *
@@ -557,6 +644,7 @@ scriptableDspNodeItemFromDspContext (ddb_dsp_context_t *context) {
     scriptableItem_t *node = scriptableDspCreateNodeFromContext (context);
 
     scriptableDspNodeItemInitFromDspContext(node, context);
+    scriptableItemSetEnabled(node, context->enabled);
 
     return node;
 }
@@ -588,11 +676,6 @@ scriptableDspInitContextFromItem(scriptableItem_t *c, ddb_dsp_context_t *ctx, DB
         assert (value);
         dsp->set_param (ctx, i, value);
     }
-    const char *enabled = scriptableItemPropertyValueForKey(c, "enabled");
-
-    // It's assumed that the property always exist,
-    // but if it doesn't - it seems that enabling the node is a better idea.
-    ctx->enabled = enabled ? atoi(enabled) : 1;
 
     if (dsp->configdialog) {
         settings_data_free(&dt);
@@ -615,8 +698,8 @@ scriptableDspConfigToDspChain (scriptableItem_t *item) {
         ddb_dsp_context_t *ctx = dsp->open ();
         if (dsp->num_params) {
             scriptableDspInitContextFromItem (c, ctx, dsp);
-
         }
+        ctx->enabled = scriptableItemIsEnabled(c);
         if (tail) {
             tail->next = ctx;
         }
@@ -683,5 +766,32 @@ scriptableDspPresetFromDspChain (ddb_dsp_context_t *chain) {
     }
 
     return config;
+}
+
+int
+scriptableDspPresetUpdateFromDspChain (scriptableItem_t *preset, ddb_dsp_context_t *chain) {
+    ddb_dsp_context_t *ctx = chain;
+    scriptableItem_t *node = scriptableItemChildren(preset);
+    for (; node && ctx; node = scriptableItemNext(node), ctx = ctx->next) {
+        const char *pluginId = scriptableItemPropertyValueForKey(node, "pluginId");
+        if (!pluginId || strcmp (pluginId, ctx->plugin->plugin.id)) {
+            return -1;
+        }
+    }
+    if (node || ctx) {
+        return -1;
+    }
+
+    ctx = chain;
+    for (node = scriptableItemChildren(preset); node; node = scriptableItemNext(node), ctx = ctx->next) {
+        uint64_t loading = scriptableItemFlags(node) & SCRIPTABLE_FLAG_IS_LOADING;
+        scriptableItemFlagsAdd(node, SCRIPTABLE_FLAG_IS_LOADING);
+        scriptableDspNodeItemInitFromDspContext(node, ctx);
+        scriptableItemSetEnabled(node, ctx->enabled);
+        if (!loading) {
+            scriptableItemFlagsRemove(node, SCRIPTABLE_FLAG_IS_LOADING);
+        }
+    }
+    return 0;
 }
 

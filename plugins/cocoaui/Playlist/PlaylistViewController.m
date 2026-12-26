@@ -111,6 +111,7 @@ extern DB_functions_t *deadbeef;
 
 - (void)dealloc
 {
+    [NSNotificationCenter.defaultCenter removeObserver:self];
     [CoverManager.shared removeListener:self];
     if (_artwork_plugin != NULL) {
         _artwork_plugin->remove_listener (artwork_listener, (__bridge void *)self);
@@ -539,6 +540,24 @@ artwork_listener (ddb_artwork_listener_event_t event, void *user_data, int64_t p
     [self setupPlaylist:lv];
 
     [CoverManager.shared addListener:self];
+
+    [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(applicationDidStart:) name:@"ApplicationDidStart" object:nil];
+}
+
+// A song which starts before the application can receive messages (a file on the command line, a resumed session) is not
+// told about with DB_EV_SONGCHANGED. If it is told too, or a later one, that message is handled after this. A view which
+// is made later doesn't get this notification: it shows the cursor where it was.
+- (void)applicationDidStart:(NSNotification *)notification {
+    if ([self playlistIter] != PL_MAIN) {
+        return;
+    }
+    DB_playItem_t *track = deadbeef->streamer_get_playing_track_safe ();
+    if (track) {
+        deadbeef->pl_lock ();
+        [self songChanged:(PlaylistView *)self.view from:NULL to:track];
+        deadbeef->pl_unlock ();
+        deadbeef->pl_item_unref (track);
+    }
 }
 
 - (void)freeColumns {
@@ -1033,7 +1052,10 @@ artwork_listener (ddb_artwork_listener_event_t event, void *user_data, int64_t p
         deadbeef->plt_unref (ctx.plt);
     }
 
-    if (size.width < rect.size.width - 15) {
+    // the line continues the title in the colour of its last character; without a title there is no line
+    if (attrString.length > 0 && size.width < rect.size.width - 15) {
+        NSColor *lineColor = [attrString attribute:NSForegroundColorAttributeName atIndex:attrString.length - 1 effectiveRange:NULL];
+        [lineColor set];
         [NSBezierPath fillRect:NSMakeRect(size.width + 10, rect.origin.y + rect.size.height/2, rect.size.width - size.width - 15, 1)];
     }
 }

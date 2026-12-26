@@ -39,9 +39,7 @@
 #import "ScriptableErrorViewer.h"
 #import "ScriptableSelectViewController.h"
 #import "SidebarSplitViewController.h"
-#ifdef _WIN32
 #import "StatusItemController.h"
-#endif
 #import "TrackPositionFormatter.h"
 #import "Weakify.h"
 
@@ -168,7 +166,7 @@ static NSToolbarItemIdentifier const kToolbarVolumeBarItemIdentifier = @"DeaDBee
 
     NSTextField *statusBar = [NSTextField labelWithString:@"Label"];
     statusBar.translatesAutoresizingMaskIntoConstraints = NO;
-    statusBar.font = [NSFont systemFontOfSize:9];
+    statusBar.font = [NSFont systemFontOfSize:10];
     statusBar.lineBreakMode = NSLineBreakByTruncatingTail;
     statusBar.usesSingleLineMode = YES;
     statusBar.allowsEditingTextAttributes = NO;
@@ -186,10 +184,10 @@ static NSToolbarItemIdentifier const kToolbarVolumeBarItemIdentifier = @"DeaDBee
         [splitView.leadingAnchor constraintEqualToAnchor:contentView.leadingAnchor],
         [splitView.trailingAnchor constraintEqualToAnchor:contentView.trailingAnchor],
 
-        [statusBar.topAnchor constraintEqualToAnchor:splitView.bottomAnchor constant:2],
+        [statusBar.topAnchor constraintEqualToAnchor:splitView.bottomAnchor constant:3],
         [statusBar.leadingAnchor constraintEqualToAnchor:contentView.leadingAnchor constant:8],
         [statusBar.trailingAnchor constraintEqualToAnchor:contentView.trailingAnchor constant:-8],
-        [statusBar.bottomAnchor constraintEqualToAnchor:contentView.bottomAnchor constant:-2],
+        [statusBar.bottomAnchor constraintEqualToAnchor:contentView.bottomAnchor constant:-3],
     ]];
 
     NSToolbar *toolbar = [[NSToolbar alloc] initWithIdentifier:@"DeaDBeeFMainToolbar"];
@@ -276,12 +274,10 @@ static NSToolbarItemIdentifier const kToolbarVolumeBarItemIdentifier = @"DeaDBee
 // There is no menu bar or Dock to bring a closed main window back, so closing it (Close Window, the close
 // button) quits the application through the normal terminate path, also when auxiliary windows are open.
 - (BOOL)windowShouldClose:(NSWindow *)sender {
-#ifdef _WIN32
     // (the icon in the system tray brings it back)
     if ([self.statusItemController hideWindowInsteadOfClosing]) {
         return NO;
     }
-#endif
     [NSApp terminate:sender];
     return NO;
 }

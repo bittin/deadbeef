@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/stat.h>
 #include "scriptable.h"
 #include <deadbeef/deadbeef.h>
 
@@ -28,6 +29,9 @@ struct scriptableItem_s {
     char *configDialog;
 
     scriptableOverrides_t *overrides;
+
+    /// See scriptableItemSavedName
+    char *savedName;
 };
 
 static scriptableKeyValue_t *
@@ -121,6 +125,7 @@ scriptableItemFree (scriptableItem_t *item) {
 
     free (item->type);
     free (item->configDialog);
+    free (item->savedName);
 
     free (item);
 }
@@ -206,8 +211,49 @@ scriptableItemClone (scriptableItem_t *item) {
     cloned->type = item->type ? strdup(item->type) : NULL;
     cloned->flags = item->flags;
     cloned->configDialog = item->configDialog ? strdup(item->configDialog) : NULL;
+    // savedName is left out: the file belongs to the original
 
     return cloned;
+}
+
+const char *
+scriptableItemSavedName (scriptableItem_t *item) {
+    return item->savedName;
+}
+
+void
+scriptableItemSetSavedName (scriptableItem_t *item, const char *savedName) {
+    char *copy = savedName ? strdup (savedName) : NULL;
+    free (item->savedName);
+    item->savedName = copy;
+}
+
+int
+scriptableCreateFolder (const char *path) {
+    char *tmp = strdup (path);
+    char *slash = tmp;
+    struct stat stat_buf;
+    int res;
+    do {
+        slash = strchr (slash + 1, '/');
+        if (slash) {
+            *slash = 0;
+        }
+        // Only the result for the whole path counts: "C:" of "C:/folder" can't be found or created
+        res = 0;
+        if (-1 == stat (tmp, &stat_buf)) {
+            res = mkdir (tmp, 0755);
+        }
+        if (slash) {
+            *slash = '/';
+        }
+    } while (slash);
+    if (res) {
+        // FIXME: This should be displayed to a user
+        fprintf (stderr, "Failed to create %s\n", tmp);
+    }
+    free (tmp);
+    return res ? -1 : 0;
 }
 
 scriptableItem_t *
@@ -410,6 +456,17 @@ scriptableItemSetPropertyValueForKey (scriptableItem_t *item, const char *value,
 
     scriptableItemPropertyValueDidChangeForKey (item, key);
     scriptableItemUpdate(item);
+}
+
+int
+scriptableItemIsEnabled (scriptableItem_t *item) {
+    const char *enabled = scriptableItemPropertyValueForKey (item, "enabled");
+    return enabled ? atoi (enabled) != 0 : 1;
+}
+
+void
+scriptableItemSetEnabled (scriptableItem_t *item, int enabled) {
+    scriptableItemSetPropertyValueForKey (item, enabled ? "1" : "0", "enabled");
 }
 
 void

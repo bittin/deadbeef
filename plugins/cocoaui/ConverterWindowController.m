@@ -31,10 +31,19 @@
 #import "scriptable_dsp.h"
 #import "scriptable_encoder.h"
 #include "../converter/converter.h"
+#include "commonfolder.h"
+#include "platformfile.h"
 #include <deadbeef/deadbeef.h>
 
 extern DB_functions_t *deadbeef;
 static NSString *default_format = @"[%tracknumber%. ][%artist% - ]%title%";
+
+static NSString *
+_homeFolder (void) {
+    char home[PLATFORM_PATH_MAX];
+    platform_home_dir (home, sizeof (home));
+    return @(home);
+}
 
 @interface ConverterWindowController () <ScriptableSelectDelegate,NSTextFieldDelegate,NSTableViewDataSource>
 
@@ -60,6 +69,8 @@ static NSString *default_format = @"[%tracknumber%. ][%artist% - ]%title%";
 @property (nonatomic) ddb_playItem_t **convert_items;
 @property (nonatomic) ddb_playlist_t *convert_playlist;
 @property (nonatomic) NSInteger convert_items_count;
+// The folder which has all tracks, without a separator at its end. For preserving the folder structure.
+@property (nonatomic) char *commonFolder;
 
 @property (nonatomic,unsafe_unretained) ddb_dsp_preset_t *dsp_preset;
 @property (nonatomic,unsafe_unretained) ddb_encoder_preset_t *encoder_preset;
@@ -79,7 +90,8 @@ static NSString *default_format = @"[%tracknumber%. ][%artist% - ]%title%";
 @property (weak) IBOutlet NSButton *retagAfterCopy;
 @property (unsafe_unretained) IBOutlet NSTextField *outputFileName;
 @property (weak) IBOutlet NSTableView *filenamePreviewTableView;
-@property (nonatomic) NSArray<NSString *> *filenamePreviewItems;
+// The preview has no rows without it
+@property (nonatomic,unsafe_unretained) ddb_encoder_preset_t *previewEncoderPreset;
 @property (unsafe_unretained) IBOutlet NSPopUpButton *outputFormat;
 @property (unsafe_unretained) IBOutlet NSPopUpButton *fileExistsAction;
 - (IBAction)cancelAction:(id)sender;
@@ -502,11 +514,7 @@ static NSMutableArray *g_converterControllers;
 - (void)initializeWidgets {
     deadbeef->conf_lock ();
     const char *out_folder = deadbeef->conf_get_str_fast ("converter.output_folder", "");
-    if (!out_folder[0]) {
-        out_folder = getenv("HOME");
-    }
-
-    self.outputFolder.stringValue = @(out_folder);
+    self.outputFolder.stringValue = out_folder[0] ? @(out_folder) : _homeFolder ();
     self.outputFileName.stringValue = @(deadbeef->conf_get_str_fast ("converter.output_file", ""));
     self.preserveFolderStructure.state = deadbeef->conf_get_int ("converter.preserve_folder_structure", 0) ? NSControlStateValueOn : NSControlStateValueOff;
     self.bypassSameFormat.state = deadbeef->conf_get_int ("converter.bypass_same_format", 0);
@@ -525,12 +533,22 @@ static NSMutableArray *g_converterControllers;
     [_fileExistsAction selectItemAtIndex:deadbeef->conf_get_int ("converter.overwrite_action", 0)];
 }
 
+- (void)outputFolderDidChange {
+    [self updateFilenamesPreview];
+    deadbeef->conf_set_str ("converter.output_folder", _outputFolder.stringValue.UTF8String);
+    deadbeef->conf_save ();
+}
+
+// The folder in the text field, or the home folder when it's empty
+- (NSString *)selectedOutputFolder {
+    NSString *folder = _outputFolder.stringValue;
+    return folder.length > 0 ? folder : _homeFolder ();
+}
+
 - (void)controlTextDidChange:(NSNotification *)notification {
     NSTextField *textField = notification.object;
     if (textField == self.outputFolder) {
-        [self updateFilenamesPreview];
-        deadbeef->conf_set_str ("converter.output_folder", _outputFolder.stringValue.UTF8String);
-        deadbeef->conf_save ();
+        [self outputFolderDidChange];
     }
     else if (textField == self.outputFileName) {
         [self updateFilenamesPreview];
@@ -557,10 +575,9 @@ static NSMutableArray *g_converterControllers;
     deadbeef->conf_save ();
 }
 
+// The table asks for the text of a row when it shows it: formatting the names of thousands of tracks at every key typed
+// would be slow
 -(void)updateFilenamesPreview {
-    NSMutableArray *convert_items_preview = [NSMutableArray arrayWithCapacity:_convert_items_count];
-
-
     NSInteger selectedEncoderPreset = self.encoderSelectViewController.indexOfSelectedItem;
     if (selectedEncoderPreset == -1) {
         return;
@@ -568,25 +585,8 @@ static NSMutableArray *g_converterControllers;
     scriptableItem_t *preset = scriptableItemChildAtIndex(scriptableEncoderRoot(deadbeef->get_shared_scriptable_root()), (unsigned int)selectedEncoderPreset);
     ddb_encoder_preset_t *encoder_preset = self.converter_plugin->encoder_preset_alloc();
     scriptableEncoderPresetToConverterEncoderPreset(preset, encoder_preset);
+    self.previewEncoderPreset = encoder_preset;
 
-    NSString *outfile = _outputFileName.stringValue;
-
-    if ([outfile isEqual:@""]) {
-        outfile = default_format;
-    }
-
-    for (int n = 0; n < self.convert_items_count; n++) {
-        DB_playItem_t *it = self.convert_items[n];
-        if (it) {
-            char outpath[PATH_MAX];
-
-            self.converter_plugin->get_output_path2 (it, self.convert_playlist, _outputFolder.stringValue.UTF8String, outfile.UTF8String, encoder_preset, self.preserveFolderStructure.state == NSControlStateValueOn, "", self.writeToSourceFolder.state == NSControlStateValueOn, outpath, sizeof (outpath));
-
-            [convert_items_preview addObject:@(outpath)];
-        }
-    }
-
-    self.filenamePreviewItems = convert_items_preview;
     [self.filenamePreviewTableView reloadData];
 }
 
@@ -623,6 +623,8 @@ static NSMutableArray *g_converterControllers;
         self.convert_items = NULL;
     }
     self.convert_items_count = 0;
+    free (_commonFolder);
+    self.commonFolder = NULL;
 
     if (_convert_playlist) {
         deadbeef->plt_unref (_convert_playlist);
@@ -635,6 +637,7 @@ static NSMutableArray *g_converterControllers;
     if (self.encoder_preset) {
         self.encoder_preset = NULL;
     }
+    self.previewEncoderPreset = NULL;
     if (self.dsp_preset) {
         self.dsp_preset = NULL;
     }
@@ -665,7 +668,14 @@ static NSMutableArray *g_converterControllers;
         self.convert_items[i] = it;
     }
 
+    [self updateCommonFolder];
     [self updateFilenamesPreview];
+}
+
+// Goes through all tracks: not to be called for each update of the preview
+- (void)updateCommonFolder {
+    free (_commonFolder);
+    self.commonFolder = tracks_get_common_folder (_convert_items, self.convert_items_count);
 }
 
 
@@ -698,6 +708,7 @@ static NSMutableArray *g_converterControllers;
         if (result == NSModalResponseOK) {
             NSURL * url = panel.URL;
             self.outputFolder.stringValue =  url.path;
+            [self outputFolderDidChange];
         }
     }];
 }
@@ -709,6 +720,13 @@ static NSMutableArray *g_converterControllers;
     _encoder_preset = encoder_preset;
 }
 
+- (void)setPreviewEncoderPreset:(ddb_encoder_preset_t *)previewEncoderPreset {
+    if (_previewEncoderPreset) {
+        self.converter_plugin->encoder_preset_free (_previewEncoderPreset);
+    }
+    _previewEncoderPreset = previewEncoderPreset;
+}
+
 - (void)setDsp_preset:(ddb_dsp_preset_t *)dsp_preset {
     if (_dsp_preset) {
         self.converter_plugin->dsp_preset_free (_dsp_preset);
@@ -717,7 +735,10 @@ static NSMutableArray *g_converterControllers;
 }
 
 - (IBAction)okAction:(id)sender {
-    self.outfolder = _outputFolder.stringValue;
+    // the files can have been moved while the window was open
+    [self updateCommonFolder];
+
+    self.outfolder = self.selectedOutputFolder;
 
     self.outfile = _outputFileName.stringValue;
 
@@ -801,42 +822,6 @@ static NSMutableArray *g_converterControllers;
 - (void)converterWorker {
     deadbeef->background_job_increment ();
 
-    char root[2000] = "";
-    size_t rootlen = 0;
-    // prepare for preserving folder struct
-    if (self.preserve_folder_structure && self.convert_items_count >= 1) {
-        // start with the 1st track path
-        deadbeef->pl_get_meta (_convert_items[0], ":URI", root, sizeof (root));
-        char *sep = strrchr (root, '/');
-        if (sep) {
-            *sep = 0;
-        }
-        // reduce
-        rootlen = strlen (root);
-        for (int n = 1; n < self.convert_items_count; n++) {
-            deadbeef->pl_lock ();
-            const char *path = deadbeef->pl_find_meta (_convert_items[n], ":URI");
-            if (strncmp (path, root, rootlen)) {
-                // find where path splits
-                char *r = root;
-                while (*path && *r) {
-                    if (*path != *r) {
-                        // find new separator
-                        while (r > root && *r != '/') {
-                            r--;
-                        }
-                        *r = 0;
-                        rootlen = r-root;
-                        break;
-                    }
-                    path++;
-                    r++;
-                }
-            }
-            deadbeef->pl_unlock ();
-        }
-    }
-
     ddb_converter_settings_t settings = {
         .output_bps = self.output_bps,
         .output_is_float = self.output_is_float,
@@ -850,8 +835,8 @@ static NSMutableArray *g_converterControllers;
         deadbeef->pl_lock ();
         NSString *text = @(deadbeef->pl_find_meta (_convert_items[n], ":URI"));
         deadbeef->pl_unlock ();
-        char outpath[PATH_MAX];
-        self.converter_plugin->get_output_path2 (_convert_items[n], self.convert_playlist, (self.outfolder).UTF8String, (self.outfile).UTF8String, self.encoder_preset, self.preserve_folder_structure, root, self.write_to_source_folder, outpath, sizeof (outpath));
+        char outpath[PLATFORM_PATH_MAX];
+        self.converter_plugin->get_output_path2 (_convert_items[n], self.convert_playlist, (self.outfolder).UTF8String, (self.outfile).UTF8String, self.encoder_preset, self.preserve_folder_structure, self.commonFolder ?: "", self.write_to_source_folder, outpath, sizeof (outpath));
         NSString *nsoutpath = @(outpath);
 
         dispatch_async(dispatch_get_main_queue(), ^{
@@ -862,26 +847,19 @@ static NSMutableArray *g_converterControllers;
         });
 
         int skip = 0;
-        char *real_out = realpath(outpath, NULL);
-        if (real_out) {
+        if (platform_path_exists (outpath)) {
             skip = 1;
-            deadbeef->pl_lock();
-            char *real_in = realpath(deadbeef->pl_find_meta(_convert_items[n], ":URI"), NULL);
-            deadbeef->pl_unlock();
-            const int paths_match = real_in && !strcmp(real_in, real_out);
-            free(real_in);
-            free(real_out);
-            if (paths_match) {
+            if (platform_same_file (outpath, text.UTF8String)) {
                 fprintf (stderr, "converter: destination file is the same as source file, skipping\n");
             }
             else if (self.overwrite_action == 2) {
-                unlink (outpath);
+                platform_unlink (outpath);
                 skip = 0;
             }
-            else {
+            else if (self.overwrite_action == 1) {
                 NSInteger result = [self overwritePrompt:@(outpath)];
                 if (result == NSAlertSecondButtonReturn) {
-                    unlink (outpath);
+                    platform_unlink (outpath);
                     skip = 0;
                 }
                 else if (result == NSAlertThirdButtonReturn) {
@@ -909,6 +887,7 @@ static NSMutableArray *g_converterControllers;
 
 - (NSInteger)overwritePrompt:(NSString *)path {
     self.overwritePromptCondition = [NSCondition new];
+    self.overwritePromptResult = 0;
     dispatch_sync(dispatch_get_main_queue(), ^{
         NSAlert *alert = [NSAlert new];
         [alert addButtonWithTitle:_(@"No")];
@@ -928,7 +907,10 @@ static NSMutableArray *g_converterControllers;
     });
 
     [self.overwritePromptCondition lock];
-    [self.overwritePromptCondition wait];
+    // The answer can be there already: on Windows the alert is modal, and ends before dispatch_sync returns
+    while (self.overwritePromptResult == 0) {
+        [self.overwritePromptCondition wait];
+    }
     [self.overwritePromptCondition unlock];
     self.overwritePromptCondition = nil;
     return self.overwritePromptResult;
@@ -980,11 +962,23 @@ static NSMutableArray *g_converterControllers;
 #pragma mark - NSTableViewDataSource
 
 - (NSInteger)numberOfRowsInTableView:(NSTableView *)tableView {
-    return self.filenamePreviewItems.count;
+    return self.previewEncoderPreset ? self.convert_items_count : 0;
 }
 
 - (id)tableView:(NSTableView *)tableView objectValueForTableColumn:(NSTableColumn *)tableColumn row:(NSInteger)row {
-    return self.filenamePreviewItems[row];
+    if (!self.previewEncoderPreset || row < 0 || row >= self.convert_items_count) {
+        return nil;
+    }
+
+    NSString *outfile = _outputFileName.stringValue;
+
+    if ([outfile isEqual:@""]) {
+        outfile = default_format;
+    }
+
+    char outpath[PLATFORM_PATH_MAX];
+    self.converter_plugin->get_output_path2 (_convert_items[row], self.convert_playlist, self.selectedOutputFolder.UTF8String, outfile.UTF8String, self.previewEncoderPreset, self.preserveFolderStructure.state == NSControlStateValueOn, self.commonFolder ?: "", self.writeToSourceFolder.state == NSControlStateValueOn, outpath, sizeof (outpath));
+    return @(outpath);
 }
 
 @end

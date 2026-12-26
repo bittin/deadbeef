@@ -178,6 +178,13 @@ void
 pl_free (void) {
     LOCK;
     playqueue_clear ();
+
+    // The undo history holds playlists and tracks, and needs the mutex to release them
+    ddb_undomanager_t *undomanager = ddb_undomanager_shared ();
+    if (undomanager != NULL) {
+        ddb_undomanager_free (undomanager);
+    }
+
     _plt_loading = 1;
     while (_playlists_head) {
 
@@ -1926,8 +1933,11 @@ pl_item_copy (playItem_t *out, playItem_t *it) {
     out->endsample = it->endsample;
     out->startsample64 = it->startsample64;
     out->endsample64 = it->endsample64;
+    out->has_startsample64 = it->has_startsample64;
+    out->has_endsample64 = it->has_endsample64;
     out->shufflerating = it->shufflerating;
     out->_duration = it->_duration;
+    out->_flags = it->_flags;
 
     for (DB_metaInfo_t *meta = it->meta; meta; meta = meta->next) {
         pl_add_meta_copy (out, meta);

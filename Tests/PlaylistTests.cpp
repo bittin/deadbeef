@@ -18,8 +18,42 @@
 #include "sort.h"
 #include <string.h>
 #include <string>
+#include <vector>
 #include <gtest/gtest.h>
 #include <gmock/gmock.h>
+
+extern "C" {
+#include "undo/undobuffer.h"
+#include "undo/undomanager.h"
+}
+
+TEST(PlaylistTests, test_FreeWithRemovedPlaylistInUndoHistory_ReleasesTheHistory) {
+    ddb_logger_init ();
+    conf_init ();
+    conf_enable_saving (0);
+    messagepump_init ();
+    ddb_undomanager_shared_init (NULL);
+
+    plt_add (plt_get_count (), "kept");
+    int idx = plt_add (plt_get_count (), "removed");
+    playlist_t *plt = plt_get_for_idx (idx);
+    playItem_t *it = pl_item_alloc ();
+    plt_insert_item (plt, NULL, it);
+    plt_unref (plt);
+    plt_remove (idx); // now only the undo history holds the playlist
+
+    EXPECT_TRUE (ddb_undobuffer_has_operations (ddb_undomanager_get_buffer (ddb_undomanager_shared ())));
+    EXPECT_GT (it->_refc, 1);
+
+    pl_free ();
+
+    EXPECT_EQ (ddb_undomanager_shared (), nullptr);
+    EXPECT_EQ (it->_refc, 1);
+
+    pl_init ();
+    pl_item_unref (it);
+    messagepump_free ();
+}
 
 TEST(PlaylistTests, test_SearchForValueInSingleValueItems_FindsTheItem) {
     playlist_t *plt = plt_alloc("test");
@@ -80,6 +114,43 @@ TEST(PlaylistTests, test_CopyItemsToNonCurrentPlaylist_AppendsToTargetPlaylist) 
     plt_unref (to);
 }
 
+TEST(PlaylistTests, test_CopyItems_PreservesFlags) {
+    playlist_t *from = plt_alloc("from");
+    playlist_t *to = plt_alloc("to");
+
+    playItem_t *it = pl_item_alloc();
+    const uint32_t flags = DDB_IS_SUBTRACK | DDB_IS_READONLY | DDB_TAG_CUESHEET;
+    pl_set_item_flags(it, flags);
+    plt_insert_item(from, NULL, it);
+
+    uint32_t indices[] = {0};
+    plt_copy_items(to, PL_MAIN, from, NULL, indices, 1);
+
+    ASSERT_TRUE(to->head[PL_MAIN] != NULL);
+    EXPECT_EQ(pl_get_item_flags(to->head[PL_MAIN]), flags);
+
+    pl_item_unref(it);
+    plt_unref (from);
+    plt_unref (to);
+}
+
+TEST(PlaylistTests, test_CopyItemWith64BitSamplePositions_PreservesPositions) {
+    playItem_t *it = pl_item_alloc();
+    const int64_t start = 0x80000000LL;
+    const int64_t end = 0x100000000LL;
+    pl_item_set_startsample(it, start);
+    pl_item_set_endsample(it, end);
+
+    playItem_t *copy = pl_item_alloc();
+    pl_item_copy(copy, it);
+
+    EXPECT_EQ(pl_item_get_startsample(copy), start);
+    EXPECT_EQ(pl_item_get_endsample(copy), end);
+
+    pl_item_unref(copy);
+    pl_item_unref(it);
+}
+
 TEST(PlaylistTests, test_PlaylistSort) {
     messagepump_init();
 
@@ -117,6 +188,53 @@ TEST(PlaylistTests, test_PlaylistSort) {
     pl_item_unref(it_C);
 
     plt_unref(plt);
+}
+
+static std::string
+sorted_tracks (const std::vector<const char *> &tracks, int order) {
+    messagepump_init();
+
+    playlist_t *plt = plt_alloc("test");
+    playItem_t *tail = NULL;
+    for (const char *track : tracks) {
+        playItem_t *it = pl_item_alloc();
+        if (track != NULL) {
+            pl_add_meta(it, "track", track);
+        }
+        tail = plt_insert_item(plt, tail, it);
+        pl_item_unref(it);
+    }
+
+    plt_sort_v2(plt, PL_MAIN, -1, "%tracknumber%", order);
+
+    std::string result;
+    for (playItem_t *it = plt->head[PL_MAIN]; it != NULL; it = it->next[PL_MAIN]) {
+        const char *track = pl_find_meta_raw(it, "track");
+        result += track ? track : "-";
+        result += " ";
+    }
+
+    plt_unref(plt);
+    return result;
+}
+
+TEST(PlaylistTests, sort_by_track_number_with_letter_suffix_sorts_by_letter) {
+    EXPECT_EQ(sorted_tracks({"02b", "01b", "10", "02a", "01a", "2"}, DDB_SORT_ASCENDING), "01a 01b 2 02a 02b 10 ");
+    EXPECT_EQ(sorted_tracks({"01a", "02a", "01b", "02b"}, DDB_SORT_DESCENDING), "02b 02a 01b 01a ");
+}
+
+TEST(PlaylistTests, sort_by_track_number_with_side_letter_sorts_by_side_then_number) {
+    EXPECT_EQ(sorted_tracks({"B1", "A10", "b2", "A2", "A1"}, DDB_SORT_ASCENDING), "A1 A2 A10 B1 b2 ");
+}
+
+TEST(PlaylistTests, sort_by_track_number_keeps_missing_first_and_letters_last) {
+    EXPECT_EQ(sorted_tracks({"A1", "2", NULL, "01"}, DDB_SORT_ASCENDING), "- 01 2 A1 ");
+}
+
+TEST(PlaylistTests, sort_by_track_number_with_total_ignores_total) {
+    EXPECT_EQ(sorted_tracks({"2/9", "1/12", "1/9", "1"}, DDB_SORT_ASCENDING), "1/12 1/9 1 2/9 ");
+    EXPECT_EQ(sorted_tracks({"1/12", "1/9", "1", "2/9"}, DDB_SORT_DESCENDING), "2/9 1/12 1/9 1 ");
+    EXPECT_EQ(sorted_tracks({"1b/9", "1a/12", "1/12"}, DDB_SORT_ASCENDING), "1/12 1a/12 1b/9 ");
 }
 
 TEST(PlaylistTests, test_PlaylistAutosort) {

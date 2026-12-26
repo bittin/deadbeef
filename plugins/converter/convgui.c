@@ -32,9 +32,12 @@
 #include <stdlib.h>
 #include <assert.h>
 #include <dirent.h>
+#include <pthread.h>
 #include <unistd.h>
 #include <deadbeef/deadbeef.h>
 #include "../converter/converter.h"
+#include "../../shared/commonfolder.h"
+#include "../../shared/platformfile.h"
 #include "support.h"
 #include "interface.h"
 #include "../gtkui/gtkui_api.h"
@@ -55,6 +58,8 @@ typedef struct {
     ddb_playlist_t *convert_playlist;
 
     int convert_items_count;
+    // The folder which has all tracks, for preserving the folder structure
+    char *common_folder;
     char *outfolder;
     char *outfile;
     int preserve_folder_structure;
@@ -126,16 +131,24 @@ update_progress_cb (gpointer ctx) {
     return FALSE;
 }
 
+// The end of the conversion. The progress dialog uses the context, so it's freed here, after the dialog.
 static gboolean
-destroy_progress_cb (gpointer ctx) {
-    gtk_widget_destroy (ctx);
+converter_finished_cb (gpointer ctx) {
+    converter_ctx_t *conv = ctx;
+    // does nothing if the user has closed the dialog
+    gtk_widget_destroy (conv->progress);
+    g_object_unref (conv->progress_entry);
+    g_object_unref (conv->progress);
+    free (conv);
     return FALSE;
 }
 
+// cond_wait of the plugin API can't be used: it locks the mutex itself, so the answer can't be checked before waiting
 struct overwrite_prompt_ctx {
-    const char *fname;
-    uintptr_t mutex;
-    uintptr_t cond;
+    const char *fname; // valid until the answer
+    pthread_mutex_t mutex;
+    pthread_cond_t cond;
+    int answered;
     int result;
 };
 
@@ -150,65 +163,49 @@ overwrite_prompt_cb (void *ctx) {
 
     int response = gtk_dialog_run (GTK_DIALOG (dlg));
     gtk_widget_destroy (dlg);
+    pthread_mutex_lock (&ctl->mutex);
     ctl->result = response == GTK_RESPONSE_YES ? 1 : 0;
-    deadbeef->cond_signal (ctl->cond);
+    ctl->answered = 1;
+    pthread_cond_signal (&ctl->cond);
+    pthread_mutex_unlock (&ctl->mutex);
+    return FALSE;
+}
+
+static gboolean
+overwrite_prompt_free_cb (void *ctx) {
+    struct overwrite_prompt_ctx *ctl = ctx;
+    pthread_cond_destroy (&ctl->cond);
+    pthread_mutex_destroy (&ctl->mutex);
+    free (ctl);
     return FALSE;
 }
 
 static int
 overwrite_prompt (const char *outpath) {
-    struct overwrite_prompt_ctx ctl;
-    ctl.mutex = deadbeef->mutex_create ();
-    ctl.cond = deadbeef->cond_create ();
-    ctl.fname = outpath;
-    ctl.result = 0;
-    gdk_threads_add_idle (overwrite_prompt_cb, &ctl);
-    deadbeef->cond_wait (ctl.cond, ctl.mutex);
-    deadbeef->cond_free (ctl.cond);
-    deadbeef->mutex_free (ctl.mutex);
-    return ctl.result;
+    struct overwrite_prompt_ctx *ctl = calloc (1, sizeof (struct overwrite_prompt_ctx));
+    if (!ctl) {
+        return 0;
+    }
+    pthread_mutex_init (&ctl->mutex, NULL);
+    pthread_cond_init (&ctl->cond, NULL);
+    ctl->fname = outpath;
+    gdk_threads_add_idle (overwrite_prompt_cb, ctl);
+
+    pthread_mutex_lock (&ctl->mutex);
+    while (!ctl->answered) {
+        pthread_cond_wait (&ctl->cond, &ctl->mutex);
+    }
+    int result = ctl->result;
+    pthread_mutex_unlock (&ctl->mutex);
+    // in the main thread, where overwrite_prompt_cb has returned by then
+    g_idle_add (overwrite_prompt_free_cb, ctl);
+    return result;
 }
 
 static void
 converter_worker (void *ctx) {
     deadbeef->background_job_increment ();
     converter_ctx_t *conv = ctx;
-
-    char root[2000] = "";
-    int rootlen = 0;
-    // prepare for preserving folder struct
-    if (conv->preserve_folder_structure && conv->convert_items_count >= 1) {
-        // start with the 1st track path
-        deadbeef->pl_get_meta (conv->convert_items[0], ":URI", root, sizeof (root));
-        char *sep = strrchr (root, '/');
-        if (sep) {
-            *sep = 0;
-        }
-        // reduce
-        rootlen = strlen (root);
-        for (int n = 1; n < conv->convert_items_count; n++) {
-            deadbeef->pl_lock ();
-            const char *path = deadbeef->pl_find_meta (conv->convert_items[n], ":URI");
-            if (strncmp (path, root, rootlen)) {
-                // find where path splits
-                char *r = root;
-                while (*path && *r) {
-                    if (*path != *r) {
-                        // find new separator
-                        while (r > root && *r != '/') {
-                            r--;
-                        }
-                        *r = 0;
-                        rootlen = r-root;
-                        break;
-                    }
-                    path++;
-                    r++;
-                }
-            }
-            deadbeef->pl_unlock ();
-        }
-    }
 
     ddb_converter_settings_t settings = {
         .output_bps = conv->output_bps,
@@ -228,8 +225,8 @@ converter_worker (void *ctx) {
         deadbeef->pl_unlock ();
         g_idle_add (update_progress_cb, info);
 
-        char outpath[2000];
-        converter_plugin->get_output_path2 (conv->convert_items[n], conv->convert_playlist, conv->outfolder, conv->outfile, conv->encoder_preset, conv->preserve_folder_structure, root, conv->write_to_source_folder, outpath, sizeof (outpath));
+        char outpath[PLATFORM_PATH_MAX];
+        converter_plugin->get_output_path2 (conv->convert_items[n], conv->convert_playlist, conv->outfolder, conv->outfile, conv->encoder_preset, conv->preserve_folder_structure, conv->common_folder, conv->write_to_source_folder, outpath, sizeof (outpath));
 
         int skip = 0;
         char *real_out = realpath(outpath, NULL);
@@ -261,13 +258,13 @@ converter_worker (void *ctx) {
         }
         deadbeef->pl_item_unref (conv->convert_items[n]);
     }
-    g_idle_add (destroy_progress_cb, conv->progress);
     if (conv->convert_items) {
         free (conv->convert_items);
     }
     if (conv->convert_playlist) {
         deadbeef->plt_unref (conv->convert_playlist);
     }
+    free (conv->common_folder);
     if (conv->outfolder) {
         free (conv->outfolder);
     }
@@ -276,14 +273,35 @@ converter_worker (void *ctx) {
     }
     converter_plugin->encoder_preset_free (conv->encoder_preset);
     converter_plugin->dsp_preset_free (conv->dsp_preset);
-    free (conv);
+    g_idle_add (converter_finished_cb, conv);
     deadbeef->background_job_decrement ();
 }
 
-int
-converter_process (converter_ctx_t *conv)
+// The folder in the text field, or the home folder when it's empty. The caller must free the result.
+static char *
+get_output_folder (converter_ctx_t *conv) {
+    const char *folder = gtk_entry_get_text (GTK_ENTRY (lookup_widget (conv->converter, "output_folder")));
+    char home[PLATFORM_PATH_MAX];
+    if (!folder[0]) {
+        platform_home_dir (home, sizeof (home));
+        folder = home;
+    }
+    return strdup (folder);
+}
+
+// Takes the settings from the dialog and shows the progress dialog. The conversion is started after closing the dialog.
+static int
+converter_prepare (converter_ctx_t *conv)
 {
-    conv->outfolder = strdup (gtk_entry_get_text (GTK_ENTRY (lookup_widget (conv->converter, "output_folder"))));
+    // the files can have been moved while the window was open
+    free (conv->common_folder);
+    conv->common_folder = tracks_get_common_folder (conv->convert_items, conv->convert_items_count);
+
+    // they are set already if there was no encoder at the previous attempt
+    free (conv->outfolder);
+    free (conv->outfile);
+
+    conv->outfolder = get_output_folder (conv);
     const char *outfile = gtk_entry_get_text (GTK_ENTRY (lookup_widget (conv->converter, "output_file")));
     if (outfile[0] == 0) {
         outfile = default_format;
@@ -357,10 +375,9 @@ converter_process (converter_ctx_t *conv)
 
     gtk_widget_show (progress);
 
-    conv->progress = progress;
-    conv->progress_entry = entry;
-    intptr_t tid = deadbeef->thread_start (converter_worker, conv);
-    deadbeef->thread_detach (tid);
+    // the user can close the dialog before the end of the conversion
+    conv->progress = g_object_ref (progress);
+    conv->progress_entry = g_object_ref (entry);
     return 0;
 }
 
@@ -412,6 +429,10 @@ preview_update (gpointer user_data)
         return FALSE;
     }
 
+    char *output_folder = get_output_folder (conv);
+    int preserve_folders = gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (lookup_widget (conv->converter, "preserve_folders")));
+    int write_to_source = gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (lookup_widget (conv->converter, "write_to_source_folder")));
+
     // detach model from treeview while adding lots of items to increase performance
     g_object_ref (store);
     gtk_tree_view_set_model (tree_view, NULL);
@@ -423,12 +444,8 @@ preview_update (gpointer user_data)
     for (int n = 0; n < num_items; n++) {
         DB_playItem_t *it = conv->convert_items[n];
         if (it) {
-            char outpath[PATH_MAX];
-            const char *output_folder = gtk_entry_get_text (GTK_ENTRY(lookup_widget (conv->converter, "output_folder")));
-
-            int preserve_folders = gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (lookup_widget (conv->converter, "preserve_folders")));
-            int write_to_source = gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (lookup_widget (conv->converter, "write_to_source_folder")));
-            converter_plugin->get_output_path2 (it, conv->convert_playlist, output_folder, format, p, preserve_folders, "", write_to_source, outpath, sizeof (outpath));
+            char outpath[PLATFORM_PATH_MAX];
+            converter_plugin->get_output_path2 (it, conv->convert_playlist, output_folder, format, p, preserve_folders, conv->common_folder, write_to_source, outpath, sizeof (outpath));
 
             GtkTreeIter iter;
             gtk_list_store_insert_with_values (store, &iter, -1, 0, outpath, -1);
@@ -437,6 +454,7 @@ preview_update (gpointer user_data)
     // reattach model to treeview
     gtk_tree_view_set_model (tree_view, GTK_TREE_MODEL (store));
     g_object_unref (store);
+    free (output_folder);
     deadbeef->tf_free (tf);
     return FALSE;
 }
@@ -471,6 +489,37 @@ void
 on_write_to_source_folder_toggled      (GtkToggleButton *togglebutton,
                                         gpointer         user_data);
 
+// Takes over the reference to the playlist, which can be NULL. To be called with pl_lock.
+static void
+take_playlist_tracks (converter_ctx_t *conv, ddb_playlist_t *plt, int only_selected) {
+    conv->convert_playlist = plt;
+    if (!plt) {
+        return;
+    }
+
+    int count = only_selected ? deadbeef->plt_getselcount (plt) : deadbeef->plt_get_item_count (plt, PL_MAIN);
+    if (count <= 0) {
+        return;
+    }
+    conv->convert_items = malloc (sizeof (DB_playItem_t *) * count);
+    if (!conv->convert_items) {
+        return;
+    }
+
+    DB_playItem_t *it = deadbeef->plt_get_first (plt, PL_MAIN);
+    while (it) {
+        DB_playItem_t *next = deadbeef->pl_get_next (it, PL_MAIN);
+        if (!only_selected || deadbeef->pl_is_selected (it)) {
+            assert (conv->convert_items_count < count);
+            conv->convert_items[conv->convert_items_count++] = it;
+        }
+        else {
+            deadbeef->pl_item_unref (it);
+        }
+        it = next;
+    }
+}
+
 static gboolean
 converter_show_cb (void *data) {
     int ctx = (intptr_t)data;
@@ -487,61 +536,19 @@ converter_show_cb (void *data) {
     switch (ctx) {
     case DDB_ACTION_CTX_MAIN:
     case DDB_ACTION_CTX_SELECTION:
-        {
-            // copy list
-            ddb_playlist_t *plt = deadbeef->plt_get_curr ();
-            if (plt) {
-                conv->convert_playlist = plt;
-                conv->convert_items_count = deadbeef->plt_getselcount (plt);
-                if (0 < conv->convert_items_count) {
-                    conv->convert_items = malloc (sizeof (DB_playItem_t *) * conv->convert_items_count);
-                    if (conv->convert_items) {
-                        int n = 0;
-                        DB_playItem_t *it = deadbeef->pl_get_first (PL_MAIN);
-                        while (it) {
-                            if (deadbeef->pl_is_selected (it)) {
-                                assert (n < conv->convert_items_count);
-                                deadbeef->pl_item_ref (it);
-                                conv->convert_items[n++] = it;
-                            }
-                            DB_playItem_t *next = deadbeef->pl_get_next (it, PL_MAIN);
-                            deadbeef->pl_item_unref (it);
-                            it = next;
-                        }
-                    }
-                }
-            }
-            break;
-        }
+        take_playlist_tracks (conv, deadbeef->plt_get_curr (), 1);
+        break;
     case DDB_ACTION_CTX_PLAYLIST:
-        {
-            // copy list
-            ddb_playlist_t *plt = deadbeef->action_get_playlist ();
-            if (plt) {
-                conv->convert_playlist = plt;
-                conv->convert_items_count = deadbeef->plt_get_item_count (plt, PL_MAIN);
-                if (0 < conv->convert_items_count) {
-                    conv->convert_items = malloc (sizeof (DB_playItem_t *) * conv->convert_items_count);
-                    if (conv->convert_items) {
-                        int n = 0;
-                        DB_playItem_t *it = deadbeef->pl_get_first (PL_MAIN);
-                        while (it) {
-                            conv->convert_items[n++] = it;
-                            it = deadbeef->pl_get_next (it, PL_MAIN);
-                        }
-                    }
-                }
-            }
-            break;
-        }
+        take_playlist_tracks (conv, deadbeef->action_get_playlist (), 0);
+        break;
     case DDB_ACTION_CTX_NOWPLAYING:
         {
             if (playing_track) {
                 conv->convert_playlist = deadbeef->pl_get_playlist (playing_track);
-                conv->convert_items_count = 1;
-                conv->convert_items = malloc (sizeof (DB_playItem_t *) * conv->convert_items_count);
+                conv->convert_items = malloc (sizeof (DB_playItem_t *));
                 if (conv->convert_items) {
                     conv->convert_items[0] = playing_track;
+                    conv->convert_items_count = 1;
                     deadbeef->pl_item_ref(playing_track);
                 }
             }
@@ -554,6 +561,8 @@ converter_show_cb (void *data) {
         deadbeef->pl_item_unref (playing_track);
         playing_track = NULL;
     }
+
+    conv->common_folder = tracks_get_common_folder (conv->convert_items, conv->convert_items_count);
 
     conv->converter = create_converterdlg ();
     GtkWidget *mainwin = gtkui_plugin->get_mainwin ();
@@ -632,14 +641,16 @@ converter_show_cb (void *data) {
     for (;;) {
         int response = gtk_dialog_run (GTK_DIALOG (conv->converter));
         if (response == GTK_RESPONSE_OK) {
-            int err = converter_process (conv);
+            int err = converter_prepare (conv);
             if (err != 0) {
                 continue;
             }
             gtk_widget_destroy (conv->converter);
+            // the last use of the context here: it's freed after the end of the thread
+            intptr_t tid = deadbeef->thread_start (converter_worker, conv);
+            deadbeef->thread_detach (tid);
         }
         else {
-            // FIXME: clean up properly
             gtk_widget_destroy (conv->converter);
             if (conv->convert_items) {
                 for (int n = 0; n < conv->convert_items_count; n++) {
@@ -647,6 +658,12 @@ converter_show_cb (void *data) {
                 }
                 free (conv->convert_items);
             }
+            if (conv->convert_playlist) {
+                deadbeef->plt_unref (conv->convert_playlist);
+            }
+            free (conv->common_folder);
+            free (conv->outfolder);
+            free (conv->outfile);
             free (conv);
         }
         current_ctx = NULL;
@@ -890,6 +907,9 @@ init_encoder_preset_from_dlg (GtkWidget *dlg, ddb_encoder_preset_t *p) {
         break;
     case 1:
         p->method = DDB_ENCODER_METHOD_FILE;
+        break;
+    case 2:
+        p->method = DDB_ENCODER_METHOD_FILENAME;
         break;
     }
 

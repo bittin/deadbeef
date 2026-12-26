@@ -1,7 +1,6 @@
 #include <limits.h>
 #include <stdlib.h>
 #include <string.h>
-#include <sys/stat.h>
 #include <unistd.h>
 #include <deadbeef/deadbeef.h>
 #include "scriptable_encoder.h"
@@ -23,9 +22,6 @@ scriptableEncoderPresetSave(scriptableItem_t *item);
 static int
 scriptableEncoderUpdateItem (scriptableItem_t *item);
 
-static void
-scriptableEncoderPropertyValueWillChangeForKey (scriptableItem_t *item, const char *key);
-
 static int
 scriptableEncoderDelete (scriptableItem_t *item);
 
@@ -41,7 +37,6 @@ static scriptableOverrides_t scriptableEncoderCallbacks = {
     .readonlyPrefix = _readonlyPrefix,
     .save = scriptableEncoderPresetSave,
     .didUpdateItem = scriptableEncoderUpdateItem,
-    .propertyValueWillChangeForKey = scriptableEncoderPropertyValueWillChangeForKey,
 };
 
 static scriptableOverrides_t scriptableRootCallbacks = {
@@ -156,34 +151,6 @@ error:
 }
 
 static int
-check_dir (const char *dir, mode_t mode)
-{
-    char *tmp = strdup (dir);
-    char *slash = tmp;
-    struct stat stat_buf;
-    do
-    {
-        slash = strstr (slash+1, "/");
-        if (slash)
-            *slash = 0;
-        if (-1 == stat (tmp, &stat_buf))
-        {
-            if (0 != mkdir (tmp, mode))
-            {
-                // FIXME: This should be displayed to a user
-                fprintf (stderr, "Failed to create %s\n", tmp);
-                free (tmp);
-                return 0;
-            }
-        }
-        if (slash)
-            *slash = '/';
-    } while (slash);
-    free (tmp);
-    return 1;
-}
-
-static int
 scriptableEncoderPresetSaveAtPath(scriptableItem_t *item, const char *path) {
     char temp_path[PATH_MAX];
     if (snprintf (temp_path, sizeof (temp_path), "%s.tmp", path) >= sizeof (temp_path)) {
@@ -198,7 +165,7 @@ scriptableEncoderPresetSaveAtPath(scriptableItem_t *item, const char *path) {
         }
 
         if (slash > dir_path) {
-            check_dir(dir_path, 0755);
+            scriptableCreateFolder(dir_path);
         }
     }
     free (dir_path);
@@ -258,22 +225,29 @@ scriptableEncoderPresetSave(scriptableItem_t *item) {
         return -1;
     }
 
+    // Renamed: move the file, and replace its contents afterwards, so that there's a complete file at any time.
+    // Deleting the old file after saving the new one could delete the new one, if the file system takes both names for
+    // the same (upper and lower case).
+    const char *savedName = scriptableItemSavedName(item);
+    if (savedName && strcmp (savedName, presetName)) {
+        char savedPath[PATH_MAX];
+        if (snprintf (fname, sizeof (fname), "%s.txt", savedName) < sizeof (fname)
+            && !getEncoderPresetFullPathName (fname, savedPath, sizeof (savedPath))
+            && !rename (savedPath, path)) {
+            scriptableItemSetSavedName(item, presetName);
+        }
+    }
 
-    return scriptableEncoderPresetSaveAtPath(item, path);
+    int res = scriptableEncoderPresetSaveAtPath(item, path);
+    if (!res) {
+        scriptableItemSetSavedName(item, presetName);
+    }
+    return res;
 }
 
 static int
 scriptableEncoderUpdateItem (scriptableItem_t *item) {
     return scriptableItemSave (item);
-}
-
-static void
-scriptableEncoderPropertyValueWillChangeForKey (scriptableItem_t *item, const char *key) {
-    if (!strcmp (key, "name")) {
-        // FIXME: this deletes the preset during rename.
-        // If the next save operation fails - data loss will occur.
-        scriptableEncoderDelete(item);
-    }
 }
 
 scriptableItem_t *
@@ -291,7 +265,8 @@ scriptableEncoderRoot (scriptableItem_t *scriptableRoot) {
 
 static int
 scriptableEncoderDelete (scriptableItem_t *item) {
-    const char *name = scriptableItemPropertyValueForKey(item, "name");
+    // Not the "name" property: a preset with this name can have a file which belongs to another item
+    const char *name = scriptableItemSavedName(item);
     if (!name) {
         return -1;
     }
@@ -306,7 +281,11 @@ scriptableEncoderDelete (scriptableItem_t *item) {
         return -1;
     }
 
-    return unlink (path);
+    int res = unlink (path);
+    if (!res) {
+        scriptableItemSetSavedName(item, NULL);
+    }
+    return res;
 }
 
 static int
@@ -351,6 +330,16 @@ scriptableEncoderLoadPresets (scriptableItem_t *scriptableRoot) {
                 else {
                     if (di == 0) {
                         scriptableItemFlagsAdd(preset, SCRIPTABLE_FLAG_IS_READONLY);
+                    }
+                    else {
+                        // the title in the file can differ from the file name
+                        char name[PATH_MAX];
+                        snprintf (name, sizeof (name), "%s", namelist[i]->d_name);
+                        *strrchr (name, '.') = 0; // scandir_preset_filter lets only names with an extension through
+                        const char *title = scriptableItemPropertyValueForKey(preset, "name");
+                        if (title && !strcasecmp (title, name)) {
+                            scriptableItemSetSavedName(preset, name);
+                        }
                     }
                     scriptableItemAddSubItem(root, preset);
                 }

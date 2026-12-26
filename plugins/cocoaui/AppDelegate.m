@@ -34,6 +34,7 @@
 #import "DdbTitleFormattingHelpButton.h"
 #import "conf.h"
 #import "CoverManager.h"
+#import "DdbPlatformKeys.h"
 #import "DdbShared.h"
 #import "DdbUndoBufferRetainer.h"
 #import "DesignModeDefs.h"
@@ -41,6 +42,7 @@
 #import "EqualizerWindowController.h"
 #import "HelpWindowController.h"
 #import "junklib.h"
+#import "KeyboardShortcuts/KeyboardShortcutDispatcher.h"
 #import "KeyboardShortcuts/KeyboardShortcutManager.h"
 #import "KeyboardShortcuts/KeyboardShortcutManager+ViewController.h"
 #import "KeyboardShortcuts/KeyboardShortcutEditorViewController.h"
@@ -53,9 +55,7 @@
 #import "RelocateWindowController.h"
 #import "ReplayGainScannerController.h"
 #import "ShellExecWindowController.h"
-#ifdef _WIN32
 #import "StatusItemController.h"
-#endif
 #include "relocate.h"
 #import "TrackPropertiesManager.h"
 #import "streamer.h"
@@ -103,10 +103,7 @@ extern DB_functions_t *deadbeef;
 - (IBAction)addFilesAction:(id)sender;
 - (IBAction)addFoldersAction:(id)sender;
 - (IBAction)addLocationAction:(id)sender;
-#ifdef __APPLE__
 - (IBAction)addAppleMusicTapAction:(id)sender;
-@property (weak) NSMenuItem *appleMusicTapMenuItem;
-#endif
 @property (nonatomic) NSPanel *addLocationPanel;
 - (IBAction)addLocationOKAction:(id)sender;
 - (IBAction)addLocationCancelAction:(id)sender;
@@ -171,10 +168,9 @@ extern DB_functions_t *deadbeef;
 @property (nonatomic) HelpWindowController *helpWindow;
 @property (nonatomic) EqualizerWindowController *equalizerWindow;
 
-#ifdef _WIN32
+// The icon in the system tray, nil where it is not supported
 @property (nonatomic) NSMenu *trayMenu;
 @property (nonatomic) StatusItemController *statusItemController;
-#endif
 
 @property (nonatomic) NSInteger firstSelected;
 
@@ -192,16 +188,11 @@ extern DB_functions_t *deadbeef;
 
 @implementation AppDelegate
 
-#ifndef __APPLE__
 + (void)initialize {
-    // AppKit toggles a row of a table with Command; ApeKitten does not map the keys, so the tables take Ctrl, the key of
-    // the Mac's Command here (DdbCommandModifierFlag). The class default covers the tables made by the stock code
-    // (the media library, Track Properties, the preferences), which the playlist view, with its own mouse handling, is not.
     if (self == [AppDelegate class]) {
-        [NSTableView setDefaultToggleSelectionModifierMask:DdbCommandModifierFlag];
+        DdbSetUpTableModifiers ();
     }
 }
-#endif
 
 - (instancetype)init {
     self = [super init];
@@ -236,9 +227,7 @@ extern DB_functions_t *deadbeef;
     [_mainWindow updateTitleBarConfig];
     [_mainWindow updateTitleBar];
     [_mainWindow updateSonginfo];
-#ifdef _WIN32
     [self.statusItemController configChanged];
-#endif
 }
 
 static int fileadd_cancelled = 0;
@@ -293,14 +282,7 @@ static NSMenuItem *
 addMenuItem (NSMenu *menu, NSString *title, SEL action, id target, NSString *keyEquivalent, NSEventModifierFlags modifierMask) {
     NSMenuItem *item = [[NSMenuItem alloc] initWithTitle:title action:action keyEquivalent:keyEquivalent ?: @""];
     item.target = target;
-#ifndef __APPLE__
-    // ApeKitten matches key equivalents literally (Control is Ctrl, Command is the Super/Windows key): the Mac's
-    // Command shortcuts are Ctrl+key here (DdbCommandModifierFlag)
-    if (modifierMask & NSEventModifierFlagCommand) {
-        modifierMask = (modifierMask & ~NSEventModifierFlagCommand) | DdbCommandModifierFlag;
-    }
-#endif
-    item.keyEquivalentModifierMask = modifierMask;
+    item.keyEquivalentModifierMask = DdbPhysicalModifiersFromMacModifiers (modifierMask);
     [menu addItem:item];
     return item;
 }
@@ -318,7 +300,16 @@ addSubmenu (NSMenu *parent, NSString *englishTitle) {
     return submenu;
 }
 
+// The tap is provided by a decoder plugin, which only macOS has. It also loads where the system is too old for it to work.
+- (BOOL)appleMusicTapAvailable {
+    if (@available(macOS 14.2, *)) {
+        return deadbeef->plug_get_for_id ("applemusictap") != NULL;
+    }
+    return NO;
+}
+
 - (void)buildMainMenu {
+    const DdbMainMenuShortcuts shortcuts = ddbMainMenuShortcuts;
     NSMenu *mainMenu = [[NSMenu alloc] initWithTitle:@"AMainMenu"];
 
 #ifdef __APPLE__
@@ -348,22 +339,15 @@ addSubmenu (NSMenu *parent, NSString *englishTitle) {
     NSMenu *fileMenu = addSubmenu (mainMenu, N_(@"File"));
     addMenuItem (fileMenu, _(@"Open File(s)"), @selector(openFilesAction:), self, @"o", NSEventModifierFlagCommand);
     [fileMenu addItem:NSMenuItem.separatorItem];
-#ifndef __APPLE__
-    // The Mac's Control+Command+W has no counterpart here: Ctrl+W closes the tab, Ctrl+Shift+W the window
-    addMenuItem (fileMenu, _(@"Close Window"), @selector(performClose:), nil, @"w", NSEventModifierFlagCommand | NSEventModifierFlagShift);
-    addMenuItem (fileMenu, _(@"Close Tab"), NSSelectorFromString (@"performCloseTabAction:"), nil, @"w", NSEventModifierFlagCommand);
-#else
-    addMenuItem (fileMenu, _(@"Close Window"), @selector(performClose:), nil, @"w", NSEventModifierFlagCommand);
-    addMenuItem (fileMenu, _(@"Close Tab"), NSSelectorFromString (@"performCloseTabAction:"), nil, @"w", NSEventModifierFlagControl | NSEventModifierFlagCommand);
-#endif
+    addMenuItem (fileMenu, _(@"Close Window"), @selector(performClose:), nil, shortcuts.closeWindow.key, shortcuts.closeWindow.modifiers);
+    addMenuItem (fileMenu, _(@"Close Tab"), NSSelectorFromString (@"performCloseTabAction:"), nil, shortcuts.closeTab.key, shortcuts.closeTab.modifiers);
     [fileMenu addItem:NSMenuItem.separatorItem];
     addMenuItem (fileMenu, _(@"Add File(s)"), @selector(addFilesAction:), self, @"", 0);
     addMenuItem (fileMenu, _(@"Add Folder(s)"), @selector(addFoldersAction:), self, @"", 0);
     addMenuItem (fileMenu, _(@"Add Location"), @selector(addLocationAction:), self, @"", 0);
-#ifdef __APPLE__
-    // Captures the sound of an application of macOS
-    self.appleMusicTapMenuItem = addMenuItem (fileMenu, _(@"Add Apple Music Visualization Tap"), @selector(addAppleMusicTapAction:), self, @"", 0);
-#endif
+    if ([self appleMusicTapAvailable]) {
+        addMenuItem (fileMenu, _(@"Add Apple Music Visualization Tap"), @selector(addAppleMusicTapAction:), self, @"", 0);
+    }
     [fileMenu addItem:NSMenuItem.separatorItem];
     addMenuItem (fileMenu, _(@"New Playlist"), @selector(newPlaylistAction:), self, @"n", NSEventModifierFlagCommand);
     addMenuItem (fileMenu, _(@"Load Playlist"), @selector(loadPlaylistAction:), self, @"", 0);
@@ -386,7 +370,7 @@ addSubmenu (NSMenu *parent, NSString *englishTitle) {
 #ifdef __APPLE__
     addMenuItem (editMenu, _(@"Paste and Match Style"), @selector(pasteAsPlainText:), nil, @"V", NSEventModifierFlagOption | NSEventModifierFlagCommand);
 #endif
-    addMenuItem (editMenu, _(@"Delete"), @selector(delete:), nil, @"\b", 0);
+    addMenuItem (editMenu, _(@"Delete"), @selector(delete:), nil, DdbDeleteKeyEquivalent, 0);
     addMenuItem (editMenu, _(@"Select All"), @selector(selectAll:), nil, @"a", NSEventModifierFlagCommand);
     addMenuItem (editMenu, _(@"Deselect All"), NSSelectorFromString (@"deselectAll:"), nil, @"", 0);
     addMenuItem (editMenu, _(@"Invert Selection"), NSSelectorFromString (@"invertSelectionAction:"), nil, @"", 0);
@@ -456,18 +440,10 @@ addSubmenu (NSMenu *parent, NSString *englishTitle) {
 
     // View menu
     NSMenu *viewMenu = addSubmenu (mainMenu, N_(@"View"));
-#ifndef __APPLE__
-    // Ctrl+Alt+T is "open a terminal" on many Linux desktops; the Mac's Control+Command items are F9 and F11 here
-    addMenuItem (viewMenu, _(@"Show Toolbar"), @selector(toggleToolbarShown:), nil, @"t", NSEventModifierFlagCommand | NSEventModifierFlagShift);
+    addMenuItem (viewMenu, _(@"Show Toolbar"), @selector(toggleToolbarShown:), nil, shortcuts.showToolbar.key, shortcuts.showToolbar.modifiers);
     [viewMenu addItem:NSMenuItem.separatorItem];
-    addMenuItem (viewMenu, _(@"Show Sidebar"), @selector(toggleSidebar:), nil, [NSString stringWithFormat:@"%C", (unichar)NSF9FunctionKey], 0);
-    addMenuItem (viewMenu, _(@"Enter Full Screen"), @selector(toggleFullScreen:), nil, [NSString stringWithFormat:@"%C", (unichar)NSF11FunctionKey], 0);
-#else
-    addMenuItem (viewMenu, _(@"Show Toolbar"), @selector(toggleToolbarShown:), nil, @"t", NSEventModifierFlagOption | NSEventModifierFlagCommand);
-    [viewMenu addItem:NSMenuItem.separatorItem];
-    addMenuItem (viewMenu, _(@"Show Sidebar"), @selector(toggleSidebar:), nil, @"s", NSEventModifierFlagControl | NSEventModifierFlagCommand);
-    addMenuItem (viewMenu, _(@"Enter Full Screen"), @selector(toggleFullScreen:), nil, @"f", NSEventModifierFlagControl | NSEventModifierFlagCommand);
-#endif
+    addMenuItem (viewMenu, _(@"Show Sidebar"), @selector(toggleSidebar:), nil, shortcuts.showSidebar.key, shortcuts.showSidebar.modifiers);
+    addMenuItem (viewMenu, _(@"Enter Full Screen"), @selector(toggleFullScreen:), nil, shortcuts.enterFullScreen.key, shortcuts.enterFullScreen.modifiers);
     [viewMenu addItem:NSMenuItem.separatorItem];
     self.designModeMenuItem = addMenuItem (viewMenu, _(@"Design Mode"), NSSelectorFromString (@"toggleDesignModeAction:"), nil, @"", 0);
 
@@ -535,13 +511,13 @@ addSubmenu (NSMenu *parent, NSString *englishTitle) {
     // Dock menu
     self.dockMenu = [self createPlaybackMenuWithKeyEquivalents:YES];
 
-#ifdef _WIN32
-    // The menu of the icon in the system tray. The keys don't work while the application is in the background.
-    NSMenu *trayMenu = [self createPlaybackMenuWithKeyEquivalents:NO];
-    [trayMenu addItem:NSMenuItem.separatorItem];
-    addMenuItem (trayMenu, _(@"Quit"), @selector(terminate:), NSApp, @"", 0);
-    self.trayMenu = trayMenu;
-#endif
+    if (DdbTrayIconSupported) {
+        // The menu of the icon in the system tray. The keys don't work while the application is in the background.
+        NSMenu *trayMenu = [self createPlaybackMenuWithKeyEquivalents:NO];
+        [trayMenu addItem:NSMenuItem.separatorItem];
+        addMenuItem (trayMenu, _(@"Quit"), @selector(terminate:), NSApp, @"", 0);
+        self.trayMenu = trayMenu;
+    }
 }
 
 - (NSMenu *)createPlaybackMenuWithKeyEquivalents:(BOOL)keyEquivalents {
@@ -753,6 +729,9 @@ addSubmenu (NSMenu *parent, NSString *englishTitle) {
     [self initSearchWindow];
     [self initLogWindow];
     [self initEqualizerWindow];
+
+    KeyboardShortcutDispatcher.shared.mainWindow = self.mainWindow.window;
+    [KeyboardShortcutDispatcher.shared start];
 }
 
 - (void)initMainWindow {
@@ -890,16 +869,14 @@ addSubmenu (NSMenu *parent, NSString *englishTitle) {
     return NSTerminateLater;
 }
 
-#ifdef _WIN32
 // Windows doesn't let an application ask anything at a logoff, as applicationShouldTerminate: does on macOS. It shows this
-// text instead, with the choice to log off anyway.
+// text instead, with the choice to log off anyway. (Only ApeKitten on Windows calls this)
 - (NSString *)applicationReasonToRefuseSessionEnd:(NSApplication *)sender {
     if (deadbeef->have_background_jobs ()) {
         return _(@"DeaDBeeF is currently running background tasks, which would be cancelled or interrupted.");
     }
     return nil;
 }
-#endif
 
 #ifdef __APPLE__
 extern void
@@ -920,9 +897,7 @@ main_cleanup_and_quit (void);
     }
 #endif
     @autoreleasepool {
-#ifdef _WIN32
         self.statusItemController = nil;
-#endif
         [DdbUndoBufferRetainer cleanupShared];
         [ConverterWindowController cleanup];
         [ReplayGainScannerController cleanup];
@@ -976,22 +951,8 @@ main_cleanup_and_quit (void);
 
     _firstSelected = -1;
 
-#ifdef __APPLE__
-    // The tap is provided by a decoder plugin: show the item only where that plugin is loaded, and where the
-    // system is new enough for it to work (the plugin also loads on older macOS, but cannot capture there)
-    BOOL appleMusicTapAvailable = deadbeef->plug_get_for_id ("applemusictap") != NULL;
-    if (@available(macOS 14.2, *)) {
-    }
-    else {
-        appleMusicTapAvailable = NO;
-    }
-    _appleMusicTapMenuItem.hidden = !appleMusicTapAvailable;
-#endif
-
-#ifdef _WIN32
-    self.statusItemController = [[StatusItemController alloc] initWithMenu:self.trayMenu window:self.mainWindow.window];
+    self.statusItemController = DdbCreateStatusItemController (self.trayMenu, self.mainWindow.window);
     self.mainWindow.statusItemController = self.statusItemController;
-#endif
 
     // initialize gui from settings
     [self configChanged];
@@ -1012,6 +973,9 @@ main_cleanup_and_quit (void);
 
     [self.mainWindow.window recalculateKeyViewLoop];
     [self.mainWindow setupInitialFirstResponder:state.rootWidget];
+
+    // The core runs before the user interface: its messages up to here may have been lost
+    [NSNotificationCenter.defaultCenter postNotificationName:@"ApplicationDidStart" object:nil];
 }
 
 
@@ -1289,7 +1253,6 @@ main_cleanup_and_quit (void);
     }];
 }
 
-#ifdef __APPLE__
 - (IBAction)addAppleMusicTapAction:(id)sender {
     ddb_playlist_t *plt = deadbeef->plt_get_curr ();
     if (!plt) {
@@ -1309,7 +1272,6 @@ main_cleanup_and_quit (void);
     deadbeef->pl_save_current ();
     deadbeef->sendmessage (DB_EV_PLAYLISTCHANGED, 0, DDB_PLAYLIST_CHANGE_CONTENT, 0);
 }
-#endif
 
 - (IBAction)addLocationOKAction:(id)sender {
     [_mainWindow.window endSheet:_addLocationPanel returnCode:NSModalResponseOK];
@@ -1515,16 +1477,21 @@ main_cleanup_and_quit (void);
         dispatch_async (dispatch_get_main_queue (), ^{
             [self.mainMenu removePluginActionItems];
             [self.mainMenu addPluginActionItemsForSelectedTrack:NULL selectedCount:0 actionContext:DDB_ACTION_CTX_MAIN];
+            [KeyboardShortcutManager.shared pluginActionsDidChange];
         });
     }
-#ifdef _WIN32
+    else if (_id == DB_EV_DSPCHAINCHANGED) {
+        // Another chain is playing now, e.g. after a preset was chosen
+        dispatch_async (dispatch_get_main_queue (), ^{
+            [self.equalizerWindow reloadValues];
+        });
+    }
     else if (_id == DB_EV_ACTIVATED) {
         // Started a second time: the main window may be hidden in the system tray
         dispatch_async (dispatch_get_main_queue (), ^{
             [self.statusItemController showWindow];
         });
     }
-#endif
     else if (_id == DB_EV_TERMINATE) {
         [NSNotificationCenter.defaultCenter postNotificationName:@"ApplicationWillQuit" object:nil];
     }
@@ -1540,7 +1507,6 @@ main_cleanup_and_quit (void);
 
 - (void)setNowPlayingTitle:(NSString *)title artistAlbum:(NSString *)artistAlbum {
     [self setNowPlayingTitle:title artistAlbum:artistAlbum inMenu:_dockMenu];
-#ifdef _WIN32
     [self setNowPlayingTitle:title artistAlbum:artistAlbum inMenu:self.trayMenu];
 
     NSMutableArray<NSString *> *lines = [NSMutableArray new];
@@ -1551,7 +1517,6 @@ main_cleanup_and_quit (void);
         }
     }
     self.statusItemController.trackDescription = [lines componentsJoinedByString:@"\n"];
-#endif
 }
 
 - (void) clearDockNowPlaying {
@@ -1689,11 +1654,70 @@ main_cleanup_and_quit (void);
         if (fname) {
             ddb_playlist_t *plt = deadbeef->plt_get_curr ();
             if (plt) {
-                deadbeef->plt_save (plt, NULL, NULL, fname.UTF8String, NULL, NULL, NULL);
+                [self savePlaylist:plt toFile:fname];
                 deadbeef->plt_unref (plt);
             }
         }
     }
+}
+
+- (void)savePlaylist:(ddb_playlist_t *)plt toFile:(NSString *)fname {
+    if (![self confirmFormatOfFile:fname forPlaylist:plt]) {
+        return;
+    }
+    if (deadbeef->plt_save (plt, NULL, NULL, fname.UTF8String, NULL, NULL, NULL) < 0) {
+        NSAlert *alert = [NSAlert new];
+        alert.alertStyle = NSAlertStyleCritical;
+        alert.messageText = _(@"Failed to save the playlist");
+        // A C string, as %s of NSString doesn't take UTF-8
+        char text[PATH_MAX + 1000];
+        snprintf (text, sizeof (text), _("Couldn't write to %s"), fname.UTF8String);
+        alert.informativeText = @(text) ?: @"";
+        [alert addButtonWithTitle:_(@"OK")];
+        [alert runModal];
+    }
+}
+
+// Counts the tracks which the m3u and pls writers skip; the condition must be the same as in plugins/m3u/m3u.c
+static int
+countSkippedSubtracks (ddb_playlist_t *plt) {
+    int count = 0;
+    deadbeef->pl_lock ();
+    ddb_playItem_t *it = deadbeef->plt_get_first (plt, PL_MAIN);
+    while (it) {
+        if ((deadbeef->pl_get_item_flags (it) & DDB_IS_SUBTRACK) && deadbeef->pl_find_meta_int (it, ":TRACKNUM", 0)) {
+            count++;
+        }
+        ddb_playItem_t *next = deadbeef->pl_get_next (it, PL_MAIN);
+        deadbeef->pl_item_unref (it);
+        it = next;
+    }
+    deadbeef->pl_unlock ();
+    return count;
+}
+
+// The m3u and pls writers skip tracks that are part of a CUE sheet or a multi-track file; any other format stores them.
+// Returns YES if saving can go ahead: nothing would be lost, or the user agreed to leave those tracks out.
+- (BOOL)confirmFormatOfFile:(NSString *)fname forPlaylist:(ddb_playlist_t *)plt {
+    if (![@[@"m3u", @"m3u8", @"pls"] containsObject:fname.pathExtension.lowercaseString]) {
+        return YES;
+    }
+    int count = countSkippedSubtracks (plt);
+    if (!count) {
+        return YES;
+    }
+
+    NSAlert *alert = [NSAlert new];
+    alert.alertStyle = NSAlertStyleWarning;
+    // A C string, as %s of NSString doesn't take UTF-8
+    char text[PATH_MAX + 1000];
+    snprintf (text, sizeof (text), _("Some tracks can't be saved to \"%s\""), fname.lastPathComponent.UTF8String);
+    alert.messageText = @(text) ?: @"";
+    alert.informativeText = [NSString stringWithFormat:P_(@"%d track in this playlist comes from a CUE sheet or a file with several tracks. This playlist format can only store whole files, so the track will be left out. To keep it, save the playlist as .dbpl instead.", @"%d tracks in this playlist come from CUE sheets or files with several tracks. This playlist format can only store whole files, so the tracks will be left out. To keep them, save the playlist as .dbpl instead.", count), count];
+    // Escape is set explicitly: AppKit gives it only to a button with the English title "Cancel"
+    [alert addButtonWithTitle:_(@"Cancel")].keyEquivalent = @"\033";
+    [alert addButtonWithTitle:_(@"Save Anyway")];
+    return [alert runModal] == NSAlertSecondButtonReturn;
 }
 
 - (IBAction)relocateAction:(id)sender {

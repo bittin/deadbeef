@@ -37,6 +37,8 @@
 #include "interface.h"
 #include "support.h"
 #include <deadbeef/deadbeef.h>
+#include "dspconfig.h"
+#include "eq.h"
 #include "gtkui.h"
 #include "pluginconf.h"
 
@@ -104,6 +106,12 @@ static void _add_buttons (gtkScriptableListEditViewController_t *view_controller
 }
 
 static void _list_scriptable_did_change (gtkScriptableListEditViewController_t *view_controller, gtkScriptableChange_t change_type, void *context) {
+    if (change_type == ScriptableItemChangeProperty) {
+        // The playing chain already has it, only the equalizer panel must know
+        eq_refresh ();
+        return;
+    }
+
     // create dsp chain from the new state
 
     scriptableItem_t *item = gtkScriptableListEditViewControllerGetScriptable(view_controller);
@@ -147,6 +155,24 @@ dsp_setup_chain_changed (void) {
 }
 
 void
+dsp_setup_equalizer_changed (void) {
+    if (_listView == NULL || _current_dsp_chain == NULL) {
+        return;
+    }
+
+    ddb_dsp_context_t *chain = deadbeef->streamer_get_dsp_chain ();
+    if (!scriptableDspPresetUpdateFromDspChain (_current_dsp_chain, chain)) {
+        gtkScriptableListEditViewControllerUpdateItemValues (_listView);
+        return;
+    }
+
+    // The list doesn't have the equalizer, which the streamer adds to every chain.
+    // Replacing the scriptable is safe here: the nested dialogs are modal, so none is open while the panel is used.
+    _update_current_dsp_chain (chain);
+    gtkScriptableListEditViewControllerSetScriptable (_listView, _current_dsp_chain);
+}
+
+void
 dsp_setup_init (GtkWidget *prefwin) {
     _prefwin = prefwin;
 
@@ -157,6 +183,20 @@ dsp_setup_init (GtkWidget *prefwin) {
     _selectViewDelegate.scriptable_did_change = NULL;
     _selectViewDelegate.selection_did_change = NULL;
 
+
+    GtkWidget *active_chain_label = gtk_label_new (_("This is the active DSP chain. Changes here affect playback immediately."));
+    PangoAttrList *attrs = pango_attr_list_new ();
+    pango_attr_list_insert (attrs, pango_attr_scale_new (PANGO_SCALE_SMALL));
+    gtk_label_set_attributes (GTK_LABEL (active_chain_label), attrs);
+    pango_attr_list_unref (attrs);
+#if GTK_CHECK_VERSION(3, 0, 0)
+    gtk_style_context_add_class (gtk_widget_get_style_context (active_chain_label), "dim-label");
+#endif
+    gtk_misc_set_alignment (GTK_MISC (active_chain_label), 0, 0.5f);
+    // A long translation must not make the window wider
+    gtk_label_set_ellipsize (GTK_LABEL (active_chain_label), PANGO_ELLIPSIZE_END);
+    gtk_widget_show (active_chain_label);
+    gtk_box_pack_start (GTK_BOX (vbox), active_chain_label, FALSE, FALSE, 0);
 
     // Editor for current dsp chain
 
@@ -204,6 +244,8 @@ dsp_setup_init (GtkWidget *prefwin) {
     _listViewDelegate.scriptable_did_change = _list_scriptable_did_change;
     _selectViewDelegate.scriptable_did_change = _select_scriptable_did_change;
     _selectViewDelegate.selection_did_change = _selection_did_change;
+    // Choosing the shown preset again undoes the changes of the active chain
+    _selectViewDelegate.selection_did_repeat = _selection_did_change;
 }
 
 void
