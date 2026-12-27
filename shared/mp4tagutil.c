@@ -147,6 +147,31 @@ _remove_known_fields (mp4p_atom_t *ilst) {
     }
 }
 
+// Makes the fields which stay in the file be written as they are there: mp4p loads only the first "data" atom of a field,
+// and would write only that one, for example the first one of several pictures.
+// The atoms must be clones, which don't own their data.
+static int
+_keep_original_fields (mp4p_atom_t *ilst, mp4p_file_callbacks_t *file) {
+    for (mp4p_atom_t *atom = ilst->subatoms; atom; atom = atom->next) {
+        if (!atom->write) {
+            continue; // it has the original data already
+        }
+        uint32_t size = atom->size - 8;
+        uint8_t *buffer = malloc (size);
+        if (!buffer) {
+            return -1;
+        }
+        if (file->seek (file, atom->pos + 8, SEEK_SET) < 0 || file->read (file, buffer, size) != (ssize_t)size) {
+            free (buffer);
+            return -1;
+        }
+        atom->data = buffer;
+        atom->free = free;
+        atom->write = NULL;
+    }
+    return 0;
+}
+
 static mp4p_atom_t *
 mp4tagutil_find_udta (mp4p_atom_t *moov, mp4p_atom_t **pmeta, mp4p_atom_t **pilst) {
     mp4p_atom_t *hdlr = NULL;
@@ -189,15 +214,48 @@ mp4tagutil_find_udta (mp4p_atom_t *moov, mp4p_atom_t **pmeta, mp4p_atom_t **pils
     return NULL;
 }
 
+// Whether the atoms at the top follow each other without gaps up to the end of the file. Otherwise some of them were not
+// understood, for example because of a 64-bit size, and what is behind them would be cut off or overwritten.
+// Zeros at the end of the file are allowed, since nothing is lost with them.
 static int
-_mp4tagutil_file_editable (mp4p_atom_t *mp4file) {
+_atoms_fill_file (mp4p_atom_t *mp4file, mp4p_file_callbacks_t *file) {
+    uint64_t end = 0;
+    for (mp4p_atom_t *atom = mp4file; atom; atom = atom->next) {
+        if (atom->pos != end || atom->size < 8) {
+            return 0;
+        }
+        end += atom->size;
+    }
+
+    off_t file_size = file->seek (file, 0, SEEK_END);
+    if (file_size < 0 || end > (uint64_t)file_size || file->seek (file, (off_t)end, SEEK_SET) < 0) {
+        return 0;
+    }
+    uint8_t buffer[4096];
+    while (end < (uint64_t)file_size) {
+        ssize_t size = file->read (file, buffer, sizeof (buffer));
+        if (size <= 0) {
+            return 0;
+        }
+        for (ssize_t i = 0; i < size; i++) {
+            if (buffer[i]) {
+                return 0;
+            }
+        }
+        end += size;
+    }
+    return 1;
+}
+
+static int
+_mp4tagutil_file_editable (mp4p_atom_t *mp4file, mp4p_file_callbacks_t *file) {
     mp4p_atom_t *moov = mp4p_atom_find(mp4file, "moov");
     mp4p_atom_t *mdat = mp4p_atom_find(mp4file, "mdat");
     if (!moov || !mdat || mp4p_atom_type_compare(mp4file, "ftyp")) {
         return 0;
     }
 
-    return 1;
+    return _atoms_fill_file (mp4file, file);
 }
 
 // NOTE: This is unused, since we're not moving mdat. Useful for reference.
@@ -327,9 +385,14 @@ _mp4tagutil_add_metadata_fields(mp4p_atom_t *ilst, DB_playItem_t *it, const _mp4
         m = m->next;
     }
 
-    const char *genre = deadbeef->pl_find_meta (it, "genre");
+    DB_metaInfo_t *genre = deadbeef->pl_meta_for_key (it, "genre");
     if (genre) {
-        mp4p_atom_append(ilst, mp4p_ilst_create_genre (genre));
+        const char *end = genre->value + genre->valuesize;
+        int is_single = genre->value + strlen (genre->value) + 1 >= end;
+        for (const char *value = genre->value; value < end; value += strlen (value) + 1) {
+            // Several genres are all written as text: programs read either the number or the texts
+            mp4p_atom_append(ilst, is_single ? mp4p_ilst_create_genre (value) : mp4p_ilst_create_text (COPYRIGHT_SYM "gen", value));
+        }
     }
     const char *track = deadbeef->pl_find_meta (it, "track");
     const char *numtracks = deadbeef->pl_find_meta (it, "numtracks");
@@ -396,10 +459,76 @@ _mp4tagutil_add_metadata_fields(mp4p_atom_t *ilst, DB_playItem_t *it, const _mp4
     deadbeef->pl_unlock ();
 }
 
+// Calculates the size of the changed moov, and finds the place for it: that of the old one, together with the padding
+// directly before and after it, or the end of the file when it doesn't fit there. No other atom is moved.
+// The first atom of the file must be another one.
+static void
+_place_moov (mp4p_atom_t *mp4file, mp4p_atom_t *moov) {
+    mp4p_atom_t *begin = NULL;
+    for (mp4p_atom_t *curr = mp4file; curr != moov; curr = curr->next) {
+        if (mp4p_atom_type_compare (curr, "free")) {
+            begin = NULL;
+        }
+        else if (!begin) {
+            begin = curr;
+        }
+    }
+    uint64_t pos = begin ? begin->pos : moov->pos;
+
+    mp4p_atom_t *end = moov->next; // the first atom which must stay where it is
+    while (end && !mp4p_atom_type_compare (end, "free")) {
+        end = end->next;
+    }
+
+    // Take moov out of the list, and all padding before the end of the place, since mp4p writes only the first "free" atom
+    mp4p_atom_t *before = mp4file;
+    while (before->next != end) {
+        mp4p_atom_t *next = before->next;
+        if (next == moov) {
+            before->next = moov->next;
+        }
+        else if (!mp4p_atom_type_compare (next, "free")) {
+            before->next = next->next;
+            mp4p_atom_free (next);
+        }
+        else {
+            before = next;
+        }
+    }
+
+    mp4p_atom_update_size (moov);
+
+    // What is left of the place must be filled with padding, which has at least 8 bytes
+    int fits = !end || pos + moov->size == end->pos || pos + moov->size + 8 <= end->pos;
+    if (fits) {
+        moov->pos = pos;
+        moov->next = end;
+        before->next = moov;
+        before = moov;
+        pos += moov->size;
+    }
+    if (end && pos < end->pos) {
+        mp4p_atom_t *padding = mp4p_atom_new ("free");
+        padding->pos = pos;
+        padding->size = (uint32_t)(end->pos - pos);
+        padding->next = end;
+        before->next = padding;
+    }
+    if (!fits) {
+        mp4p_atom_t *tail = end;
+        while (tail->next) {
+            tail = tail->next;
+        }
+        moov->pos = tail->pos + tail->size;
+        moov->next = NULL;
+        tail->next = moov;
+    }
+}
+
 // FIXME: much of this code should be moved to mp4parser lib when finalized
 mp4p_atom_t *
-mp4tagutil_modify_meta (mp4p_atom_t *mp4file, DB_playItem_t *it) {
-    if (!_mp4tagutil_file_editable (mp4file)) {
+mp4tagutil_modify_meta (mp4p_atom_t *mp4file, mp4p_file_callbacks_t *file, DB_playItem_t *it) {
+    if (!_mp4tagutil_file_editable (mp4file, file)) {
         return NULL;
     }
 
@@ -413,7 +542,6 @@ mp4tagutil_modify_meta (mp4p_atom_t *mp4file, DB_playItem_t *it) {
     memset (&existing_names, 0, sizeof (existing_names));
 
     mp4p_atom_t *moov = mp4p_atom_find(mp4file, "moov");
-    mp4p_atom_t *mdat = mp4p_atom_find(mp4file, "mdat");
 
     mp4p_atom_t *udta = mp4tagutil_find_udta (moov, &meta, &ilst);
 
@@ -448,96 +576,17 @@ mp4tagutil_modify_meta (mp4p_atom_t *mp4file, DB_playItem_t *it) {
         // cleanup the pre-existing keyvalue list
         _mp4_field_names_collect (ilst, &existing_names);
         _remove_known_fields (ilst);
+        if (_keep_original_fields (ilst, file) != 0) {
+            _mp4_field_names_free (&existing_names);
+            mp4p_atom_free_list (mp4file);
+            return NULL;
+        }
     }
 
     _mp4tagutil_add_metadata_fields(ilst, it, &existing_names);
     _mp4_field_names_free (&existing_names);
 
-    // find first padding, if present
-    mp4p_atom_t *padding = mp4p_atom_find(mp4file, "free");
-    if (padding && padding->pos > mdat->pos) {
-        padding = NULL;
-    }
-
-    // desired atom to insert moov after
-    mp4p_atom_t *before_moov_begin = NULL;
-    for (mp4p_atom_t *curr = mp4file; curr->next; curr = curr->next) {
-        if (mp4p_atom_type_compare(curr->next, "moov")
-            || mp4p_atom_type_compare(curr->next, "free")
-            || mp4p_atom_type_compare(curr->next, "mdat")) {
-            before_moov_begin = curr;
-            break;
-        }
-    }
-    if (!before_moov_begin) {
-        mp4p_atom_free(mp4file);
-        return NULL;
-    }
-
-    // calculate padding size, and find the end of padding (eop)
-    mp4p_atom_t *eop = moov->next;
-    for (mp4p_atom_t *curr = padding; curr && !mp4p_atom_type_compare(curr, "free"); curr = curr->next) {
-        eop = curr->next;
-    }
-
-    // calculate final size of moov
-    mp4p_atom_update_size (moov);
-
-    // remove old padding, only if moov is in the beginning
-    mp4p_atom_t *next = NULL;
-    while (padding && !mp4p_atom_type_compare(padding, "free")) {
-        next = padding->next;
-        if (padding->pos < mdat->pos) {
-            mp4p_atom_remove_sibling(mp4file, padding, 1);
-        }
-        padding = next;
-    }
-    padding = NULL;
-
-    // does moov + free fit before eop?
-    if (before_moov_begin->pos + before_moov_begin->size + moov->size == eop->pos
-        || before_moov_begin->pos + before_moov_begin->size + moov->size < eop->pos - 8) {
-        // moov fits: put to the beginning
-        mp4p_atom_remove_sibling(mp4file, moov, 0);
-        moov->pos = before_moov_begin->pos + before_moov_begin->size;
-        moov->next = before_moov_begin->next;
-        before_moov_begin->next = moov;
-
-        // add new padding
-        if (moov->pos + moov->size < eop->pos - 8) {
-            padding = mp4p_atom_new ("free");
-            padding->pos = moov->pos + moov->size;
-            padding->size = (uint32_t)(eop->pos - (moov->pos + moov->size));
-
-            padding->next = moov->next;
-            moov->next = padding;
-        }
-    }
-    // moov doesn't fit -- put to the end of file
-    else {
-        mp4p_atom_remove_sibling(mp4file, moov, 0);
-        mp4p_atom_t *tail = mp4file;
-        while (tail->next) {
-            tail = tail->next;
-        }
-        tail->next = moov;
-
-        // replace old moov with padding, only if moov is in the beginning
-        if (moov->pos < mdat->pos) {
-            padding = mp4p_atom_new ("free");
-            padding->pos = moov->pos;
-            padding->size = (uint32_t)(eop->pos - moov->pos);
-
-            for (mp4p_atom_t *before = mp4file; before; before = before->next) {
-                if (before->next == eop) {
-                    before->next = padding;
-                    padding->next = eop;
-                    break;
-                }
-            }
-        }
-        moov->pos = tail->pos + tail->size;
-    }
+    _place_moov (mp4file, moov);
 
 //    printf ("------------orig\n");
 //    mp4p_dbg_dump_atom(mp4file_orig);
@@ -623,8 +672,9 @@ mp4_write_metadata (DB_playItem_t *it) {
         return -1;
     }
 
-    mp4p_atom_t *mp4file_updated = mp4tagutil_modify_meta(mp4file, it);
+    mp4p_atom_t *mp4file_updated = mp4tagutil_modify_meta(mp4file, file, it);
     if (!mp4file_updated) {
+        mp4p_atom_free_list(mp4file);
         mp4p_file_close(file);
         return -1;
     }
@@ -645,8 +695,56 @@ mp4_write_metadata (DB_playItem_t *it) {
     return 0;
 }
 
+static uint32_t
+_read_be32 (const uint8_t *p) {
+    return ((uint32_t)p[0] << 24) | ((uint32_t)p[1] << 16) | ((uint32_t)p[2] << 8) | p[3];
+}
+
+// Adds the text of the field. Many programs write a "data" atom for each value into the atom of the field, and mp4p loads
+// only the first one, so the others are read from the file.
+static void
+_append_text_values (DB_playItem_t *it, const char *key, mp4p_atom_t *meta_atom, mp4p_file_callbacks_t *file) {
+    mp4p_ilst_meta_t *meta = meta_atom->data;
+    deadbeef->pl_append_meta (it, key, meta->text);
+
+    uint32_t size = meta_atom->size - 8;
+    if (size <= mp4p_ilst_meta_atomdata_write (meta, NULL, 0)) {
+        return;
+    }
+    uint8_t *buffer = malloc (size);
+    if (!buffer) {
+        return;
+    }
+    off_t pos = file->tell (file);
+    file->seek (file, meta_atom->pos + 8, SEEK_SET);
+    if (file->read (file, buffer, size) == (ssize_t)size) {
+        int is_first = 1;
+        // size, "data", type of the data, locale, text
+        for (uint32_t offs = 0; size - offs >= 16;) {
+            const uint8_t *atom = buffer + offs;
+            uint32_t atom_size = _read_be32 (atom);
+            if (atom_size < 8 || atom_size > size - offs) {
+                break;
+            }
+            if (atom_size >= 16 && !memcmp (atom + 4, "data", 4)) {
+                if (!is_first && (_read_be32 (atom + 8) & 0xff) == 1) {
+                    char *text = strndup ((const char *)atom + 16, atom_size - 16);
+                    if (text) {
+                        deadbeef->pl_append_meta (it, key, text);
+                        free (text);
+                    }
+                }
+                is_first = 0;
+            }
+            offs += atom_size;
+        }
+    }
+    file->seek (file, pos, SEEK_SET);
+    free (buffer);
+}
+
 void
-mp4_load_tags (mp4p_atom_t *mp4file, DB_playItem_t *it) {
+mp4_load_tags (mp4p_atom_t *mp4file, mp4p_file_callbacks_t *file, DB_playItem_t *it) {
     int got_itunes_tags = 0;
     mp4p_atom_t *moov = mp4p_atom_find(mp4file, "moov");
 
@@ -689,7 +787,7 @@ mp4_load_tags (mp4p_atom_t *mp4file, DB_playItem_t *it) {
             for (; _mp4_atom_map[i]; i += 2) {
                 if (!strcasecmp (name, _mp4_atom_map[i])) {
                     if (meta->text) {
-                        deadbeef->pl_append_meta (it, _mp4_atom_map[i+1], meta->text);
+                        _append_text_values (it, _mp4_atom_map[i+1], meta_atom, file);
                     }
                     else if (meta->blob
                              && (meta->data_version_flags & 0xff) == MP4P_ILST_DATA_TYPE_BE_SIGNED_INT
@@ -701,7 +799,7 @@ mp4_load_tags (mp4p_atom_t *mp4file, DB_playItem_t *it) {
                         }
                         char s[30];
                         snprintf (s, sizeof (s), "%lld", (long long)value);
-                        deadbeef->pl_replace_meta (it, _mp4_atom_map[i+1], s);
+                        deadbeef->pl_append_meta (it, _mp4_atom_map[i+1], s);
                     }
                     else if (meta->values) {
                         if (!memcmp (meta_atom->type, "trkn", 4)) {
@@ -738,7 +836,7 @@ mp4_load_tags (mp4p_atom_t *mp4file, DB_playItem_t *it) {
                             if (meta->values[0]) {
                                 const char *genre = mp4p_genre_name_for_index(meta->values[0]);
                                 if (genre) {
-                                    deadbeef->pl_replace_meta (it, _mp4_atom_map[i+1], genre);
+                                    deadbeef->pl_append_meta (it, _mp4_atom_map[i+1], genre);
                                 }
                             }
                         }
@@ -754,7 +852,7 @@ mp4_load_tags (mp4p_atom_t *mp4file, DB_playItem_t *it) {
 
             if (!_mp4_atom_map[i] && meta->name && meta->text) {
                 // unknown field
-                deadbeef->pl_append_meta (it, meta->name, meta->text);
+                _append_text_values (it, meta->name, meta_atom, file);
             }
 
         }
@@ -771,11 +869,15 @@ mp4_load_tags (mp4p_atom_t *mp4file, DB_playItem_t *it) {
 int
 mp4_read_metadata_file (DB_playItem_t *it, mp4p_file_callbacks_t *cb) {
     mp4p_atom_t *mp4file = mp4p_open (cb);
+    if (!mp4p_atom_find (mp4file, "moov")) {
+        mp4p_atom_free_list (mp4file);
+        return -1;
+    }
 
     deadbeef->pl_delete_all_meta (it);
 
     // convert
-    mp4_load_tags (mp4file, it);
+    mp4_load_tags (mp4file, cb, it);
     mp4p_atom_free_list (mp4file);
     return 0;
 }
@@ -894,6 +996,12 @@ mp4_load_chapters (mp4p_atom_t *mp4file, mp4p_atom_t *trak, DB_FILE *fp, int jun
         mp4p_stsz_t *stsz = stsz_atom->data;
 
         if (mdhd->time_scale == 0 || stsz->number_of_entries == 0) {
+            return NULL;
+        }
+
+        // When all chapters have one size, the file has no table which would limit their number
+        int64_t file_size = deadbeef->fgetlength (fp);
+        if (file_size >= 0 && (uint64_t)stsz->sample_size * stsz->number_of_entries > (uint64_t)file_size) {
             return NULL;
         }
 

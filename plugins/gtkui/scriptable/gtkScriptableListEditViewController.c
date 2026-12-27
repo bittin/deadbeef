@@ -768,7 +768,7 @@ _did_edit_name (GtkCellRendererText *renderer, gchar *path, gchar *new_text, gpo
     // and don't attempt to re-enter edit mode.
 
     if (!(scriptableItemFlags (scriptableItemParent (item)) & SCRIPTABLE_FLAG_ALLOW_NON_UNIQUE_KEYS) &&
-        scriptableItemContainsSubItemWithName (scriptableItemParent (item), new_text)) {
+        scriptableItemHasSiblingWithName (item, new_text)) {
         _display_alert (
             _ ("Can't Do That"),
             _ ("Preset with this name already exists."),
@@ -776,11 +776,7 @@ _did_edit_name (GtkCellRendererText *renderer, gchar *path, gchar *new_text, gpo
             GTK_WINDOW (gtk_widget_get_toplevel (self->view)));
     }
     else if (!scriptableItemIsSubItemNameAllowed (scriptableItemParent (item), new_text)) {
-        _display_alert (
-            _ ("Can't Do That"),
-            _ ("This name is not allowed."),
-            _ ("Try a different name."),
-            GTK_WINDOW (gtk_widget_get_toplevel (self->view)));
+        gtkScriptableDisplayInvalidNameAlert (GTK_WINDOW (gtk_widget_get_toplevel (self->view)));
     }
     else {
         scriptableItemSetPropertyValueForKey (item, new_text, "name");
@@ -884,6 +880,15 @@ _did_reorder_items (GtkWidget *widget, GdkDragContext *context, gpointer user_da
     if (reload_needed) {
         _reload_data (self);
     }
+}
+
+void
+gtkScriptableDisplayInvalidNameAlert (GtkWindow *modalForWindow) {
+    _display_alert (
+        _("Can't Do That"),
+        _("This name is not allowed."),
+        _("Try a different name."),
+        modalForWindow);
 }
 
 static void

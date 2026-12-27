@@ -23,6 +23,7 @@
 
 #import <Cocoa/Cocoa.h>
 #import "AppDelegate.h"
+#import "CocoaUIActions.h"
 #import "DdbCocoaUI.h"
 #include <deadbeef/deadbeef.h>
 #import "DdbUndoBuffer.h"
@@ -36,6 +37,7 @@
 // On macOS it's defined by the application.
 DB_functions_t *deadbeef;
 #else
+#import "CommandLineFiles.h"
 extern DB_functions_t *deadbeef;
 #endif
 
@@ -54,6 +56,8 @@ int cocoaui_start(void) {
         const char *language = tinytext_language ();
         [NSBundle crUseLanguage:language != NULL ? @(language) : nil];
 #endif
+#else
+        DdbIgnoreCommandLineFilesInAppKit ();
 #endif
         UndoIntegrationInit();
         // The DSP scriptable code in this plugin is its own copy of shared/scriptable (not the core's), and it
@@ -147,6 +151,7 @@ ddb_cocoaui_api_t plugin = {
     .gui.plugin.stop = cocoaui_stop,
     .gui.plugin.connect = cocoaui_connect,
     .gui.plugin.message = cocoaui_message,
+    .gui.plugin.get_actions = CocoaUIGetActions,
 #ifndef DISABLE_METAL
     .gui.plugin.configdialog = settings_dlg,
 #endif

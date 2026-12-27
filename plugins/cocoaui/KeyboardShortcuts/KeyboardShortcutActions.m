@@ -22,8 +22,10 @@
 */
 
 #import "ActionDisplayName.h"
+#import "CocoaUIActions.h"
 #import "KeyboardShortcutActions.h"
 #import "Localization.h"
+#import "PluginActionRunner.h"
 
 extern DB_functions_t *deadbeef;
 
@@ -72,6 +74,23 @@ _is_shell_commands (DB_plugin_t *plugin) {
     return _plugin_is (plugin, "shellexec");
 }
 
+/// The plugin which this code is a part of. Its id and its name are different on each system.
+static BOOL
+_is_user_interface (DB_plugin_t *plugin) {
+    return plugin->get_actions == CocoaUIGetActions;
+}
+
+static BOOL
+_has_prefix (const char *title, const char *prefix) {
+    return !strncmp (title, prefix, strlen (prefix));
+}
+
+/// Is the first part of the title said by the group already? "ReplayGain" isn't: its actions are among those for tracks.
+static BOOL
+_group_replaces_first_part (DB_plugin_t *plugin, const char *title) {
+    return (plugin == NULL || _is_player (plugin) || _is_user_interface (plugin)) && !_has_prefix (title, "ReplayGain/");
+}
+
 static NSString *
 _display_text (DB_plugin_t *plugin, const char *title) {
     if (plugin != NULL && _is_shell_commands (plugin)) {
@@ -80,8 +99,8 @@ _display_text (DB_plugin_t *plugin, const char *title) {
         return [text stringByReplacingOccurrencesOfString:@"\\/" withString:@"/"];
     }
     NSArray<NSString *> *path = DdbActionDisplayPath (title);
-    if (path.count > 1 && (plugin == NULL || _is_player (plugin))) {
-        path = [path subarrayWithRange:NSMakeRange (1, path.count - 1)]; // the group says it
+    if (path.count > 1 && _group_replaces_first_part (plugin, title)) {
+        path = [path subarrayWithRange:NSMakeRange (1, path.count - 1)];
     }
     return [path componentsJoinedByString:@" ▸ "];
 }
@@ -203,6 +222,7 @@ _contexts_of_action (DB_plugin_action_t *action) {
     NSMutableArray<KeyboardShortcutAction *> *playback = [NSMutableArray new];
     NSMutableArray<KeyboardShortcutAction *> *playlists = [NSMutableArray new];
     NSMutableArray<KeyboardShortcutAction *> *tracks = [NSMutableArray new];
+    NSMutableArray<KeyboardShortcutAction *> *general = [NSMutableArray new];
     NSMutableArray<KeyboardShortcutAction *> *shellCommands = [NSMutableArray new];
     NSMutableDictionary<NSString *, NSMutableArray<KeyboardShortcutAction *> *> *others = [NSMutableDictionary new];
 
@@ -233,7 +253,7 @@ _contexts_of_action (DB_plugin_action_t *action) {
         if (_is_shell_commands (plugin)) {
             [shellCommands addObject:action];
         }
-        else if (!_is_player (plugin)) {
+        else if (!_is_player (plugin) && !_is_user_interface (plugin)) {
             NSString *pluginName = @(plugin->name ?: plugin->id ?: "") ?: @"";
             if (others[pluginName] == nil) {
                 others[pluginName] = [NSMutableArray new];
@@ -243,11 +263,14 @@ _contexts_of_action (DB_plugin_action_t *action) {
         else if (action.worksOnTracks) {
             [tracks addObject:action];
         }
-        else if (!strncmp (pluginAction->title, "Playback/", 9)) {
+        else if (_has_prefix (pluginAction->title, "Playback/")) {
             [playback addObject:action];
         }
-        else {
+        else if (_is_player (plugin) || _has_prefix (pluginAction->title, "File/") || _has_prefix (pluginAction->title, "Edit/")) {
             [playlists addObject:action];
+        }
+        else {
+            [general addObject:action];
         }
         return YES;
     }];
@@ -265,6 +288,7 @@ _contexts_of_action (DB_plugin_action_t *action) {
     addGroup (_(@"Playback"), playback);
     addGroup (_(@"Playlists"), playlists);
     addGroup (_(@"Tracks"), tracks);
+    addGroup (_(@"General"), general);
     addGroup (_(@"Shell Commands"), shellCommands);
     for (NSString *pluginName in [others.allKeys sortedArrayUsingSelector:@selector(localizedStandardCompare:)]) {
         addGroup (pluginName, others[pluginName]);
@@ -333,32 +357,6 @@ _contexts_of_action (DB_plugin_action_t *action) {
     return [name hasPrefix:@"seek_"] || [name hasPrefix:@"volume_"];
 }
 
-/// The way of the plugins for the API before 1.5: the caller goes through the tracks
-static void
-_run_old_callback (DB_plugin_action_t *action, ddb_action_context_t context, ddb_playlist_t *plt, ddb_playItem_t *track) {
-    if (context == DDB_ACTION_CTX_MAIN || (action->flags & DB_ACTION_CAN_MULTIPLE_TRACKS)) {
-        action->callback (action, NULL);
-        return;
-    }
-    if (context == DDB_ACTION_CTX_NOWPLAYING) {
-        action->callback (action, track);
-        return;
-    }
-    if (context == DDB_ACTION_CTX_PLAYLIST && (action->flags & DB_ACTION_PLAYLIST)) {
-        action->callback (action, plt);
-        return;
-    }
-    ddb_playItem_t *it = deadbeef->plt_get_first (plt, PL_MAIN);
-    while (it != NULL) {
-        if (context == DDB_ACTION_CTX_PLAYLIST || deadbeef->pl_is_selected (it)) {
-            action->callback (action, it);
-        }
-        ddb_playItem_t *next = deadbeef->pl_get_next (it, PL_MAIN);
-        deadbeef->pl_item_unref (it);
-        it = next;
-    }
-}
-
 - (BOOL)runActionWithName:(NSString *)name context:(ddb_action_context_t)context {
     ddb_playlist_t *plt = NULL;
     ddb_playItem_t *track = NULL;
@@ -401,12 +399,7 @@ _run_old_callback (DB_plugin_action_t *action, ddb_action_context_t context, ddb
         if (plt != NULL) {
             deadbeef->action_set_playlist (plt);
         }
-        if (action->callback2 != NULL) {
-            action->callback2 (action, context);
-        }
-        else {
-            _run_old_callback (action, context, plt, track);
-        }
+        DdbRunPluginAction (action, context, plt, track);
         if (plt != NULL) {
             deadbeef->action_set_playlist (NULL);
         }

@@ -23,7 +23,10 @@ test_sources = files(run_command(glob_cmd, meson.current_source_dir(),
     '--add=../external/googletest/googletest/src/gtest-all.cc',
     '../external/mp4p/src/*.c',
     '../external/wcwidth/*.c',
+    '--add=../plugins/converter/presetfiles.c',
     '--add=../plugins/gtkui/layoutmanager.c',
+    '--add=../plugins/gtkui/trkproperties_edit.c',
+    '--add=../plugins/gtkui/trkproperties_write.c',
     '../plugins/m3u/*.c',
     '../plugins/mp3/*.c',
     '../plugins/nullout/*.c',
@@ -40,7 +43,24 @@ test_sources = files(run_command(glob_cmd, meson.current_source_dir(),
     '--exclude=../shared/scope/', # no test uses it
     '--exclude=../shared/windows/',
     '--exclude=../src/main.c',
+    '--exclude=OggFlacTests.cpp', # below
+    '--exclude=VorbisTagTests.cpp',
     check: true).stdout().split())
+
+# The tests of the vorbis and flac plugins are left out without their libraries
+test_libs = []
+flac_test_args = []
+if build['liboggedit'] and build['flac']
+    test_sources += files('OggFlacTests.cpp', '../plugins/flac/flac.c')
+    test_deps += [deps['flac'], deps['ogg']]
+    test_libs += liboggedit_lib
+    flac_test_args += '-DUSE_OGGEDIT=1'
+endif
+if build['liboggedit'] and deps['vorbis'].found()
+    test_sources += files('VorbisTagTests.cpp', '../plugins/vorbis/vorbis.c')
+    test_deps += [deps['vorbis'], deps['ogg']]
+    test_libs += liboggedit_lib
+endif
 
 test_inc = include_directories(
     '../external/googletest/googletest',
@@ -73,19 +93,46 @@ test_args = [
     '-DUSE_LIBMPG123',
     '-DXCTEST',
     '-DGOOGLETEST_STATIC',
-]
+] + flac_test_args
 if staticlink
     test_args += '-I' + static_deps / 'include'
 endif
+
+# plugin_cpp_dep: static builds link C++ with apgcc, which doesn't add the C++ library
+test_deps += [deps['dl'], deps['m'], deps['threads'], plugin_cpp_dep]
+test_options = ['c_std=c99', 'cpp_std=c++17', 'optimization=3', 'debug=true']
 
 runtests = executable('runtests', test_sources,
     include_directories: test_inc,
     c_args: test_args,
     cpp_args: test_args,
-    # plugin_cpp_dep: static builds link C++ with apgcc, which doesn't add the C++ library
-    dependencies: test_deps + [deps['dl'], deps['m'], deps['threads'], plugin_cpp_dep],
-    override_options: ['c_std=c99', 'cpp_std=c++17', 'optimization=3', 'debug=true'],
+    link_with: test_libs,
+    dependencies: test_deps,
+    override_options: test_options,
     build_by_default: false)
+
+# "runtests" converts text with the code for macOS (ConvertUTF); this one has the tests of junklib with iconv, which is
+# used on Linux and Windows. Everything else is the same, and not compiled again.
+have_iconv_tests = deps['iconv'].found()
+if have_iconv_tests
+    junklib_sources = files('../src/junklib.c', 'JunklibTests.cpp')
+    common_sources = []
+    foreach source : test_sources
+        name = fs.name(source)
+        if name != 'junklib.c' and (not name.endswith('Tests.cpp'))
+            common_sources += source
+        endif
+    endforeach
+    runtests_iconv = executable('runtests-iconv', junklib_sources,
+        objects: runtests.extract_objects(common_sources),
+        include_directories: test_inc,
+        c_args: test_args + '-DHAVE_ICONV=1',
+        cpp_args: test_args + '-DHAVE_ICONV=1',
+        link_with: test_libs,
+        dependencies: [test_deps, deps['iconv']],
+        override_options: test_options,
+        build_by_default: false)
+endif
 
 # A fresh copy of the test data for every run
 test_workdir = meson.current_build_dir() / 'run'
@@ -108,3 +155,13 @@ test('runtests', runtests,
     env: test_env,
     depends: test_data,
     timeout: 300)
+
+if have_iconv_tests
+    test('runtests-iconv', runtests_iconv,
+        protocol: 'gtest',
+        workdir: test_workdir,
+        env: test_env,
+        depends: test_data,
+        is_parallel: false, # uses the same files as "runtests"
+        timeout: 300)
+endif

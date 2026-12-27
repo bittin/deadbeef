@@ -919,6 +919,10 @@ artwork_listener (ddb_artwork_listener_event_t event, void *user_data, int64_t p
         [imgColor set];
         [NSBezierPath fillRect:maskRect];
         CGContextRestoreGState(c);
+
+        // The icon is there instead of the text of the column, such as the numbers in the playback queue
+        deadbeef->pl_item_unref (playing_track);
+        return;
     }
 
     if (playing_track) {
@@ -1310,6 +1314,7 @@ artwork_listener (ddb_artwork_listener_event_t event, void *user_data, int64_t p
         }
         BOOL isSamePlaylist = plt == self.shownPlaylist;
         self.shownPlaylist = plt;
+        listview.contentView.playlistIdentity = (uintptr_t)plt;
         deadbeef->plt_unref (plt);
 
         if ([self playlistIter] != PL_MAIN) {
@@ -1803,10 +1808,6 @@ artwork_listener (ddb_artwork_listener_event_t event, void *user_data, int64_t p
 }
 
 - (void)trackContextMenuDidDeleteFiles:(TrackContextMenu *)trackContextMenu cancelled:(BOOL)cancelled {
-    if (!cancelled) {
-        deadbeef->pl_save_all ();
-        deadbeef->sendmessage (DB_EV_PLAYLISTCHANGED, 0, DDB_PLAYLIST_CHANGE_CONTENT, 0);
-    }
 }
 
 #pragma mark -

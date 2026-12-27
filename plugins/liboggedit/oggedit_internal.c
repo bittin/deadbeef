@@ -133,9 +133,13 @@ static bool ensure_directory(const char *path)
 
 FILE *open_new_file(const char *outname)
 {
-    char outpath[PATH_MAX];
-    strcpy(outpath, outname);
-    if (!ensure_directory(dirname(outpath)))
+    char *outpath = strdup(outname);
+    if (!outpath)
+        return NULL;
+
+    const bool is_dir = ensure_directory(dirname(outpath));
+    free(outpath);
+    if (!is_dir)
         return NULL;
 
     platform_unlink(outname);
@@ -144,7 +148,8 @@ FILE *open_new_file(const char *outname)
 
 int open_temp_file(const char *fname, char *tempname, FILE **out)
 {
-    snprintf(tempname, PATH_MAX, "%s.temp", fname);
+    if (platform_temp_path_for(fname, ".temp", tempname, PATH_MAX))
+        return OGGEDIT_CANNOT_OPEN_TEMPORARY_FILE;
     platform_unlink(tempname);
     /* The same as freopen with "abx", which on Windows doesn't take UTF-8 paths */
     fclose(*out);
@@ -167,6 +172,14 @@ off_t file_size(const char *fname)
         return OGGEDIT_STAT_FAILED;
 
     return sb.st_size;
+}
+
+bool close_written_file(FILE **out)
+{
+    /* What is still in the buffer is written now, so this can fail like any other write */
+    FILE *file = *out;
+    *out = NULL;
+    return !fclose(file);
 }
 
 void cleanup(DB_FILE *in, FILE *out, ogg_sync_state *oy, void *buffer)
@@ -192,8 +205,10 @@ static int64_t get_page(DB_FILE *in, ogg_sync_state *oy, ogg_page *og)
             return OGGEDIT_CANT_FIND_STREAM;
 
         const size_t bytes = in->vfs->read(buffer, 1, CHUNKSIZE, in);
-        if (!bytes)
-            return OGGEDIT_EOF;
+        if (!bytes) {
+            /* An unknown length isn't positive, and then every end is taken for the real one */
+            return in->vfs->tell(in) < in->vfs->getlength(in) ? OGGEDIT_READ_ERROR : OGGEDIT_EOF;
+        }
 
         ogg_sync_wrote(oy, bytes);
     }
@@ -464,14 +479,25 @@ size_t vc_size(const char *vendor, size_t num_tags, char **tags)
     return metadata_size;
 }
 
-int64_t copy_remaining_pages(DB_FILE *in, FILE *out, ogg_sync_state *oy, const int64_t codec_serial, uint32_t pageno)
+int64_t copy_remaining_pages(DB_FILE *in, FILE *out, ogg_sync_state *oy, const ogg_page *header, const int64_t codec_serial, const size_t num_headers, uint32_t pageno)
 {
-    /* Skip past the codec header packets */
-    ogg_page og;
-    int64_t serial;
+    /* Skip past the codec header packets, the first of which begins on the page that was read already.
+       They are counted, since a page has no position when no packet ends on it. */
+    ogg_page og = *header;
+    int64_t serial = codec_serial;
+    size_t packets = 0;
+    while ((packets += serial == codec_serial ? ogg_page_packets(&og) : 0) < num_headers) {
+        serial = get_page(in, oy, &og);
+        if (serial <= OGGEDIT_EOF)
+            return serial;
+        if (serial != codec_serial && !write_page(out, &og))
+            return OGGEDIT_WRITE_ERROR;
+    }
+
+    /* Also skip what earlier versions have left behind the headers: the end of longer header packets */
     do
         serial = get_page(in, oy, &og);
-    while (serial > OGGEDIT_EOF && serial == codec_serial && ogg_page_granulepos(&og) == 0);
+    while (serial == codec_serial && (ogg_page_continued(&og) || ogg_page_granulepos(&og) == 0));
     if (serial <= OGGEDIT_EOF)
         return serial;
 

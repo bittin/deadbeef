@@ -182,8 +182,8 @@ encoder_preset_load (const char *fname) {
 // @return -1 on path/write error, -2 if file already exists
 int
 encoder_preset_save (ddb_encoder_preset_t *p, int overwrite) {
-    if (!p->title || !p->title[0]) {
-        trace ("encoder_preset_save: empty title\n");
+    if (!p->title || !platform_is_file_name_allowed (p->title)) {
+        trace ("encoder_preset_save: the title is empty, or can't be the name of a file\n");
         return -1;
     }
     const char *confdir = deadbeef->get_system_dir (DDB_SYS_DIR_CONFIG);
@@ -225,8 +225,12 @@ encoder_preset_save (ddb_encoder_preset_t *p, int overwrite) {
     fprintf (fp, "tag_oggvorbis %d\n", p->tag_oggvorbis);
     fprintf (fp, "tag_mp4 %d\n", p->tag_mp4);
 
-    fclose (fp);
-    return 0;
+    // the disk can be full
+    int err = ferror (fp);
+    if (fclose (fp) != 0) {
+        err = 1;
+    }
+    return err ? -1 : 0;
 }
 
 void
@@ -389,8 +393,8 @@ dsp_preset_load (const char *fname) {
 
 int
 dsp_preset_save (ddb_dsp_preset_t *p, int overwrite) {
-    if (!p->title || !p->title[0]) {
-        trace ("dsp_preset_save: empty title\n");
+    if (!p->title || !platform_is_file_name_allowed (p->title)) {
+        trace ("dsp_preset_save: the title is empty, or can't be the name of a file\n");
         return -1;
     }
     const char *confdir = deadbeef->get_system_dir (DDB_SYS_DIR_CONFIG);
@@ -1118,14 +1122,18 @@ _copy_file (const char *in, const char *out) {
         }
     }
 
+    char tmp_out[PLATFORM_PATH_MAX];
+    if (platform_temp_path_for (out, ".part", tmp_out, sizeof (tmp_out)) != 0) {
+        trace_err ("Failed to copy to %s: the file name is too long\n", out);
+        return -1;
+    }
+
     DB_FILE *infile = deadbeef->fopen (in);
     if (!infile) {
         trace ("Failed to open file %s for reading\n", in);
         return -1;
     }
 
-    char tmp_out[PLATFORM_PATH_MAX];
-    snprintf (tmp_out, sizeof (tmp_out), "%s.part", out);
     FILE *fout = fopen (tmp_out, "w+b");
     if (!fout) {
         trace ("Failed to open file %s for writing\n", tmp_out);

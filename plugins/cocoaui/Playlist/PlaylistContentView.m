@@ -41,7 +41,11 @@ static int grouptitleheight = 22;
 @property (nonatomic) int area_selection_start;
 @property (nonatomic) int area_selection_end;
 
+// The row from which Shift selects a range, with the mouse and with the arrow keys: the row of the last click (or arrow
+// key) without Shift. -1: the row which has the cursor when Shift is used.
 @property (nonatomic) int shift_sel_anchor;
+// The same for the playlists which were shown before, by their identity
+@property (nonatomic) NSMutableDictionary<NSNumber *, NSNumber *> *anchorsOfOtherPlaylists;
 
 @property (nonatomic) NSMutableArray<PlaylistGroup *> *groups;
 @property (nonatomic,readwrite) int grouptitle_height;
@@ -76,6 +80,8 @@ static int grouptitleheight = 22;
     self.groups = [NSMutableArray new];
 
     self.groups_build_idx = -1;
+    self.shift_sel_anchor = -1;
+    self.anchorsOfOtherPlaylists = [NSMutableDictionary new];
 
     [self registerForDraggedTypes:@[ddbPlaylistItemsUTIType, ddbPlaylistDataUTIType, NSFilenamesPboardType]];
 
@@ -713,6 +719,11 @@ static int grouptitleheight = 22;
 - (void)mouseDown:(NSEvent *)event {
     [self.window makeFirstResponder:self];
 
+    // The press before may have had no release here: the context menu takes it. What it left would turn this click into
+    // one without Shift when the button is released.
+    _dragwait = NO;
+    _areaselect = NO;
+
     [self groupCheck];
 
     if (!(self.dataModel).rowCount) {
@@ -747,7 +758,9 @@ static int grouptitleheight = 22;
             [self drawRow:sel];
             [self.dataModel unrefRow:it];
         }
-        self.shift_sel_anchor = (self.dataModel).cursor;
+        if (event.buttonNumber != 0 || !(event.modifierFlags & NSEventModifierFlagShift)) {
+            self.shift_sel_anchor = sel;
+        }
     }
 
     // single selection
@@ -779,8 +792,9 @@ static int grouptitleheight = 22;
                 idx += group->num_items;
             }
         }
-        int start = MIN (prev, sel_cursor);
-        int end = MAX (prev, sel_cursor);
+        int anchor = [self rangeAnchorWithCursor:prev];
+        int start = MIN (anchor, sel_cursor);
+        int end = MAX (anchor, sel_cursor);
         int idx = 0;
         BOOL selectionDidChange = NO;
         for (DdbListviewRow_t it = (self.dataModel).firstRow; it != (self.dataModel).invalidRow; idx++) {
@@ -813,6 +827,54 @@ static int grouptitleheight = 22;
     }
     if (prev != -1 && prev != cursor) {
         [self drawRow:prev];
+    }
+}
+
+/// Where the range starts which is selected now; the next ranges start there too. Without a cursor it is the first row.
+- (int)rangeAnchorWithCursor:(int)cursor {
+    if (_shift_sel_anchor == -1) {
+        _shift_sel_anchor = MAX (cursor, 0);
+    }
+    return _shift_sel_anchor;
+}
+
+- (void)setPlaylistIdentity:(uintptr_t)playlistIdentity {
+    if (_playlistIdentity == playlistIdentity) {
+        return;
+    }
+    self.anchorsOfOtherPlaylists[@(_playlistIdentity)] = @(self.shift_sel_anchor);
+    _playlistIdentity = playlistIdentity;
+    NSNumber *anchor = self.anchorsOfOtherPlaylists[@(playlistIdentity)];
+    self.shift_sel_anchor = anchor != nil ? anchor.intValue : -1;
+}
+
+/// The rows may be others after a reload, or the program selected something else meanwhile. The range still starts at the
+/// same row if everything from there to the cursor is selected, otherwise the next one starts at the cursor.
+- (void)validateRangeAnchor {
+    if (_shift_sel_anchor == -1) {
+        return;
+    }
+    int cursor = (self.dataModel).cursor;
+    int start = MIN (_shift_sel_anchor, cursor);
+    int end = MAX (_shift_sel_anchor, cursor);
+    BOOL isSelected = start >= 0 && end < (self.dataModel).rowCount;
+    if (isSelected) {
+        DdbListviewRow_t it = [self.dataModel rowForIndex:start];
+        for (int idx = start; idx <= end; idx++) {
+            if (it == (self.dataModel).invalidRow || ![self.dataModel rowSelected:it]) {
+                isSelected = NO;
+                break;
+            }
+            DdbListviewRow_t next = [self.dataModel nextRow:it];
+            [self.dataModel unrefRow:it];
+            it = next;
+        }
+        if (it != (self.dataModel).invalidRow) {
+            [self.dataModel unrefRow:it];
+        }
+    }
+    if (!isSelected) {
+        _shift_sel_anchor = -1;
     }
 }
 
@@ -968,6 +1030,7 @@ static int grouptitleheight = 22;
             }
         }
         int prev = (self.dataModel).cursor;
+        int anchor = [self rangeAnchorWithCursor:prev];
         if (sel != -1) {
             self.dataModel.cursor = sel;
         }
@@ -986,8 +1049,8 @@ static int grouptitleheight = 22;
                     idx += group->num_items;
                 }
             }
-            int start = MIN (y, _shift_sel_anchor);
-            int end = MAX (y, _shift_sel_anchor);
+            int start = MIN (y, anchor);
+            int end = MAX (y, anchor);
 
             int nchanged = 0;
 
@@ -1294,8 +1357,9 @@ static int grouptitleheight = 22;
                 self.dataModel.cursor = cursor;
                 self.scrollForPos = [self rowPosForIndex:cursor];
                 // select all between shift_sel_anchor and deadbeef->pl_get_cursor (ps->iterator)
-                int start = MIN (cursor, _shift_sel_anchor);
-                int end = MAX (cursor, _shift_sel_anchor);
+                int anchor = [self rangeAnchorWithCursor:prev];
+                int start = MIN (cursor, anchor);
+                int end = MAX (cursor, anchor);
 
                 int nchanged = 0;
                 int idx = 0;
@@ -1317,6 +1381,11 @@ static int grouptitleheight = 22;
                     [self.dataModel unrefRow:it];
                     it = next;
                 }
+                // the frame of the cursor has moved, also between rows which stay selected
+                if (prev != -1) {
+                    [self drawRow:prev];
+                }
+                [self drawRow:cursor];
                 if (nchanged > 0) {
                     // once, not for every row (the delegate posts an event for each call)
                     [self.delegate selectionChanged:(self.dataModel).invalidRow];
@@ -1324,8 +1393,8 @@ static int grouptitleheight = 22;
             }
         }
         else if (prev != cursor) {
-            _shift_sel_anchor = cursor;
             [self setCursor:cursor noscroll:NO];
+            _shift_sel_anchor = cursor;
         }
     }
 }
@@ -1378,6 +1447,7 @@ static int grouptitleheight = 22;
     BOOL partialRedraw = [self canPartiallyRedrawWithPrevCursor:prevCursor newCursor:cursor];
 
     self.dataModel.cursor = cursor;
+    self.shift_sel_anchor = -1;
 
     DdbListviewRow_t row = [self.dataModel rowForIndex:cursor];
     if (row != (self.dataModel).invalidRow && ![self.dataModel rowSelected:row]) {
@@ -1553,6 +1623,9 @@ static int grouptitleheight = 22;
 }
 
 - (void)reloadData {
+    deadbeef->pl_lock ();
+    [self validateRangeAnchor];
+    deadbeef->pl_unlock ();
     [self initGroups];
     self.needsDisplay = YES;
 }

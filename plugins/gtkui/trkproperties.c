@@ -45,6 +45,8 @@
 #include "tagwritersettings.h"
 #include "trkproperties.h"
 #include "trkproperties_artwork.h"
+#include "trkproperties_edit.h"
+#include "trkproperties_write.h"
 #include "wingeom.h"
 #include "../../src/utf8.h"
 
@@ -66,6 +68,7 @@ static int progress_aborted;
 static int last_ctx;
 static ddb_playlist_t *last_plt;
 static trkproperties_delegate_t *_delegate;
+static int _busy; // A dialog is open (see _run_dialog), or the tags are being written
 
 
 // Max length of a string displayed in the TableView
@@ -108,19 +111,56 @@ clip_multiline_value (const char *v) {
     return clipped_val;
 }
 
+int trkproperties_block_keyhandler = 0;
+
+// The focus stays in the table when the window is closed with its close button, or gets other tracks, so a value can still
+// be edited then. Ends the edit: the typed text is stored, or dropped if cancel is set.
+static void
+_end_table_edit (int cancel) {
+    if (!trackproperties) {
+        return;
+    }
+    GtkWidget *editor = gtk_window_get_focus (GTK_WINDOW (trackproperties));
+    if (!editor || !DDB_IS_CELL_EDITABLE_TEXT_VIEW (editor)) {
+        return;
+    }
+    g_object_ref (editor);
+    if (cancel) {
+        g_object_set (editor, "editing-canceled", TRUE, NULL);
+    }
+    gtk_cell_editable_editing_done (GTK_CELL_EDITABLE (editor));
+    gtk_cell_editable_remove_widget (GTK_CELL_EDITABLE (editor));
+    g_object_unref (editor);
+    trkproperties_block_keyhandler = 0;
+}
+
+// The window can't be closed or get other tracks while one of its dialogs is open: the dialog uses the table and the tracks
+static int
+_run_dialog (GtkWidget *dlg) {
+    _busy++;
+    int response = gtk_dialog_run (GTK_DIALOG (dlg));
+    _busy--;
+    return response;
+}
 
 gboolean
 on_trackproperties_delete_event        (GtkWidget       *widget,
                                         GdkEvent        *event,
                                         gpointer         user_data)
 {
+    if (_busy) {
+        return TRUE;
+    }
+
+    _end_table_edit (0);
+
     if (trkproperties_modified) {
         GtkWidget *dlg = gtk_message_dialog_new (GTK_WINDOW (trackproperties), GTK_DIALOG_MODAL, GTK_MESSAGE_WARNING, GTK_BUTTONS_YES_NO, _("You've modified data for this track."));
         gtk_window_set_transient_for (GTK_WINDOW (dlg), GTK_WINDOW (trackproperties));
         gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dlg), _("Really close the window?"));
         gtk_window_set_title (GTK_WINDOW (dlg), _("Warning"));
 
-        int response = gtk_dialog_run (GTK_DIALOG (dlg));
+        int response = _run_dialog (dlg);
         gtk_widget_destroy (dlg);
         if (response != GTK_RESPONSE_YES) {
             return TRUE;
@@ -134,8 +174,6 @@ on_trackproperties_delete_event        (GtkWidget       *widget,
 
     return TRUE;
 }
-
-int trkproperties_block_keyhandler = 0;
 
 gboolean
 on_trackproperties_key_press_event     (GtkWidget       *widget,
@@ -167,6 +205,9 @@ void
 trkproperties_destroy (void) {
     if (trackproperties) {
         on_trackproperties_delete_event (trackproperties, NULL, NULL);
+        if (trackproperties) {
+            return; // still open, and needs the playlist
+        }
     }
     if (last_plt) {
         deadbeef->plt_unref (last_plt);
@@ -249,10 +290,8 @@ on_metadata_edited (GtkCellRendererText *renderer, gchar *path, gchar *new_text,
         svalue = "";
     }
 
-    // The multiple values case gets cleared on attempt to edit,
-    // that's why the change gets applied unconditionally for multivalue case
     int imult = g_value_get_int (&mult);
-    if (strcmp (svalue, new_text) || imult) {
+    if (trkproperties_is_edit_stored (imult, svalue, new_text)) {
         _apply_field_to_all_tracks (skey, new_text);
         _set_metadata_row(store, &iter, skey, 0, stitle, new_text);
         trkproperties_modified = 1;
@@ -265,6 +304,14 @@ on_metadata_edited (GtkCellRendererText *renderer, gchar *path, gchar *new_text,
     trkproperties_block_keyhandler = 0;
 }
 
+// The text view of the renderer would insert a tab character: Tab ends the edit, as in other tables
+static void
+on_metadata_editing_started (GtkCellRenderer *renderer, GtkCellEditable *editable, gchar *path, gpointer user_data) {
+    if (GTK_IS_TEXT_VIEW (editable)) {
+        gtk_text_view_set_accepts_tab (GTK_TEXT_VIEW (editable), FALSE);
+    }
+}
+
 static void
 _set_metadata_row(GtkListStore *store, GtkTreeIter *iter, const char *key, int is_mult, const char *title, char *value) {
     char *clipped_val = clip_multiline_value (value);
@@ -273,32 +320,34 @@ _set_metadata_row(GtkListStore *store, GtkTreeIter *iter, const char *key, int i
     free (clipped_val);
 }
 
+static void
+_set_metadata_row_from_tracks (GtkListStore *store, GtkTreeIter *iter, const char *key, const char *title, DB_playItem_t **tracks, int numtracks) {
+    int n = 0;
+    char *val = trkproperties_field_value (key, tracks, numtracks, &n);
+    if (n) {
+        char *mult_val = g_strconcat (_("[Multiple Values] "), val, NULL);
+        _set_metadata_row (store, iter, key, n, title, mult_val);
+        g_free (mult_val);
+    }
+    else {
+        _set_metadata_row (store, iter, key, n, title, val);
+    }
+    free (val);
+}
+
 void
 add_field (GtkListStore *store, const char *key, const char *title, int is_prop, DB_playItem_t **tracks, int numtracks) {
-    size_t val_len = 5000;
-    char *val = malloc(val_len);
-
-    // get value to edit
-    const char *mult = is_prop ? "" : _("[Multiple Values] ");
-    size_t ml = strlen (mult);
-    memcpy (val, mult, ml+1);
-    int n = trkproperties_get_field_value (val + ml, (int)(val_len - ml), key, tracks, numtracks);
-
     GtkTreeIter iter;
     gtk_list_store_append (store, &iter);
     if (!is_prop) {
-        char *v = val;
-        if (!n) {
-            v += ml;
-        }
-
-        _set_metadata_row(store, &iter, key, n, title, v);
+        _set_metadata_row_from_tracks (store, &iter, key, title, tracks, numtracks);
     }
     else {
-        gtk_list_store_set (store, &iter, META_COL_TITLE, title, META_COL_DISPLAY_VAL, n ? val : val + ml, META_COL_PANGO_WEIGHT, PANGO_WEIGHT_NORMAL, -1);
+        int n = 0;
+        char *val = trkproperties_field_value (key, tracks, numtracks, &n);
+        gtk_list_store_set (store, &iter, META_COL_TITLE, title, META_COL_DISPLAY_VAL, val, META_COL_PANGO_WEIGHT, PANGO_WEIGHT_NORMAL, -1);
+        free (val);
     }
-
-    free (val);
 }
 
 void
@@ -311,7 +360,7 @@ add_field_section(GtkListStore *store, const char *title, const char *value) {
 static char *
 _formatted_title_for_unknown_key(const char *key) {
     size_t l = strlen (key);
-    char *title = malloc(l*4);
+    char *title = malloc(l*4 + sizeof ("<>"));
     title[0] = '<';
     char *t = title + 1;
     const char *p = key;
@@ -444,6 +493,26 @@ trkproperties_fill_metadata (void) {
 }
 
 void
+trkproperties_playlist_content_changed (void) {
+    // The table shows copies of the tracks, with the edits: it stays as it is, also the text which is being typed
+    if (trackproperties) {
+        trkproperties_artwork_reload (tracks, numtracks);
+    }
+}
+
+// Returns 0 if the window can't get other tracks now
+static int
+_prepare_for_other_tracks (void) {
+    if (_busy) {
+        gtk_window_present (GTK_WINDOW (trackproperties));
+        return 0;
+    }
+    // A text which is being typed belongs to the old tracks
+    _end_table_edit (1);
+    return 1;
+}
+
+void
 show_track_properties_dlg_with_current_track_list (void) {
     GtkTreeView *tree;
     GtkTreeView *proptree;
@@ -461,6 +530,7 @@ show_track_properties_dlg_with_current_track_list (void) {
         rend_text2 = GTK_CELL_RENDERER (ddb_cell_renderer_text_multiline_new ());
         g_object_set (G_OBJECT (rend_text2), "editable", TRUE, "ellipsize", PANGO_ELLIPSIZE_END, NULL);
 
+        g_signal_connect ((gpointer)rend_text2, "editing-started", G_CALLBACK (on_metadata_editing_started), NULL);
         g_signal_connect ((gpointer)rend_text2, "edited", G_CALLBACK (on_metadata_edited), store);
 
         GtkTreeViewColumn *col1 = gtk_tree_view_column_new_with_attributes (_("Name"), rend_text, "text", META_COL_TITLE, NULL);
@@ -518,6 +588,9 @@ _cleanup_track_list (void) {
 
 void
 show_track_properties_dlg_with_track_list (ddb_playItem_t **track_list, int count) {
+    if (!_prepare_for_other_tracks ()) {
+        return;
+    }
     _cleanup_track_list ();
 
     if (count == 0) {
@@ -539,6 +612,9 @@ show_track_properties_dlg_with_track_list (ddb_playItem_t **track_list, int coun
 
 void
 show_track_properties_dlg (int ctx, ddb_playlist_t *plt) {
+    if (!_prepare_for_other_tracks ()) {
+        return;
+    }
     _cleanup_track_list();
 
     last_ctx = ctx;
@@ -569,30 +645,51 @@ trkproperties_set_delegate (trkproperties_delegate_t *delegate) {
     _delegate = delegate;
 }
 
+// The number of files which are named in the message about tags which couldn't be written
+#define MAX_FAILED_FILE_NAMES 5
+
+static void
+_report_failed_files (const char *names, int count) {
+    GtkWidget *dlg = gtk_message_dialog_new (GTK_WINDOW (trackproperties), GTK_DIALOG_MODAL, GTK_MESSAGE_WARNING, GTK_BUTTONS_OK, P_("The tags of %ld file couldn't be written.", "The tags of %ld files couldn't be written.", count), (long)count);
+    int more = count - MAX_FAILED_FILE_NAMES;
+    if (more > 0) {
+        char text[200];
+        snprintf (text, sizeof (text), P_("+ %ld more item", "+ %ld more items", more), (long)more);
+        gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dlg), "%s\n%s", names, text);
+    }
+    else {
+        gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dlg), "%s", names);
+    }
+    gtk_window_set_title (GTK_WINDOW (dlg), _("Warning"));
+    _run_dialog (dlg);
+    gtk_widget_destroy (dlg);
+}
+
 static gboolean
 write_finished_cb (void *ctx) {
-    deadbeef->pl_lock ();
+    trkproperties_write_result_t *results = ctx;
 
-    const char **keys = NULL;
-    int nkeys = trkproperties_build_key_list (&keys, 0, orig_tracks, numtracks);
+    // The playlist must not show values which are not in the files
+    int not_written = trkproperties_update_written_tracks (orig_tracks, tracks, numtracks, results);
 
-    for (int i = 0 ; i < numtracks; i++) {
-        // Remove all existing affected fields before adding the new ones
-        for (int j = 0; j < nkeys; j++) {
-            deadbeef->pl_delete_meta(orig_tracks[i], keys[j]);
-        }
-
-        // Update the original items
-        deadbeef->pl_item_copy (orig_tracks[i], tracks[i]);
+    if (numtracks > 25) {
+        deadbeef->sendmessage (DB_EV_PLAYLISTCHANGED, 0, DDB_PLAYLIST_CHANGE_CONTENT, 0);
     }
-
-    free (keys);
-
-    deadbeef->pl_unlock();
+    else {
+        for (int i = 0; i < numtracks; i++) {
+            if (results[i] != TRKPROPERTIES_WRITTEN) {
+                continue;
+            }
+            ddb_event_track_t *ev = (ddb_event_track_t *)deadbeef->event_alloc (DB_EV_TRACKINFOCHANGED);
+            ev->track = orig_tracks[i];
+            deadbeef->pl_item_ref (ev->track);
+            deadbeef->event_send ((ddb_event_t*)ev, 0, 0);
+        }
+    }
 
     gtk_widget_destroy (progressdlg);
     progressdlg = NULL;
-    trkproperties_modified = 0;
+    _busy--;
     if (last_plt) {
         deadbeef->plt_modified (last_plt);
     }
@@ -602,6 +699,17 @@ write_finished_cb (void *ctx) {
 
     show_track_properties_dlg_with_current_track_list();
 
+    // The window keeps the changes which are not written, so that they can be applied again
+    trkproperties_modified = not_written > 0;
+
+    int num_failed = 0;
+    char *names = trkproperties_failed_file_names (tracks, numtracks, results, MAX_FAILED_FILE_NAMES, &num_failed);
+    free (results);
+    if (num_failed > 0) {
+        _report_failed_files (names, num_failed);
+    }
+    free (names);
+
     return FALSE;
 }
 
@@ -609,45 +717,26 @@ static gboolean
 set_progress_cb (void *ctx) {
     DB_playItem_t *track = ctx;
     GtkWidget *progressitem = lookup_widget (progressdlg, "progresstitle");
+    deadbeef->pl_lock (); // the thread changes the track after writing
     gtk_entry_set_text (GTK_ENTRY (progressitem), deadbeef->pl_find_meta_raw (track, ":URI"));
+    deadbeef->pl_unlock ();
     deadbeef->pl_item_unref (track);
     return FALSE;
 }
 
+static int
+_will_write_track (DB_playItem_t *track, void *user_data) {
+    if (progress_aborted) {
+        return 0;
+    }
+    deadbeef->pl_item_ref (track);
+    g_idle_add (set_progress_cb, track);
+    return 1;
+}
+
 static void
 write_meta_worker (void *ctx) {
-    for (int t = 0; t < numtracks; t++) {
-        if (progress_aborted) {
-            break;
-        }
-        DB_playItem_t *track = tracks[t];
-        const char *dec = deadbeef->pl_find_meta_raw (track, ":DECODER");
-        char decoder_id[100];
-        if (dec) {
-            strncpy (decoder_id, dec, sizeof (decoder_id));
-        }
-        int match = track && dec;
-        if (match) {
-            int is_subtrack = deadbeef->pl_get_item_flags (track) & DDB_IS_SUBTRACK;
-            if (is_subtrack) {
-                continue;
-            }
-            deadbeef->pl_item_ref (track);
-            g_idle_add (set_progress_cb, track);
-            // find decoder
-            DB_decoder_t *dec = NULL;
-            DB_decoder_t **decoders = deadbeef->plug_get_decoder_list ();
-            for (int i = 0; decoders[i]; i++) {
-                if (!strcmp (decoders[i]->plugin.id, decoder_id)) {
-                    dec = decoders[i];
-                    if (dec->write_metadata) {
-                        dec->write_metadata (track);
-                    }
-                    break;
-                }
-            }
-        }
-    }
+    trkproperties_write_tags (tracks, numtracks, ctx, _will_write_track, NULL);
     g_idle_add (write_finished_cb, ctx);
 }
 
@@ -656,8 +745,9 @@ on_progress_delete_event            (GtkWidget       *widget,
                                         GdkEvent        *event,
                                         gpointer         user_data)
 {
+    // It stays open until the thread has finished with the current file and the tracks
     progress_aborted = 1;
-    return gtk_widget_hide_on_delete (widget);
+    return TRUE;
 }
 
 static void
@@ -669,18 +759,19 @@ on_progress_abort                      (GtkButton       *button,
 void
 on_write_tags_clicked                  (GtkButton       *button,
                                         gpointer         user_data) {
-    if (numtracks > 25) {
-        deadbeef->sendmessage (DB_EV_PLAYLISTCHANGED, 0, DDB_PLAYLIST_CHANGE_CONTENT, 0);
-    }
-    else {
-        for (int i = 0; i < numtracks; i++) {
-            ddb_event_track_t *ev = (ddb_event_track_t *)deadbeef->event_alloc (DB_EV_TRACKINFOCHANGED);
-            ev->track = tracks[i];
-            deadbeef->pl_item_ref (ev->track);
-            deadbeef->event_send ((ddb_event_t*)ev, 0, 0);
-        }
+    if (_busy) {
+        return;
     }
 
+    _end_table_edit (0);
+
+    trkproperties_write_result_t *results = calloc (numtracks + 1, sizeof (trkproperties_write_result_t));
+    if (!results) {
+        return;
+    }
+    trkproperties_leave_out_shared_cue_files (orig_tracks, numtracks, results);
+
+    _busy++; // until write_finished_cb: the thread uses the tracks
     progress_aborted = 0;
     progressdlg = create_progressdlg ();
     gtk_window_set_title (GTK_WINDOW (progressdlg), _("Writing Tags…"));
@@ -693,12 +784,14 @@ on_write_tags_clicked                  (GtkButton       *button,
             G_CALLBACK (on_progress_abort),
             NULL);
 
+    // The values must not be edited while they are written
+    gtk_window_set_modal (GTK_WINDOW (progressdlg), TRUE);
     gtk_widget_show_all (progressdlg);
     gtk_window_present (GTK_WINDOW (progressdlg));
     gtk_window_set_transient_for (GTK_WINDOW (progressdlg), GTK_WINDOW (trackproperties));
 
     // start new thread for writing metadata
-    intptr_t tid = deadbeef->thread_start (write_meta_worker, NULL);
+    intptr_t tid = deadbeef->thread_start (write_meta_worker, results);
     deadbeef->thread_detach (tid);
 }
 
@@ -741,7 +834,9 @@ on_trackproperties_window_state_event  (GtkWidget       *widget,
     return FALSE;
 }
 
-static void _update_single_value(GtkTextBuffer *buffer, GtkTreeIter *iter, const char *skey, const char *stitle) {
+// old_text: what the edit started with
+static void
+_update_single_value (GtkTextBuffer *buffer, GtkTreeIter *iter, const char *skey, const char *stitle, int is_mult, const char *old_text) {
     GtkTextIter begin, end;
 
     gtk_text_buffer_get_start_iter (buffer, &begin);
@@ -749,22 +844,12 @@ static void _update_single_value(GtkTextBuffer *buffer, GtkTreeIter *iter, const
 
     char *new_text = gtk_text_buffer_get_text (buffer, &begin, &end, TRUE);
 
-    for (int i = 0; i < numtracks; i++) {
-        _apply_field_to_track(tracks[i], skey, new_text);
+    if (trkproperties_is_edit_stored (is_mult, old_text, new_text)) {
+        _apply_field_to_all_tracks (skey, new_text);
+        _set_metadata_row_from_tracks (store, iter, skey, stitle, tracks, numtracks);
+        trkproperties_modified = 1;
     }
-    free (new_text);
-
-    size_t val_len = 5000;
-    char *val = malloc(val_len);
-
-    // get value to edit
-    trkproperties_get_field_value (val, (int)val_len, skey, tracks, numtracks);
-
-    _set_metadata_row(store, iter, skey, 0, stitle, val);
-
-    free (val);
-
-    trkproperties_modified = 1;
+    g_free (new_text);
 }
 
 static void
@@ -817,12 +902,11 @@ _edit_field_single_track (void) {
     gtk_text_buffer_set_text (buffer, svalue, (gint)strlen (svalue));
     gtk_text_view_set_buffer (GTK_TEXT_VIEW (lookup_widget (dlg, "field_value")), buffer);
 
-    g_value_unset (&value);
-
-    int response = gtk_dialog_run (GTK_DIALOG (dlg));
+    int response = _run_dialog (dlg);
     if (response == GTK_RESPONSE_OK) {
-        _update_single_value(buffer, &iter, skey, stitle);
+        _update_single_value (buffer, &iter, skey, stitle, 0, svalue);
     }
+    g_value_unset (&value);
     g_value_unset (&key);
     g_value_unset (&title);
     g_object_unref (buffer);
@@ -862,53 +946,6 @@ on_individual_field_edited (GtkCellRendererText *renderer, gchar *path, gchar *n
     G_IS_VALUE (&value) ? ((void)(g_value_unset (&value)), NULL) : NULL;
 }
 
-
-static char *
-_semicolon_separated_string_for_meta(DB_metaInfo_t *meta) {
-    if (meta == NULL) {
-        return strdup("");
-    }
-
-    char *field = NULL;
-    size_t valuelen = 0;
-    size_t len = 0;
-    const char *value = meta->value;
-    while (len < meta->valuesize) {
-        size_t metalen = strlen (value);
-        if (metalen == 0) {
-            break;
-        }
-
-        size_t newlen = valuelen + metalen;
-        int add_semicolon = 0;
-        if (field != NULL) {
-            newlen += 2;
-            add_semicolon = 1;
-        }
-
-        field = realloc (field, newlen+1);
-
-        if (add_semicolon) {
-            memcpy (field + valuelen, "; ", 2);
-            valuelen += 2;
-        }
-
-        memcpy (field + valuelen, value, metalen);
-        valuelen = newlen;
-
-        len += metalen + 1;
-        value += metalen + 1;
-    }
-
-    if (field != NULL) {
-        field[valuelen] = 0;
-    }
-    else {
-        field = strdup("");
-    }
-
-    return field;
-}
 
 static void
 _iterate_semicolon_separated_substrings(const char *svalue, void (^completion_block)(const char *item)) {
@@ -992,14 +1029,14 @@ _edit_field_multiple_tracks (void) {
     gtk_tree_model_get_value (GTK_TREE_MODEL (store), &iter, 3, &mult);
     int imult = g_value_get_int (&mult);
 
+    GValue common_value = {};
+    const char *scommon_value = NULL;
     if (!imult) {
-        GValue value = {};
-        gtk_tree_model_get_value (GTK_TREE_MODEL (store), &iter, 4, &value);
-        const char *svalue = g_value_get_string (&value);
+        gtk_tree_model_get_value (GTK_TREE_MODEL (store), &iter, 4, &common_value);
+        scommon_value = g_value_get_string (&common_value);
 
         GtkTextBuffer *buffer = gtk_text_buffer_new (NULL);
-        gtk_text_buffer_set_text (buffer, svalue, (gint)strlen (svalue));
-        g_value_unset (&value);
+        gtk_text_buffer_set_text (buffer, scommon_value, (gint)strlen (scommon_value));
         gtk_text_view_set_buffer (GTK_TEXT_VIEW (lookup_widget (dlg, "textview_single_value")), buffer);
     }
 
@@ -1044,8 +1081,7 @@ _edit_field_multiple_tracks (void) {
 
         char idx[10];
         snprintf (idx, sizeof (idx), "%d", i+1);
-        DB_metaInfo_t *meta = deadbeef->pl_meta_for_key(tracks[i], skey);
-        char *field = _semicolon_separated_string_for_meta(meta);
+        char *field = trkproperties_track_value (tracks[i], skey);
 
         GtkTreeIter new_iter;
         gtk_list_store_append(list_store, &new_iter);
@@ -1057,7 +1093,7 @@ _edit_field_multiple_tracks (void) {
 
     deadbeef->tf_free (item_tf);
 
-    gint response = gtk_dialog_run (GTK_DIALOG (dlg));
+    gint response = _run_dialog (dlg);
 
     if (response == GTK_RESPONSE_OK) {
         GtkWidget *tabs = lookup_widget(dlg, "notebook");
@@ -1065,9 +1101,10 @@ _edit_field_multiple_tracks (void) {
 
         if (tab == 0) {
             GtkTextBuffer *buffer = gtk_text_view_get_buffer (GTK_TEXT_VIEW(lookup_widget (dlg, "textview_single_value")));
-            _update_single_value(buffer, &iter, skey, stitle);
+            _update_single_value (buffer, &iter, skey, stitle, imult, scommon_value);
         }
         else if (tab == 1) {
+            int changed = 0;
             GtkTreeIter curr_item_iter;
             gtk_tree_model_get_iter_first(GTK_TREE_MODEL(list_store), &curr_item_iter);
             for (int i = 0; i < numtracks; i++) {
@@ -1075,36 +1112,29 @@ _edit_field_multiple_tracks (void) {
                 gtk_tree_model_get_value(GTK_TREE_MODEL(list_store), &curr_item_iter, 2, &value);
                 const char *svalue = g_value_get_string (&value);
 
-                _apply_field_to_track(tracks[i], skey, svalue);
+                char *old_value = trkproperties_track_value (tracks[i], skey);
+                if (trkproperties_is_edit_stored (0, old_value, svalue)) {
+                    _apply_field_to_track(tracks[i], skey, svalue);
+                    changed = 1;
+                }
+                free (old_value);
 
                 g_value_unset (&value);
 
                 gtk_tree_model_iter_next(GTK_TREE_MODEL(list_store), &curr_item_iter);
             }
 
-            // create new text from tracks
-            size_t val_len = 5000;
-            char *val = malloc(val_len);
-
-            // get value to edit
-            const char *mult = _("[Multiple Values] ");
-            size_t ml = strlen (mult);
-            memcpy (val, mult, ml+1);
-            int n = trkproperties_get_field_value (val + ml, (int)(val_len - ml), skey, tracks, numtracks);
-
-            char *display_val = val;
-            if (!n) {
-                display_val += ml;
+            if (changed) {
+                // create new text from tracks
+                _set_metadata_row_from_tracks (store, &iter, skey, stitle, tracks, numtracks);
+                trkproperties_modified = 1;
             }
-
-            _set_metadata_row(store, &iter, skey, 0, stitle, display_val);
-
-            free (val);
-
-            trkproperties_modified = 1;
         }
     }
 
+    if (!imult) {
+        g_value_unset (&common_value);
+    }
     g_value_unset (&title);
     g_value_unset (&key);
     gtk_widget_destroy (dlg);
@@ -1237,20 +1267,19 @@ on_trkproperties_add_new_field_activate
     gtk_label_set_text (GTK_LABEL(e), _("Name:"));
     GtkTreeView *treeview = GTK_TREE_VIEW (lookup_widget (trackproperties, "metalist"));
     for (;;) {
-        int res = gtk_dialog_run (GTK_DIALOG (dlg));
+        int res = _run_dialog (dlg);
         if (res == GTK_RESPONSE_OK) {
             e = lookup_widget (dlg, "title");
 
-            const char *text = gtk_entry_get_text (GTK_ENTRY(e));
+            char *text = trkproperties_new_field_name (gtk_entry_get_text (GTK_ENTRY(e)));
 
             GtkTreeIter iter;
 
-            // check for _ and :
-            if (text[0] == '_' || text[0] == ':' || text[0] == '!') {
-                GtkWidget *d = gtk_message_dialog_new (GTK_WINDOW (dlg), GTK_DIALOG_MODAL, GTK_MESSAGE_ERROR, GTK_BUTTONS_OK, _("Field names must not start with : or _"));
+            if (!text) {
+                GtkWidget *d = gtk_message_dialog_new (GTK_WINDOW (dlg), GTK_DIALOG_MODAL, GTK_MESSAGE_ERROR, GTK_BUTTONS_OK, _("This name is not allowed."));
                 gtk_window_set_title (GTK_WINDOW (d), _("Cannot Add Field"));
 
-                gtk_dialog_run (GTK_DIALOG (d));
+                _run_dialog (d);
                 gtk_widget_destroy (d);
                 continue;
             }
@@ -1287,12 +1316,14 @@ on_trkproperties_add_new_field_activate
                 gtk_tree_view_set_cursor (treeview, path, NULL, TRUE); // set cursor onto new field
                 gtk_tree_path_free(path);
                 trkproperties_modified = 1;
+                free (text);
             }
             else {
+                free (text);
                 GtkWidget *d = gtk_message_dialog_new (GTK_WINDOW (dlg), GTK_DIALOG_MODAL, GTK_MESSAGE_ERROR, GTK_BUTTONS_OK, _("Field with such name already exists, please try different name."));
                 gtk_window_set_title (GTK_WINDOW (d), _("Cannot Add Field"));
 
-                gtk_dialog_run (GTK_DIALOG (d));
+                _run_dialog (d);
                 gtk_widget_destroy (d);
                 continue;
             }

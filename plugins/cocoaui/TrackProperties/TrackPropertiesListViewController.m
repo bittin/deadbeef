@@ -99,6 +99,7 @@ add_field (NSMutableArray<TrackPropertiesListItem *> *store, const char *key, co
 @property (nonatomic) DB_playItem_t **tracks;
 @property (nonatomic) int numtracks;
 @property (nonatomic) NSUInteger flags;
+@property (nonatomic) BOOL hasTypedText;
 
 @property (nonatomic) NSTableView *tableView;
 
@@ -128,6 +129,7 @@ add_field (NSMutableArray<TrackPropertiesListItem *> *store, const char *key, co
 }
 
 - (void)loadFromPlaylist:(ddb_playlist_t *)playlist context:(ddb_action_context_t)context flags:(NSUInteger)flags {
+    [self dropEdits];
     self.flags = flags;
     [self freeTrackList];
 
@@ -139,6 +141,7 @@ add_field (NSMutableArray<TrackPropertiesListItem *> *store, const char *key, co
 }
 
 - (void)loadFromMediaLibraryItems:(NSArray<MediaLibraryItem *> *)mediaLibraryItems flags:(NSUInteger)flags {
+    [self dropEdits];
     self.flags = flags;
     [self freeTrackList];
 
@@ -303,6 +306,45 @@ add_field (NSMutableArray<TrackPropertiesListItem *> *store, const char *key, co
     [self.delegate trackPropertiesListViewControllerDidChangeModified:self];
 }
 
+- (void)setHasTypedText:(BOOL)hasTypedText {
+    if (_hasTypedText == hasTypedText) {
+        return;
+    }
+    _hasTypedText = hasTypedText;
+    [self.delegate trackPropertiesListViewControllerDidChangeModified:self];
+}
+
+- (void)takeOverTypedText {
+    if (self.tableView.editedRow >= 0) {
+        [self.tableView.window makeFirstResponder:self.tableView];
+    }
+}
+
+- (void)abortTableEdit {
+    if (self.tableView.editedRow >= 0) {
+        [self.tableView abortEditing];
+        [self.tableView.window makeFirstResponder:self.tableView];
+    }
+    self.hasTypedText = NO;
+}
+
+// The edits belong to the current tracks, and must not get to the ones which are shown next
+- (void)dropEdits {
+    if (!(self.flags & TrackPropertiesListFlagEditable)) {
+        return;
+    }
+    [self abortTableEdit];
+    [self cancelDialog:self.addNewFieldWindowController];
+    [self cancelDialog:self.editSingleValueWindowController];
+    [self cancelDialog:self.editMultipleValuesWindowController];
+}
+
+- (void)cancelDialog:(NSWindowController *)dialog {
+    if (dialog != nil) {
+        [dialog.window.sheetParent endSheet:dialog.window returnCode:NSModalResponseCancel];
+    }
+}
+
 - (void)fillStore {
     if (self.store == nil) {
         self.store = [NSMutableArray new];
@@ -421,6 +463,8 @@ add_field (NSMutableArray<TrackPropertiesListItem *> *store, const char *key, co
 #pragma mark - Menu item actions
 
 - (IBAction)editValueAction:(id)sender {
+    [self takeOverTypedText];
+
     NSIndexSet *ind = self.tableView.selectedRowIndexes;
     if (ind.count != 1) {
         return; // multiple fields can't be edited at the same time
@@ -513,6 +557,8 @@ add_field (NSMutableArray<TrackPropertiesListItem *> *store, const char *key, co
 }
 
 - (IBAction)delete:(id)sender {
+    [self takeOverTypedText];
+
     NSIndexSet *ind = self.tableView.selectedRowIndexes;
 
     [ind enumerateIndexesUsingBlock:^(NSUInteger idx, BOOL *stop) {
@@ -526,6 +572,8 @@ add_field (NSMutableArray<TrackPropertiesListItem *> *store, const char *key, co
 }
 
 - (IBAction)editCropAction:(id)sender {
+    [self takeOverTypedText];
+
     NSIndexSet *ind = self.tableView.selectedRowIndexes;
 
     for (NSUInteger i = 0; i < self.store.count; i++) {
@@ -541,6 +589,8 @@ add_field (NSMutableArray<TrackPropertiesListItem *> *store, const char *key, co
 }
 
 - (IBAction)editCapitalizeAction:(id)sender {
+    [self takeOverTypedText];
+
     NSIndexSet *ind = self.tableView.selectedRowIndexes;
 
     for (NSUInteger i = 0; i < self.store.count; i++) {
@@ -559,6 +609,8 @@ add_field (NSMutableArray<TrackPropertiesListItem *> *store, const char *key, co
 }
 
 - (IBAction)addNewField:(id)sender {
+    [self takeOverTypedText];
+
     self.addNewFieldWindowController = [AddNewFieldWindowController new];
     self.addNewFieldWindowController.delegate = self;
 
@@ -567,7 +619,7 @@ add_field (NSMutableArray<TrackPropertiesListItem *> *store, const char *key, co
             return;
         }
 
-        NSString *key = self.addNewFieldWindowController.addFieldName.stringValue;
+        NSString *key = self.addNewFieldWindowController.fieldName;
 
         char *title = _formatted_title_for_unknown_key(key.UTF8String);
         add_field (self.store, key.UTF8String, title, 0, self.tracks, self.numtracks);
@@ -613,26 +665,26 @@ add_field (NSMutableArray<TrackPropertiesListItem *> *store, const char *key, co
 }
 
 - (void)tableView:(NSTableView *)aTableView setObjectValue:(id)anObject forTableColumn:(NSTableColumn *)aTableColumn row:(NSInteger)rowIndex {
-    NSArray<TrackPropertiesListItem *> *store = self.store;
-    if (store == nil) {
+    if (self.store == nil) {
         return;
     }
 
-    TrackPropertiesListItem *item = store[rowIndex];
-
-    NSMutableArray<NSString *> *values = item.values;
-    for (NSUInteger i = 0; i < values.count; i++) {
-        if ([values[i] isNotEqualTo:anObject]) {
-            values[i] = anObject;
-            self.isModified = YES;
-        }
+    // The edit of differing values starts with an empty text, so an empty result means that nothing was typed.
+    // The shown text is not a value, and is never stored.
+    BOOL isMult;
+    NSString *shownValue = [self fieldValueForIndex:rowIndex store:self.store isMult:&isMult];
+    NSString *newValue = anObject ?: @"";
+    if ([newValue isEqualToString:shownValue] || (isMult && newValue.length == 0)) {
+        return;
     }
+
+    [self setSameValuesForIndex:rowIndex value:newValue];
+    self.isModified = YES;
 }
 
 #pragma mark - NSTableViewDelegate
 
-// when editing the "multiple values" cells, turn them into ""
-// this, unfortunately, is not undoable, so as soon as the user starts editing -- no way back
+// The edit of a "multiple values" cell starts with an empty text, see tableView:setObjectValue:forTableColumn:row:
 - (void)tableView:(NSTableView *)aTableView willDisplayCell:(id)aCell forTableColumn:(NSTableColumn *)aTableColumn row:(NSInteger)rowIndex {
     NSMutableArray *store = self.store;
     if (store == nil) {
@@ -640,7 +692,11 @@ add_field (NSMutableArray<TrackPropertiesListItem *> *store, const char *key, co
     }
 
     if([aTableColumn.identifier isEqualToString:@"value"]){
-        ((NSTextFieldCell *)aCell).formatter = [TrackPropertiesSingleLineFormatter new];
+        BOOL isMult;
+        [self fieldValueForIndex:rowIndex store:store isMult:&isMult];
+        TrackPropertiesSingleLineFormatter *formatter = [TrackPropertiesSingleLineFormatter new];
+        formatter.startsEditingEmpty = isMult;
+        ((NSTextFieldCell *)aCell).formatter = formatter;
     }
 }
 
@@ -649,11 +705,27 @@ add_field (NSMutableArray<TrackPropertiesListItem *> *store, const char *key, co
 - (BOOL)control:(NSControl *)control textView:(NSTextView *)textView doCommandBySelector:(SEL)commandSelector {
     // (sel_isEqual, not ==: selectors of different shared objects are not the same pointer with the GNUstep runtime)
     if (sel_isEqual(commandSelector, @selector(cancelOperation:)) && self.tableView.editedRow >= 0) {
-        [self.tableView abortEditing];
-        [self.tableView.window makeFirstResponder:self.tableView];
+        [self abortTableEdit];
         return YES;
     }
     return NO;
+}
+
+- (void)controlTextDidChange:(NSNotification *)notification {
+    self.hasTypedText = YES;
+}
+
+// (sent before tableView:setObjectValue:forTableColumn:row:)
+- (void)controlTextDidEndEditing:(NSNotification *)notification {
+    if (!self.hasTypedText) {
+        return;
+    }
+    _hasTypedText = NO;
+    // The delegate is told after the value was set. A click on its Apply button may have ended the edit (on Windows
+    // a pressed button takes the focus), and the button would lose the click if it was disabled in the meantime.
+    dispatch_async (dispatch_get_main_queue (), ^{
+        [self.delegate trackPropertiesListViewControllerDidChangeModified:self];
+    });
 }
 
 #pragma mark - NSMenuDelegate
@@ -666,9 +738,8 @@ add_field (NSMutableArray<TrackPropertiesListItem *> *store, const char *key, co
 #pragma mark - AddNewFieldWindowControllerDelegate
 
 - (BOOL)addNewFieldAlreadyExists:(NSString *)newFieldName {
-    NSString *key = self.addNewFieldWindowController.addFieldName.stringValue;
     for (NSUInteger i = 0; i < self.store.count; i++) {
-        if (NSOrderedSame == [key caseInsensitiveCompare:self.store[i].key]) {
+        if (NSOrderedSame == [newFieldName caseInsensitiveCompare:self.store[i].key]) {
             return YES;
         }
     }
@@ -702,21 +773,22 @@ add_field (NSMutableArray<TrackPropertiesListItem *> *store, const char *key, co
         NSIndexSet *ind = self.tableView.selectedRowIndexes;
         NSInteger idx = ind.firstIndex;
 
-        self.isModified = YES;
-
-        self.store[idx].values = [[NSMutableArray alloc] initWithArray: self.multipleFieldsTableData.fields copyItems:NO];
-
-        [self.tableView reloadData];
-
         if ([(self.editMultipleValuesWindowController.multiValueTabView).selectedTabViewItem.identifier isEqualToString:@"singleValue"]) {
-            [self setSameValuesForIndex:(int)idx value:(self.editMultipleValuesWindowController.multiValueSingle).textStorage.string];
-        }
-        else {
-            for (int i = 0; i < self.numtracks; i++) {
-                self.store[idx].values = [[NSMutableArray alloc] initWithArray:self.multipleFieldsTableData.fields copyItems:NO];
+            // For differing values the text is empty at first, so an empty one means that nothing was typed
+            BOOL isMult;
+            NSString *oldValue = [self fieldValueForIndex:idx store:self.store isMult:&isMult];
+            NSString *value = [(self.editMultipleValuesWindowController.multiValueSingle).string copy];
+            if (![value isEqualToString:isMult ? @"" : oldValue]) {
+                [self setSameValuesForIndex:idx value:value];
+                self.isModified = YES;
             }
         }
-        self.isModified = YES;
+        else if (![self.store[idx].values isEqualToArray:self.multipleFieldsTableData.fields]) {
+            self.store[idx].values = [[NSMutableArray alloc] initWithArray:self.multipleFieldsTableData.fields copyItems:NO];
+            self.isModified = YES;
+        }
+
+        [self.tableView reloadData];
     }
     [self.view.window endSheet:self.editMultipleValuesWindowController.window returnCode:response];
 }

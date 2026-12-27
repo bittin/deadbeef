@@ -1,0 +1,303 @@
+/*
+    DeaDBeeF -- the music player
+    Copyright (C) 2009-2026 Oleksiy Yakovenko and other contributors
+
+    This software is provided 'as-is', without any express or implied
+    warranty.  In no event will the authors be held liable for any damages
+    arising from the use of this software.
+
+    Permission is granted to anyone to use this software for any purpose,
+    including commercial applications, and to alter it and redistribute it
+    freely, subject to the following restrictions:
+
+    1. The origin of this software must not be misrepresented; you must not
+     claim that you wrote the original software. If you use this software
+     in a product, an acknowledgment in the product documentation would be
+     appreciated but is not required.
+
+    2. Altered source versions must be plainly marked as such, and must not be
+     misrepresented as being the original software.
+
+    3. This notice may not be removed or altered from any source distribution.
+*/
+
+#include "conf.h"
+#include "logger.h"
+#include "playlist.h"
+#include "plmeta.h"
+#include <deadbeef/common.h>
+#include <gtest/gtest.h>
+#include <initializer_list>
+#include <string.h>
+#include <string>
+#include <vector>
+extern "C" {
+#include "cueutil.h"
+#include "trkproperties_shared.h"
+}
+
+extern DB_functions_t *deadbeef;
+
+static std::vector<std::string> reloadedFiles;
+
+static int
+recordReadMetadata (DB_playItem_t *it) {
+    reloadedFiles.push_back (deadbeef->pl_find_meta_raw (it, ":URI"));
+    return 0;
+}
+
+static DB_decoder_t recordingDecoder;
+static DB_decoder_t *recordingDecoders[] = { &recordingDecoder, NULL };
+
+static DB_decoder_t **
+recordingDecoderList (void) {
+    return recordingDecoders;
+}
+
+// The real one asks the plugins for streams, which are not loaded here
+static int
+isPathWithoutScheme (const char *uri) {
+    return strstr (uri, "://") == NULL;
+}
+
+class TrkPropertiesSharedTests : public ::testing::Test {
+protected:
+    void SetUp () override {
+        ddb_logger_init ();
+        conf_init ();
+        conf_enable_saving (0);
+        _plt = plt_alloc ("test");
+    }
+
+    void TearDown () override {
+        plt_free (_plt);
+        conf_free ();
+        ddb_logger_free ();
+    }
+
+    void addTrack (const char *uri, uint32_t flags) {
+        playItem_t *it = pl_item_alloc_init (uri, "stdflac");
+        pl_set_item_flags (it, flags);
+        plt_insert_item (_plt, _plt->tail[PL_MAIN], it);
+        pl_item_unref (it);
+    }
+
+    void loadCueSheet (const std::string &cue) {
+        plt_load_cuesheet_from_buffer (_plt, _plt->tail[PL_MAIN], "/nonexistent/sheet.cue", NULL, 0, 0, (const uint8_t *)cue.c_str (), (int)cue.size (), NULL, NULL, 0);
+    }
+
+    static std::string testFile (const char *name) {
+        return std::string (dbplugindir) + "/TestData/" + name;
+    }
+
+    static std::string fileEntry (const char *name) {
+        return "FILE \"" + testFile (name) + "\" WAVE\n";
+    }
+
+    // The answers for the tracks with these indexes, such as "011"
+    std::string shared (std::initializer_list<int> indexes) {
+        std::vector<DB_playItem_t *> tracks;
+        for (int index : indexes) {
+            tracks.push_back ((DB_playItem_t *)plt_get_item_for_idx (_plt, index, PL_MAIN));
+            EXPECT_NE (tracks.back (), nullptr);
+        }
+        std::string res = shared (tracks);
+        for (DB_playItem_t *track : tracks) {
+            pl_item_unref ((playItem_t *)track);
+        }
+        return res;
+    }
+
+    static std::string shared (std::vector<DB_playItem_t *> &tracks) {
+        std::vector<char> flags (tracks.size (), 2);
+        int count = trkproperties_find_shared_cue_tracks (tracks.data (), (int)tracks.size (), flags.data ());
+        std::string res;
+        for (char flag : flags) {
+            res += (char)('0' + flag);
+            count -= flag;
+        }
+        EXPECT_EQ (count, 0);
+        return res;
+    }
+
+    // The files which are read when the tags of a list for this context (DDB_ACTION_CTX_*) are reloaded
+    std::vector<std::string> reload (int ctx) {
+        memset (&recordingDecoder, 0, sizeof (recordingDecoder));
+        recordingDecoder.plugin.id = "stdflac";
+        recordingDecoder.read_metadata = recordReadMetadata;
+        reloadedFiles.clear ();
+
+        DB_functions_t *savedApi = deadbeef;
+        DB_functions_t api = *deadbeef;
+        api.plug_get_decoder_list = recordingDecoderList;
+        api.is_local_file = isPathWithoutScheme;
+        deadbeef = &api;
+        DB_playItem_t **tracks = NULL;
+        int count = 0;
+        trkproperties_build_track_list_for_ctx ((ddb_playlist_t *)_plt, ctx, &tracks, &count);
+        trkproperties_reload_tags (tracks, count);
+        trkproperties_free_track_list (&tracks, &count);
+        deadbeef = savedApi;
+        return reloadedFiles;
+    }
+
+    playlist_t *_plt;
+};
+
+static const char threeTracks[] = "TRACK 01 AUDIO\n"
+                                  "INDEX 01 00:00:00\n"
+                                  "TRACK 02 AUDIO\n"
+                                  "INDEX 01 00:00:20\n"
+                                  "TRACK 03 AUDIO\n"
+                                  "INDEX 01 00:00:40\n";
+
+TEST_F (TrkPropertiesSharedTests, findSharedCueTracks_separateSheet_all) {
+    loadCueSheet (fileEntry ("chirp-1sec.mp3") + threeTracks);
+    ASSERT_EQ (plt_get_item_count (_plt, PL_MAIN), 3);
+    EXPECT_EQ (shared ({ 0 }), "1"); // the first track isn't marked as a subtrack
+    EXPECT_EQ (shared ({ 1 }), "1");
+    EXPECT_EQ (shared ({ 2 }), "1");
+    EXPECT_EQ (shared ({ 0, 1, 2 }), "111");
+}
+
+TEST_F (TrkPropertiesSharedTests, findSharedCueTracks_embeddedSheet_all) {
+    playItem_t *origin = pl_item_alloc_init ("testfile.flac", "stdflac");
+    pl_add_meta (origin, "cuesheet", (std::string ("FILE \"file.wav\" WAVE\n") + threeTracks).c_str ());
+    plt_process_cue (_plt, NULL, origin, 60 * 10 * 44100, 44100);
+    pl_item_unref (origin);
+    ASSERT_EQ (plt_get_item_count (_plt, PL_MAIN), 3);
+    EXPECT_EQ (shared ({ 0 }), "1");
+    EXPECT_EQ (shared ({ 1 }), "1");
+    EXPECT_EQ (shared ({ 0, 1, 2 }), "111");
+}
+
+TEST_F (TrkPropertiesSharedTests, findSharedCueTracks_embeddedSheetWithOneTrack_none) {
+    playItem_t *origin = pl_item_alloc_init ("testfile.flac", "stdflac");
+    pl_add_meta (origin, "cuesheet", "FILE \"file.wav\" WAVE\nTRACK 01 AUDIO\nINDEX 01 00:00:00\n");
+    plt_process_cue (_plt, NULL, origin, 60 * 10 * 44100, 44100);
+    pl_item_unref (origin);
+    ASSERT_EQ (plt_get_item_count (_plt, PL_MAIN), 1);
+    EXPECT_TRUE (pl_get_item_flags (_plt->head[PL_MAIN]) & DDB_TAG_CUESHEET);
+    EXPECT_EQ (shared ({ 0 }), "0");
+}
+
+TEST_F (TrkPropertiesSharedTests, findSharedCueTracks_oneTrackPerFile_none) {
+    loadCueSheet (fileEntry ("tone1sec_apev2.mp3") + "TRACK 01 AUDIO\nINDEX 01 00:00:00\n" + fileEntry ("tone1sec_id3v1.mp3") + "TRACK 02 AUDIO\nINDEX 01 00:00:00\n");
+    ASSERT_EQ (plt_get_item_count (_plt, PL_MAIN), 2);
+    EXPECT_TRUE (pl_get_item_flags (_plt->head[PL_MAIN]) & DDB_TAG_CUESHEET);
+    EXPECT_EQ (shared ({ 0 }), "0");
+    EXPECT_EQ (shared ({ 1 }), "0");
+    EXPECT_EQ (shared ({ 0, 1 }), "00");
+}
+
+TEST_F (TrkPropertiesSharedTests, findSharedCueTracks_severalFilesOneWithSeveralTracks_onlyThatFile) {
+    addTrack ("/c.flac", DDB_TAG_CUESHEET);
+    addTrack ("/b.flac", DDB_TAG_CUESHEET);
+    addTrack ("/b.flac", DDB_TAG_CUESHEET | DDB_IS_SUBTRACK);
+    addTrack ("/a.flac", DDB_TAG_CUESHEET);
+    EXPECT_EQ (shared ({ 0 }), "0");
+    EXPECT_EQ (shared ({ 1 }), "1");
+    EXPECT_EQ (shared ({ 0, 1, 3 }), "010");
+    EXPECT_EQ (shared ({ 0, 1, 2, 3 }), "0110");
+}
+
+TEST_F (TrkPropertiesSharedTests, findSharedCueTracks_firstTrackSortedAfterTheOthers_found) {
+    addTrack ("/a.flac", DDB_TAG_CUESHEET | DDB_IS_SUBTRACK);
+    addTrack ("/other.flac", 0);
+    addTrack ("/a.flac", DDB_TAG_CUESHEET);
+    EXPECT_EQ (shared ({ 2 }), "1");
+}
+
+TEST_F (TrkPropertiesSharedTests, findSharedCueTracks_sameSheetLoadedTwice_all) {
+    for (int i = 0; i < 2; i++) {
+        addTrack ("/a.flac", DDB_TAG_CUESHEET);
+        addTrack ("/a.flac", DDB_TAG_CUESHEET | DDB_IS_SUBTRACK);
+        addTrack ("/b.flac", DDB_TAG_CUESHEET);
+    }
+    EXPECT_EQ (shared ({ 0, 2, 3, 5 }), "1010");
+}
+
+TEST_F (TrkPropertiesSharedTests, findSharedCueTracks_ordinaryFiles_none) {
+    addTrack ("/a.flac", 0);
+    addTrack ("/b.flac", DDB_TAG_VORBISCOMMENTS);
+    addTrack ("/b.flac", DDB_TAG_VORBISCOMMENTS); // the same file added twice
+    EXPECT_EQ (shared ({ 0 }), "0");
+    EXPECT_EQ (shared ({ 0, 1, 2 }), "000");
+    EXPECT_EQ (shared (std::initializer_list<int>{}), "");
+}
+
+TEST_F (TrkPropertiesSharedTests, findSharedCueTracks_subtracksWithoutSheet_none) {
+    addTrack ("/a.sid", DDB_IS_SUBTRACK);
+    addTrack ("/a.sid", DDB_IS_SUBTRACK);
+    EXPECT_EQ (shared ({ 0, 1 }), "00");
+}
+
+TEST_F (TrkPropertiesSharedTests, findSharedCueTracks_ordinaryFilesAndSheet_onlyTracksOfSheet) {
+    addTrack ("/a.flac", 0);
+    addTrack ("/b.flac", DDB_TAG_CUESHEET);
+    addTrack ("/b.flac", DDB_TAG_CUESHEET | DDB_IS_SUBTRACK);
+    EXPECT_EQ (shared ({ 0 }), "0");
+    EXPECT_EQ (shared ({ 0, 1 }), "01");
+    EXPECT_EQ (shared ({ 0, 2 }), "01");
+}
+
+TEST_F (TrkPropertiesSharedTests, findSharedCueTracks_trackWithoutPlaylist_dependsOnItself) {
+    playItem_t *it = pl_item_alloc_init ("/a.flac", "stdflac");
+    std::vector<DB_playItem_t *> tracks = { (DB_playItem_t *)it };
+    pl_set_item_flags (it, DDB_TAG_CUESHEET);
+    EXPECT_EQ (shared (tracks), "0");
+    pl_set_item_flags (it, DDB_TAG_CUESHEET | DDB_IS_SUBTRACK);
+    EXPECT_EQ (shared (tracks), "1");
+    pl_item_unref (it);
+}
+
+TEST_F (TrkPropertiesSharedTests, reloadTags_playlistWithoutSelection_readsAllFiles) {
+    addTrack ("/a.flac", 0);
+    addTrack ("/b.flac", 0);
+    EXPECT_EQ (reload (DDB_ACTION_CTX_PLAYLIST), (std::vector<std::string>{ "/a.flac", "/b.flac" }));
+}
+
+TEST_F (TrkPropertiesSharedTests, reloadTags_playlistWithSelection_readsAllFiles) {
+    addTrack ("/a.flac", 0);
+    addTrack ("/b.flac", 0);
+    pl_set_selected_in_playlist (_plt, _plt->head[PL_MAIN], 1);
+    EXPECT_EQ (reload (DDB_ACTION_CTX_PLAYLIST), (std::vector<std::string>{ "/a.flac", "/b.flac" }));
+}
+
+TEST_F (TrkPropertiesSharedTests, reloadTags_selection_readsOnlySelectedFiles) {
+    addTrack ("/a.flac", 0);
+    addTrack ("/b.flac", 0);
+    pl_set_selected_in_playlist (_plt, _plt->head[PL_MAIN], 1);
+    EXPECT_EQ (reload (DDB_ACTION_CTX_SELECTION), (std::vector<std::string>{ "/a.flac" }));
+}
+
+TEST_F (TrkPropertiesSharedTests, reloadTags_streamAndSubtrack_areLeftOut) {
+    addTrack ("http://example.org/a", 0);
+    addTrack ("/b.flac", DDB_TAG_CUESHEET | DDB_IS_SUBTRACK);
+    addTrack ("/c.flac", 0);
+    EXPECT_EQ (reload (DDB_ACTION_CTX_PLAYLIST), (std::vector<std::string>{ "/c.flac" }));
+}
+
+TEST_F (TrkPropertiesSharedTests, fieldNameAllowed_ordinaryNames_true) {
+    for (const char *name : { "MOOD", "album artist", "a", "x_y:z!", "MY-FIELD (2)", "настроение" }) {
+        EXPECT_TRUE (trkproperties_field_name_allowed (name)) << name;
+    }
+}
+
+TEST_F (TrkPropertiesSharedTests, fieldNameAllowed_emptyOrSpaces_false) {
+    for (const char *name : { "", " ", "   " }) {
+        EXPECT_FALSE (trkproperties_field_name_allowed (name)) << "\"" << name << "\"";
+    }
+}
+
+TEST_F (TrkPropertiesSharedTests, fieldNameAllowed_namesOfInternalFields_false) {
+    for (const char *name : { ":URI", "_x", "!x", ":", "_", "!" }) {
+        EXPECT_FALSE (trkproperties_field_name_allowed (name)) << name;
+    }
+}
+
+TEST_F (TrkPropertiesSharedTests, fieldNameAllowed_equalsSignOrControlCharacters_false) {
+    for (const char *name : { "a=b", "=", "a\nb", "a\tb", "a\x7f" }) {
+        EXPECT_FALSE (trkproperties_field_name_allowed (name)) << name;
+    }
+}

@@ -30,6 +30,9 @@
 #include <dispatch/dispatch.h>
 #include <Block.h>
 #include <gtk/gtk.h>
+#if GTK_CHECK_VERSION(3, 0, 0) && defined(GDK_WINDOWING_X11)
+#    include <gdk/gdkx.h>
+#endif
 #include <jansson.h>
 #include <math.h>
 #include <stdlib.h>
@@ -524,7 +527,7 @@ trackinfochanged_cb (gpointer data) {
 
 static gboolean
 playlistcontentchanged_cb (gpointer none) {
-    trkproperties_fill_metadata ();
+    trkproperties_playlist_content_changed ();
     return FALSE;
 }
 
@@ -544,6 +547,12 @@ gtkui_update_status_icon (gpointer unused) {
     if (hide_tray_icon && !trayicon) {
         return FALSE;
     }
+#if GTK_CHECK_VERSION(3, 0, 0) && defined(GDK_WINDOWING_X11)
+    // GtkStatusIcon has no widgets on other displays (Wayland): it never appears there, and setting its image is an error
+    if (!GDK_IS_X11_DISPLAY (gdk_display_get_default ())) {
+        return FALSE;
+    }
+#endif
     if (trayicon) {
         if (hide_tray_icon) {
             g_object_set (trayicon, "visible", FALSE, NULL);
@@ -828,12 +837,14 @@ gtkui_get_gui_refresh_rate (void) {
 
 static void
 send_messages_to_widgets (ddb_gtkui_widget_t *w, uint32_t id, uintptr_t ctx, uint32_t p1, uint32_t p2) {
+    w_message_lock ();
     for (ddb_gtkui_widget_t *c = w->children; c; c = c->next) {
         send_messages_to_widgets (c, id, ctx, p1, p2);
     }
     if (w->message) {
         w->message (w, id, ctx, p1, p2);
     }
+    w_message_unlock ();
 }
 
 gboolean
@@ -1009,10 +1020,12 @@ gtkui_message (uint32_t id, uintptr_t ctx, uint32_t p1, uint32_t p2) {
     }
 
     search_message (id, ctx, p1, p2);
+    w_message_lock ();
     ddb_gtkui_widget_t *rootwidget = w_get_rootwidget ();
     if (rootwidget) {
         send_messages_to_widgets (rootwidget, id, ctx, p1, p2);
     }
+    w_message_unlock ();
 
     switch (id) {
     case DB_EV_ACTIVATED:

@@ -375,6 +375,7 @@ static DB_functions_t deadbeef_api = {
     .pl_items_copy_junk = (void (*)(DB_playItem_t *from, DB_playItem_t *first, DB_playItem_t *last))pl_items_copy_junk,
     .pl_set_item_replaygain = (void (*)(DB_playItem_t *it, int idx, float value))pl_set_item_replaygain,
     .pl_get_item_replaygain = (float (*)(DB_playItem_t *it, int idx))pl_get_item_replaygain,
+    .pl_get_item_replaygain_flags = (uint32_t (*)(ddb_playItem_t *it))pl_get_item_replaygain_flags,
     .plt_get_totaltime = (float (*) (ddb_playlist_t *plt))plt_get_totaltime,
     .plt_get_item_for_idx = (DB_playItem_t * (*) (ddb_playlist_t *playlist, int idx, int iter))plt_get_item_for_idx,
     .pl_get_totaltime = pl_get_totaltime,
@@ -915,7 +916,7 @@ load_plugin (const char *plugdir, const char *d_name, int l) {
         return -1;
     }
 
-    char fullname[PATH_MAX];
+    char fullname[PATH_MAX + sizeof (".fallback.so")]; // the suffix can be added below
     snprintf (fullname, PATH_MAX, "%s/%s", plugdir, d_name);
 
     // check if the file exists, to avoid printing bogus errors
@@ -1092,7 +1093,7 @@ load_plugin_dir (const char *plugdir, int gui_scan) {
                 if (strcasecmp (namelist[i]->d_name + l - sizeof(PLUGINEXT) + 1, PLUGINEXT)) {
                     break;
                 }
-                char d_name[256];
+                char d_name[l + 1];
                 memcpy (d_name, namelist[i]->d_name, l+1);
 #ifndef ANDROID
                 // no blacklisted

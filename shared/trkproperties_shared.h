@@ -39,10 +39,46 @@ trkproperties_free_track_list (DB_playItem_t ***tracks, int *numtracks);
 void
 trkproperties_build_track_list_for_ctx (ddb_playlist_t *plt, int ctx, DB_playItem_t ***_tracks, int *_numtracks);
 
+/// Reads the tags of all the tracks from their files, whether they are selected or not. Streams and subtracks are left out.
 void
 trkproperties_reload_tags (DB_playItem_t **tracks, int numtracks);
 
+/// The plugin which plays the track, or NULL.
+DB_decoder_t *
+trkproperties_decoder_of_track (DB_playItem_t *track);
+
+/// Writes the tags of the track to its file, then reads them from the file, so that the track has what is really there.
+/// The tags aren't read for a stream and for a track of a CUE sheet, whose tags aren't those of the file. If they can't
+/// be read, the track keeps the written values.
+/// track: an edited copy of the track in the playlist, which gets the result by trkproperties_copy_written_track.
+/// Returns 0, or -1 if the tags of a local file couldn't be written.
+int
+trkproperties_write_track (DB_playItem_t *track);
+
+/// Replaces the tags of a track with those of its copy, and its internal fields with those which the copy has.
+void
+trkproperties_copy_written_track (DB_playItem_t *to, DB_playItem_t *from);
+
 int
 trkproperties_get_field_value (char *out, int size, const char *key, DB_playItem_t **tracks, int numtracks);
+
+/// Finds the tracks whose audio file is divided into several tracks by a CUE sheet (a separate file or an embedded one).
+/// The tags of the file aren't those of a single track, so they must not be written.
+/// A track which has a file of its own in the CUE sheet doesn't count. A file of which only the first track is left in
+/// the playlist isn't recognized.
+/// All tracks have to be of the same playlist, or of the media library.
+/// shared: gets 1 or 0 for each track.
+/// Returns the number of tracks which were found.
+int
+trkproperties_find_shared_cue_tracks (DB_playItem_t **tracks, int numtracks, char *shared);
+
+/// Writes a line to the log for each file of the tracks found by trkproperties_find_shared_cue_tracks.
+void
+trkproperties_log_shared_cue_files (DB_playItem_t **tracks, int numtracks, const char *shared);
+
+/// Tells whether a new metadata field can have this name (without spaces around it): it isn't empty or made of spaces,
+/// doesn't start like the names of the internal fields, and has no "=" or control characters.
+int
+trkproperties_field_name_allowed (const char *name);
 
 #endif /* defined(____trkproperties_shared__) */

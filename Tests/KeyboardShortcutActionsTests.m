@@ -22,7 +22,9 @@
 */
 
 #import <XCTest/XCTest.h>
+#import "CocoaUIActions.h"
 #import "KeyboardShortcutActions.h"
+#include "conf.h"
 #include "messagepump.h"
 #include "playlist.h"
 
@@ -101,6 +103,8 @@ static DB_plugin_t *_plugins[] = { &_none, &_other, &_shell, &_core, NULL };
     LINK_ACTIONS (_otherActions);
     self.actions = [[KeyboardShortcutActions alloc] initWithPlugins:_plugins];
     _runCount = 0;
+    conf_init (); // plt_set_curr uses the settings
+    conf_enable_saving (0);
     messagepump_init ();
 }
 
@@ -111,6 +115,7 @@ static DB_plugin_t *_plugins[] = { &_none, &_other, &_shell, &_core, NULL };
         self.playlist = NULL;
     }
     messagepump_free ();
+    conf_free ();
 }
 
 - (NSArray<KeyboardShortcutActionGroup *> *)groupsWithSelectors:(NSArray<NSString *> *)selectors pluginActions:(NSArray<NSString *> *)pluginActions added:(NSArray<NSString *> *)added {
@@ -151,6 +156,34 @@ static DB_plugin_t *_plugins[] = { &_none, &_other, &_shell, &_core, NULL };
     XCTAssertEqualObjects([self textsOfGroup:@"Tracks" in:groups], tracks);
     NSArray *shellCommands = @[@"Send to phone", @"Sync/All"];
     XCTAssertEqualObjects([self textsOfGroup:@"Shell Commands" in:groups], shellCommands);
+}
+
+- (void)test_groups_actionsOfTheUserInterface_areInTheCommonGroups {
+    DB_plugin_t userInterface = { .id = "cocoaui_test", .name = "User Interface", .get_actions = CocoaUIGetActions };
+    DB_plugin_t *plugins[] = { &userInterface, &_other, &_shell, &_core, NULL };
+    self.actions = [[KeyboardShortcutActions alloc] initWithPlugins:plugins];
+
+    NSArray<KeyboardShortcutActionGroup *> *groups = [self groupsWithSelectors:@[] pluginActions:@[] added:@[]];
+    NSArray *titles = @[@"Playback", @"Playlists", @"Tracks", @"General", @"Shell Commands", @"Other Plugin"];
+    XCTAssertEqualObjects([groups valueForKey:@"title"], titles);
+    NSArray *playback = @[@"Cycle Repeat Mode", @"Cycle Shuffle Mode", @"Play", @"Play/Pause", @"Skip to ▸ Next Album", @"Toggle Mute"];
+    XCTAssertEqualObjects([self textsOfGroup:@"Playback" in:groups], playback);
+    NSArray *playlists = @[
+        @"Crop Selected", @"Duplicate Playlist", @"Remove Current Playlist", @"Rename Current Playlist", @"Switch to Playlist 2", @"Switch to Playlist 10",
+    ];
+    XCTAssertEqualObjects([self textsOfGroup:@"Playlists" in:groups], playlists);
+    NSArray *tracks = @[
+        @"Convert", @"Delete from Disk", @"Move Tracks Up", @"Reload Metadata",
+        @"ReplayGain ▸ Remove ReplayGain Information", @"ReplayGain ▸ Scan Per-File Track Gain", @"ReplayGain ▸ Scan Per-File Track Gain If Not Scanned",
+        @"ReplayGain ▸ Scan Selection as Albums (By Tags)", @"ReplayGain ▸ Scan Selection as Single Album",
+    ];
+    XCTAssertEqualObjects([self textsOfGroup:@"Tracks" in:groups], tracks);
+    NSArray *general = @[@"Hide Equalizer", @"Hide Player Window", @"Refresh Media Library", @"Show Equalizer", @"Show Player Window"];
+    XCTAssertEqualObjects([self textsOfGroup:@"General" in:groups], general);
+
+    // The same text for an action which has a hotkey
+    XCTAssertEqualObjects([self.actions displayTextOfActionWithName:@"show_eq" savedTitle:nil], @"Show Equalizer");
+    XCTAssertEqualObjects([self.actions displayTextOfActionWithName:@"rg_remove_info" savedTitle:nil], @"ReplayGain ▸ Remove ReplayGain Information");
 }
 
 - (void)test_groups_disabledOrWithoutCallback_areLeftOut {

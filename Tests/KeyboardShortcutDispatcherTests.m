@@ -25,6 +25,10 @@
 #import "KeyboardShortcutDispatcher.h"
 #import "KeyboardShortcutTextField.h"
 
+@interface KeyboardShortcutTextField (Tests)
+- (nullable NSEvent *)handleKeyDownEvent:(nonnull NSEvent *)event;
+@end
+
 static int _runCount;
 
 static int
@@ -58,6 +62,37 @@ static DB_plugin_t *_plugins[] = { &_core, NULL };
 
 - (void)setStoredShortcuts:(NSString *)storedShortcuts {
 }
+
+@end
+
+/// Rows of two columns, the text of the second one can be editable
+@interface DispatcherTestRows : NSObject <NSTableViewDataSource, NSTableViewDelegate>
+
+@property (nonatomic) BOOL isEditable;
+
+@end
+
+@implementation DispatcherTestRows
+
+- (NSInteger)numberOfRowsInTableView:(NSTableView *)tableView {
+    return 1;
+}
+
+- (NSView *)tableView:(NSTableView *)tableView viewForTableColumn:(NSTableColumn *)tableColumn row:(NSInteger)row {
+    NSTableCellView *view = [[NSTableCellView alloc] initWithFrame:NSMakeRect (0, 0, 100, 20)];
+    NSTextField *textField = [NSTextField labelWithString:@"Text"];
+    textField.editable = self.isEditable && [tableColumn.identifier isEqualToString:@"value"];
+    [view addSubview:textField];
+    view.textField = textField;
+    return view;
+}
+
+@end
+
+@interface KeyboardShortcutDispatcher (Tests)
+
+- (nullable ddb_keyboard_shortcut_t *)actionForKey:(NSString *)typedKey modifierFlags:(NSEventModifierFlags)modifierFlags responder:(nullable NSResponder *)responder isInMainWindow:(BOOL)isInMainWindow;
++ (BOOL)canEditSelectedRowOfTable:(NSTableView *)table;
 
 @end
 
@@ -181,6 +216,34 @@ static DB_plugin_t *_plugins[] = { &_core, NULL };
     XCTAssertTrue([self press:@"k" modifiers:NSEventModifierFlagCommand]);
 }
 
+/// The question about the reset is another window, which gets its keys while the field still records
+- (void)test_recordingAShortcut_leavesTheKeysOfOtherWindows {
+    NSMutableArray<NSWindow *> *windows = [NSMutableArray new];
+    for (int i = 0; i < 2; i++) {
+        // (not shown; a deferred window has no number for the events)
+        NSWindow *window = [[NSWindow alloc] initWithContentRect:NSMakeRect (0, 0, 200, 100) styleMask:NSWindowStyleMaskTitled backing:NSBackingStoreBuffered defer:NO];
+        window.releasedWhenClosed = NO;
+        [windows addObject:window];
+    }
+    KeyboardShortcutTextField *field = [[KeyboardShortcutTextField alloc] initWithFrame:NSMakeRect (0, 30, 100, 24)];
+    [windows[0].contentView addSubview:field];
+    [windows[0] makeFirstResponder:field];
+
+    NSEvent *(^tab) (NSWindow *) = ^(NSWindow *window) {
+        NSEvent *event = [NSEvent keyEventWithType:NSEventTypeKeyDown location:NSZeroPoint modifierFlags:0 timestamp:0 windowNumber:window.windowNumber context:nil characters:@"\t" charactersIgnoringModifiers:@"\t" isARepeat:NO keyCode:48];
+        XCTAssertEqual(event.window, window);
+        return event;
+    };
+    NSEvent *event = tab (windows[1]);
+    XCTAssertEqual([field handleKeyDownEvent:event], event);
+    XCTAssertNil(field.key);
+    XCTAssertTrue(KeyboardShortcutTextField.isRecording);
+
+    XCTAssertNil([field handleKeyDownEvent:tab (windows[0])]);
+    XCTAssertEqualObjects(field.key, @"\t");
+    XCTAssertFalse(KeyboardShortcutTextField.isRecording);
+}
+
 - (void)test_heldKey_repeatsSeekingOnly {
     NSEvent *repeated = [self eventWithKey:@"k" characters:@"k" modifiers:0 isARepeat:YES];
     [self setKey:@"k" modifiers:@[] ofAction:@"toggle_mute"];
@@ -199,6 +262,48 @@ static DB_plugin_t *_plugins[] = { &_core, NULL };
     event = [self eventWithKey:@"ф" characters:@"\x01" modifiers:NSEventModifierFlagControl isARepeat:NO];
     XCTAssertNil([self.dispatcher handleKeyDownEvent:event window:self.window]);
     XCTAssertEqual(_runCount, 2);
+}
+
+- (void)test_controlWithTheFocus_keepsTheKeysWhichOperateIt {
+    NSString *right = [NSString stringWithFormat:@"%C", (unichar)NSRightArrowFunctionKey];
+    NSArray<NSControl *> *controls = @[
+        [NSButton buttonWithTitle:@"Button" target:nil action:nil],
+        [NSButton checkboxWithTitle:@"Check box" target:nil action:nil],
+        [NSPopUpButton new],
+        [NSSegmentedControl segmentedControlWithLabels:@[@"1", @"2"] trackingMode:NSSegmentSwitchTrackingSelectOne target:nil action:nil],
+        [NSSlider sliderWithTarget:nil action:nil],
+        [NSColorWell new],
+    ];
+    for (NSControl *control in controls) {
+        for (NSString *key in @[@" ", right]) {
+            [self setKey:key modifiers:@[] ofAction:@"toggle_mute"];
+            XCTAssertTrue([self.dispatcher actionForKey:key modifierFlags:0 responder:nil isInMainWindow:YES] != NULL);
+            XCTAssertTrue([self.dispatcher actionForKey:key modifierFlags:0 responder:control isInMainWindow:YES] == NULL, @"%@", control);
+        }
+        // other keys, and those with a modifier, don't operate it
+        [self setKey:@"k" modifiers:@[] ofAction:@"toggle_mute"];
+        XCTAssertTrue([self.dispatcher actionForKey:@"k" modifierFlags:0 responder:control isInMainWindow:YES] != NULL);
+        [self setKey:right modifiers:@[@"super"] ofAction:@"toggle_mute"];
+        XCTAssertTrue([self.dispatcher actionForKey:right modifierFlags:NSEventModifierFlagCommand responder:control isInMainWindow:YES] != NULL);
+    }
+}
+
+- (void)test_tableWithAnEditableCellInTheSelectedRow_isFound {
+    DispatcherTestRows *rows = [DispatcherTestRows new];
+    NSTableView *table = [[NSTableView alloc] initWithFrame:NSMakeRect (0, 0, 200, 100)];
+    for (NSString *identifier in @[@"name", @"value"]) {
+        [table addTableColumn:[[NSTableColumn alloc] initWithIdentifier:identifier]];
+    }
+    table.dataSource = rows;
+    table.delegate = rows;
+    [table reloadData];
+    XCTAssertFalse([KeyboardShortcutDispatcher canEditSelectedRowOfTable:table]);
+    [table selectRowIndexes:[NSIndexSet indexSetWithIndex:0] byExtendingSelection:NO];
+    XCTAssertFalse([KeyboardShortcutDispatcher canEditSelectedRowOfTable:table]);
+    rows.isEditable = YES;
+    [table reloadData];
+    [table selectRowIndexes:[NSIndexSet indexSetWithIndex:0] byExtendingSelection:NO];
+    XCTAssertTrue([KeyboardShortcutDispatcher canEditSelectedRowOfTable:table]);
 }
 
 @end

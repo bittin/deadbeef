@@ -48,6 +48,7 @@ void _oggpackB_string(oggpack_buffer *opb, const char *s);
 int open_temp_file(const char *fname, char *tempname, FILE **out);
 FILE *open_new_file(const char *outname);
 off_t file_size(const char *fname);
+bool close_written_file(FILE **out);
 void cleanup(DB_FILE *in, FILE *out, ogg_sync_state *oy, void *buffer);
 int64_t copy_up_to_codec(DB_FILE *in, FILE *out, ogg_sync_state *oy, ogg_page *og, const off_t start_offset, const off_t link_offset, const char *codec);
 int64_t copy_up_to_header(DB_FILE *in, FILE *out, ogg_sync_state *oy, ogg_page *og, const int64_t codec_serial);
@@ -59,7 +60,7 @@ int64_t init_read_stream(DB_FILE *in, ogg_sync_state *oy, ogg_stream_state *os, 
 int64_t read_packet(DB_FILE *in, ogg_sync_state *oy, ogg_stream_state *os, ogg_page *og, ogg_packet *header, int64_t pages);
 ogg_packet *fill_vc_packet(const char *magic, const size_t magic_length, const char *vendor, const size_t num_tags, char **tags, const bool framing, const size_t padding, ogg_packet *op);
 size_t vc_size(const char *vendor, size_t num_tags, char **tags);
-int64_t copy_remaining_pages(DB_FILE *in, FILE *out, ogg_sync_state *oy, const int64_t codec_serial, uint32_t pageno);
+int64_t copy_remaining_pages(DB_FILE *in, FILE *out, ogg_sync_state *oy, const ogg_page *header, const int64_t codec_serial, const size_t num_headers, uint32_t pageno);
 int64_t write_all_streams(DB_FILE *in, FILE *out, ogg_sync_state *oy, const off_t offset);
 int64_t write_one_stream(DB_FILE *in, FILE *out, ogg_sync_state *oy, const off_t offset, const char *codec);
 

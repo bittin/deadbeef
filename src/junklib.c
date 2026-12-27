@@ -247,6 +247,30 @@ _is_multivalue_field (const char *key) {
     return 0;
 }
 
+// The byte order mark (U+FEFF) in UTF-8
+static const char bom_utf8[] = "\xEF\xBB\xBF";
+#define BOM_UTF8_SIZE 3
+
+// Removes the byte order marks in front of the values, which are separated by zero bytes, and returns the new size.
+// With UTF-16 each value can have its own mark, and only the first one is taken away by the conversion.
+// The space at the end is filled with zeros.
+static int
+_remove_value_boms (char *text, int size) {
+    char *out = text;
+    const char *end = text + size;
+    int is_start = 1;
+    for (const char *p = text; p < end; ) {
+        if (is_start && end - p >= BOM_UTF8_SIZE && !memcmp (p, bom_utf8, BOM_UTF8_SIZE)) {
+            p += BOM_UTF8_SIZE;
+            continue;
+        }
+        is_start = *p == 0;
+        *out++ = *p++;
+    }
+    memset (out, 0, end - out);
+    return (int)(out - text);
+}
+
 void
 _split_multivalue (char *text, size_t text_size) {
     for (size_t i = 0; i < text_size; i++) {
@@ -265,6 +289,12 @@ _split_multivalue (char *text, size_t text_size) {
             while (p < text + text_size && *p == ' ') {
                 *p = 0;
                 p++;
+            }
+
+            // remove the byte order mark, which older versions have written in front of the value
+            if (text + text_size - p >= BOM_UTF8_SIZE && !memcmp (p, bom_utf8, BOM_UTF8_SIZE)) {
+                memset (p, 0, BOM_UTF8_SIZE);
+                p += BOM_UTF8_SIZE;
             }
             i = p - text - 1;
         }
@@ -369,7 +399,8 @@ cp1251_to_utf8(const uint8_t *in, int inlen, uint8_t *out, int outlen) {
 int
 junk_cp1252_to_utf8(const uint8_t *in, int inlen, uint8_t *out, int outlen) {
     int len = 0;
-    while (inlen > 0 && outlen-len > 2) {
+    // a character needs up to 3 bytes, and the final 0 one more
+    while (inlen > 0 && outlen-len > 3) {
         uint8_t c=*in;
 
         switch (c) {
@@ -444,19 +475,32 @@ junk_cp1252_to_utf8(const uint8_t *in, int inlen, uint8_t *out, int outlen) {
     return len;
 }
 
+// Returns the size of the first character, which is less than its lead byte says when the input ends inside of it
+static int
+_utf8_char_size (const uint8_t *in, int inlen) {
+    int size = 1;
+    while (size < inlen && size < 4 && (in[size] & 0xc0) == 0x80) {
+        size++;
+    }
+    return size;
+}
+
+// The output is cut when it doesn't fit in outlen, which includes the final 0
 int
 junk_utf8_to_cp1252(const uint8_t *in, int inlen, uint8_t *out, int outlen) {
+    if (outlen <= 0) {
+        return -1;
+    }
     uint8_t *outptr = out;
     const char *cp1252_charset[] = {"€", "", "‚", "ƒ", "„", "…", "†", "‡", "ˆ", "‰", "Š", "‹", "Œ", "", "Ž", "", "", "‘", "’", "“", "”", "•", "–", "—", "˜", "™", "š", "›", "œ", "", "ž", "Ÿ", " ", "¡", "¢", "£", "¤", "¥", "¦", "§", "¨", "©", "ª", "«", "¬", "­", "®", "¯", "°", "±", "²", "³", "´", "µ", "¶", "·", "¸", "¹", "º", "»", "¼", "½", "¾", "¿", "À", "Á", "Â", "Ã", "Ä", "Å", "Æ", "Ç", "È", "É", "Ê", "Ë", "Ì", "Í", "Î", "Ï", "Ð", "Ñ", "Ò", "Ó", "Ô", "Õ", "Ö", "×", "Ø", "Ù", "Ú", "Û", "Ü", "Ý", "Þ", "ß", "à", "á", "â", "ã", "ä", "å", "æ", "ç", "è", "é", "ê", "ë", "ì", "í", "î", "ï", "ð", "ñ", "ò", "ó", "ô", "õ", "ö", "÷", "ø", "ù", "ú", "û", "ü", "ý", "þ", "ÿ", NULL};
-    while (inlen && outlen > 0) {
+    while (inlen > 0 && outlen > 1) {
         if (*in < 0x80) {
             *out++ = *in++;
             outlen--;
             inlen--;
         }
         else {
-            int idx = 0;
-            u8_inc((char *)in, &idx);
+            int idx = _utf8_char_size (in, inlen);
             int i;
             for (i = 0; cp1252_charset[i]; i++) {
                 if (strlen (cp1252_charset[i]) == idx && !memcmp (in, cp1252_charset[i], idx)) {
@@ -476,18 +520,21 @@ junk_utf8_to_cp1252(const uint8_t *in, int inlen, uint8_t *out, int outlen) {
     return (int)(out-outptr);
 }
 
+// The output is cut when it doesn't fit in outlen, which includes the final 0
 int
 junk_utf8_to_ascii(const uint8_t *in, int inlen, uint8_t *out, int outlen) {
+    if (outlen <= 0) {
+        return -1;
+    }
     uint8_t *outptr = out;
-    while (inlen && outlen > 0) {
+    while (inlen > 0 && outlen > 1) {
         if (*in < 0x80) {
             *out++ = *in++;
             outlen--;
             inlen--;
         }
         else {
-            int idx = 0;
-            u8_inc((char *)in, &idx);
+            int idx = _utf8_char_size (in, inlen);
             in += idx;
             inlen -= idx;
         }
@@ -539,14 +586,25 @@ _get_aligned_copy (const char *in, size_t inlen) {
     return aligned;
 }
 
+// The callers use the length of UTF-16 text, and may have no space for the final 0
+static void
+_terminate_utf16 (char *out, int outlen, int len) {
+    if (outlen - len >= 2) {
+        out[len] = 0;
+        out[len+1] = 0;
+    }
+}
+
 int
 ddb_iconv (const char *cs_out, const char *cs_in, char *out, int outlen, const char *in, int inlen) {
     long len = -1;
+    if (outlen <= 0) {
+        return -1;
+    }
     *out = 0;
     if (inlen==0) {
         return 0;
     }
-
 
     if (!strcmp (cs_in, "UTF-16")) {
         if ((uint8_t)in[0] == 0xfe && (uint8_t)in[1] == 0xff) {
@@ -579,13 +637,14 @@ ddb_iconv (const char *cs_out, const char *cs_in, char *out, int outlen, const c
         }
         else if (!strcasecmp (cs_in, "UTF-16LE") || !strcasecmp (cs_in, "UCS-2LE")) {
             char *target = out;
+            inlen &= ~1; // only complete code units
 
             char *aligned_in = _get_aligned_copy (in, inlen);
             if (aligned_in != NULL) {
                 in = aligned_in;
             }
 
-            ConversionResult result = ConvertUTF16toUTF8 ((const UTF16**)&in, (const UTF16*)(in + inlen), (UTF8**)&target, (UTF8*)(out + outlen), strictConversion);
+            ConversionResult result = ConvertUTF16toUTF8 ((const UTF16**)&in, (const UTF16*)(in + inlen), (UTF8**)&target, (UTF8*)(out + outlen - 1), strictConversion);
 
             free (aligned_in);
 
@@ -596,6 +655,7 @@ ddb_iconv (const char *cs_out, const char *cs_in, char *out, int outlen, const c
         }
         else if (!strcasecmp (cs_in, "UTF-16BE") || !strcasecmp (cs_in, "UCS-2BE")) {
             // convert to big endian
+            inlen &= ~1; // only complete code units
             char *temp = malloc(inlen);
             for (int i = 0; i < inlen; i += 2) {
                 temp[i] = in[i+1];
@@ -603,7 +663,7 @@ ddb_iconv (const char *cs_out, const char *cs_in, char *out, int outlen, const c
             }
             in = temp;
             char *target = out;
-            ConversionResult result = ConvertUTF16toUTF8 ((const UTF16**)&in, (const UTF16*)(in + inlen), (UTF8**)&target, (UTF8*)(out + outlen), strictConversion);
+            ConversionResult result = ConvertUTF16toUTF8 ((const UTF16**)&in, (const UTF16*)(in + inlen), (UTF8**)&target, (UTF8*)(out + outlen - 1), strictConversion);
             free (temp);
             if (result == conversionOK) {
                 *target = 0;
@@ -667,20 +727,18 @@ ddb_iconv (const char *cs_out, const char *cs_in, char *out, int outlen, const c
     else if (!strcasecmp (cs_in, UTF8_STR)) {
         if (!strcasecmp (cs_out, "UTF-16LE") || !strcasecmp (cs_out, "UCS-2LE")) {
             char *target = out;
-            ConversionResult result = ConvertUTF8toUTF16 ((const UTF8**)&in, (const UTF8*)(in + inlen), (UTF16**)&target, (UTF16*)(out + outlen), strictConversion);
+            ConversionResult result = ConvertUTF8toUTF16 ((const UTF8**)&in, (const UTF8*)(in + inlen), (UTF16**)&target, (UTF16*)(out + (outlen & ~1)), strictConversion);
             if (result == conversionOK) {
-                *target = 0;
-                *(target+1) = 0;
                 len = target - out;
+                _terminate_utf16 (out, outlen, (int)len);
             }
         }
         else if (!strcasecmp (cs_out, "UTF-16BE") || !strcasecmp (cs_out, "UCS-2BE")) {
             char *target = out;
-            ConversionResult result = ConvertUTF8toUTF16BE ((const UTF8**)&in, (const UTF8*)(in + inlen), (UTF16**)&target, (UTF16*)(out + outlen), strictConversion);
+            ConversionResult result = ConvertUTF8toUTF16BE ((const UTF8**)&in, (const UTF8*)(in + inlen), (UTF16**)&target, (UTF16*)(out + (outlen & ~1)), strictConversion);
             if (result == conversionOK) {
-                *target = 0;
-                *(target+1) = 0;
                 len = target - out;
+                _terminate_utf16 (out, outlen, (int)len);
             }
         }
         else if (!strcasecmp (cs_out, "cp1252") || !strcasecmp (cs_out, "iso8859-1")) {
@@ -721,8 +779,15 @@ junk_iconv (const char *in, int inlen, char *out, int outlen, const char *cs_in,
     const char *pin = in;
 #endif
 
+    // The final 0 has to fit into outlen. The callers use the length of UTF-16 text, and may have no space for it there.
+    int is_utf16 = !strncasecmp (cs_out, "UTF-16", 6) || !strncasecmp (cs_out, "UCS-2", 5);
+    if (outlen <= 0) {
+        iconv_close (cd);
+        return -1;
+    }
+
     size_t inbytesleft = inlen;
-    size_t outbytesleft = outlen;
+    size_t outbytesleft = is_utf16 ? outlen : outlen - 1;
 
     char *pout = out;
 
@@ -734,7 +799,9 @@ junk_iconv (const char *in, int inlen, char *out, int outlen, const char *cs_in,
     if (res == -1) {
         return -1;
     }
-    out[pout-out] = 0;
+    if (pout - out < outlen) {
+        *pout = 0;
+    }
     //trace ("iconv out: %s (len=%d)\n", out, pout - out);
     return pout - out;
 #elif defined(HAVE_ICU)
@@ -1072,19 +1139,20 @@ convstr_id3v2 (const char *sb_charset, int version, uint8_t encoding, const uint
             return NULL;
         }
         if (version < 4) {
+            // The specification says UCS-2, but characters outside of it are written as surrogate pairs
             if (str[0] == 0xff && str[1] == 0xfe) {
-                enc = "UCS-2LE";
+                enc = "UTF-16LE";
                 str += 2;
                 sz -= 2;
             }
             else if (str[1] == 0xff && str[0] == 0xfe) {
-                enc = "UCS-2BE";
+                enc = "UTF-16BE";
                 str += 2;
                 sz -= 2;
             }
             else {
                 trace ("invalid ucs-2 signature %x %x\n", (int)str[0], (int)str[1]);
-                enc = "UCS-2LE";
+                enc = "UTF-16LE";
                 // NOTE: this is an assumption, might break in the future.
             }
         }
@@ -1103,6 +1171,8 @@ convstr_id3v2 (const char *sb_charset, int version, uint8_t encoding, const uint
         free (out);
         return NULL;
     }
+
+    converted_sz = _remove_value_boms (out, converted_sz);
 
     // trim trailing linebreaks
     while (converted_sz > 0 && (uint8_t)out[converted_sz-1] <= 32) {
@@ -1283,14 +1353,25 @@ id3v2_conv(playItem_t *it, const char *name, char store[], size_t store_len, con
     memset (store, 0x20, store_len);
     const char *meta = pl_find_meta (it, name);
     if (meta) {
-        char temp[1000];
-        int l = junk_iconv (meta, (int)strlen (meta), temp, (int)sizeof (temp), UTF8_STR, enc);
+        // all of the text is converted, since iconv fails when the output doesn't fit
+        size_t temp_size = strlen (meta) * 4 + 4;
+        char *temp = malloc (temp_size);
+        int l = temp ? junk_iconv (meta, (int)strlen (meta), temp, (int)temp_size, UTF8_STR, enc) : -1;
         if (l == -1) {
             memset (store, 0, store_len);
         }
         else {
+            if (l > store_len && !strcasecmp (enc, UTF8_STR)) {
+                // don't cut inside a character
+                size_t end = store_len;
+                while (end > 0 && (temp[end] & 0xc0) == 0x80) {
+                    end--;
+                }
+                temp[end] = 0;
+            }
             strncpy (store, temp, store_len);
         }
+        free (temp);
         for (char *cr = store; cr < store+store_len; cr++) {
             if (*cr == '\n') {
                 *cr = 0;
@@ -1592,7 +1673,7 @@ junk_add_disc_meta (playItem_t *it, const char *disc) {
 }
 
 int
-junk_apev2_add_frame (playItem_t *it, DB_apev2_tag_t *tag_store, DB_apev2_frame_t **tail, uint32_t itemsize, uint32_t itemflags, const char *key, const uint8_t *value) {
+junk_apev2_add_frame (playItem_t *it, DB_apev2_tag_t *tag_store, DB_apev2_frame_t **tail, uint32_t itemsize, uint32_t itemflags, const char *key, uint8_t *value) {
     if (tag_store) {
         DB_apev2_frame_t *frm = malloc (sizeof (DB_apev2_frame_t) + itemsize);
         memset (frm, 0, sizeof (DB_apev2_tag_t));
@@ -1618,6 +1699,9 @@ junk_apev2_add_frame (playItem_t *it, DB_apev2_tag_t *tag_store, DB_apev2_frame_
                 trace ("junk_read_ape_full: bad encoding in text frame %s\n", key);
                 return -1;
             }
+
+            // older versions have copied the marks from ID3v2 tags
+            itemsize = _remove_value_boms ((char *)value, itemsize);
 
             int m;
             for (m = 0; frame_mapping[m]; m += FRAME_MAPPINGS) {
@@ -2094,14 +2178,15 @@ junk_id3v2_add_text_frame2 (DB_id3v2_tag_t *tag, const char *frame_id, const cha
         out = malloc (bufsize);
         outlen = junk_iconv (value, (int)inlen, out, (int)bufsize, UTF8_STR, "cp1252");
         if (outlen == -1) {
-            outlen = junk_iconv (value, (int)inlen, out+2, (int)(bufsize - 2), UTF8_STR, "UCS-2LE");
+            outlen = junk_iconv (value, (int)inlen, out+2, (int)(bufsize - 2), UTF8_STR, "UTF-16LE");
             if (outlen <= 0) {
+                free (out);
                 return NULL;
             }
             out[0] = 0xff;
             out[1] = 0xfe;
             outlen += 2;
-            trace ("successfully converted to ucs-2le (size=%d, bom: %x %x)\n", (int)outlen, out[0], out[1]);
+            trace ("successfully converted to utf-16le (size=%d, bom: %x %x)\n", (int)outlen, out[0], out[1]);
             encoding = 1;
         }
         else {
@@ -2184,9 +2269,9 @@ junk_id3v2_add_comment_frame (DB_id3v2_tag_t *tag, const char *frame_id, const c
     else {
         l = junk_iconv (input, (int)inputsize, buffer, (int)buffersize, UTF8_STR, "cp1252");
         if (l <= 0) {
-            l = junk_iconv (input, (int)inputsize, buffer+2, (int)buffersize - 2, UTF8_STR, "UCS-2LE");
+            l = junk_iconv (input, (int)inputsize, buffer+2, (int)buffersize - 2, UTF8_STR, "UTF-16LE");
             if (l <= 0) {
-                trace ("failed to encode to ucs2 or cp1252\n");
+                trace ("failed to encode to utf-16 or cp1252\n");
                 free (input);
                 free (buffer);
                 return NULL;
@@ -2222,20 +2307,21 @@ junk_id3v2_remove_txxx_frame (DB_id3v2_tag_t *tag, const char *key) {
     DB_id3v2_frame_t *prev = NULL;
     for (DB_id3v2_frame_t *f = tag->frames; f; ) {
         DB_id3v2_frame_t *next = f->next;
+        int remove = 0;
         if (!strcmp (f->id, "TXXX")) {
             char *txx = convstr_id3v2 (NULL, tag->version[0], f->data[0], f->data+1, f->size-1, NULL);
-            if (txx && !strncasecmp (txx, key, strlen (key))) {
-                if (prev) {
-                    prev->next = f->next;
-                }
-                else {
-                    tag->frames = f->next;
-                }
-                free (f);
+            // the description is terminated by the first zero byte
+            remove = txx && !strcasecmp (txx, key);
+            free (txx);
+        }
+        if (remove) {
+            if (prev) {
+                prev->next = f->next;
             }
-            if (txx) {
-                free (txx);
+            else {
+                tag->frames = f->next;
             }
+            free (f);
         }
         else {
             prev = f;
@@ -2345,7 +2431,7 @@ junk_id3v2_add_txxx_frame (DB_id3v2_tag_t *tag, const char *key, const char *val
     buffer[keylen] = 0;
     memcpy (buffer+keylen+1, value, valuelen);
 
-    size_t outsize = (keylen + valuelen) * 4 + 1;
+    size_t outsize = len * 4 + 2;
     uint8_t *out = malloc (outsize);
 
     uint8_t encoding = 0;
@@ -2362,14 +2448,15 @@ junk_id3v2_add_txxx_frame (DB_id3v2_tag_t *tag, const char *key, const char *val
     else { // version 3
         res = junk_iconv (buffer, (int)len, out, (int)outsize, UTF8_STR, "iso8859-1");
         if (res == -1) {
-            res = junk_iconv (buffer, (int)len, out+2, (int)(outsize - 2), UTF8_STR, "UCS-2LE");
+            res = junk_iconv (buffer, (int)len, out+2, (int)(outsize - 2), UTF8_STR, "UTF-16LE");
             if (res == -1) {
+                free (out);
                 return NULL;
             }
             out[0] = 0xff;
             out[1] = 0xfe;
             res += 2;
-            trace ("successfully converted to ucs-2le (size=%d, bom: %x %x)\n", res, out[0], out[1]);
+            trace ("successfully converted to utf-16le (size=%d, bom: %x %x)\n", res, out[0], out[1]);
             encoding = 1;
         }
         else {
@@ -4908,6 +4995,24 @@ junk_recode (const char *in, int inlen, char *out, int outlen, const char *cs) {
     return junk_iconv (in, inlen, out, outlen, cs, UTF8_STR);
 }
 
+// Whether this part of the file can be read. An old tag which can't be parsed is replaced, but when that is because of an
+// error while reading, its contents would be lost.
+static int
+_can_read_part (DB_FILE *fp, int64_t start, int64_t size) {
+    if (deadbeef->fseek (fp, start, SEEK_SET) == -1) {
+        return 0;
+    }
+    char buffer[8192];
+    while (size > 0) {
+        size_t rb = min ((int64_t)sizeof (buffer), size);
+        if (deadbeef->fread (buffer, 1, rb, fp) != rb) {
+            return 0;
+        }
+        size -= rb;
+    }
+    return 1;
+}
+
 int
 junk_rewrite_tags (playItem_t *it, uint32_t junk_flags, int id3v2_version, const char *id3v1_encoding) {
     if (id3v2_version != 3 && id3v2_version != 4) {
@@ -4933,7 +5038,14 @@ junk_rewrite_tags (playItem_t *it, uint32_t junk_flags, int id3v2_version, const
     // find the beginning and the end of audio data
     char fname[PATH_MAX];
     pl_get_meta (it, ":URI", fname, sizeof (fname));
-    snprintf (tmppath, sizeof (tmppath), "%s.temp", fname);
+    if (platform_temp_path_for (fname, ".temp", tmppath, sizeof (tmppath)) != 0) {
+        fprintf (stderr, "can't write the tags, the file name is too long: %s\n", fname);
+        return -1;
+    }
+    if (!platform_may_replace_file (fname)) {
+        trace ("can't write the tags, the file is read-only: %s\n", fname);
+        return -1;
+    }
     fp = deadbeef->fopen (fname);
     if (!fp) {
         trace ("file not found %s\n", fname);
@@ -5025,6 +5137,10 @@ junk_rewrite_tags (playItem_t *it, uint32_t junk_flags, int id3v2_version, const
     else if (write_id3v2) {
         trace ("writing id3v2\n");
         if (id3v2_size <= 0 || strip_id3v2 || deadbeef->junk_id3v2_read_full (NULL, &id3v2, fp) != 0) {
+            if (id3v2_size > 0 && !strip_id3v2 && !_can_read_part (fp, id3v2_start, id3v2_size)) {
+                trace ("cmp3_write_metadata: failed to read original id3v2 tag from %s\n", pl_find_meta (it, ":URI"));
+                goto error;
+            }
             deadbeef->junk_id3v2_free (&id3v2);
             memset (&id3v2, 0, sizeof (id3v2));
             id3v2.version[0] = (uint8_t)id3v2_version;
@@ -5288,7 +5404,9 @@ junk_rewrite_tags (playItem_t *it, uint32_t junk_flags, int id3v2_version, const
         }
 
         // write tag
-        if (junk_id3v2_write2 (out, &id3v2) != 0) {
+        int res = junk_id3v2_write2 (out, &id3v2);
+        junk_id3v2_free (&id3v2);
+        if (res != 0) {
             trace ("cmp3_write_metadata: failed to write id3v2 tag to %s\n", pl_find_meta (it, ":URI"))
             goto error;
         }
@@ -5296,7 +5414,10 @@ junk_rewrite_tags (playItem_t *it, uint32_t junk_flags, int id3v2_version, const
 
     // now write audio data
     buffer = malloc (8192);
-    deadbeef->fseek (fp, header, SEEK_SET);
+    if (deadbeef->fseek (fp, header, SEEK_SET) == -1) {
+        fprintf (stderr, "junk_write_id3v2: error reading input data\n");
+        goto error;
+    }
     int64_t writesize = fsize;
     if (footer > 0) {
         writesize -= (fsize - footer);
@@ -5306,17 +5427,14 @@ junk_rewrite_tags (playItem_t *it, uint32_t junk_flags, int id3v2_version, const
 
     while (writesize > 0) {
         size_t rb = min (8192, writesize);
-        rb = deadbeef->fread (buffer, 1, rb, fp);
-        if (rb < 0) {
+        // the end of the audio data is known, so less than that is an error
+        if (deadbeef->fread (buffer, 1, rb, fp) != rb) {
             fprintf (stderr, "junk_write_id3v2: error reading input data\n");
             goto error;
         }
         if (write (out, buffer, rb) != rb) {
             fprintf (stderr, "junk_write_id3v2: error writing output file\n");
             goto error;
-        }
-        if (rb == 0) {
-            break; // eof
         }
         writesize -= rb;
     }
@@ -5347,6 +5465,11 @@ junk_rewrite_tags (playItem_t *it, uint32_t junk_flags, int id3v2_version, const
     else if (write_apev2) {
         trace ("writing new apev2 tag (strip=%d)\n", strip_apev2);
         if (strip_apev2 || junk_apev2_read_full (NULL, &apev2, fp) != 0) {
+            if (apev2_start > 0 && !strip_apev2 && !_can_read_part (fp, apev2_start, apev2_size)) {
+                trace ("cmp3_write_metadata: failed to read original apev2 tag from %s\n", pl_find_meta (it, ":URI"));
+                deadbeef->junk_apev2_free (&apev2);
+                goto error;
+            }
             deadbeef->junk_apev2_free (&apev2);
             memset (&apev2, 0, sizeof (apev2));
         }
@@ -5502,24 +5625,28 @@ junk_rewrite_tags (playItem_t *it, uint32_t junk_flags, int id3v2_version, const
         item_flags |= DDB_TAG_APEV2;
     }
 
-    pl_set_item_flags (it, item_flags);
     err = 0;
 error:
     if (fp) {
         deadbeef->fclose (fp);
     }
-    if (out) {
-        close (out);
-        out = -1;
+    if (out >= 0 && close (out) != 0) {
+        trace ("cmp3_write_metadata: failed to finish writing %s\n", tmppath);
+        err = -1;
     }
     if (buffer) {
         free (buffer);
     }
-    if (!err) {
-        rename (tmppath, fname);
+    // on Windows this fails when the file is read-only
+    if (!err && rename (tmppath, fname) != 0) {
+        trace ("cmp3_write_metadata: failed to replace %s\n", fname);
+        err = -1;
+    }
+    if (err) {
+        platform_unlink (tmppath);
     }
     else {
-        platform_unlink (tmppath);
+        pl_set_item_flags (it, item_flags);
     }
     return err;
 }

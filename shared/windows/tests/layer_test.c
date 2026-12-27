@@ -21,8 +21,9 @@
     3. This notice may not be removed or altered from any source distribution.
 */
 
-// Test of the functions of mingw32_layer.h which replace those of the C runtime. Built with mingw, with the layer
-// included first as in the player, and run under Wine or Windows by run-wine.sh. Exit code: 0 pass, 1 failed check.
+// Test of the functions of mingw32_layer.h which replace those of the C runtime, and of platformfile.c. Built with mingw,
+// with the layer included first as in the player, and run under Wine or Windows by run-wine.sh. Exit code: 0 pass, 1 failed
+// check.
 
 #include <dirent.h>
 #include <errno.h>
@@ -39,12 +40,68 @@
 #include "../dlopen.c"
 #include "../mkdir.c"
 #include "../mkstemp.c"
+
+// Names which can't exist on the disk of every system on which the tests run are listed by stand-ins of the functions of
+// Windows: these, when they are set, or the ones on the disk.
+static const wchar_t *const *listed_names;
+
+static BOOL
+next_listed_name (wchar_t *name) {
+    if (!*listed_names) {
+        return FALSE;
+    }
+    wcscpy (name, *listed_names++);
+    return TRUE;
+}
+
+static HANDLE
+test_find_first (const wchar_t *path, WIN32_FIND_DATAW *data) {
+    if (listed_names) {
+        return next_listed_name (data->cFileName) ? (HANDLE)&listed_names : INVALID_HANDLE_VALUE;
+    }
+    return FindFirstFileW (path, data);
+}
+
+static BOOL
+test_find_next (HANDLE find, WIN32_FIND_DATAW *data) {
+    return find == (HANDLE)&listed_names ? next_listed_name (data->cFileName) : FindNextFileW (find, data);
+}
+
+static BOOL
+test_find_close (HANDLE find) {
+    return find == (HANDLE)&listed_names || FindClose (find);
+}
+
+static struct _wdirent *
+test_wreaddir (_WDIR *dir) {
+    static struct _wdirent entry;
+    if (listed_names) {
+        return next_listed_name (entry.d_name) ? &entry : NULL;
+    }
+    return _wreaddir (dir);
+}
+
+#define FindFirstFileW test_find_first
+#define FindNextFileW test_find_next
+#define FindClose test_find_close
+#define _wreaddir test_wreaddir
 #include "../opendir.c"
+#include "../scandir.c"
+#undef FindFirstFileW
+#undef FindNextFileW
+#undef FindClose
+#undef _wreaddir
+#include "../platformfile.c"
+#define _path_to_wide _path_to_wide_rename // both files have a static function with this name
+#include "../rename.c"
+#undef _path_to_wide
 #include "../rmdir.c"
 #include "../stat.c"
 #include "../unlink.c"
 #include "../utils.c"
 #include "../utime.c"
+#include "../../../plugins/artwork/cachepath.c"
+#include "../../../plugins/converter/presetfiles.c"
 
 static int failures;
 
@@ -131,7 +188,7 @@ test_folder (const char *folder) {
     errno = 0;
     CHECK (opendir (path) == NULL && errno == ENOENT);
 
-    // a name which is too long for struct dirent in UTF-8 doesn't end the list (Wine can cut it, then it isn't too long)
+    // a name which is longer than d_name in UTF-8 doesn't end the list (Wine can cut it, then it isn't longer)
     snprintf (path, sizeof (path), "%s/", folder);
     for (int i = 0; i < 120; i++) {
         strcat (path, "\xe6\x97\xa5");
@@ -152,6 +209,79 @@ test_folder (const char *folder) {
     for (int i = 0; i < 120; i++) {
         strcat (path, "\xe6\x97\xa5");
     }
+    CHECK (unlink (path) == 0);
+}
+
+static int
+reverse_order (const struct dirent **a, const struct dirent **b) {
+    return strcmp ((*b)->d_name, (*a)->d_name);
+}
+
+static int
+is_not_short (const struct dirent *entry) {
+    return strcmp (entry->d_name, "short");
+}
+
+// The longest names which Windows can have, and one which can't be converted, with others around them
+static void
+test_long_names (const char *folder) {
+    static wchar_t cyrillic[256];
+    static wchar_t chinese[256];
+    char cyrillic_utf8[256 * 3] = "";
+    char chinese_utf8[256 * 3] = "";
+    for (int i = 0; i < 255; i++) {
+        cyrillic[i] = 0x436;
+        chinese[i] = 0x65e5;
+        strcat (cyrillic_utf8, "\xd0\xb6");
+        strcat (chinese_utf8, "\xe6\x97\xa5");
+    }
+    const wchar_t *const names[] = { L".", L"..", L"short", cyrillic, L"b\xd83c" L"b", chinese, L"last", NULL };
+    const char *const expected[] = { "short", cyrillic_utf8, "b\xef\xbf\xbd" "b", chinese_utf8, "last" };
+
+    listed_names = names;
+    struct dirent **namelist = NULL;
+    int count = scandir (folder, &namelist, NULL, NULL);
+    CHECK (count == 5);
+    for (int i = 0; i < count; i++) {
+        CHECK (i < 5 && !strcmp (namelist[i]->d_name, expected[i]));
+        free (namelist[i]);
+    }
+    free (namelist);
+
+    // the entries can be sorted and selected
+    listed_names = names;
+    namelist = NULL;
+    count = scandir (folder, &namelist, is_not_short, reverse_order);
+    CHECK (count == 4);
+    static const int order[] = { 3, 1, 4, 2 };
+    for (int i = 0; i < count; i++) {
+        CHECK (i < 4 && !strcmp (namelist[i]->d_name, expected[order[i]]));
+        free (namelist[i]);
+    }
+    free (namelist);
+
+    listed_names = names + 2;
+    DIR *dir = opendir (folder);
+    struct dirent *entry;
+    count = 0;
+    while (dir && (entry = readdir (dir))) {
+        CHECK (count < 5 && !strcmp (entry->d_name, expected[count]));
+        count++;
+    }
+    CHECK (count == 5);
+    CHECK (dir && closedir (dir) == 0);
+    listed_names = NULL;
+
+    // the same functions with a folder on the disk
+    char path[1000];
+    snprintf (path, sizeof (path), "%s/short", folder);
+    write_file (path, 1);
+    count = scandir (folder, &namelist, NULL, NULL);
+    CHECK (count == 1 && !strcmp (namelist[0]->d_name, "short"));
+    for (int i = 0; i < count; i++) {
+        free (namelist[i]);
+    }
+    free (namelist);
     CHECK (unlink (path) == 0);
 }
 
@@ -227,8 +357,407 @@ test_short_path (const char *folder) {
     CHECK (path_short (missing, missing, sizeof (missing)) > 0 && !strcmp (missing, expected));
 }
 
+static void
+test_file_names (void) {
+    static const char *const allowed[] = { "name", ".name", "a.b", "...", " ", "Jos\xc3\xa9", "\xe6\x97\xa5" };
+    for (int i = 0; i < sizeof (allowed) / sizeof (allowed[0]); i++) {
+        CHECK (platform_is_file_name_allowed (allowed[i]));
+    }
+    static const char *const refused[] = {
+        "", ".", "..", "a/b", "a\\b", "C:", "a*", "a?", "a\"", "<a", "a>", "a|b", "a\tb", "a\nb", "/", "../a"
+    };
+    for (int i = 0; i < sizeof (refused) / sizeof (refused[0]); i++) {
+        CHECK (!platform_is_file_name_allowed (refused[i]));
+    }
+}
+
+// The limits of Windows: 259 UTF-16 units for the path, 255 for each name in it
+static void
+test_path_fits (void) {
+    // the last one is a surrogate pair, and has 2 units
+    static const struct {
+        const char *character;
+        int units;
+    } chars[] = { { "a", 1 }, { "\xd0\xb6", 1 }, { "\xe6\x97\xa5", 1 }, { "\xf0\x9f\x8e\xb5", 2 } };
+    static const struct {
+        const char *folder; // with an even number of units left up to the limit, for the surrogate pairs
+        int units;
+        int fits;
+    } paths[] = {
+        { "C:/", 254, 1 }, { "C:/", 256, 0 }, { "C:/ab/", 252, 1 }, { "C:/abc/", 252, 1 }, { "C:/abcd/", 252, 0 },
+        { "C:\\abc\\", 252, 1 }, { "C:\\abcd\\", 252, 0 }, { "", 254, 1 }, { "", 256, 0 },
+    };
+    char path[1100];
+    for (int i = 0; i < sizeof (chars) / sizeof (chars[0]); i++) {
+        for (int j = 0; j < sizeof (paths) / sizeof (paths[0]); j++) {
+            strcpy (path, paths[j].folder);
+            for (int k = 0; k < paths[j].units; k += chars[i].units) {
+                strcat (path, chars[i].character);
+            }
+            CHECK (platform_path_fits (path) == paths[j].fits);
+        }
+        // 255 units
+        strcat (strcpy (path, "C:/"), "a");
+        for (int k = 0; k < 254; k += chars[i].units) {
+            strcat (path, chars[i].character);
+        }
+        CHECK (platform_path_fits (path));
+    }
+}
+
+static int
+folder_has (const char *folder, const char *name) {
+    int found = 0;
+    DIR *dir = opendir (folder);
+    struct dirent *entry;
+    while (dir && (entry = readdir (dir))) {
+        found += !strcmp (entry->d_name, name);
+    }
+    if (dir) {
+        closedir (dir);
+    }
+    return found;
+}
+
+// The converter saves a preset with its new title, and removes the file with the old one
+static void
+test_renamed_preset (const char *folder) {
+    char old_path[1000];
+    char new_path[1000];
+    snprintf (old_path, sizeof (old_path), "%s/Old.txt", folder);
+    snprintf (new_path, sizeof (new_path), "%s/oLD.txt", folder);
+
+    // upper and lower case: it's the same file, with the old name
+    write_file (old_path, 1);
+    write_file (new_path, 5);
+    CHECK (folder_has (folder, "Old.txt") == 1 && folder_has (folder, "oLD.txt") == 0);
+    converter_remove_file_of_renamed_preset (folder, "Old", "oLD");
+    struct stat st;
+    CHECK (stat (new_path, &st) == 0 && st.st_size == 5);
+    // Wine reports success for a rename which only changes the case, but does nothing
+    if (!GetProcAddress (GetModuleHandleW (L"ntdll.dll"), "wine_get_version")) {
+        CHECK (folder_has (folder, "Old.txt") == 0 && folder_has (folder, "oLD.txt") == 1);
+    }
+
+    snprintf (old_path, sizeof (old_path), "%s/New.txt", folder);
+    write_file (old_path, 3);
+    converter_remove_file_of_renamed_preset (folder, "oLD", "New");
+    CHECK (folder_has (folder, "oLD.txt") == 0 && folder_has (folder, "New.txt") == 1);
+    CHECK (unlink (old_path) == 0);
+}
+
+typedef struct {
+    const char *folder;
+    char *title;
+    int result;
+} preset_t;
+
+static int
+save_preset (void *context) {
+    preset_t *preset = context;
+    if (!preset->result) {
+        char path[1000];
+        snprintf (path, sizeof (path), "%s/%s.txt", preset->folder, preset->title);
+        write_file (path, 5);
+    }
+    return preset->result;
+}
+
+// The same with the saving: a preset must never be lost
+static void
+test_save_preset_with_title (const char *folder) {
+    char path[1000];
+    struct stat st;
+    snprintf (path, sizeof (path), "%s/Old.txt", folder);
+    write_file (path, 1);
+    preset_t preset = { .folder = folder, .title = strdup ("Old"), .result = -1 };
+
+    CHECK (converter_save_preset_with_title (folder, &preset.title, "New", save_preset, &preset) == -1);
+    CHECK (!strcmp (preset.title, "Old"));
+    CHECK (stat (path, &st) == 0 && st.st_size == 1);
+
+    // upper and lower case: it's the same file
+    preset.result = 0;
+    CHECK (converter_save_preset_with_title (folder, &preset.title, "oLD", save_preset, &preset) == 0);
+    CHECK (!strcmp (preset.title, "oLD"));
+    CHECK (stat (path, &st) == 0 && st.st_size == 5);
+
+    CHECK (converter_save_preset_with_title (folder, &preset.title, "New", save_preset, &preset) == 0);
+    CHECK (!strcmp (preset.title, "New"));
+    CHECK (stat (path, &st) != 0);
+    snprintf (path, sizeof (path), "%s/New.txt", folder);
+    CHECK (stat (path, &st) == 0 && st.st_size == 5);
+    CHECK (unlink (path) == 0);
+    free (preset.title);
+}
+
+// Makes folders of up to 60 characters inside of `folder`, and a file in the last one, so that the path has `units` UTF-16
+// units. The character has one unit. Returns the number of folders.
+static int
+make_deep_file (const char *folder, const char *character, int units, char *path, size_t size) {
+    int count = 0;
+    wchar_t *wfolder = win_wide_path (folder);
+    int left = units - (int)wcslen (wfolder);
+    free (wfolder);
+    snprintf (path, size, "%s", folder);
+    while (left > 0) {
+        int n = left - 1 > 60 ? 60 : left - 1;
+        if (left - 1 - n == 1) {
+            n--; // at least one character has to be left for the next name
+        }
+        strcat (path, "/");
+        for (int i = 0; i < n; i++) {
+            strcat (path, character);
+        }
+        left -= n + 1;
+        if (left > 0) {
+            CHECK (mkdir (path, 0755) == 0);
+            count++;
+        }
+    }
+    write_file (path, 5);
+    return count;
+}
+
+// Then `path` is the folder in which it was made
+static void
+remove_deep_file (char *path, int folders) {
+    CHECK (unlink (path) == 0);
+    for (int i = 0; i < folders; i++) {
+        *strrchr (path, '/') = 0;
+        CHECK (rmdir (path) == 0);
+    }
+    *strrchr (path, '/') = 0;
+}
+
+static void
+test_realpath (const char *folder) {
+    char path[1000];
+    char resolved[PATH_MAX];
+    // the path of the player is resolved first, that call gives the short path
+    CHECK (realpath (folder, resolved) != NULL);
+
+    // the last two need more than 260 bytes in UTF-8
+    static const struct {
+        int units;
+        const char *character;
+    } paths[] = { { 100, "a" }, { 120, "a" }, { 200, "a" }, { 259, "a" }, { 250, "\xd0\xb6" }, { 250, "\xe6\x97\xa5" } };
+    for (int i = 0; i < sizeof (paths) / sizeof (paths[0]); i++) {
+        int folders = make_deep_file (folder, paths[i].character, paths[i].units, path, sizeof (path));
+        char expected[1000];
+        strcpy (expected, path);
+        for (char *p = expected; *p; p++) {
+            *p = *p == '\\' ? '/' : *p;
+        }
+        CHECK (realpath (path, resolved) == resolved && !strcmp (resolved, expected));
+        char *allocated = realpath (path, NULL);
+        CHECK (allocated && !strcmp (allocated, expected));
+        free (allocated);
+        remove_deep_file (path, folders);
+        CHECK (realpath (path, resolved) != NULL);
+        strcat (path, "/missing");
+        CHECK (realpath (path, resolved) == NULL);
+    }
+
+    // longer than any buffer
+    static char endless[40000];
+    memset (endless, 'a', sizeof (endless) - 1);
+    CHECK (realpath (endless, resolved) == NULL);
+}
+
+static int
+path_units (const char *path) {
+    wchar_t *w = win_wide_path (path);
+    int units = (int)wcslen (w);
+    free (w);
+    return units;
+}
+
+// The temporary file is next to the file, and is renamed to it, also when there is no space for the suffix
+static void
+test_temp_path (const char *folder) {
+    static const char *const characters[] = { "a", "\xd0\xb6", "\xe6\x97\xa5" };
+    char path[1000];
+    char temp[PATH_MAX];
+    char second[PATH_MAX];
+    struct stat st;
+
+    snprintf (path, sizeof (path), "%s/name", folder);
+    CHECK (platform_temp_path_for (path, ".temp", temp, sizeof (temp)) == 0);
+    CHECK (!strncmp (temp, path, strlen (path)) && !strcmp (temp + strlen (path), ".temp"));
+    CHECK (platform_temp_path_for (path, ".temp", temp, strlen (path) + 5) == -1 && !*temp);
+
+    for (int i = 0; i < 3; i++) {
+        for (int units = 253; units < 260; units++) {
+            int folders = make_deep_file (folder, characters[i], units, path, sizeof (path));
+            CHECK (path_units (path) == units);
+            int has_suffix = units + 5 < 260;
+            // names of up to 12 characters can be as long as the temporary one
+            int fits = has_suffix || strlen (strrchr (path, '/') + 1) / strlen (characters[i]) >= 12;
+            CHECK (platform_temp_path_for (path, ".temp", temp, sizeof (temp)) == (fits ? 0 : -1));
+            if (fits) {
+                CHECK (strcmp (temp, path) && path_units (temp) < 260);
+                CHECK (!strncmp (temp, path, strrchr (path, '/') + 1 - path) && !strchr (temp + (strrchr (path, '/') + 1 - path), '/'));
+                CHECK ((strcmp (temp + strlen (temp) - 5, ".temp") == 0) == has_suffix);
+                write_file (temp, 7);
+                CHECK (stat (path, &st) == 0 && st.st_size == 5);
+                if (!has_suffix) {
+                    // a file which exists isn't used
+                    CHECK (platform_temp_path_for (path, ".temp", second, sizeof (second)) == 0 && strcmp (temp, second));
+                }
+                CHECK (rename (temp, path) == 0);
+                CHECK (stat (path, &st) == 0 && st.st_size == 7);
+            }
+            else {
+                CHECK (!*temp);
+            }
+            remove_deep_file (path, folders);
+        }
+    }
+
+    // a path which is too long itself
+    strcpy (path, "C:/");
+    memset (path + 3, 'a', 200);
+    path[203] = '/';
+    memset (path + 204, 'a', 100);
+    path[304] = 0;
+    CHECK (platform_temp_path_for (path, ".temp", temp, sizeof (temp)) == -1 && !*temp);
+}
+
+// A read-only file isn't replaced, and the temporary file, which is made with the mode of the file, can be removed
+static void
+test_replace_read_only (const char *folder) {
+    char path[1000];
+    char temp[PATH_MAX];
+    struct stat st;
+
+    snprintf (path, sizeof (path), "%s/\xd0\x9e\xd0\xbb\xd1\x8f", folder);
+    write_file (path, 5);
+    wchar_t *wpath = win_wide_path (path);
+    CHECK (SetFileAttributesW (wpath, FILE_ATTRIBUTE_READONLY));
+    CHECK (stat (path, &st) == 0 && !(st.st_mode & S_IWUSR));
+    CHECK (platform_temp_path_for (path, ".temp", temp, sizeof (temp)) == 0);
+
+    int fd = platform_open (temp, O_CREAT | O_WRONLY, st.st_mode);
+    CHECK (fd != -1);
+    CHECK (write (fd, "1234567", 7) == 7);
+    CHECK (close (fd) == 0);
+    errno = 0;
+    CHECK (rename (temp, path) == -1 && errno == EACCES);
+    CHECK (platform_unlink (temp) == 0);
+    CHECK (!platform_path_exists (temp));
+    CHECK (stat (path, &st) == 0 && st.st_size == 5 && !(st.st_mode & S_IWUSR));
+
+    CHECK (SetFileAttributesW (wpath, FILE_ATTRIBUTE_NORMAL));
+    free (wpath);
+    CHECK (platform_unlink (path) == 0);
+}
+
+// The masks for the names of cover files
+static void
+test_fnmatch (void) {
+    CHECK (fnmatch ("*cover*.jpg", "The Cover.JPG", FNM_CASEFOLD) == 0);
+    CHECK (fnmatch ("*cover*.jpg", "The Cover.png", FNM_CASEFOLD) != 0);
+    // "Обложка", with small and with capital letters
+    static const char lower[] = "*\xd0\xbe\xd0\xb1\xd0\xbb\xd0\xbe\xd0\xb6\xd0\xba\xd0\xb0.jpg";
+    CHECK (fnmatch (lower, "1 \xd0\x9e\xd0\x91\xd0\x9b\xd0\x9e\xd0\x96\xd0\x9a\xd0\x90.JPG", FNM_CASEFOLD) == 0);
+    CHECK (fnmatch (lower, "1 \xd0\x9e\xd0\x91\xd0\x9b\xd0\x9e\xd0\x96\xd0\x9a\xd0\x98.JPG", FNM_CASEFOLD) != 0);
+    // each "?" is one character
+    CHECK (fnmatch ("??.jpg", "\xe6\x97\xa5\xd0\xb6.jpg", FNM_CASEFOLD) == 0);
+    CHECK (fnmatch ("??.jpg", "\xe6\x97\xa5.jpg", FNM_CASEFOLD) != 0);
+}
+
+// The names in the cover cache are made from tags, which can have any length
+static void
+test_cover_cache_path (void) {
+    static const char folder[] = "C:/cache/covers2"; // 16 units
+    char path[PATH_MAX];
+    char other[PATH_MAX];
+    char name[1000];
+
+    CHECK (make_cover_cache_path (folder, "a:b/c?", ".jpg", path, sizeof (path)) == 0);
+    CHECK (!strcmp (path, "C:/cache/covers2/a-b-c-.jpg"));
+
+    // the longest name which fits, and longer ones
+    for (int length = 238; length < 330; length++) {
+        *name = 0;
+        for (int i = 0; i < length; i++) {
+            strcat (name, "\xe6\x97\xa5");
+        }
+        CHECK (make_cover_cache_path (folder, name, ".jpg", path, sizeof (path)) == 0 && platform_path_fits (path));
+        int is_whole = !strncmp (path + 17, name, strlen (name)) && !strcmp (path + 17 + strlen (name), ".jpg");
+        CHECK (is_whole == (length == 238));
+        CHECK (strlen (path) > 4 && !strcmp (path + strlen (path) - 4, ".jpg"));
+        // always the same path for the same name, and another one for another name
+        CHECK (make_cover_cache_path (folder, name, ".jpg", other, sizeof (other)) == 0 && !strcmp (path, other));
+        name[0]++;
+        CHECK (make_cover_cache_path (folder, name, ".jpg", other, sizeof (other)) == 0 && strcmp (path, other));
+    }
+
+    memset (name, 'a', 300);
+    name[300] = 0;
+    CHECK (make_cover_cache_path (name, "name", ".jpg", path, sizeof (path)) == -1 && !*path);
+}
+
+// The program starts itself with these arguments, and compares what it gets
+#define LONG_CHARS 200
+static const char *const argument_chars[] = { "a", "\xd0\xb6", "\xe6\x97\xa5" };
+
+static int
+check_arguments (int argc, char **argv) {
+    windows_arg_fix (&argc, argv);
+    int result = argc != 6 || strcmp (argv[1], "arguments") || strcmp (argv[5], "\xf0\x9f\x8e\xb5 \xc3\xa9");
+    for (int i = 0; !result && i < 3; i++) {
+        const char *arg = argv[2 + i];
+        size_t n = strlen (argument_chars[i]);
+        result = strlen (arg) != LONG_CHARS * n;
+        for (int j = 0; !result && j < LONG_CHARS; j++) {
+            result = strncmp (arg + j * n, argument_chars[i], n);
+        }
+    }
+    return result ? 1 : 0;
+}
+
+static void
+test_arguments (void) {
+    wchar_t exe[MAX_PATH];
+    wchar_t command[2000];
+    GetModuleFileNameW (NULL, exe, MAX_PATH);
+    swprintf (command, 2000, L"\"%ls\" arguments", exe);
+    static const wchar_t chars[] = { L'a', 0x436, 0x65e5 };
+    for (int i = 0; i < 3; i++) {
+        wchar_t *p = command + wcslen (command);
+        *p++ = L' ';
+        for (int j = 0; j < LONG_CHARS; j++) {
+            *p++ = chars[i];
+        }
+        *p = 0;
+    }
+    wcscat (command, L" \"\xd83c\xdfb5 \xe9\"");
+    STARTUPINFOW si = { .cb = sizeof (si) };
+    PROCESS_INFORMATION pi;
+    DWORD code = 100;
+    if (CreateProcessW (NULL, command, NULL, NULL, FALSE, 0, NULL, NULL, &si, &pi)) {
+        WaitForSingleObject (pi.hProcess, 60000);
+        GetExitCodeProcess (pi.hProcess, &code);
+        CloseHandle (pi.hThread);
+        CloseHandle (pi.hProcess);
+    }
+    CHECK (code == 0);
+}
+
 int
-main (void) {
+main (int argc, char **argv) {
+    if (argc > 1 && !strcmp (argv[1], "arguments")) {
+        return check_arguments (argc, argv);
+    }
+
+    test_file_names ();
+    test_path_fits ();
+    test_fnmatch ();
+    test_cover_cache_path ();
+    test_arguments ();
+
     wchar_t wtemp[MAX_PATH];
     char base[MAX_PATH * 3];
     GetTempPathW (MAX_PATH, wtemp);
@@ -238,6 +767,10 @@ main (void) {
     // "é" is in the ANSI code page of many systems, the others in none together with it
     static const char *const names[] = { "plain", "Jos\xc3\xa9", "\xd0\x9e\xd0\xbb\xd0\xb5\xd0\xba\xd1\x81\xd1\x96\xd0\xb9", "a \xe6\x97\xa5" };
     CHECK (mkdir (base, 0755) == 0);
+    test_realpath (base);
+    test_long_names (base);
+    test_temp_path (base);
+    test_replace_read_only (base);
     for (int i = 0; i < 4; i++) {
         char folder[1000];
         snprintf (folder, sizeof (folder), "%s/%s", base, names[i]);
@@ -246,6 +779,8 @@ main (void) {
         test_dlopen (folder, i == 0);
         test_temp_file (folder);
         test_short_path (folder);
+        test_renamed_preset (folder);
+        test_save_preset_with_title (folder);
         for (int j = 0; j < 4; j++) {
             test_file (folder, names[j]);
         }

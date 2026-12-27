@@ -38,6 +38,7 @@
 #include "../converter/converter.h"
 #include "../../shared/commonfolder.h"
 #include "../../shared/platformfile.h"
+#include "presetfiles.h"
 #include "support.h"
 #include "interface.h"
 #include "../gtkui/gtkui_api.h"
@@ -572,8 +573,10 @@ converter_show_cb (void *data) {
 
     deadbeef->conf_lock ();
     const char *out_folder = deadbeef->conf_get_str_fast ("converter.output_folder", "");
+    char home[PLATFORM_PATH_MAX];
     if (!out_folder[0]) {
-        out_folder = getenv("HOME");
+        platform_home_dir (home, sizeof (home));
+        out_folder = home;
     }
     gtk_entry_set_text (GTK_ENTRY (lookup_widget (conv->converter, "output_folder")), out_folder);
 
@@ -727,8 +730,10 @@ on_converter_output_browse_clicked     (GtkButton       *button,
     deadbeef->conf_get_str ("converter.lastdir", "", dir, sizeof (dir));
     if (!dir[0]) {
         const char *out_folder = deadbeef->conf_get_str_fast ("converter.output_folder", "");
+        char home[PLATFORM_PATH_MAX];
         if (!out_folder[0]) {
-            out_folder = getenv("HOME");
+            platform_home_dir (home, sizeof (home));
+            out_folder = home;
         }
         snprintf (dir, sizeof (dir), "file://%s", out_folder);
     }
@@ -922,6 +927,11 @@ init_encoder_preset_from_dlg (GtkWidget *dlg, ddb_encoder_preset_t *p) {
     p->tag_mp4 = gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (lookup_widget (dlg, "mp4")));
 }
 
+static int
+save_encoder_preset (void *preset) {
+    return converter_plugin->encoder_preset_save (preset, 1);
+}
+
 int
 edit_encoder_preset (const char *title, GtkWidget *toplevel) {
     GtkWidget *dlg = create_convpreset_editor ();
@@ -969,15 +979,11 @@ edit_encoder_preset (const char *title, GtkWidget *toplevel) {
                 }
 
                 if (!err) {
-                    err = converter_plugin->encoder_preset_save (p, 1);
+                    char folder[PATH_MAX];
+                    snprintf (folder, sizeof (folder), "%s/presets/encoders", deadbeef->get_system_dir (DDB_SYS_DIR_CONFIG));
+                    err = converter_save_preset_with_title (folder, &old->title, p->title, save_encoder_preset, p);
                 }
                 if (!err) {
-                    if (old->title && strcmp (p->title, old->title)) {
-                        char path[1024];
-                        if (snprintf (path, sizeof (path), "%s/presets/encoders/%s.txt", deadbeef->get_system_dir (DDB_SYS_DIR_CONFIG), old->title) > 0) {
-                            unlink (path);
-                        }
-                    }
                     free (old->title);
                     free (old->ext);
                     free (old->encoder);
@@ -1497,6 +1503,11 @@ on_dsp_preset_plugin_down_clicked      (GtkButton       *button,
 }
 
 
+static int
+save_dsp_preset (void *preset) {
+    return converter_plugin->dsp_preset_save (preset, 1);
+}
+
 int
 edit_dsp_preset (const char *title, GtkWidget *toplevel, ddb_dsp_preset_t *orig) {
     int r = GTK_RESPONSE_CANCEL;
@@ -1544,17 +1555,10 @@ edit_dsp_preset (const char *title, GtkWidget *toplevel, ddb_dsp_preset_t *orig)
             }
 
             if (!err) {
-                if (current_ctx->current_dsp_preset->title && strcmp (title, current_ctx->current_dsp_preset->title)) {
-                    char path[1024];
-                    if (snprintf (path, sizeof (path), "%s/presets/dsp/%s.txt", deadbeef->get_system_dir (DDB_SYS_DIR_CONFIG), current_ctx->current_dsp_preset->title) > 0) {
-                        unlink (path);
-                    }
-                }
-                if (current_ctx->current_dsp_preset->title) {
-                    free (current_ctx->current_dsp_preset->title);
-                }
-                current_ctx->current_dsp_preset->title = strdup (title);
-                err = converter_plugin->dsp_preset_save (current_ctx->current_dsp_preset, 1);
+                ddb_dsp_preset_t *preset = current_ctx->current_dsp_preset;
+                char folder[PATH_MAX];
+                snprintf (folder, sizeof (folder), "%s/presets/dsp", deadbeef->get_system_dir (DDB_SYS_DIR_CONFIG));
+                err = converter_save_preset_with_title (folder, &preset->title, title, save_dsp_preset, preset);
             }
 
             if (err < 0) {

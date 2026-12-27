@@ -34,6 +34,8 @@
 #include <windows.h>
 #include "../platformfile.h"
 
+_Static_assert (PATH_MAX >= (MAX_PATH - 1) * 3 + 1, "PATH_MAX has to be the one of mingw32_layer.h, for UTF-8");
+
 // Converts an UTF-8 path to a newly allocated wide path with backslashes. Returns NULL on failure.
 static wchar_t *
 _path_to_wide (const char *path) {
@@ -92,7 +94,8 @@ platform_open (const char *path, int flags, int mode) {
         errno = EINVAL;
         return -1;
     }
-    int fd = _wopen (w, flags | _O_BINARY, mode & (_S_IREAD | _S_IWRITE));
+    // A new file is never made read-only: unlike on other systems, it couldn't be renamed over or deleted then
+    int fd = _wopen (w, flags | _O_BINARY, _S_IREAD | _S_IWRITE);
     free (w);
     return fd;
 }
@@ -250,6 +253,16 @@ platform_path_as_subfolder (const char *path, char *out, size_t size) {
 }
 
 int
+platform_is_file_name_allowed (const char *name) {
+    for (const unsigned char *p = (const unsigned char *)name; *p; p++) {
+        if (*p < 0x20 || strchr ("<>:\"/\\|?*", *p)) {
+            return 0;
+        }
+    }
+    return *name && strcmp (name, ".") && strcmp (name, "..");
+}
+
+int
 platform_path_exists (const char *path) {
     wchar_t *w = _path_to_wide (path);
     int res = w && GetFileAttributesW (w) != INVALID_FILE_ATTRIBUTES;
@@ -272,6 +285,52 @@ _file_information (const char *path, BY_HANDLE_FILE_INFORMATION *info) {
     BOOL ok = GetFileInformationByHandle (file, info);
     CloseHandle (file);
     return ok ? 0 : -1;
+}
+
+int
+platform_path_fits (const char *path) {
+    wchar_t *w = _path_to_wide (path);
+    if (!w) {
+        return 0;
+    }
+    int fits = wcslen (w) < MAX_PATH; // MAX_PATH includes the final 0
+    int name_length = 0;
+    for (const wchar_t *p = w; *p && fits; p++) {
+        name_length = _is_separator (*p) ? 0 : name_length + 1;
+        fits = name_length <= 255;
+    }
+    free (w);
+    return fits;
+}
+
+int
+platform_may_replace_file (const char *path) {
+    return 1;
+}
+
+int
+platform_temp_path_for (const char *path, const char *suffix, char *out, size_t size) {
+    int length = snprintf (out, size, "%s%s", path, suffix);
+    if (length >= 0 && (size_t)length < size && platform_path_fits (out)) {
+        return 0;
+    }
+
+    // the threads and processes which save files in the same folder start with different numbers
+    static volatile LONG counter;
+    const char *separator = platform_last_separator (path);
+    int folder_length = separator ? (int)(separator + 1 - path) : 0;
+    unsigned number = GetCurrentProcessId () * 251 + (unsigned)InterlockedIncrement (&counter);
+    for (int i = 0; i < 1000 && platform_path_fits (path); i++) {
+        length = snprintf (out, size, "%.*sddb%05x.tmp", folder_length, path, (number + i) & 0xfffff);
+        if (length < 0 || (size_t)length >= size || !platform_path_fits (out)) {
+            break;
+        }
+        if (!platform_path_exists (out)) {
+            return 0;
+        }
+    }
+    *out = 0;
+    return -1;
 }
 
 int

@@ -31,6 +31,7 @@
 #import <objc/runtime.h>
 #import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
 #import "AppDelegate.h"
+#import "CocoaUIActionHandler.h"
 #import "DdbTitleFormattingHelpButton.h"
 #import "conf.h"
 #import "CoverManager.h"
@@ -47,9 +48,11 @@
 #import "KeyboardShortcuts/KeyboardShortcutManager+ViewController.h"
 #import "KeyboardShortcuts/KeyboardShortcutEditorViewController.h"
 #import "KeyboardShortcuts/KeyboardShortcutEditorWindowController.h"
+#import "KeyViewLoop.h"
 #import "LayoutManager.h"
 #import "Localization.h"
 #import "LogWindowController.h"
+#import "MainStatusBarController.h"
 #import "NowPlayable.h"
 #import "NSMenu+ActionItems.h"
 #import "RelocateWindowController.h"
@@ -443,6 +446,7 @@ addSubmenu (NSMenu *parent, NSString *englishTitle) {
     addMenuItem (viewMenu, _(@"Show Toolbar"), @selector(toggleToolbarShown:), nil, shortcuts.showToolbar.key, shortcuts.showToolbar.modifiers);
     [viewMenu addItem:NSMenuItem.separatorItem];
     addMenuItem (viewMenu, _(@"Show Sidebar"), @selector(toggleSidebar:), nil, shortcuts.showSidebar.key, shortcuts.showSidebar.modifiers);
+    addMenuItem (viewMenu, _(@"Show Status Bar"), @selector(toggleStatusBarAction:), self, @"", 0);
     addMenuItem (viewMenu, _(@"Enter Full Screen"), @selector(toggleFullScreen:), nil, shortcuts.enterFullScreen.key, shortcuts.enterFullScreen.modifiers);
     [viewMenu addItem:NSMenuItem.separatorItem];
     self.designModeMenuItem = addMenuItem (viewMenu, _(@"Design Mode"), NSSelectorFromString (@"toggleDesignModeAction:"), nil, @"", 0);
@@ -732,6 +736,8 @@ addSubmenu (NSMenu *parent, NSString *englishTitle) {
 
     KeyboardShortcutDispatcher.shared.mainWindow = self.mainWindow.window;
     [KeyboardShortcutDispatcher.shared start];
+    [KeyViewLoop start];
+    CocoaUIActions.performer = [[CocoaUIActionHandler alloc] initWithAppDelegate:self];
 }
 
 - (void)initMainWindow {
@@ -897,6 +903,7 @@ main_cleanup_and_quit (void);
     }
 #endif
     @autoreleasepool {
+        CocoaUIActions.performer = nil;
         self.statusItemController = nil;
         [DdbUndoBufferRetainer cleanupShared];
         [ConverterWindowController cleanup];
@@ -1016,28 +1023,44 @@ main_cleanup_and_quit (void);
 }
 
 
-- (IBAction)showMainWinAction:(id)sender {
-    BOOL vis = !(_mainWindow.window).visible;
-    _mainWindow.window.isVisible = vis;
-    if (vis) {
-        [_mainWindow.window makeKeyWindow];
+- (void)setWindow:(NSWindow *)window visible:(BOOL)visible {
+    window.isVisible = visible;
+    if (visible) {
+        [window makeKeyWindow];
     }
+}
+
+- (IBAction)showMainWinAction:(id)sender {
+    [self setWindow:_mainWindow.window visible:!_mainWindow.window.visible];
 }
 
 - (IBAction)showLogWindowAction:(id)sender {
-    BOOL vis = !(_logWindow.window).visible;
-    _logWindow.window.isVisible = vis;
-    if (vis) {
-        [_logWindow.window makeKeyWindow];
-    }
+    [self setWindow:_logWindow.window visible:!_logWindow.window.visible];
 }
 
 - (IBAction)showEqualizerWindowAction:(id)sender {
-    BOOL vis = !(_equalizerWindow.window).visible;
-    _equalizerWindow.window.isVisible = vis;
-    if (vis) {
-        [_equalizerWindow.window makeKeyWindow];
+    [self setWindow:_equalizerWindow.window visible:!_equalizerWindow.window.visible];
+}
+
+- (void)setMainWindowVisible:(BOOL)visible {
+    [self setWindow:_mainWindow.window visibleFromAction:visible];
+}
+
+- (void)setEqualizerWindowVisible:(BOOL)visible {
+    if (!visible || [self equalizerAvailable]) {
+        [self setWindow:_equalizerWindow.window visibleFromAction:visible];
     }
+}
+
+// The window may be minimized while a hotkey is pressed in another window of the application
+- (void)setWindow:(NSWindow *)window visibleFromAction:(BOOL)visible {
+    if (!visible && window.attachedSheet != nil) {
+        return; // the question would be gone with the window
+    }
+    if (visible && window.miniaturized) {
+        [window deminiaturize:nil];
+    }
+    [self setWindow:window visible:visible];
 }
 
 // playlist delegate
@@ -1487,9 +1510,12 @@ main_cleanup_and_quit (void);
         });
     }
     else if (_id == DB_EV_ACTIVATED) {
-        // Started a second time: the main window may be hidden in the system tray
+        // Started a second time: the main window may be hidden or minimized, and nothing else may be there to bring it back
         dispatch_async (dispatch_get_main_queue (), ^{
-            [self.statusItemController showWindow];
+            [NSApp activateIgnoringOtherApps:YES];
+            [self setMainWindowVisible:YES];
+            // On Linux an open question would be behind the window otherwise
+            [self.mainWindow.window.attachedSheet makeKeyAndOrderFront:nil];
         });
     }
     else if (_id == DB_EV_TERMINATE) {
@@ -1841,6 +1867,9 @@ countSkippedSubtracks (ddb_playlist_t *plt) {
     if (sel_isEqual (menuItem.action, @selector(openShellExecSettings:))) {
         return ShellExecWindowController.isAvailable;
     }
+    if (sel_isEqual (menuItem.action, @selector(toggleStatusBarAction:))) {
+        menuItem.title = self.mainWindow.statusBarController.visible ? _(@"Hide Status Bar") : _(@"Show Status Bar");
+    }
     return [self respondsToSelector:menuItem.action];
 }
 
@@ -1892,6 +1921,10 @@ countSkippedSubtracks (ddb_playlist_t *plt) {
     }
 }
 
+- (IBAction)toggleStatusBarAction:(id)sender {
+    MainStatusBarController *statusBarController = self.mainWindow.statusBarController;
+    statusBarController.visible = !statusBarController.visible;
+}
 
 - (IBAction)toggleDesignModeAction:(id)sender {
     if (!self.designModeState.enabled && !deadbeef->conf_get_int("cocoaui.suppress_designmode_help", 0)) {
