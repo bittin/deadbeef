@@ -31,6 +31,7 @@
 #include "messagepump.h"
 #include "playlist.h"
 #include "plmeta.h"
+#include "pltmeta.h"
 #include "plugins.h"
 
 extern DB_functions_t *deadbeef;
@@ -85,10 +86,14 @@ _name_of_track (ddb_playItem_t *track) {
 
 @end
 
+static BOOL _filesCanBeRead;
+
+/// Removes the tags, as the real plugins do, also when it fails after that
 static int
 _read_metadata (ddb_playItem_t *track) {
     [_reloaded addObject:_name_of_track (track)];
-    return 0;
+    deadbeef->pl_delete_all_meta (track);
+    return _filesCanBeRead ? 0 : -1;
 }
 
 static DB_decoder_t _decoder = {
@@ -173,6 +178,7 @@ _add_playlist (int before, const char *title) {
     deadbeef = &_api;
     _commands = [NSMutableArray new];
     _reloaded = [NSMutableArray new];
+    _filesCanBeRead = YES;
     self.current = [self playlistWithName:@"current" selected:1];
     self.other = [self playlistWithName:@"other" selected:0];
     plt_set_curr (self.current);
@@ -262,6 +268,19 @@ _add_playlist (int before, const char *title) {
     XCTAssertEqualObjects(_reloaded, (@[@"current0", @"current1", @"current2"]));
 }
 
+- (void)test_playlist_reloadMetadata_tagsAreKeptOnlyIfFileCantBeRead {
+    playItem_t *it = self.other->head[PL_MAIN];
+    pl_add_meta (it, "title", "Title");
+    _filesCanBeRead = NO;
+    [self choose:@"reloadMetadataItem" in:[self menuOfPlaylist:self.other]];
+    XCTAssertEqual(_reloaded.count, 3);
+    XCTAssertEqualObjects(@(pl_find_meta (it, "title") ?: ""), @"Title");
+
+    _filesCanBeRead = YES;
+    [self choose:@"reloadMetadataItem" in:[self menuOfPlaylist:self.other]];
+    XCTAssertTrue(pl_find_meta (it, "title") == NULL);
+}
+
 - (void)test_playlist_showInFileManager_getsAllTracks {
     [self choose:@"showInFinderItem" in:[self menuOfPlaylist:self.current]];
     [self choose:@"showInFinderItem" in:[self menuOfPlaylist:self.other]];
@@ -273,6 +292,55 @@ _add_playlist (int before, const char *title) {
     [self choose:@"convertItem" in:menu];
     [self choose:@"deleteFromDiskItem" in:menu];
     XCTAssertEqualObjects(_commands, (@[@"convert: other0 other1 other2", @"delete: other0 other1 other2"]));
+}
+
+/// The items of the Autosort submenu, the chosen ones with a mark: off, entire playlist, only new tracks
+- (NSString *)autosortStatesOf:(PlaylistContextMenu *)menu {
+    NSMenuItem *autosort = [menu valueForKey:@"autosortPlaylistItem"];
+    NSMutableString *states = [NSMutableString new];
+    for (NSMenuItem *item in autosort.submenu.itemArray) {
+        [states appendString:item.state == NSControlStateValueOn ? @"x" : @"-"];
+    }
+    return states;
+}
+
+- (void)test_playlist_autosort_theChosenWayIsMarked {
+    XCTAssertEqualObjects([self autosortStatesOf:[self menuOfPlaylist:self.other]], @"x--", @"not set");
+    NSArray<NSString *> *expected = @[@"x--", @"-x-", @"--x"];
+    for (int i = 0; i < 3; i++) {
+        plt_set_meta_int (self.other, "autosort_enabled", i);
+        XCTAssertEqualObjects([self autosortStatesOf:[self menuOfPlaylist:self.other]], expected[i]);
+    }
+}
+
+/// A tooltip of the item with the submenu would cover the submenu
+- (void)test_playlist_autosort_onlyTheTwoWaysHaveATooltip {
+    NSMenuItem *autosort = [[self menuOfPlaylist:self.other] valueForKey:@"autosortPlaylistItem"];
+    XCTAssertNil(autosort.toolTip);
+    NSMutableArray<NSNumber *> *tooltips = [NSMutableArray new];
+    for (NSMenuItem *item in autosort.submenu.itemArray) {
+        [tooltips addObject:@(item.toolTip.length > 0)];
+    }
+    XCTAssertEqualObjects(tooltips, (@[@NO, @YES, @YES]));
+}
+
+- (void)test_playlist_autosort_theWayIsSavedInThePlaylist {
+    NSArray<NSString *> *expected = @[@"x--", @"-x-", @"--x"];
+    for (NSNumber *way in @[@2, @1, @0]) {
+        PlaylistContextMenu *menu = [self menuOfPlaylist:self.other];
+        NSMenu *submenu = ((NSMenuItem *)[menu valueForKey:@"autosortPlaylistItem"]).submenu;
+        XCTAssertEqual(submenu.numberOfItems, 3);
+        if (submenu.numberOfItems != 3) {
+            return;
+        }
+        int modification = plt_get_modification_idx (self.other);
+        NSMenuItem *item = submenu.itemArray[way.intValue];
+        XCTAssertTrue([NSApplication.sharedApplication sendAction:item.action to:item.target from:item]);
+        XCTAssertEqual(plt_find_meta_int (self.other, "autosort_enabled", -1), way.intValue);
+        XCTAssertEqualObjects([self autosortStatesOf:menu], expected[way.intValue]);
+        XCTAssertNotEqual(plt_get_modification_idx (self.other), modification, @"otherwise it is not saved");
+    }
+    XCTAssertEqual(plt_find_meta_int (self.current, "autosort_enabled", -1), -1, @"the other playlist");
 }
 
 #pragma mark - The menu without a playlist

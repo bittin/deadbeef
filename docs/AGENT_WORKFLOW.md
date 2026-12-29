@@ -1,8 +1,8 @@
 # Working rules for agents (backlog work, workers, tests, merging)
 
-These are the standing rules for AI agents (and humans) working through the backlog of the ApeKitten / Windows / Linux
-port in this repository. They come from the maintainer's instructions during the port; where the maintainer gives a new
-instruction in a session it wins over this file, and this file should then be updated. Rules for the code itself are in
+These are the standing rules for AI agents (and humans) for any work in this repository, on all platforms. They come from the
+maintainer's instructions; where the maintainer gives a new instruction in a session it wins over this file, and this file
+should then be updated. Rules for the code itself are in
 [CODING_GUIDELINES.md](CODING_GUIDELINES.md), the layout of the repository is in [ARCHITECTURE.md](ARCHITECTURE.md), and what
 counts as third-party code is in [3RD_PARTY_CODE.md](3RD_PARTY_CODE.md).
 
@@ -19,9 +19,10 @@ counts as third-party code is in [3RD_PARTY_CODE.md](3RD_PARTY_CODE.md).
 
 ## Backlog
 
-- The backlog files hold only the items which are not completed: new, approved, running and on hold. They are kept out of git
-  (`docs/plans/`).
-- **A completed item is moved from its backlog file to `docs/plans/task_history.md`**, right after its completion, with its
+- The backlog files hold only the items which are not completed: new, approved, running and on hold. They are kept
+  outside of this repository, in `../deadbeef-attachments/plans/`. Beside it are `screenshots/`, `designs/` (design documents of
+  finished work), `artwork/`, `reference/` and `tools/`. Working files of all kinds go there, never into this repository.
+- **A completed item is moved from its backlog file to `task_history.md` in the same folder**, right after its completion, with its
   completion status: for example `done`, `no-bug`, `dropped`, `wontfix`, `by-design`, `known-gtk4`, `duplicate`. "Completed"
   means that no more work is planned, whatever the reason. The history keeps the id, what it was about, the cause or the
   reason for the decision, and the evidence (commits, test jobs, what was not verified).
@@ -48,8 +49,21 @@ counts as third-party code is in [3RD_PARTY_CODE.md](3RD_PARTY_CODE.md).
   or a problem shows up, **bisect and fix it as one task**. Then start the next batch if approved items are left. The test
   machines aren't used between batches.
 - **At the end of a cycle**, when every approved item is finished and merged and the full suite of the last batch has
-  passed, comes the **stabilization phase**: make release builds of that commit, write a test plan for the test machines
-  into `docs/plans/ready-to-test.md`, carry it out in the test machines, and report.
+  passed, **update the translations first**: add the texts which are new or changed since the last cycle to the `po` files of
+  the **fully translated languages**, and translate them there. A language counts as fully translated when nothing in its
+  file was untranslated or fuzzy before the new texts were added (`msgfmt --statistics`). The other languages are left as they
+  are. This is part of the cycle and comes before the test machines are used, so that the builds tested there have the final
+  texts.
+- Then comes the **stabilization phase**: make release builds of that commit, write a test plan for the test machines,
+  carry it out there, and report. The plan is a working file of the agent, not a checklist for the maintainer. The results go
+  to the items in `task_history.md`, with what wasn't tried.
+- **Merging to `master` and cherry-picking to a release branch happen only when the cycle is fully done**: the translations,
+  the release builds and the tests in the test machines are finished, and the results are reported. Until then the work stays
+  on the feature branch, also a fix which is meant for the next release candidate. Don't offer either of them earlier. Both
+  still need the maintainer's word.
+- **Clean up the scratchpad at the end of every cycle**: delete every scratchpad file used during the cycle, unless it needs
+  saving. Files which need saving are kept and reported to the maintainer, with their full paths and the reason, and the
+  report is repeated until the maintainer reacts.
 - Workers run **only fast, scoped tests** for their item. No worker runs the full test suite. Scoped means tests chosen by
   name (`SUITE:part_of_a_test_name`) which show the fault or cover a function that was changed, about 30 seconds of tests per
   job. A whole suite does not count as scoped. The exception is a change of code which many views share (painting, layout,
@@ -109,9 +123,9 @@ counts as third-party code is in [3RD_PARTY_CODE.md](3RD_PARTY_CODE.md).
 3. Hold the queue. Fast-forward the ApeKitten submodule (`git merge --ff-only`), push it, then merge the DeaDBeeF branch and
    commit the submodule pointer ("build: update the ApeKitten submodule"), push. Remove the worktrees and the `wt/<item>`
    branches. Release the queue.
-4. Commit and push are done per item on the **feature branch** only. `master` / `main` are pushed only when the maintainer
-   asks. A force-push or any history edit needs the maintainer's explicit approval (and then uses a lease and keeps a local
-   backup branch of the old tip).
+4. Commit and push are done per item on the **feature branch** only. `master` / `main` and the release branches
+   are changed and pushed only when the cycle is fully done and the maintainer asks. A force-push or any history edit needs
+   the maintainer's explicit approval (and then uses a lease and keeps a local backup branch of the old tip).
 5. Commit messages end with the co-author line given by the tooling; they never contain a session-link line.
    Do not commit before the maintainer has tested and asked for it, except for the per-item merges of the backlog work above.
 
@@ -161,7 +175,8 @@ counts as third-party code is in [3RD_PARTY_CODE.md](3RD_PARTY_CODE.md).
 
 - Say plainly what was done, what was verified and how, and what was not verified (real Windows, macOS). Do not claim a fix
   works without evidence. UI fixes are reported with a screenshot.
-- Anything the maintainer should test is listed per platform, with what to look at.
+- Agents do the testing, in the test machines too. The maintainer uses the player every day and reports what they notice; don't
+  keep lists of things for them to test. What no machine can show is named in the report, once.
 - A check done by an agent in a test machine is reported as such (which machine, which build, the date, a screenshot) and is
   never presented as the maintainer's own test. How it sounds, how smooth it is and matters of taste stay with the maintainer.
 - Performance claims come with before/after numbers measured the same way.

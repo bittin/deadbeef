@@ -96,12 +96,13 @@ Meson:
   Objective-C, with no Swift and very little C++. A build that finishes in 1-2 seconds is normal, not a sign that it
   was skipped or is broken.
 - Linux: `CC=clang CXX=clang++ OBJC=clang meson setup build` (once), then `meson compile -C build`. A single target:
-  `meson compile -C build <target>`, e.g. `mp3` or `ddb_gui_GTK3`. See [README](../README) for the options.
+  `meson compile -C build <target>`, e.g. `mp3` or `ddb_gui_GTK3`. See [BUILDING_LINUX.md](BUILDING_LINUX.md) for the options.
 - Linux unit tests: `meson test -C build --print-errorlogs` (GoogleTest; a part of the suites:
   `GTEST_FILTER='PlaylistTests.*'`). A plain `meson compile` doesn't build them, and with `-Dtests=auto` (the default)
   they are silently left out when a dependency is missing; `-Dtests=enabled` makes that an error.
-- Linux build of cocoaui: `-Dcocoaui_gtk3=enabled` and/or `-Dcocoaui_gtk4=enabled` (two separate plugins, built
-  from the same sources with `-DCR_GTK=3|4`); a change in `plugins/cocoaui` must build for both. Changes in
+- Linux build of cocoaui: `-Dcocoaui_gtk3` (built by default when its dependencies are found; `enabled` makes a missing
+  one an error) and/or `-Dcocoaui_gtk4=enabled` (two separate plugins, built from the same sources with
+  `-DCR_GTK=3|4`); a change in `plugins/cocoaui` must build for both. Changes in
   `external/ApeKitten` are made and tested in that repository first (`make test-all` there runs both backends, see its
   `docs/DEVELOPMENT.md`), and the submodule pointer is bumped in a separate commit.
   The Linux CI builds (`scripts/static_build_meson.sh`) build `ddb_gui_cocoaui_GTK3` from GTK 3.24 in the `gtk-3.24`
@@ -112,10 +113,13 @@ Meson:
   `Tests/*Tests.cpp`. They use the fake plugins `Tests/fakein.c`/`fakeout.c` and the bootstrap in `testbootstrap.c`.
   A new `Tests/*Tests.cpp` or `*.c` file is picked up by `Tests/meson.build` (sources under test from other folders may
   have to be added there); add new test files to the Xcode `Tests` target too.
-- Xcode runs GoogleTest cases through `Tests/GoogleTestRunner/GTMGoogleTestRunner.mm`, which registers them with XCTest
-  at runtime, so Xcode sees all of them as a single `GTMGoogleTestRunner` item. There is no way to execute individual
-  GoogleTest cases or suites through Xcode or `xcodebuild` (`-only-testing` on a case or suite name runs 0 tests);
-  only the whole `GTMGoogleTestRunner` class can be run. XCTest-based tests (`*.m`, `*.mm`) are not affected.
+- Xcode runs GoogleTest cases through `Tests/GoogleTestRunner/GTMGoogleTestRunner.mm`, which makes an XCTest class for each
+  suite when the tests start. So they are chosen like XCTest cases: `xcodebuild test … -only-testing:Tests/PlaylistTests`,
+  or `-only-testing:Tests/PlaylistTests/test_name` for a single one (`-skip-testing` too). In names of tests with
+  parameters `/` is replaced with `_`. A GoogleTest filter works as well: `TEST_RUNNER_GTEST_FILTER='Playlist*' xcodebuild
+  test …`; it doesn't affect the XCTest cases.
+- `xcodebuild` reports success when `-only-testing` matches nothing, for example because of a typing error. Check in the
+  output that tests were run.
 - Prefer adding a regression test in `Tests/` for core and parser fixes (junklib, cueutil, tf, playlist, m3u, mp3parser, ...).
 
 ## Translations

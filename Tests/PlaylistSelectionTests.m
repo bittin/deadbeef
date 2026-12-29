@@ -23,7 +23,9 @@
 
 #import <XCTest/XCTest.h>
 #import "DdbPlatformKeys.h"
+#import "PinnedGroupTitleView.h"
 #import "PlaylistContentView.h"
+#import "PlaylistGroup.h"
 #import "QuickLookViewController.h"
 #include <deadbeef/deadbeef.h>
 
@@ -47,6 +49,8 @@ ddb_undo_interface_t *ddb_undo;
 
 @interface PlaylistContentView (Tests)
 - (int)rowPosForIndex:(int)row;
+- (int)dragInsertPointForYPos:(CGFloat)y;
+- (void)drawListView:(NSRect)rect;
 @end
 
 static void
@@ -118,25 +122,69 @@ _lock (void) {
 
 @end
 
-/// What the view asks of its delegate here (it isn't drawn)
+/// What the view asks of its delegate here
 @interface PlaylistSelectionTestDelegate : NSObject
+@property (nonatomic) int contextMenuCount;
+@property (nonatomic) NSArray<NSArray<NSString *> *> *groupTitles; // of each level, for each row; nil: no grouping
+@property (nonatomic) BOOL pinGroups;
+@property (nonatomic) int groupArtworkLevel;
+@property (nonatomic) int coverColumnWidth; // 0: there are no columns
+@property (nonatomic) BOOL coverColumnIsLast;
+@property (nonatomic) NSMutableArray<NSString *> *drawnTitles;
+@property (nonatomic) NSMutableArray<NSString *> *drawnCovers;
 @end
 
 @implementation PlaylistSelectionTestDelegate
+- (instancetype)init {
+    self = [super init];
+    _drawnTitles = [NSMutableArray new];
+    _drawnCovers = [NSMutableArray new];
+    return self;
+}
+- (int)groupLevelCount {
+    return (int)self.groupTitles.count;
+}
+- (int)subgroupTitlePadding {
+    return 10;
+}
+- (NSString *)rowGroupStr:(DdbListviewRow_t)row level:(int)level {
+    return self.groupTitles[level][row - 1];
+}
+- (DdbListviewCol_t)nextColumn:(DdbListviewCol_t)column {
+    return column == 0 ? 1 : -1;
+}
+- (int)columnWidth:(DdbListviewCol_t)column {
+    return [self isAlbumArtColumn:column] ? self.coverColumnWidth : 200;
+}
+- (BOOL)isAlbumArtColumn:(DdbListviewCol_t)column {
+    return column == (self.coverColumnIsLast ? 1 : 0);
+}
+- (int)columnMinHeight:(DdbListviewCol_t)column {
+    return [self isAlbumArtColumn:column];
+}
+- (int)columnGroupHeight:(DdbListviewCol_t)column {
+    return [self columnWidth:column];
+}
+- (void)drawCell:(NSUInteger)index forRow:(DdbListviewRow_t)row forColumn:(DdbListviewCol_t)column inRect:(NSRect)rect focused:(BOOL)focused {
+}
+- (void)drawGroupTitle:(DdbListviewRow_t)row level:(int)level inRect:(NSRect)rect {
+    [self.drawnTitles addObject:[NSString stringWithFormat:@"%@ x %g...%g y %g", self.groupTitles[level][row - 1], NSMinX (rect), NSMaxX (rect), NSMinY (rect)]];
+}
+- (void)drawAlbumArtForGroup:(PlaylistGroup *)group inColumn:(DdbListviewCol_t)column isPinnedGroup:(BOOL)pinned nextGroupCoord:(int)nextY xPos:(int)x yPos:(int)y pinnedYPos:(CGFloat)pinnedY width:(int)width height:(int)height {
+    [self.drawnCovers addObject:[NSString stringWithFormat:@"row %d %@ y %g height %d", group->head_idx, pinned ? @"pinned" : @"normal", pinned ? pinnedY : y, height]];
+}
+- (NSMenu *)contextMenuForEvent:(NSEvent *)event forView:(NSView *)view {
+    self.contextMenuCount++;
+    return nil; // nothing opens
+}
 - (DdbListviewCol_t)firstColumn {
-    return -1;
+    return self.coverColumnWidth > 0 ? 0 : -1;
 }
 - (DdbListviewCol_t)invalidColumn {
     return -1;
 }
-- (BOOL)pinGroups {
-    return NO;
-}
 - (BOOL)hasDND {
     return YES;
-}
-- (NSString *)rowGroupStr:(DdbListviewRow_t)row {
-    return nil;
 }
 - (void)selectionChanged:(DdbListviewRow_t)row {
 }
@@ -490,9 +538,364 @@ _lock (void) {
     XCTAssertEqualObjects (rows, [NSIndexSet indexSetWithIndexesInRange:NSMakeRange (0, 4)]);
 }
 
+- (void)assertContextMenuBelowRow:(int)row line:(NSUInteger)line {
+    NSRect rect = self.view.contextMenuAnchorRect;
+    if (NSMinY (rect) != [self.view rowPosForIndex:row] || NSMaxY (rect) != [self.view rowPosForIndex:row + 1]
+        || NSWidth (rect) != NSWidth (self.view.bounds))
+    {
+        XCTFail (@"line %d: %@", (int)line, NSStringFromRect (rect));
+    }
+}
+
+#define ASSERT_CONTEXT_MENU_BELOW(row) [self assertContextMenuBelowRow:row line:__LINE__]
+
+- (void)test_contextMenuAnchor_severalSelectedRows_isTheRowOfTheCursor {
+    [self click:3];
+    [self shiftClick:6];
+    ASSERT_CONTEXT_MENU_BELOW (6);
+    ASSERT_SELECTED (3, 6, 6);
+}
+
+- (void)test_contextMenuAnchor_cursorNotSelected_isTheFirstSelectedRow {
+    [self click:3];
+    [self click:5 modifiers:DdbCommandModifierFlag];
+    [self click:8 modifiers:DdbCommandModifierFlag];
+    [self click:8 modifiers:DdbCommandModifierFlag];
+    XCTAssertEqual (self.model.cursor, 8);
+    ASSERT_CONTEXT_MENU_BELOW (3);
+}
+
+- (void)test_contextMenuAnchor_nothingSelected_isTheRowOfTheCursor {
+    [self click:4];
+    [self.model deselectAll];
+    ASSERT_CONTEXT_MENU_BELOW (4);
+}
+
+- (void)test_contextMenuAnchor_scrolledOut_isStillTheRow {
+    [self showPlaylistWithRowCount:500 cursor:2];
+    self.view.frame = NSMakeRect (0, 0, 300, 20000);
+    [self.view scrollPoint:NSMakePoint (0, 5000)];
+    XCTAssertGreaterThan (NSMinY (self.view.visibleRect), [self.view rowPosForIndex:3]);
+    ASSERT_CONTEXT_MENU_BELOW (2);
+}
+
+- (void)test_contextMenuAnchor_noRows_isTheTopEdge {
+    [self showPlaylistWithRowCount:0 cursor:-1];
+    NSRect rect = self.view.contextMenuAnchorRect;
+    XCTAssertEqual (NSMinY (rect), NSMinY (self.view.visibleRect));
+    XCTAssertEqual (NSHeight (rect), 0);
+    XCTAssertGreaterThan (NSWidth (rect), 0);
+}
+
+// What AppKit does for the system's key for context menus, Control+Return
+- (void)test_contextMenuKey_severalSelectedRows_opensTheMenuAndKeepsTheSelection {
+    if (@available (macOS 15.0, *)) {
+        [self click:3];
+        [self shiftClick:6];
+        [self.view showContextMenuForSelection:nil];
+        XCTAssertEqual (self.delegate.contextMenuCount, 1);
+        ASSERT_SELECTED (3, 6, 6);
+    }
+}
+
+- (void)test_contextMenu_mouseButtons_opensForRightClickAndControlClick {
+    [self.view menuForEvent:[self mouseEvent:NSEventTypeLeftMouseDown row:3 modifiers:0]];
+    XCTAssertEqual (self.delegate.contextMenuCount, 0);
+    [self.view menuForEvent:[self mouseEvent:NSEventTypeRightMouseDown row:3 modifiers:0]];
+    XCTAssertEqual (self.delegate.contextMenuCount, 1);
+    [self.view menuForEvent:[self mouseEvent:NSEventTypeLeftMouseDown row:3 modifiers:NSEventModifierFlagControl]];
+    XCTAssertEqual (self.delegate.contextMenuCount, DdbControlClickOpensContextMenu ? 2 : 1);
+}
+
+- (void)test_selectionAnchor_isTheRowOrTheEdgeOfTheList {
+    if (@available (macOS 15.0, *)) {
+        id<NSViewContentSelectionInfo> view = (id<NSViewContentSelectionInfo>)self.view;
+        [self showPlaylistWithRowCount:500 cursor:2];
+        XCTAssertTrue (NSEqualRects (view.selectionAnchorRect, self.view.contextMenuAnchorRect));
+
+        self.view.frame = NSMakeRect (0, 0, 300, 20000);
+        [self.view scrollPoint:NSMakePoint (0, 5000)];
+        NSRect visibleRect = self.view.visibleRect;
+        XCTAssertGreaterThan (NSMinY (visibleRect), [self.view rowPosForIndex:3]);
+        XCTAssertEqual (NSMinY (view.selectionAnchorRect), NSMinY (visibleRect));
+        XCTAssertEqual (NSHeight (view.selectionAnchorRect), 0);
+
+        self.model.cursor = 499;
+        [self.model deselectAll];
+        XCTAssertLessThan (NSMaxY (visibleRect), [self.view rowPosForIndex:499]);
+        XCTAssertEqual (NSMinY (view.selectionAnchorRect), NSMaxY (visibleRect));
+        XCTAssertEqual (NSHeight (view.selectionAnchorRect), 0);
+    }
+}
+
 - (void)test_shiftArrow_withoutCursor_drawsTheFirstRow {
     NSIndexSet *rows = [self rowsDrawnByShiftArrow:NSDownArrowFunctionKey modifiers:0];
     XCTAssertEqualObjects (rows, [NSIndexSet indexSetWithIndex:0]);
+}
+
+#pragma mark - Groups on two levels
+
+/// Two artists with two albums each, 12 tracks on every album. A title is 22 high, a row 19:
+/// A 0...522 (a1 22...272, a2 272...522), B 522...1044 (b1 544...794, b2 794...1044)
+- (void)showNestedPlaylist {
+    NSMutableArray<NSString *> *artists = [NSMutableArray new];
+    NSMutableArray<NSString *> *albums = [NSMutableArray new];
+    for (int row = 0; row < 48; row++) {
+        [artists addObject:@[@"A", @"B"][row / 24]];
+        [albums addObject:@[@"a1", @"a2", @"b1", @"b2"][row / 12]];
+    }
+    self.delegate.groupTitles = @[artists, albums];
+    [self showPlaylistWithRowCount:48 cursor:-1];
+    self.view.frame = NSMakeRect (0, 0, 300, 1044);
+}
+
+- (void)scrollTo:(CGFloat)y {
+    [self.view scrollPoint:NSMakePoint (0, y)];
+    XCTAssertEqual (NSMinY (self.view.visibleRect), y);
+    [self.view scrollChanged:self.view.visibleRect];
+}
+
+- (void)clickAtY:(CGFloat)y {
+    for (NSNumber *type in @[@(NSEventTypeLeftMouseDown), @(NSEventTypeLeftMouseUp)]) {
+        NSEvent *event = [NSEvent mouseEventWithType:type.unsignedIntegerValue
+                                            location:[self.view convertPoint:NSMakePoint (150, y) toView:nil]
+                                       modifierFlags:0
+                                           timestamp:0
+                                        windowNumber:self.window.windowNumber
+                                             context:nil
+                                         eventNumber:0
+                                          clickCount:1
+                                            pressure:1];
+        if (type.unsignedIntegerValue == NSEventTypeLeftMouseDown) {
+            [self.view mouseDown:event];
+        }
+        else {
+            [self.view mouseUp:event];
+        }
+    }
+}
+
+- (void)assertClickAtY:(CGFloat)y selectsFrom:(NSUInteger)first to:(NSUInteger)last line:(NSUInteger)line {
+    [self clickAtY:y];
+    NSIndexSet *expected = [NSIndexSet indexSetWithIndexesInRange:NSMakeRange (first, last - first + 1)];
+    if (![self.model.selection isEqualToIndexSet:expected]) {
+        XCTFail (@"line %d: selected %@", (int)line, self.model.selection);
+    }
+}
+
+#define ASSERT_CLICK_SELECTS(y, first, last) [self assertClickAtY:y selectsFrom:first to:last line:__LINE__]
+
+/// "first row top...bottom" of each pinned title which shows
+- (NSString *)pinnedTitles {
+    NSMutableArray<NSString *> *titles = [NSMutableArray new];
+    for (PinnedGroupTitleView *view in self.view.subviews) {
+        if ([view isKindOfClass:[PinnedGroupTitleView class]] && !view.hidden) {
+            [titles addObject:[NSString stringWithFormat:@"%d %g...%g", view.group->head_idx, NSMinY (view.frame), NSMaxY (view.frame)]];
+        }
+    }
+    return [titles componentsJoinedByString:@", "];
+}
+
+- (void)drawList:(NSRect)rect {
+    [self.delegate.drawnTitles removeAllObjects];
+    [self.delegate.drawnCovers removeAllObjects];
+    NSImage *image = [[NSImage alloc] initWithSize:NSMakeSize (10, 10)];
+    [image lockFocus];
+    [self.view drawListView:rect];
+    [image unlockFocus];
+}
+
+- (void)test_nestedGroups_clickOnATitle_selectsTheGroupOfItsLevel {
+    [self showNestedPlaylist];
+    ASSERT_CLICK_SELECTS (5, 0, 23);
+    ASSERT_CLICK_SELECTS (30, 0, 11);
+    ASSERT_CLICK_SELECTS (280, 12, 23);
+    ASSERT_CLICK_SELECTS (45, 0, 0);
+    [self scrollTo:500];
+    ASSERT_CLICK_SELECTS (530, 24, 47);
+    ASSERT_CLICK_SELECTS (550, 24, 35);
+}
+
+- (void)test_nestedGroups_reloadWithOtherTags_hasTheNewGroups {
+    [self showNestedPlaylist];
+    NSMutableArray<NSString *> *albums = [self.delegate.groupTitles[1] mutableCopy];
+    albums[11] = @"a2";
+    self.delegate.groupTitles = @[self.delegate.groupTitles[0], albums];
+    [self.view reloadData];
+    ASSERT_CLICK_SELECTS (30, 0, 10);
+    ASSERT_CLICK_SELECTS (260, 11, 23);
+}
+
+- (void)test_nestedGroups_drop_overTitlesIsBeforeTheFirstRow {
+    [self showNestedPlaylist];
+    XCTAssertEqual ([self.view dragInsertPointForYPos:5], 0);
+    XCTAssertEqual ([self.view dragInsertPointForYPos:530], 24);
+    XCTAssertEqual ([self.view dragInsertPointForYPos:550], 24);
+    XCTAssertEqual ([self.view dragInsertPointForYPos:1040], 48);
+}
+
+- (void)test_nestedGroups_pinnedTitles_areBelowEachOtherAndPushedUp {
+    self.delegate.pinGroups = YES;
+    [self showNestedPlaylist];
+    XCTAssertEqualObjects (self.pinnedTitles, @"");
+    [self scrollTo:300];
+    XCTAssertEqualObjects (self.pinnedTitles, @"0 300...322, 12 322...344");
+    // the title of a2 has pushed that of a1 half under that of A
+    [self scrollTo:240];
+    XCTAssertEqualObjects (self.pinnedTitles, @"0 240...262, 0 262...272");
+    // the next artist
+    [self scrollTo:510];
+    XCTAssertEqualObjects (self.pinnedTitles, @"0 500...522");
+    self.delegate.pinGroups = NO;
+    [self.view updatePinnedGroup];
+    XCTAssertEqualObjects (self.pinnedTitles, @"");
+}
+
+- (void)test_nestedGroups_fewerLevelsThanBefore_noPinnedTitleStays {
+    self.delegate.pinGroups = YES;
+    [self showNestedPlaylist];
+    [self scrollTo:300];
+    self.delegate.groupTitles = @[self.delegate.groupTitles[0]];
+    [self.view reloadData];
+    XCTAssertEqualObjects (self.pinnedTitles, @"0 300...322");
+    self.delegate.groupTitles = nil;
+    [self.view reloadData];
+    XCTAssertEqualObjects (self.pinnedTitles, @"");
+}
+
+- (void)test_nestedGroups_clickOnAPinnedTitle_selectsTheGroupOfItsLevel {
+    self.delegate.pinGroups = YES;
+    [self showNestedPlaylist];
+    [self scrollTo:300];
+    ASSERT_CLICK_SELECTS (305, 0, 23);
+    ASSERT_CLICK_SELECTS (330, 12, 23);
+    ASSERT_CLICK_SELECTS (350, 14, 14);
+}
+
+- (void)test_nestedGroups_cursorAboveTheVisiblePart_showsBelowThePinnedTitles {
+    self.delegate.pinGroups = YES;
+    [self showNestedPlaylist];
+    [self scrollTo:644];
+    [self.view setCursor:25 noscroll:NO];
+    XCTAssertEqual ([self.view rowPosForIndex:25], 585);
+    XCTAssertEqual (NSMinY (self.view.visibleRect), 585 - 44);
+}
+
+- (void)test_nestedGroups_pageKeys_leaveNoRowUnderThePinnedTitles {
+    CGFloat page = NSHeight (self.view.visibleRect) - 19;
+    [self showNestedPlaylist];
+    [self pressArrow:NSPageDownFunctionKey modifiers:0];
+    XCTAssertEqual (NSMinY (self.view.visibleRect), page);
+    [self scrollTo:0];
+    self.delegate.pinGroups = YES;
+    [self pressArrow:NSPageDownFunctionKey modifiers:0];
+    XCTAssertEqual (NSMinY (self.view.visibleRect), page - 22);
+}
+
+- (void)test_nestedGroups_withoutCovers_titlesAreIndented {
+    [self showNestedPlaylist];
+    [self drawList:NSMakeRect (0, 0, 300, 300)];
+    XCTAssertEqualObjects (self.delegate.drawnTitles, (@[@"A x 0...300 y 0", @"a1 x 10...300 y 22", @"a2 x 10...300 y 272"]));
+    // only what shows
+    [self drawList:NSMakeRect (0, 560, 300, 100)];
+    XCTAssertEqualObjects (self.delegate.drawnTitles, (@[@"b1 x 10...300 y 544"]));
+}
+
+- (void)test_nestedGroups_coversOfTheOuterLevel_titlesAreBesideThem {
+    self.delegate.coverColumnWidth = 80;
+    [self showNestedPlaylist];
+    [self drawList:NSMakeRect (0, 0, 300, 100)];
+    XCTAssertEqualObjects (self.delegate.drawnTitles, (@[@"A x 0...300 y 0", @"a1 x 80...300 y 22"]));
+    XCTAssertEqualObjects (self.delegate.drawnCovers, (@[@"row 0 normal y 22 height 500"]));
+
+    self.delegate.coverColumnIsLast = YES;
+    [self.view reloadData];
+    [self drawList:NSMakeRect (0, 0, 300, 100)];
+    XCTAssertEqualObjects (self.delegate.drawnTitles, (@[@"A x 0...300 y 0", @"a1 x 10...200 y 22"]));
+}
+
+- (void)test_nestedGroups_coversOfTheInnerLevel_titlesAreAboveThem {
+    self.delegate.coverColumnWidth = 80;
+    self.delegate.groupArtworkLevel = 1;
+    [self showNestedPlaylist];
+    [self drawList:NSMakeRect (0, 0, 300, 300)];
+    XCTAssertEqualObjects (self.delegate.drawnTitles, (@[@"A x 0...300 y 0", @"a1 x 10...300 y 22", @"a2 x 10...300 y 272"]));
+    XCTAssertEqualObjects (self.delegate.drawnCovers, (@[@"row 0 normal y 44 height 228", @"row 12 normal y 294 height 228"]));
+}
+
+- (void)test_nestedGroups_pinnedCover_isBelowTheTitlesDownToItsLevel {
+    self.delegate.coverColumnWidth = 80;
+    self.delegate.pinGroups = YES;
+    [self showNestedPlaylist];
+    [self scrollTo:300];
+    [self drawList:NSMakeRect (0, 300, 300, 100)];
+    XCTAssertEqualObjects (self.delegate.drawnCovers, (@[@"row 0 pinned y 322 height 500"]));
+
+    self.delegate.groupArtworkLevel = 1;
+    [self.view reloadData];
+    [self drawList:NSMakeRect (0, 300, 300, 100)];
+    XCTAssertEqualObjects (self.delegate.drawnCovers, (@[@"row 12 pinned y 344 height 228"]));
+}
+
+- (void)test_nestedGroups_showRowUnderThePinnedTitles_scrolls {
+    self.delegate.pinGroups = YES;
+    [self showNestedPlaylist];
+    [self scrollTo:300];
+    XCTAssertEqual ([self.view rowPosForIndex:13], 313);
+    [self.view scrollToRowWithIndex:13];
+    XCTAssertEqual (NSMinY (self.view.visibleRect), round (313 - NSHeight (self.view.visibleRect) / 2));
+    // below the titles it shows already
+    [self scrollTo:300];
+    [self.view scrollToRowWithIndex:16];
+    XCTAssertEqual (NSMinY (self.view.visibleRect), 300);
+}
+
+#pragma mark - Empty space below short groups
+
+/// A and B have one track, and a cover which is higher; C has 20 tracks.
+/// A 0...102 (its row 22...41), B 102...204 (its row 124...143), C 204...606
+- (void)showPlaylistWithShortGroups {
+    NSMutableArray<NSString *> *titles = [@[@"A", @"B"] mutableCopy];
+    while (titles.count < 22) {
+        [titles addObject:@"C"];
+    }
+    self.delegate.groupTitles = @[titles];
+    self.delegate.coverColumnWidth = 80;
+    [self showPlaylistWithRowCount:22 cursor:-1];
+    self.view.frame = NSMakeRect (0, 0, 300, 606);
+}
+
+- (void)test_dragSelectionUpToTheEmptySpaceOfAGroup_selectsFromTheNextGroup {
+    [self showPlaylistWithShortGroups];
+    NSEvent *(^event) (NSEventType, CGFloat) = ^(NSEventType type, CGFloat y) {
+        return [NSEvent mouseEventWithType:type
+                                  location:[self.view convertPoint:NSMakePoint (150, y) toView:nil]
+                             modifierFlags:0
+                                 timestamp:0
+                              windowNumber:self.window.windowNumber
+                                   context:nil
+                               eventNumber:0
+                                clickCount:1
+                                  pressure:1];
+    };
+    [self.view mouseDown:event (NSEventTypeLeftMouseDown, 230)];
+    [self.view mouseDragged:event (NSEventTypeLeftMouseDragged, 60)];
+    XCTAssertEqualObjects (self.model.selection, [NSIndexSet indexSetWithIndexesInRange:NSMakeRange (1, 2)]);
+    [self.view mouseUp:event (NSEventTypeLeftMouseUp, 60)];
+}
+
+- (void)test_clickOnAPinnedTitleOverEmptySpace_selectsTheGroup {
+    self.delegate.pinGroups = YES;
+    [self showPlaylistWithShortGroups];
+    [self scrollTo:50];
+    ASSERT_CLICK_SELECTS (60, 0, 0);
+}
+
+- (void)test_dropWithoutGroups_lowerHalfOfTheHundredthRow_isAfterIt {
+    [self showPlaylistWithRowCount:260 cursor:-1];
+    XCTAssertEqual ([self.view dragInsertPointForYPos:1885], 99);
+    XCTAssertEqual ([self.view dragInsertPointForYPos:1895], 100);
+    XCTAssertEqual ([self.view dragInsertPointForYPos:1905], 100);
 }
 
 @end

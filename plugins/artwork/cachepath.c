@@ -23,7 +23,9 @@
 
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
+#include <sys/stat.h>
 #include "cachepath.h"
 #include "../../shared/platformfile.h"
 
@@ -76,4 +78,42 @@ make_cover_cache_path (const char *folder, const char *name, const char *suffix,
     }
     *out = 0;
     return -1;
+}
+
+static int
+_is_dir (const char *path) {
+    struct stat stat_struct;
+    return !stat (path, &stat_struct) && S_ISDIR (stat_struct.st_mode);
+}
+
+char *
+make_folder_path (const char *path) {
+    const char *slash = platform_last_separator (path);
+    if (slash == NULL) {
+        return strdup (".");
+    }
+    size_t length = slash - path;
+    while (length > 0 && platform_is_separator (path[length - 1])) {
+        length--;
+    }
+    if (length == 0 || path[length - 1] == ':') {
+        length++; // the root: "/" or "C:/"
+    }
+    char *folder = malloc (length + 1);
+    memcpy (folder, path, length);
+    folder[length] = 0;
+    return folder;
+}
+
+int
+ensure_dir (const char *path) {
+    char *dir = make_folder_path (path);
+    int res = _is_dir (dir);
+    // (the folder of a root is the root itself)
+    if (!res && strcmp (dir, path) && ensure_dir (dir)) {
+        // When it can't be created, another thread may have done that since the check above
+        res = !mkdir (dir, 0755) || _is_dir (dir);
+    }
+    free (dir);
+    return res;
 }

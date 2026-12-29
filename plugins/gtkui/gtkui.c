@@ -48,6 +48,7 @@
 #include "actions.h"
 #include "callbacks.h"
 #include "clipboard.h"
+#include "converter/converterui.h"
 #include "covermanager/covermanager.h"
 #include "ddbtabstrip.h"
 #include "drawing.h"
@@ -66,6 +67,7 @@
 #include "relocatedlg.h"
 #include "rg.h"
 #include "search.h"
+#include "shellexecui/shellexecui.h"
 #include "support.h"
 #include "trkproperties.h"
 #include "widgets.h"
@@ -75,8 +77,10 @@
 #include "widgets/w_dummy.h"
 #include "widgets/w_hvbox.h"
 #include "widgets/w_logviewer.h"
+#include "widgets/w_lyrics.h"
 #include "widgets/w_placeholder.h"
 #include "widgets/w_playlist.h"
+#include "widgets/w_pltbrowser.h"
 #include "widgets/w_playtb.h"
 #include "widgets/w_scope.h"
 #include "widgets/w_seekbar.h"
@@ -1522,7 +1526,9 @@ gtkui_mainwin_drag_data_received (
 
 void
 gtkui_mainwin_init (void) {
-    // register widget types
+    // register widget types (the menus of the design mode list them in the reverse order)
+    w_reg_widget (_("Lyrics"), 0, w_lyrics_create, "lyrics", NULL);
+    w_reg_widget (_("Playlist Browser"), 0, w_pltbrowser_create, "pltbrowser", NULL);
     w_reg_widget (_ ("Playlist with Tabs"), 0, w_tabbed_playlist_create, "tabbed_playlist", NULL);
     w_reg_widget (_ ("Playlist"), 0, w_playlist_create, "playlist", NULL);
     w_reg_widget (NULL, 0, w_box_create, "box", NULL);
@@ -1890,6 +1896,8 @@ gtkui_start (void) {
     import_legacy_tf ("gtkui.titlebar_stopped", "gtkui.titlebar_stopped_tf");
 
     import_legacy_tf ("playlist.group_by", "gtkui.playlist.group_by_tf");
+
+    import_legacy_tf ("converter.output_file", "converter.output_file_tf");
 
     int argc = 1;
     const char **argv = alloca (sizeof (char *) * argc);
@@ -2291,6 +2299,13 @@ static DB_plugin_action_t action_edit_redo = {
 
 static DB_plugin_action_t *
 gtkui_get_actions (DB_playItem_t *it) {
+    // The last actions depend on other plugins
+    DB_plugin_action_t *convert = converterui_get_actions ();
+    DB_plugin_action_t *shellexec = shellexecui_get_actions ();
+    if (convert) {
+        convert->next = shellexec;
+    }
+    action_ml_refresh.next = convert ? convert : shellexec;
     return &action_edit_redo;
 }
 
@@ -2332,7 +2347,13 @@ static const char settings_dlg[] =
     "property \"Add separators between plugin context menu items\" checkbox gtkui.action_separators 0;\n"
     "property \"Use unicode chars instead of images for track state\" checkbox gtkui.unicode_playstate 0;\n"
     "property \"Disable seekbar overlay text\" checkbox gtkui.disable_seekbar_overlay 0;\n"
-    "property \"Show album art in media library\" select[4] gtkui.show_medialib_covers 1 \"None\" \"Folders\" \"Tracks\" \"Folders and tracks\";\n";
+    "property \"Show album art in media library\" select[4] gtkui.show_medialib_covers 1 \"None\" \"Folders\" \"Tracks\" \"Folders and tracks\";\n"
+    "property \"Lyrics:\" label l;\n"
+    "property \"Search in metadata fields (; separated)\" entry lyrics.fields \"" LYRICS_DEFAULT_SEARCH_FIELDS "\";\n"
+    "property \"Playlist Browser:\" label l;\n"
+    "property \"Close playlists with middle mouse button in the Playlist Browser\" checkbox gtkui.pltbrowser.mmb_delete_playlist 0;\n"
+    "property \"Highlight current playlist\" checkbox gtkui.pltbrowser.highlight_curr_plt 0;\n"
+    "property \"Play on double-click\" checkbox gtkui.pltbrowser.play_on_double_click 1;\n";
 
 #pragma mark - Obsolete cover art API stubs
 
@@ -2412,6 +2433,26 @@ ddb_gtkui_t plugin = {
                             " misrepresented as being the original software.\n"
                             "\n"
                             "3. This notice may not be removed or altered from any source distribution.\n"
+                            "\n"
+                            "\n"
+                            "ShellExec GUI\n"
+                            "Copyright (C) 2012 Azeem Arshad <kr00r4n@gmail.com>\n"
+                            "Copyright (C) 2013-2014 Oleksiy Yakovenko\n"
+                            "\n"
+                            "This program is free software; you can redistribute it and/or\n"
+                            "modify it under the terms of the GNU General Public License\n"
+                            "as published by the Free Software Foundation; either version 2\n"
+                            "of the License, or (at your option) any later version.\n"
+                            "\n"
+                            "This program is distributed in the hope that it will be useful,\n"
+                            "but WITHOUT ANY WARRANTY; without even the implied warranty of\n"
+                            "MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the\n"
+                            "GNU General Public License for more details.\n"
+                            "\n"
+                            "You should have received a copy of the GNU General Public License\n"
+                            "along with this program; if not, write to the Free Software\n"
+                            "Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.\n"
+                            "\n"
                             "\n"
                             "\n"
                             "GTK - The GIMP Toolkit\n"

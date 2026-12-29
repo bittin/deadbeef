@@ -208,7 +208,15 @@ encoder_preset_save (ddb_encoder_preset_t *p, int overwrite) {
         }
     }
 
-    FILE *fp = fopen (path, "w+b");
+    // the old preset is replaced when the new one is complete
+    char target[PLATFORM_PATH_MAX];
+    char tempfile[PLATFORM_PATH_MAX];
+    if (platform_resolve_link (path, target, sizeof (target)) != 0
+        || platform_temp_path_for (target, ".tmp", tempfile, sizeof (tempfile)) != 0
+        || (platform_path_exists (target) && !platform_may_replace_file (target))) {
+        return -1;
+    }
+    FILE *fp = fopen (tempfile, "w+b");
     if (!fp) {
         return -1;
     }
@@ -229,6 +237,13 @@ encoder_preset_save (ddb_encoder_preset_t *p, int overwrite) {
     int err = ferror (fp);
     if (fclose (fp) != 0) {
         err = 1;
+    }
+    if (!err) {
+        platform_copy_permissions (target, tempfile);
+        err = rename (tempfile, target);
+    }
+    if (err) {
+        platform_unlink (tempfile);
     }
     return err ? -1 : 0;
 }
@@ -820,14 +835,58 @@ static const unsigned char format_id_pcm[] = {
     0x80, 0x00, 0x00, 0xAA, 0x00, 0x38, 0x9B, 0x71
 };
 
+// What the known encoders can read from a wave file, when it isn't everything that can be written
+typedef struct {
+    const char *name;
+    int takes_float;
+    int max_bps; // of integer samples
+    int takes_exheader; // WAVE_FORMAT_EXTENSIBLE
+} _encoder_limits_t;
+
+static const _encoder_limits_t _encoder_limits[] = {
+    { "flac", 0, 32, 1 }, // 32 bits since version 1.4
+    { "mpcenc", 0, 32, 0 },
+    { "oggenc", 1, 24, 1 },
+    { "opusenc", 1, 24, 1 },
+    { "ttaenc", 0, 24, 1 },
+    { NULL, 1, 32, 1 } // all others
+};
+
+// Looks for the name of an encoder in the command line of the preset. It can be any word, with or without a path:
+// "nice /usr/bin/flac -8 -o %o -". It can also be the name of a codec ("ffmpeg -i %i -c:a flac %o"), which has the same limits.
+static const _encoder_limits_t *
+_get_encoder_limits (const char *encoder) {
+    const char *separators = " \t\"'|&;()";
+    const _encoder_limits_t *limits = _encoder_limits;
+    for (; limits->name; limits++) {
+        const char *word = encoder;
+        while (*(word += strspn (word, separators))) {
+            const char *end = word + strcspn (word, separators);
+            const char *name = end;
+            while (name > word && !platform_is_separator (name[-1])) {
+                name--;
+            }
+            size_t len = end - name;
+            if (len > 4 && !strncasecmp (end - 4, ".exe", 4)) {
+                len -= 4;
+            }
+            if (len == strlen (limits->name) && !strncasecmp (name, limits->name, len)) {
+                return limits;
+            }
+            word = end;
+        }
+    }
+    return limits;
+}
+
 static int64_t
-_write_wav (DB_playItem_t *it, DB_decoder_t *dec, DB_fileinfo_t *fileinfo, ddb_dsp_preset_t *dsp_preset, ddb_encoder_preset_t *encoder_preset, int *abort, int fd, int output_bps, int output_is_float) {
+_write_wav (DB_playItem_t *it, DB_decoder_t *dec, DB_fileinfo_t *fileinfo, ddb_dsp_preset_t *dsp_preset, ddb_encoder_preset_t *encoder_preset, int *abort, int fd, int output_bps, int output_is_float, int allow_exheader) {
     int64_t res = -1;
     char *buffer = NULL;
     char *dspbuffer = NULL;
 
     // write wave header
-    int exheader = output_bps > 16 && !output_is_float;
+    int exheader = output_bps > 16 && !output_is_float && allow_exheader;
 
     int32_t wavehdr_size = 0;
     char wavehdr[0x50];
@@ -858,6 +917,12 @@ _write_wav (DB_playItem_t *it, DB_decoder_t *dec, DB_fileinfo_t *fileinfo, ddb_d
         if (sz != bs) {
             eof = 1;
         }
+        if (sz <= 0) {
+            if (header_written) {
+                break;
+            }
+            sz = 0;
+        }
         if (dsp_preset) {
             ddb_waveformat_t fmt;
             ddb_waveformat_t outfmt;
@@ -880,9 +945,13 @@ _write_wav (DB_playItem_t *it, DB_decoder_t *dec, DB_fileinfo_t *fileinfo, ddb_d
                 }
                 dsp = dsp->next;
             }
-            if (frames <= 0) {
+            if (frames < 0) {
                 trace ("DSP error, please check you dsp preset\n");
                 goto error;
+            }
+            if (frames == 0) {
+                // the block was too short: a resampler keeps the samples until there are more
+                continue;
             }
 
             outsr = fmt.samplerate;
@@ -1005,6 +1074,11 @@ _write_wav (DB_playItem_t *it, DB_decoder_t *dec, DB_fileinfo_t *fileinfo, ddb_d
         }
     }
 
+    if (!header_written) {
+        // stopped by the user, or the DSP plugins gave nothing
+        goto error;
+    }
+
     res = outsize;
 
     // rewrite wave data size
@@ -1111,66 +1185,151 @@ _get_encoder_cmdline (ddb_encoder_preset_t *encoder_preset, char *enc, size_t si
 
 #define BUFFER_SIZE 4096
 static int
-_copy_file (const char *in, const char *out) {
-    char *final_path = strdupa (out);
-    char *sep = platform_last_separator (final_path);
-    if (sep) {
-        *sep = 0;
-        if (!check_dir (final_path)) {
-            trace ("Failed to create output folder: %s\n", final_path);
-            return -1;
-        }
-    }
-
-    char tmp_out[PLATFORM_PATH_MAX];
-    if (platform_temp_path_for (out, ".part", tmp_out, sizeof (tmp_out)) != 0) {
-        trace_err ("Failed to copy to %s: the file name is too long\n", out);
-        return -1;
-    }
-
+_copy_file (const char *in, const char *out, int *pabort) {
     DB_FILE *infile = deadbeef->fopen (in);
     if (!infile) {
         trace ("Failed to open file %s for reading\n", in);
         return -1;
     }
 
-    FILE *fout = fopen (tmp_out, "w+b");
+    FILE *fout = fopen (out, "w+b");
     if (!fout) {
-        trace ("Failed to open file %s for writing\n", tmp_out);
+        trace ("Failed to open file %s for writing\n", out);
         deadbeef->fclose (infile);
         return -1;
     }
 
+    // A read error looks like the end of the file. The length is not positive if it isn't known, for example of a stream.
+    const int64_t length = deadbeef->fgetlength (infile);
+
     int err = 0;
     int64_t bytes_read;
-    size_t file_bytes = 0;
+    int64_t file_bytes = 0;
     do {
         char buffer[BUFFER_SIZE];
-        bytes_read = deadbeef->fread (buffer, 1, BUFFER_SIZE, infile);
-        if (bytes_read > 0 && fwrite (buffer, bytes_read, 1, fout) != 1) {
-            trace ("Failed to write file %s: %s\n", tmp_out, strerror (errno));
-            err = -1;
+        bytes_read = (int64_t)deadbeef->fread (buffer, 1, BUFFER_SIZE, infile);
+        if (bytes_read > 0) {
+            if (fwrite (buffer, bytes_read, 1, fout) != 1) {
+                trace_err ("Failed to write file %s: %s\n", out, strerror (errno));
+                err = -1;
+            }
+            file_bytes += bytes_read;
         }
-        file_bytes += bytes_read;
-    } while (!err && bytes_read == BUFFER_SIZE);
+    } while (!err && bytes_read == BUFFER_SIZE && !(pabort && *pabort));
 
     deadbeef->fclose (infile);
 
-    if (fclose (fout)) {
-        trace ("Failed to write file %s: %s\n", tmp_out, strerror (errno));
-        platform_unlink (tmp_out);
+    if (fclose (fout) && !err) {
+        trace_err ("Failed to write file %s: %s\n", out, strerror (errno));
+        err = -1;
+    }
+
+    if (pabort && *pabort) {
         return -1;
     }
 
-    if (file_bytes > 0 && !err) {
-        err = rename (tmp_out, out);
-        if (err) {
-            trace ("Failed to move %s to %s: %s\n", tmp_out, out, strerror (errno));
-        }
+    if (!err && (bytes_read < 0 || file_bytes == 0 || file_bytes < length)) {
+        trace_err ("Failed to read file %s: got %" PRId64 " bytes of %" PRId64 "\n", in, file_bytes, length);
+        err = -1;
     }
 
-    platform_unlink (tmp_out);
     return err;
+}
+
+// The new file is made in a folder of its own beside the output file, which is replaced only by a complete file. The folder is
+// necessary because the encoders get the path: they can choose the format by the extension, and make other files with the same
+// name, such as the correction file of WavPack.
+typedef struct {
+    char folder[PLATFORM_PATH_MAX];
+    char path[PLATFORM_PATH_MAX]; // the file has the same name as the output file
+} _new_file_t;
+
+// The length of the part of the path before the file name
+static int
+_folder_length (const char *path) {
+    const char *sep = platform_last_separator (path);
+    return sep ? (int)(sep + 1 - path) : 0;
+}
+
+// Returns 0 on success
+static int
+_new_file_init (_new_file_t *file, const char *out) {
+    static unsigned counter; // there can be several conversions at the same time
+    const int folder_length = _folder_length (out);
+    do {
+        const unsigned number = __sync_add_and_fetch (&counter, 1);
+        int len = snprintf (file->folder, sizeof (file->folder), "%.*s.ddbconv-%d-%u", folder_length, out, (int)getpid (), number);
+        if (len >= 0 && (size_t)len < sizeof (file->folder)) {
+            len = snprintf (file->path, sizeof (file->path), "%s/%s", file->folder, out + folder_length);
+        }
+        if (len < 0 || (size_t)len >= sizeof (file->path) || !platform_path_fits (file->path)) {
+            trace_err ("Failed to write %s: the path is too long\n", out);
+            return -1;
+        }
+    } while (platform_path_exists (file->folder)); // left by a process which has crashed
+
+    if (!check_dir (file->folder)) {
+        trace_err ("Failed to create the folder %s\n", file->folder);
+        return -1;
+    }
+    return 0;
+}
+
+static int
+_scandir_no_dots (const struct dirent *ent) {
+    return strcmp (ent->d_name, ".") && strcmp (ent->d_name, "..");
+}
+
+// Moves the new file and the other files which the encoder has made to the folder of the output file.
+// Returns the number of moved files, or -1 on failure.
+static int
+_new_file_finish (_new_file_t *file, const char *out, const char *source) {
+    int count = 0;
+    if (platform_path_exists (file->path)) {
+        if (rename (file->path, out) != 0) {
+            trace_err ("Failed to move %s to %s: %s\n", file->path, out, strerror (errno));
+            return -1;
+        }
+        count++;
+    }
+
+    struct dirent **namelist = NULL;
+    int n = scandir (file->folder, &namelist, _scandir_no_dots, dirent_alphasort);
+    for (int i = 0; i < n; i++) {
+        char from[PLATFORM_PATH_MAX];
+        char to[PLATFORM_PATH_MAX];
+        int from_len = snprintf (from, sizeof (from), "%s/%s", file->folder, namelist[i]->d_name);
+        int to_len = snprintf (to, sizeof (to), "%.*s%s", _folder_length (out), out, namelist[i]->d_name);
+        if (from_len < 0 || (size_t)from_len >= sizeof (from) || to_len < 0 || (size_t)to_len >= sizeof (to)
+            || platform_same_file (to, source) || rename (from, to) != 0) {
+            trace_err ("Failed to move the additional file %s of the encoder\n", namelist[i]->d_name);
+        }
+        else {
+            count++;
+        }
+        free (namelist[i]);
+    }
+    free (namelist);
+    return count;
+}
+
+// Removes the folder, with what is left in it
+static void
+_new_file_cleanup (_new_file_t *file) {
+    struct dirent **namelist = NULL;
+    int n = scandir (file->folder, &namelist, _scandir_no_dots, dirent_alphasort);
+    for (int i = 0; i < n; i++) {
+        char path[PLATFORM_PATH_MAX];
+        int len = snprintf (path, sizeof (path), "%s/%s", file->folder, namelist[i]->d_name);
+        if (len >= 0 && (size_t)len < sizeof (path)) {
+            platform_unlink (path);
+        }
+        free (namelist[i]);
+    }
+    free (namelist);
+    if (rmdir (file->folder) != 0) {
+        trace_err ("Failed to remove the folder %s: %s\n", file->folder, strerror (errno));
+    }
 }
 
 // replaygain key names in deadbeef internal metadata
@@ -1315,49 +1474,16 @@ _converter_write_tags (ddb_encoder_preset_t *encoder_preset, DB_playItem_t *it, 
     return err;
 }
 
+// Converts the file `fname` of the track to `out`, which doesn't exist yet. After a failure a part of it can be left.
 static int
-convert2 (ddb_converter_settings_t *settings, DB_playItem_t *it, const char *out, int *pabort) {
+_convert_file (ddb_converter_settings_t *settings, DB_playItem_t *it, const char *fname, const char *out, int *pabort) {
     int output_bps = settings->output_bps;
     int output_is_float = settings->output_is_float;
     ddb_encoder_preset_t *encoder_preset = settings->encoder_preset;
     ddb_dsp_preset_t *dsp_preset = settings->dsp_preset;
-    int bypass_conversion_on_same_format = settings->bypass_conversion_on_same_format;
-    int rewrite_tags_after_copy = settings->rewrite_tags_after_copy;
 
     char enc[PLATFORM_CMDLINE_MAX];
     memset (enc, 0, sizeof (enc));
-
-    const char *fname;
-    deadbeef->pl_lock ();
-    fname = strdupa (deadbeef->pl_find_meta (it, ":URI"));
-    deadbeef->pl_unlock ();
-
-    if (deadbeef->pl_get_item_duration (it) <= 0) {
-        trace ("stream %s doesn't have finite length, skipped\n", fname);
-        return -1;
-    }
-
-    const char *ext = strrchr (fname, '.');
-    if (ext) {
-        ext++;
-    }
-    else {
-        ext = "";
-    }
-
-    // Copying the file as-is is not possible for subtracks (e.g. CUE), since they only cover a part of the file.
-    const int is_subtrack = (deadbeef->pl_get_item_flags (it) & DDB_IS_SUBTRACK) != 0;
-
-    if (bypass_conversion_on_same_format && !is_subtrack && !strcasecmp (ext, encoder_preset->ext)) {
-        int res = _copy_file (fname, out);
-        if (res) {
-            return res;
-        }
-        if (rewrite_tags_after_copy) {
-            (void)_converter_write_tags (encoder_preset, it, out);
-        }
-        return res;
-    }
 
     int err = -1;
     platform_process_t *enc_pipe = NULL;
@@ -1385,15 +1511,6 @@ convert2 (ddb_converter_settings_t *settings, DB_playItem_t *it, const char *out
     // Note: the original value of PATH env variable is restored at the end of this function.
 #endif
 
-    char *final_path = strdupa (out);
-    char *sep = platform_last_separator (final_path);
-    if (sep) {
-        *sep = 0;
-        if (!check_dir (final_path)) {
-            trace ("Failed to create output folder: %s\n", final_path);
-            goto error;
-        }
-    }
     char escaped_out[PLATFORM_ESCAPED_PATH_MAX];
     if (_escape_path (out, escaped_out, sizeof (escaped_out)) < 0) {
         trace_err ("Output path is too long or invalid: %s\n", out);
@@ -1413,9 +1530,15 @@ convert2 (ddb_converter_settings_t *settings, DB_playItem_t *it, const char *out
                 goto error;
             }
             if (fileinfo) {
+                const _encoder_limits_t *limits = _get_encoder_limits (encoder_preset->encoder);
                 if (output_bps == -1) {
                     output_bps = fileinfo->fmt.bps;
                     output_is_float = fileinfo->fmt.is_float;
+                    // 24 bits have the precision of 32 bit float samples
+                    if (output_is_float ? !limits->takes_float : output_bps > limits->max_bps) {
+                        output_bps = 24;
+                        output_is_float = 0;
+                    }
                 }
 
                 switch (encoder_preset->method) {
@@ -1473,7 +1596,7 @@ convert2 (ddb_converter_settings_t *settings, DB_playItem_t *it, const char *out
                 }
 
                 if (temp_file > 0) {
-                    int64_t outsize = _write_wav (it, dec, fileinfo, dsp_preset, encoder_preset, pabort, temp_file, output_bps, output_is_float);
+                    int64_t outsize = _write_wav (it, dec, fileinfo, dsp_preset, encoder_preset, pabort, temp_file, output_bps, output_is_float, limits->takes_exheader);
 
                     if (outsize < 0) {
                         goto error;
@@ -1485,12 +1608,20 @@ convert2 (ddb_converter_settings_t *settings, DB_playItem_t *it, const char *out
 
                     if (encoder_preset->method == DDB_ENCODER_METHOD_FILE) {
                         if (temp_file != -1 && (!enc_pipe || temp_file != platform_process_stdin (enc_pipe))) {
-                            close (temp_file);
+                            int close_res = close (temp_file);
                             temp_file = -1;
+                            if (close_res != 0) {
+                                trace_err ("Failed to write the wave file: %s\n", strerror (errno));
+                                goto error;
+                            }
                         }
                     }
                 }
             }
+        }
+        if (!fileinfo) {
+            trace_err ("Failed to open the decoder of %s\n", fname);
+            goto error;
         }
     }
     else if (encoder_preset->method == DDB_ENCODER_METHOD_FILENAME) {
@@ -1520,8 +1651,8 @@ error:
         temp_file = -1;
     }
     if (enc_pipe) {
-        err = platform_process_finish (enc_pipe);
-        if (err) {
+        // when the input was cut off, the encoder can finish without an error
+        if (platform_process_finish (enc_pipe) != 0) {
             trace ("Failed to execute the encoder, command used:\n%s\n", enc[0] ? enc : "internal RIFF WAVE writer");
             err = -1;
         }
@@ -1531,18 +1662,96 @@ error:
         dec->free (fileinfo);
         fileinfo = NULL;
     }
-    if (pabort && *pabort && out[0]) {
-        platform_unlink (out);
-    }
     if (input_file_name[0] && strcmp (input_file_name, "-")) {
         platform_unlink (input_file_name);
     }
-    if (err != 0) {
-        return err;
+
+    return err;
+}
+
+static int
+convert2 (ddb_converter_settings_t *settings, DB_playItem_t *it, const char *out, int *pabort) {
+    ddb_encoder_preset_t *encoder_preset = settings->encoder_preset;
+
+    const char *fname;
+    deadbeef->pl_lock ();
+    fname = strdupa (deadbeef->pl_find_meta (it, ":URI"));
+    deadbeef->pl_unlock ();
+
+    if (deadbeef->pl_get_item_duration (it) <= 0) {
+        trace ("stream %s doesn't have finite length, skipped\n", fname);
+        return -1;
     }
 
-    (void)_converter_write_tags (encoder_preset, it, out);
+    if (platform_same_file (fname, out)) {
+        trace_err ("The output file %s is the source file, skipped\n", out);
+        return -1;
+    }
 
+    char *final_path = strdupa (out);
+    char *sep = platform_last_separator (final_path);
+    if (sep) {
+        *sep = 0;
+        if (!check_dir (final_path)) {
+            trace ("Failed to create output folder: %s\n", final_path);
+            return -1;
+        }
+    }
+
+    _new_file_t new_file;
+    if (_new_file_init (&new_file, out) != 0) {
+        return -1;
+    }
+
+    const char *ext = strrchr (fname, '.');
+    if (ext) {
+        ext++;
+    }
+    else {
+        ext = "";
+    }
+
+    // Copying the file as-is is not possible for subtracks (e.g. CUE), since they only cover a part of the file.
+    const int is_subtrack = (deadbeef->pl_get_item_flags (it) & DDB_IS_SUBTRACK) != 0;
+
+    int err;
+    int write_tags = 1;
+    int source_moved = 0;
+    int needs_file = 1;
+    if (settings->bypass_conversion_on_same_format && !is_subtrack && !strcasecmp (ext, encoder_preset->ext)) {
+        err = _copy_file (fname, new_file.path, pabort);
+        write_tags = settings->rewrite_tags_after_copy;
+    }
+    else {
+        const int source_existed = encoder_preset->method == DDB_ENCODER_METHOD_FILENAME && platform_path_exists (fname);
+        err = _convert_file (settings, it, fname, new_file.path, pabort);
+        // a command like "mv": the new file is the only one then
+        source_moved = source_existed && !platform_path_exists (fname);
+        // a command without %o makes a file with another name, or none
+        needs_file = !encoder_preset->encoder[0] || strstr (encoder_preset->encoder, "%o") != NULL;
+    }
+
+    if (!err && pabort && *pabort && !source_moved) {
+        err = -1;
+    }
+
+    if (!err) {
+        if (write_tags && platform_path_exists (new_file.path)) {
+            (void)_converter_write_tags (encoder_preset, it, new_file.path);
+        }
+        int count = _new_file_finish (&new_file, out, fname);
+        if (count < 0 || (count == 0 && needs_file)) {
+            trace_err ("Failed to make the file %s\n", out);
+            err = -1;
+        }
+    }
+
+    if (err && source_moved && platform_path_exists (new_file.path) && rename (new_file.path, fname) != 0) {
+        trace_err ("Failed to move the source file back to %s, it's in %s\n", fname, new_file.path);
+        return -1;
+    }
+
+    _new_file_cleanup (&new_file);
     return err;
 }
 

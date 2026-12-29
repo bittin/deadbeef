@@ -12,6 +12,8 @@ project('deadbeef', 'c', 'cpp',
         # symbols don't fail the link: not every plugin resolves everything, least of all in static builds
         'b_asneeded=false',
         'b_lundef=false',
+        # NDEBUG, in all targets, with --buildtype=release (and plain). The unit tests keep their asserts.
+        'b_ndebug=if-release',
     ])
 
 fs = import('fs')
@@ -42,13 +44,24 @@ if not cc.has_argument('-fblocks')
     error('The C compiler does not support -fblocks')
 endif
 
-need_objc = not get_option('cocoaui_gtk3').disabled() or not get_option('cocoaui_gtk4').disabled() \
-    or not get_option('cocoaui_windows').disabled()
-if need_objc
-    add_languages('objc', native: false)
-    objc = meson.get_compiler('objc')
-    if objc.get_id() != 'clang'
-        error(clang_message.format('Objective-C', objc.get_id()))
+# Only CocoaUI is in Objective-C. Without clang for it, "auto" leaves CocoaUI out, and "enabled" is an error.
+want_objc = false
+require_objc = false
+foreach name : host_machine.system() == 'windows' ? ['cocoaui_windows'] : ['cocoaui_gtk3', 'cocoaui_gtk4']
+    want_objc = want_objc or not get_option(name).disabled()
+    require_objc = require_objc or get_option(name).enabled()
+endforeach
+have_objc = false
+if want_objc
+    if add_languages('objc', native: false, required: require_objc)
+        objc = meson.get_compiler('objc')
+        have_objc = objc.get_id() == 'clang'
+        if require_objc and not have_objc
+            error(clang_message.format('Objective-C', objc.get_id()))
+        endif
+    endif
+    if not have_objc
+        message('CocoaUI is not built: the Objective-C compiler is not clang. Set up a new build folder with OBJC=clang')
     endif
 endif
 
@@ -78,7 +91,8 @@ endif
 
 #### Default plugins
 # Used when the configuration doesn't name an output or GUI plugin; if the plugin is not available, the core falls back
-# to the first plugin it finds (see shared/default_plugins.h)
+# to another one: the GUI to GTK3, GTK2, or any other, and the output to the first plugin it finds (see
+# shared/default_plugins.h). The default GUI plugin is set below, it depends on what is built.
 
 default_output_plugin = get_option('default_output_plugin')
 if default_output_plugin == ''
@@ -89,10 +103,6 @@ if default_output_plugin == ''
     else
         default_output_plugin = 'alsa'
     endif
-endif
-default_gui_plugin = get_option('default_gui_plugin')
-if default_gui_plugin == ''
-    default_gui_plugin = is_windows ? 'cocoaui_windows' : 'GTK3'
 endif
 
 #### Installation folders
@@ -127,6 +137,17 @@ glob_cmd = [python3, meson.project_source_root() / 'meson' / 'list_files.py']
 subdir('meson/deps')
 subdir('meson/features')
 
+default_gui_plugin = get_option('default_gui_plugin')
+if default_gui_plugin == ''
+    if is_windows
+        default_gui_plugin = 'cocoaui_windows'
+    elif build['cocoaui-gtk3']
+        default_gui_plugin = 'cocoaui_GTK3'
+    else
+        default_gui_plugin = 'GTK3'
+    endif
+endif
+
 conf = configuration_data()
 
 # Versions and package names (used by sources and by bundled libraries)
@@ -138,6 +159,10 @@ conf.set_quoted('PACKAGE_STRING', 'deadbeef ' + meson.project_version())
 conf.set_quoted('PACKAGE_BUGREPORT', '')
 conf.set_quoted('PACKAGE_URL', '')
 conf.set_quoted('VERSION', meson.project_version())
+# The version for the user to read. Release candidates and the release have the same version, the commit tells them apart.
+git_revision = get_option('git_revision')
+conf.set_quoted('VERSION_DETAILS',
+    meson.project_version() + (git_revision == '' ? '' : ' (' + git_revision + ')'))
 
 conf.set('ARCH_X86_32', cpu == 'x86' ? 1 : false)
 conf.set('ARCH_X86_64', cpu == 'x86_64' ? 1 : false)
@@ -193,7 +218,7 @@ else
     ]
 endif
 languages = ['c', 'cpp']
-if need_objc
+if have_objc
     languages += 'objc'
 endif
 add_project_arguments(common_args, language: languages)
@@ -251,9 +276,13 @@ subdir('pixmaps')
 subdir('po')
 
 if not is_windows # scripts/windows_postbuild.sh copies the documents
-    install_data('README', 'help.txt', 'about.txt', 'translators.txt', 'ChangeLog', 'COPYING.GPLv2',
+    install_data('README.md','help.txt', 'about.txt', 'translators.txt', 'ChangeLog', 'COPYING.GPLv2',
         'COPYING.LGPLv2.1',
         install_dir: ddb_docdir,
+        install_mode: 'rw-r--r--')
+    # README.md links to these
+    install_data('docs/BUILDING_LINUX.md', 'docs/BUILDING_MACOS.md', 'docs/BUILDING_WINDOWS.md',
+        install_dir: ddb_docdir / 'docs',
         install_mode: 'rw-r--r--')
 
     # The desktop files have no substitutions, and their translations are written by hand
@@ -266,10 +295,15 @@ endif
 # The public API, for building plugins (the headers of plugins are installed by their meson.build)
 install_headers('include/deadbeef/deadbeef.h', install_dir: ddb_sdkdir, install_mode: 'rw-r--r--')
 
-# Static builds are shipped with some libraries of static-deps and have to run on old distributions
+# Static builds are shipped with some libraries of static-deps and have to run on old distributions. They use the libstdc++ of
+# the system: its limits are the versions of GCC 6, the newest which a plugin needs. Ubuntu 18.04 has a newer one.
 if staticlink and host_machine.system() == 'linux'
+    libstdcxx = run_command(cxx.cmd_array(), '-print-file-name=libstdc++.so.6', check: true).stdout().strip()
     meson.add_install_script(python3, meson.project_source_root() / 'meson' / 'static_install.py',
-        static_deps / 'lib', ddb_bindir, ddb_libdir, '2.17')
+        static_deps / 'lib', ddb_bindir, ddb_libdir, libstdcxx,
+        'GLIBC_2.17', 'GCC_4.8.0', 'GLIBCXX_3.4.22', 'CXXABI_1.3.10')
+    test('static-install', python3, args: files('meson/static_install_test.py'))
+    test('symbol-versions', python3, args: files('meson/symbol_versions_test.py'))
 endif
 
 #### Source tarball

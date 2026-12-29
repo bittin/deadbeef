@@ -108,9 +108,6 @@ _("16x");
 _("Max");
 // xgettext:no-c-format
 _("Use cdparanoia error correction when ripping");
-// plugins/converter/convgui.c
-// xgettext:no-c-format
-_("Convert");
 // plugins/dsp_libsrc/src.c
 // xgettext:no-c-format
 _("Autodetect samplerate from output device");
@@ -156,6 +153,9 @@ _("Fadeout length (seconds)");
 _("Play loops nr. of times (if available)");
 // xgettext:no-c-format
 _("ColecoVision BIOS (for SGC file format)");
+// plugins/gtkui/converter/converterui.c
+// xgettext:no-c-format
+_("Convert");
 // plugins/gtkui/gtkui.c
 // xgettext:no-c-format
 _("Refresh Media Library");
@@ -293,6 +293,21 @@ _("Folders");
 _("Tracks");
 // xgettext:no-c-format
 _("Folders and tracks");
+// xgettext:no-c-format
+_("Lyrics:");
+// xgettext:no-c-format
+_("Search in metadata fields (; separated)");
+// xgettext:no-c-format
+_("Playlist Browser:");
+// xgettext:no-c-format
+_("Close playlists with middle mouse button in the Playlist Browser");
+// xgettext:no-c-format
+_("Highlight current playlist");
+// xgettext:no-c-format
+_("Play on double-click");
+// plugins/gtkui/shellexecui/shellexecui.c
+// xgettext:no-c-format
+_("Configure Custom Shell Commands");
 // plugins/lastfm/lastfm.c
 // xgettext:no-c-format
 _("Lookup on Last.fm");
@@ -312,9 +327,6 @@ _("Prefer Album Artist over Artist field");
 _("Send MusicBrainz ID");
 // xgettext:no-c-format
 _("Submit tracks shorter than 30 seconds (not recommended)");
-// plugins/lyrics/lyrics.c
-// xgettext:no-c-format
-_("Search in metadata fields (; separated)");
 // plugins/mono2stereo/mono2stereo.c
 // xgettext:no-c-format
 _("Left mix");
@@ -347,13 +359,6 @@ _("Realtime pace");
 // plugins/oss/oss.c
 // xgettext:no-c-format
 _("Device file");
-// plugins/pltbrowser/pltbrowser.c
-// xgettext:no-c-format
-_("Close playlists with middle mouse button in the Playlist Browser");
-// xgettext:no-c-format
-_("Highlight current playlist");
-// xgettext:no-c-format
-_("Play on double-click");
 // plugins/portaudio/portaudio.c
 // xgettext:no-c-format
 _("Buffer size (0 = auto, -1 = portaudio default)");
@@ -377,9 +382,6 @@ _("Default song length (in minutes)");
 _("Samplerate");
 // xgettext:no-c-format
 _("Skip when shorter than (sec)");
-// plugins/shellexecui/shellexecui.c
-// xgettext:no-c-format
-_("Configure Custom Shell Commands");
 // plugins/shn/shnplugin.c
 // xgettext:no-c-format
 _("Relative seek table path");

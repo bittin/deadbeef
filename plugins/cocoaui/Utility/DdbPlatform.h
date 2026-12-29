@@ -37,6 +37,13 @@
 void
 DdbOpenWindowCentered (NSWindow *window);
 
+/// Whether the main menu is a bar in the main window, which the user can hide. Not on the Mac, where it is the system's.
+extern const BOOL DdbMenuBarCanBeHidden;
+
+/// Shows or hides that bar. Does nothing on the Mac.
+void
+DdbSetMenuBarVisible (BOOL visible);
+
 /// Whether the player can have an icon in the system tray: only on Windows
 extern const BOOL DdbTrayIconSupported;
 
@@ -47,6 +54,10 @@ DdbCreateStatusItemController (NSMenu *menu, NSWindow *window);
 /// Whether the file manager opens a window for each file it is to show, as on Linux. Elsewhere it opens one for each
 /// folder, with all its files selected.
 extern const BOOL DdbFileManagerOpensWindowPerFile;
+
+/// Whether the Log comes to the front for each error, without the keys, if it is open already. On the Mac it stays where
+/// it is then.
+extern const BOOL DdbNewErrorRaisesOpenLog;
 
 // Texts of the UI, in English: _() translates them (needs Localization.h)
 

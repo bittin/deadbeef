@@ -71,6 +71,7 @@
 #    include <execinfo.h>
 #endif
 #include <unistd.h>
+#include "shared/default_plugins.h"
 #include "shared/localization.h"
 #include "shared/platformfile.h"
 #include "playlist.h"
@@ -151,7 +152,10 @@ print_help (void) {
     fprintf (stdout, _ ("  --prev                Previous song in playlist\n"));
     fprintf (stdout, _ ("  --random              Random song in playlist\n"));
     fprintf (stdout, _ ("  --queue               Append file(s) to existing playlist\n"));
-    fprintf (stdout, _ ("  --gui PLUGIN          Tells which GUI plugin to use, default is \"GTK3\"\n"));
+    fprintf (
+        stdout,
+        _ ("  --gui PLUGIN          Tells which GUI plugin to use, default is \"%s\"\n"),
+        DDB_DEFAULT_GUI_PLUGIN);
     fprintf (stdout, _ ("  --nowplaying FMT      Print formatted track name to stdout\n"));
     fprintf (
         stdout,
@@ -1361,6 +1365,10 @@ main (int argc, char *argv[]) {
 #ifdef __GLIBC__
     install_sigsegv_handler ();
 #endif
+#ifdef SIGPIPE // not on Windows
+    // An encoder of the converter which ends early would end the player too. The write to it fails instead.
+    signal (SIGPIPE, SIG_IGN);
+#endif
     setlocale (LC_ALL, "");
     setlocale (LC_NUMERIC, "C");
 #if ENABLE_NLS
@@ -1377,7 +1385,12 @@ main (int argc, char *argv[]) {
 #    endif
 #endif
 
-    trace ("starting deadbeef " VERSION "%s%s\n", staticlink ? " [static]" : "", portable ? " [portable]" : "");
+// With the commit, if the build has set it
+#ifndef VERSION_DETAILS
+#    define VERSION_DETAILS VERSION
+#endif
+
+    trace ("starting deadbeef " VERSION_DETAILS "%s%s\n", staticlink ? " [static]" : "", portable ? " [portable]" : "");
     srand ((unsigned int)time (NULL));
 #ifdef __linux__
     prctl (PR_SET_NAME, "deadbeef-main", 0, 0, 0, 0);
@@ -1586,7 +1599,7 @@ main (int argc, char *argv[]) {
         else if (!strcmp (argv[i], "--version")) {
             // __DATE__ is "Mmm dd yyyy"; the year is the current year at build time
             // (honors SOURCE_DATE_EPOCH for reproducible builds).
-            printf ("DeaDBeeF " VERSION " Copyright © 2009-%s Oleksiy Yakovenko\n", &__DATE__[7]);
+            printf ("DeaDBeeF " VERSION_DETAILS " Copyright © 2009-%s Oleksiy Yakovenko\n", &__DATE__[7]);
             return 0;
         }
         else if (!strcmp (argv[i], "--gui")) {

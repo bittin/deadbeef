@@ -34,6 +34,7 @@
 #include <dirent.h>
 #include <sys/stat.h>
 #include "callbacks.h"
+#include "converter/converterui.h"
 #include "interface.h"
 #include "support.h"
 #include <deadbeef/deadbeef.h>
@@ -59,12 +60,11 @@ static scriptableItem_t *_current_dsp_chain;
 static gboolean _is_saving_new_preset;
 
 static void
-_update_current_dsp_chain(ddb_dsp_context_t *chain) {
+_update_current_dsp_chain(scriptableItem_t *chain) {
     if (_current_dsp_chain != NULL) {
         scriptableItemFree(_current_dsp_chain);
-        _current_dsp_chain = NULL;
     }
-    _current_dsp_chain = scriptableDspPresetFromDspChain (chain);
+    _current_dsp_chain = chain;
 }
 
 void
@@ -132,7 +132,7 @@ static void _selection_did_change (gtkScriptableSelectViewController_t *vc, scri
     ddb_dsp_context_t *chain = scriptableDspConfigToDspChain (item);
     deadbeef->streamer_set_dsp_chain (chain);
 
-    _update_current_dsp_chain(chain);
+    _update_current_dsp_chain(scriptableDspPresetFromDspChain (chain));
 
     gtkScriptableListEditViewControllerSetScriptable(_listView, _current_dsp_chain);
 
@@ -165,21 +165,30 @@ dsp_setup_equalizer_changed (void) {
         return;
     }
 
-    ddb_dsp_context_t *chain = deadbeef->streamer_get_dsp_chain ();
-    if (!scriptableDspPresetUpdateFromDspChain (_current_dsp_chain, chain)) {
+    if (!scriptableDspPresetUpdateFromPlayingChain (_current_dsp_chain)) {
         gtkScriptableListEditViewControllerUpdateItemValues (_listView);
         return;
     }
 
     // The list doesn't have the equalizer, which the streamer adds to every chain.
     // Replacing the scriptable is safe here: the nested dialogs are modal, so none is open while the panel is used.
-    _update_current_dsp_chain (chain);
+    _update_current_dsp_chain (scriptableDspPresetFromPlayingChain ());
     gtkScriptableListEditViewControllerSetScriptable (_listView, _current_dsp_chain);
+}
+
+void
+dsp_setup_presets_changed (void) {
+    if (_selectView != NULL) {
+        gtkScriptableSelectViewControllerLoad (_selectView);
+    }
 }
 
 void
 dsp_setup_init (GtkWidget *prefwin) {
     _prefwin = prefwin;
+
+    // Before the presets can be edited here
+    converterui_import_selected_presets ();
 
     GtkWidget *vbox = lookup_widget(prefwin, "prefwin_dsp_vbox");
 
@@ -211,8 +220,7 @@ dsp_setup_init (GtkWidget *prefwin) {
 
     gtkScriptableListEditViewControllerSetDelegate(_listView, &_listViewDelegate, NULL);
 
-    ddb_dsp_context_t *chain = deadbeef->streamer_get_dsp_chain ();
-    _update_current_dsp_chain(chain);
+    _update_current_dsp_chain(scriptableDspPresetFromPlayingChain ());
 
     gtkScriptableListEditViewControllerLoad(_listView);
     gtkScriptableListEditViewControllerSetScriptable(_listView, _current_dsp_chain);

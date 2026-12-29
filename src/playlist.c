@@ -515,6 +515,31 @@ plt_append (const char *title) {
     return p;
 }
 
+// When the file of a removed playlist is a link, only the link goes. If it stayed, the next playlist which is saved with this
+// number would be written to the file which it points to.
+static void
+_remove_playlist_link (int idx) {
+    char path[PATH_MAX];
+    char target[PATH_MAX];
+    if (snprintf (path, sizeof (path), "%s/playlists/%d.dbpl", dbconfdir, idx) >= sizeof (path)) {
+        return;
+    }
+    if (platform_resolve_link (path, target, sizeof (target)) != 0 || strcmp (path, target)) {
+        platform_unlink (path);
+    }
+}
+
+// Renames the file of a playlist, if there is one. A link is renamed itself, so it stays with its playlist, also when its file
+// doesn't exist now.
+static int
+_rename_playlist_file (const char *from, const char *to) {
+    if (rename (from, to) != 0 && errno != ENOENT) {
+        fprintf (stderr, "playlist rename %s->%s failed: %s\n", from, to, strerror (errno));
+        return -1;
+    }
+    return 0;
+}
+
 // NOTE: caller must ensure that configuration is saved after that call
 void
 plt_remove (int plt) {
@@ -539,6 +564,7 @@ plt_remove (int plt) {
 
     streamer_notify_playlist_deleted (p);
     if (!_plt_loading) {
+        _remove_playlist_link (plt);
         // move files (will decrease number of files by 1)
         for (int i = plt + 1; i < _playlists_count; i++) {
             char path1[PATH_MAX];
@@ -807,15 +833,9 @@ plt_move (int from, int to) {
         return;
     }
 
-    struct stat st;
-    int err = stat (path1, &st);
-    if (err == 0) {
-        err = rename (path1, temp);
-        if (err != 0) {
-            fprintf (stderr, "playlist rename %s->%s failed: %s\n", path1, temp, strerror (errno));
-            UNLOCK;
-            return;
-        }
+    if (_rename_playlist_file (path1, temp) != 0) {
+        UNLOCK;
+        return;
     }
 
     // remove 'from' from list
@@ -850,13 +870,7 @@ plt_move (int from, int to) {
             fprintf (stderr, "error: failed to make path string for playlist file\n");
             continue;
         }
-        err = stat (path2, &st);
-        if (err == 0) {
-            err = rename (path2, path1);
-            if (err != 0) {
-                fprintf (stderr, "playlist rename %s->%s failed: %s\n", path2, path1, strerror (errno));
-            }
-        }
+        _rename_playlist_file (path2, path1);
     }
     // open new gap
     for (int i = _playlists_count - 2; i >= to; i--) {
@@ -869,26 +883,14 @@ plt_move (int from, int to) {
             fprintf (stderr, "error: failed to make path string for playlist file\n");
             continue;
         }
-        err = stat (path1, &st);
-        if (err == 0) {
-            err = rename (path1, path2);
-            if (err != 0) {
-                fprintf (stderr, "playlist rename %s->%s failed: %s\n", path1, path2, strerror (errno));
-            }
-        }
+        _rename_playlist_file (path1, path2);
     }
     // move temp file
     if (snprintf (path1, sizeof (path1), "%s/playlists/%d.dbpl", dbconfdir, to) > sizeof (path1)) {
         fprintf (stderr, "error: failed to make path string for playlist file\n");
     }
     else {
-        err = stat (temp, &st);
-        if (err == 0) {
-            err = rename (temp, path1);
-            if (err != 0) {
-                fprintf (stderr, "playlist rename %s->%s failed: %s\n", temp, path1, strerror (errno));
-            }
-        }
+        _rename_playlist_file (temp, path1);
     }
 
     // move pointers
@@ -2007,6 +2009,7 @@ pl_item_unref (playItem_t *it) {
     if (refc <= 0) {
         trace ("\033[0;31mplaylist: bad refcount on item %p\033[37;0m\n", it);
         assert (0);
+        return; // it was freed already
     }
     if (refc <= 1) {
         pl_item_free (it);
@@ -2349,7 +2352,6 @@ plt_save(
     void *user_data
 ) {
     LOCK;
-    plt->last_save_modification_idx = plt->modification_idx;
     const char *ext = strrchr (fname, '.');
     if (ext) {
         DB_playlist_t **plug = deadbeef->plug_get_playlist_list ();
@@ -2394,10 +2396,12 @@ plt_save(
         }
     }
 
+    char target[PATH_MAX];
     char tempfile[PATH_MAX];
-    if (platform_temp_path_for (fname, ".tmp", tempfile, sizeof (tempfile)) != 0) {
+    if (platform_resolve_link (fname, target, sizeof (target)) != 0
+        || platform_temp_path_for (target, ".tmp", tempfile, sizeof (tempfile)) != 0) {
         UNLOCK;
-        trace_err ("Can't save the playlist, the file name is too long: %s\n", fname);
+        trace_err ("Can't save the playlist, the file name is too long, or it's a link to itself: %s\n", fname);
         return -1;
     }
     FILE *fp = fopen (tempfile, "w+b");
@@ -2421,12 +2425,14 @@ plt_save(
         goto save_fail;
     }
     UNLOCK;
-    if (rename (tempfile, fname) != 0) {
+    platform_copy_permissions (target, tempfile);
+    if (rename (tempfile, target) != 0) {
 #ifdef _WIN32
-        fprintf (stderr, "playlist rename %s -> %s failed: %s (Win32 error %u)\n", tempfile, fname, strerror (errno), rename_windows_last_error ());
+        fprintf (stderr, "playlist rename %s -> %s failed: %s (Win32 error %u)\n", tempfile, target, strerror (errno), rename_windows_last_error ());
 #else
-        fprintf (stderr, "playlist rename %s -> %s failed: %s\n", tempfile, fname, strerror (errno));
+        fprintf (stderr, "playlist rename %s -> %s failed: %s\n", tempfile, target, strerror (errno));
 #endif
+        unlink (tempfile);
         return -1;
     }
     return 0;
@@ -2440,6 +2446,20 @@ save_fail:
     }
     unlink (tempfile);
     return -1;
+}
+
+// Saves the playlist to its own file. After a failure it still counts as modified, so pl_save_all tries again. (Not in
+// plt_save, which saves copies too.)
+static int
+_plt_save_own_file (playlist_t *plt, const char *path) {
+    LOCK;
+    int modification_idx = plt->modification_idx;
+    int err = plt_save (plt, NULL, NULL, path, NULL, NULL, NULL);
+    if (err == 0) {
+        plt->last_save_modification_idx = modification_idx;
+    }
+    UNLOCK;
+    return err;
 }
 
 int
@@ -2466,7 +2486,7 @@ plt_save_n (int n) {
     playlist_t *plt;
     for (i = 0, plt = _playlists_head; plt && i < n; i++, plt = plt->next)
         ;
-    err = plt_save (plt, NULL, NULL, path, NULL, NULL, NULL);
+    err = _plt_save_own_file (plt, path);
     _plt_loading = 0;
     UNLOCK;
     return err;
@@ -2504,7 +2524,7 @@ pl_save_all (void) {
         if (p->last_save_modification_idx == p->modification_idx) {
             continue;
         }
-        err = plt_save (p, NULL, NULL, path, NULL, NULL, NULL);
+        err = _plt_save_own_file (p, path);
         if (err < 0) {
             break;
         }

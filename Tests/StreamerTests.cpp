@@ -37,8 +37,12 @@
 #include "dsp.h"
 #include "../shared/scriptable/scriptable.h"
 #include "../shared/scriptable/scriptable_dsp.h"
+extern "C" {
+#include "../shared/eqpreset.h"
+}
 #include "TemporaryConfigDir.h"
 #include <gtest/gtest.h>
+#include <algorithm>
 #include <atomic>
 #include <chrono>
 #include <functional>
@@ -51,6 +55,7 @@
 extern "C" DB_plugin_t * fakein_load (DB_functions_t *api);
 extern "C" DB_plugin_t * fakeout_load (DB_functions_t *api);
 extern "C" DB_plugin_t * nullout_load (DB_functions_t *api);
+extern "C" int streamreader_num_blocks_ready (void);
 
 
 
@@ -383,6 +388,36 @@ TEST_F(StreamerTests, test_nextTrack_currentWasDeleted_picksNextTrack) {
 
     plt_set_curr (NULL);
     deadbeef->plt_unref(plt);
+}
+
+// Such as after a change in the settings of the output. The device plays the track in another format than its own.
+TEST_F(StreamerTests, test_restartOutput_whilePlaying_asksForFormatOfTrackAgain) {
+    playlist_t *plt = plt_alloc ("testplt");
+    deadbeef->plt_insert_file2 (0, (ddb_playlist_t *)plt, NULL, "/sine.fake", NULL, NULL, NULL);
+    plt_set_curr (plt);
+
+    fakein_set_sleep (0);
+    fakeout_set_manual (1);
+    fakeout_set_realtime (0);
+    streamer_set_nextsong (0, 0);
+    streamer_yield ();
+    fakeout_consume (44100 * 4);
+    const ddb_waveformat_t track_fmt = _fakeout->fmt;
+
+    ddb_waveformat_t device_fmt = track_fmt;
+    device_fmt.samplerate = track_fmt.samplerate * 2;
+    _fakeout->setformat (&device_fmt);
+    streamer_set_output (_fakeout);
+    EXPECT_EQ (_fakeout->state (), DDB_PLAYBACK_STATE_PLAYING);
+    // what is in the buffer was made for the old format
+    EXPECT_EQ (_fakeout->fmt.samplerate, device_fmt.samplerate);
+
+    fakeout_consume (44100 * 4 * 2);
+    EXPECT_EQ (_fakeout->fmt.samplerate, track_fmt.samplerate);
+
+    fakeout_set_manual (0);
+    plt_set_curr (NULL);
+    plt_unref (plt);
 }
 
 TEST_F(StreamerTests, test_NaturalTrackTransition_SmallReads_FiresSongEventsOnce) {
@@ -897,6 +932,198 @@ TEST_F(StreamerTests, test_EndOfPlaylist_ReadsWithoutData_OutputIsStopped) {
     EXPECT_LT (end.empty_seconds, 1);
 }
 
+typedef struct {
+    std::mutex mutex;
+    std::vector<std::vector<float>> data; // of every call
+} vis_data_t;
+
+static void
+vis_data_listener (void *ctx, const ddb_audio_data_t *data) {
+    vis_data_t *vis = (vis_data_t *)ctx;
+    std::lock_guard<std::mutex> lock (vis->mutex);
+    vis->data.emplace_back (data->data, data->data + data->nframes * data->fmt->channels);
+}
+
+// Plays the start of a track with the given format, and returns what each read got. There is always enough input, so a
+// short read is a fault. The first read which is returned is the first one with data.
+static std::vector<std::vector<float>>
+read_start_of_track (const char *fname, int samplerate, int channels, int read_frames, int total_frames) {
+    playlist_t *plt = plt_alloc ("testplt");
+    fakein_set_format (samplerate, channels);
+    deadbeef->plt_insert_file2 (0, (ddb_playlist_t *)plt, NULL, fname, NULL, NULL, NULL);
+    plt_set_curr (plt);
+
+    fakein_set_sleep (0);
+    fakeout_set_manual (1);
+    fakeout_set_realtime (0);
+    streamer_set_repeat (DDB_REPEAT_OFF);
+    streamer_set_shuffle (DDB_SHUFFLE_OFF);
+    streamer_set_nextsong (0, 0);
+    streamer_yield ();
+
+    std::vector<std::vector<float>> reads;
+    std::vector<float> buffer (read_frames * channels);
+    int size = (int)(buffer.size () * sizeof (float));
+    auto start = std::chrono::steady_clock::now ();
+    int frames = 0;
+    bool all_decoded = false;
+    while (frames < total_frames && std::chrono::steady_clock::now () - start < std::chrono::seconds (5)) {
+        if (!all_decoded && !reads.empty ()) {
+            playItem_t *streaming_track = streamer_get_streaming_track ();
+            all_decoded = streaming_track == NULL;
+            if (streaming_track) {
+                pl_item_unref (streaming_track);
+            }
+        }
+        if (!deadbeef->streamer_ok_to_read (size) || (!all_decoded && streamreader_num_blocks_ready () < 8)) {
+            usleep (1000);
+            continue;
+        }
+        int bytes = deadbeef->streamer_read ((char *)buffer.data (), size);
+        if (bytes > 0 || !reads.empty ()) {
+            reads.emplace_back (buffer.begin (), buffer.begin () + bytes / sizeof (float));
+            frames += bytes / (int)sizeof (float) / channels;
+        }
+    }
+    EXPECT_GE (frames, total_frames);
+
+    streamer_set_nextsong (-1, 0);
+    streamer_yield ();
+    fakeout_set_manual (0);
+    fakein_set_format (44100, 2);
+    plt_set_curr (NULL);
+    plt_unref (plt);
+    return reads;
+}
+
+// Output plugins fill the rest of a short read with silence: it's heard as a click.
+TEST_F(StreamerTests, test_AnySampleRateAndReadSize_WithEnoughInput_ReadsAreNeverShort) {
+    static const int samplerates[] = { 8000, 11025, 22050, 44100 };
+    static const int read_frames[] = { 1000, 1024, 8192 };
+    for (int samplerate : samplerates) {
+        for (int channels = 1; channels <= 2; channels++) {
+            for (int size : read_frames) {
+                SCOPED_TRACE (
+                    std::to_string (samplerate) + " Hz, channels: " + std::to_string (channels) +
+                    ", frames: " + std::to_string (size));
+                auto reads = read_start_of_track ("/ramp.fake", samplerate, channels, size, 40000);
+                int short_reads = 0;
+                int wrong_samples = 0;
+                int frame = 0;
+                for (auto &read : reads) {
+                    short_reads += (int)read.size () != size * channels;
+                    for (size_t i = 0; i < read.size (); i++) {
+                        wrong_samples += read[i] != fakein_ramp_value (frame + (int)i / channels);
+                    }
+                    frame += (int)read.size () / channels;
+                }
+                EXPECT_EQ (short_reads, 0) << "of " << reads.size ();
+                EXPECT_EQ (wrong_samples, 0);
+            }
+        }
+    }
+}
+
+static int (*normal_setformat) (ddb_waveformat_t *fmt);
+static ddb_waveformat_t requested_format;
+
+static int
+setformat_with_32_channels (ddb_waveformat_t *fmt) {
+    requested_format = *fmt;
+    ddb_waveformat_t wide = *fmt;
+    wide.channels = 32;
+    wide.channelmask = 0xffffffff;
+    return normal_setformat (&wide);
+}
+
+// The buffer has 24 times the size of a block. The data which doesn't fit is dropped, and not written past the end.
+TEST_F(StreamerTests, test_OutputDataLargerThanTheBuffer_IsCutOff) {
+    normal_setformat = _fakeout->setformat;
+    _fakeout->setformat = setformat_with_32_channels;
+    auto reads = read_start_of_track ("/ramp.fake", 44100, 1, 1024, 40000);
+    _fakeout->setformat = normal_setformat;
+    normal_setformat (&requested_format);
+
+    ASSERT_FALSE (reads.empty ());
+    ASSERT_EQ (reads[0].size (), 1024);
+    for (int frame = 0; frame < 1024 / 32; frame++) {
+        EXPECT_EQ (reads[0][frame * 32], fakein_ramp_value (frame));
+        EXPECT_EQ (reads[0][frame * 32 + 1], 0);
+    }
+}
+
+// How many reads of a mono track got other data than the waveform listener, which should get silence after the end of it.
+static int
+count_different_waveforms (int samplerate, int read_frames, int total_frames) {
+    vis_data_t vis;
+    deadbeef->vis_waveform_listen (&vis, vis_data_listener);
+    auto reads = read_start_of_track ("/ramp.fake", samplerate, 1, read_frames, total_frames);
+
+    // The listener is called on another thread, once for every read. The reads before the first one with data don't count.
+    std::vector<std::vector<float>> data;
+    for (int i = 0; i < 2000 && data.size () < reads.size (); i++) {
+        usleep (1000);
+        data.clear ();
+        std::lock_guard<std::mutex> lock (vis.mutex);
+        for (auto &d : vis.data) {
+            if (!data.empty () || (!d.empty () && d[0] != 0)) {
+                data.push_back (d);
+            }
+        }
+    }
+    deadbeef->vis_waveform_unlisten (&vis);
+
+    EXPECT_GE (data.size (), reads.size ());
+    int different = 0;
+    for (size_t i = 0; i < reads.size () && i < data.size (); i++) {
+        reads[i].resize (read_frames);
+        different += data[i] != reads[i];
+    }
+    return different;
+}
+
+// The oscilloscope shows what is read by the output
+TEST_F(StreamerTests, test_LowSampleRate_WaveformListener_GetsTheSameDataAsTheOutput) {
+    EXPECT_EQ (count_different_waveforms (11025, 1000, 40000), 0);
+}
+
+// The last read of the track gets 500 frames. The listener must not get older data after them.
+TEST_F(StreamerTests, test_EndOfTrack_WaveformListener_GetsSilenceAfterIt) {
+    EXPECT_EQ (count_different_waveforms (44100, 1000, fakein_track_frames), 0);
+}
+
+// The spectrum of a steady tone doesn't change, and has nothing but the tone.
+TEST_F(StreamerTests, test_LowSampleRate_SpectrumListener_GetsASteadySpectrum) {
+    vis_data_t vis;
+    deadbeef->vis_spectrum_listen2 (&vis, vis_data_listener);
+    auto reads = read_start_of_track ("/tone.fake", 11025, 1, 1000, 40000);
+    deadbeef->vis_spectrum_unlisten (&vis);
+
+    // the first reads have no data, and the last one is the empty update at the stop
+    int count = 0;
+    float min_peak = 0;
+    float max_peak = 0;
+    float max_other = 0;
+    for (auto &d : vis.data) {
+        size_t peak = std::max_element (d.begin (), d.end ()) - d.begin ();
+        if (d.empty () || d[peak] <= 0) {
+            continue;
+        }
+        // (min and max can be macros of common.h)
+        min_peak = count ? std::min<float> (min_peak, d[peak]) : d[peak];
+        max_peak = std::max<float> (max_peak, d[peak]);
+        for (size_t i = 0; i < d.size (); i++) {
+            if (i + 8 < peak || i > peak + 8) {
+                max_other = std::max<float> (max_other, d[i] / d[peak]);
+            }
+        }
+        count++;
+    }
+    EXPECT_GE (count, 40);
+    EXPECT_GT (min_peak, max_peak * 0.99);
+    EXPECT_LT (max_other, 0.001);
+}
+
 // A DSP plugin with one parameter
 typedef struct {
     ddb_dsp_context_t ctx;
@@ -906,6 +1133,9 @@ static DB_dsp_t used_dsp;
 static std::atomic<int> used_dsp_closed;
 static float used_dsp_param;
 static std::function<void ()> used_dsp_hook; // called once, by set_param or get_param
+static DB_functions_t used_dsp_api; // calls the hook in streamer_get_dsp_chain, too
+// freed at the end of the test: a failure must not crash the program
+static std::vector<ddb_dsp_context_t *> used_dsp_closed_contexts;
 
 static ddb_dsp_context_t *
 used_dsp_open (void) {
@@ -916,8 +1146,8 @@ used_dsp_open (void) {
 
 static void
 used_dsp_close (ddb_dsp_context_t *ctx) {
+    used_dsp_closed_contexts.push_back (ctx);
     used_dsp_closed++;
-    free (ctx);
 }
 
 static void
@@ -975,10 +1205,33 @@ protected:
 
     void TearDown() override {
         used_dsp_hook = nullptr;
+        deadbeef = plug_get_api ();
+        scriptableDspInit (deadbeef);
         streamer_set_dsp_chain_real (NULL);
         scriptableItemFree (_list);
         plug_remove_plugin (&used_dsp);
         StreamerTests::TearDown ();
+        for (auto ctx : used_dsp_closed_contexts) {
+            free (ctx);
+        }
+        used_dsp_closed_contexts.clear ();
+    }
+
+    // Runs a function of the UI. The chain is replaced as soon as the function has got it, before it's used.
+    void expectChainIsKeptWhile (std::function<void ()> use) {
+        used_dsp_api = *deadbeef;
+        used_dsp_api.streamer_get_dsp_chain = [] () {
+            ddb_dsp_context_t *chain = streamer_get_dsp_chain ();
+            used_dsp_call_hook ();
+            return chain;
+        };
+        deadbeef = &used_dsp_api;
+        scriptableDspInit (deadbeef);
+        use ();
+        ASSERT_TRUE (_streamer.joinable ());
+        _streamer.join (); // it never ends if the function has left the chain locked
+        EXPECT_EQ (_closed_while_used, 0);
+        EXPECT_EQ (used_dsp_closed, 1);
     }
 };
 
@@ -1001,5 +1254,70 @@ TEST_F(StreamerDspChainTests, test_ReplaceChainWhileItIsSaved_FreesItAfterwards)
     _streamer.join ();
     EXPECT_EQ (_closed_while_used, 0);
     EXPECT_EQ (used_dsp_closed, 1);
+}
+
+TEST_F(StreamerDspChainTests, test_ReplaceChainWhileListIsMade_FreesItAfterwards) {
+    expectChainIsKeptWhile ([this] () {
+        scriptableItemFree (_list);
+        used_dsp_param = 3;
+        _list = scriptableDspPresetFromPlayingChain ();
+        EXPECT_EQ (atof (scriptableItemPropertyValueForKey (scriptableItemChildren (_list), "0")), 3);
+    });
+}
+
+TEST_F(StreamerDspChainTests, test_ReplaceChainWhileListIsUpdated_FreesItAfterwards) {
+    expectChainIsKeptWhile ([this] () {
+        used_dsp_param = 4;
+        EXPECT_EQ (scriptableDspPresetUpdateFromPlayingChain (_list), 0);
+        EXPECT_EQ (atof (scriptableItemPropertyValueForKey (scriptableItemChildren (_list), "0")), 4);
+    });
+}
+
+TEST_F(StreamerDspChainTests, test_ReplaceChainWhileEqualizerIsRead_FreesItAfterwards) {
+    used_dsp.plugin.id = "supereq";
+    used_dsp_param = 2;
+    float values[2] = { 0, 0 };
+    expectChainIsKeptWhile ([&values] () { EXPECT_EQ (eq_get_params (1, 2, values), 0); });
+    EXPECT_EQ (values[0], 2);
+    EXPECT_EQ (values[1], 2);
+}
+
+TEST_F(StreamerDspChainTests, test_ReplaceChainWhileEqualizerIsSet_FreesItAfterwards) {
+    used_dsp.plugin.id = "supereq";
+    const float values[2] = { 5, 6 };
+    expectChainIsKeptWhile ([&values] () { EXPECT_EQ (eq_set_params (1, 2, values), 0); });
+    EXPECT_EQ (used_dsp_param, 6);
+}
+
+TEST_F(StreamerDspChainTests, test_ReplaceChainWhileEqualizerIsSwitchedOff_FreesItAfterwards) {
+    used_dsp.plugin.id = "supereq";
+    ddb_dsp_context_t *previous = streamer_get_dsp_chain ();
+    previous->enabled = 1;
+    expectChainIsKeptWhile ([] () { EXPECT_EQ (eq_set_enabled (0), 0); });
+    EXPECT_EQ (previous->enabled, 0);
+}
+
+TEST_F(StreamerDspChainTests, test_ReplaceChainWhileStateOfEqualizerIsRead_FreesItAfterwards) {
+    used_dsp.plugin.id = "supereq";
+    streamer_get_dsp_chain ()->enabled = 1;
+    expectChainIsKeptWhile ([] () { EXPECT_EQ (eq_get_enabled (), 1); });
+}
+
+TEST_F(StreamerDspChainTests, test_ReplaceChainWhileEqualizerPresetIsSaved_FreesItAfterwards) {
+    used_dsp.plugin.id = "supereq";
+    std::string file = std::string (deadbeef->get_system_dir (DDB_SYS_DIR_CONFIG)) + "/test.ddbeq";
+    expectChainIsKeptWhile ([&file] () { EXPECT_EQ (eq_preset_save (file.c_str ()), 0); });
+    EXPECT_EQ (unlink (file.c_str ()), 0);
+}
+
+TEST_F(StreamerDspChainTests, test_NoEqualizer_FunctionsFailAndLeaveChainUnlocked) {
+    float value = 1;
+    expectChainIsKeptWhile ([&value] () {
+        EXPECT_EQ (eq_get_enabled (), -1);
+        EXPECT_EQ (eq_set_enabled (1), -1);
+        EXPECT_EQ (eq_get_params (0, 1, &value), -1);
+        EXPECT_EQ (eq_set_params (0, 1, &value), -1);
+    });
+    EXPECT_EQ (value, 1);
 }
 

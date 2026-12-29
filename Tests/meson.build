@@ -23,7 +23,15 @@ test_sources = files(run_command(glob_cmd, meson.current_source_dir(),
     '--add=../external/googletest/googletest/src/gtest-all.cc',
     '../external/mp4p/src/*.c',
     '../external/wcwidth/*.c',
-    '--add=../plugins/converter/presetfiles.c',
+    '--add=../plugins/aac/aac.c', # fakeaacdecoder.c has its decoder
+    '--add=../plugins/aac/aac_decoder_wrap.c',
+    '--add=../plugins/aac/aac_parser.c',
+    '../plugins/alac/*.c',
+    '--add=../plugins/alsa/alsaformat.c',
+    '--add=../plugins/artwork/cachepath.c', # artworkplugin.c has the rest of the plugin
+    '--add=../plugins/artwork/coverinfo.c',
+    '--add=../plugins/gtkui/converter/presetselection.c',
+    '--add=../plugins/gtkui/covermanager/gobjcache.c',
     '--add=../plugins/gtkui/layoutmanager.c',
     '--add=../plugins/gtkui/trkproperties_edit.c',
     '--add=../plugins/gtkui/trkproperties_write.c',
@@ -63,6 +71,7 @@ if build['liboggedit'] and deps['vorbis'].found()
 endif
 
 test_inc = include_directories(
+    'fakeglib', # stands in for the header of GObject
     'fakeportaudio', # stands in for the header of PortAudio
     '../external/googletest/googletest',
     '../external/googletest/googletest/include',
@@ -101,7 +110,8 @@ endif
 
 # plugin_cpp_dep: static builds link C++ with apgcc, which doesn't add the C++ library
 test_deps += [deps['dl'], deps['m'], deps['threads'], plugin_cpp_dep]
-test_options = ['c_std=c99', 'cpp_std=c++17', 'optimization=3', 'debug=true']
+# b_ndebug: the tests have asserts in a release build too
+test_options = ['c_std=c99', 'cpp_std=c++17', 'optimization=3', 'debug=true', 'b_ndebug=false']
 
 runtests = executable('runtests', test_sources,
     include_directories: test_inc,
@@ -118,9 +128,10 @@ have_iconv_tests = deps['iconv'].found()
 if have_iconv_tests
     junklib_sources = files('../src/junklib.c', 'JunklibTests.cpp')
     common_sources = []
+    # (gobjcache.c needs the functions in GObjectCacheTests.cpp)
     foreach source : test_sources
         name = fs.name(source)
-        if name != 'junklib.c' and (not name.endswith('Tests.cpp'))
+        if name not in ['junklib.c', 'gobjcache.c'] and not name.endswith('Tests.cpp')
             common_sources += source
         endif
     endforeach

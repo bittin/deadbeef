@@ -201,38 +201,6 @@ trkproperties_build_track_list_for_ctx (ddb_playlist_t *plt, int ctx, DB_playIte
     }
 }
 
-void
-trkproperties_reload_tags (DB_playItem_t **tracks, int numtracks) {
-    for (int i = 0; i < numtracks; i++) {
-        DB_playItem_t *it = tracks[i];
-        deadbeef->pl_lock ();
-        char decoder_id[100];
-        const char *dec = deadbeef->pl_find_meta (it, ":DECODER");
-        if (dec) {
-            strncpy (decoder_id, dec, sizeof (decoder_id));
-        }
-        int match = deadbeef->is_local_file (deadbeef->pl_find_meta (it, ":URI")) && dec;
-        deadbeef->pl_unlock ();
-
-        if (match) {
-            uint32_t f = deadbeef->pl_get_item_flags (it);
-            if (!(f & DDB_IS_SUBTRACK)) {
-                f &= ~DDB_TAG_MASK;
-                deadbeef->pl_set_item_flags (it, f);
-                DB_decoder_t **decoders = deadbeef->plug_get_decoder_list ();
-                for (int j = 0; decoders[j]; j++) {
-                    if (!strcmp (decoders[j]->plugin.id, decoder_id)) {
-                        if (decoders[j]->read_metadata) {
-                            decoders[j]->read_metadata (it);
-                        }
-                        break;
-                    }
-                }
-            }
-        }
-    }
-}
-
 DB_decoder_t *
 trkproperties_decoder_of_track (DB_playItem_t *track) {
     DB_decoder_t *decoder = NULL;
@@ -260,6 +228,72 @@ _is_local (DB_playItem_t *track) {
     return res;
 }
 
+// Replaces the tags of the track with those in its file. The track stays as it is if they can't be read.
+static void
+_read_tags_of_file (DB_playItem_t *track, DB_decoder_t *decoder) {
+    // Some plugins remove the tags of the track before they fail, so they get another copy
+    DB_playItem_t *file_track = deadbeef->pl_item_alloc ();
+    deadbeef->pl_item_copy (file_track, track);
+    deadbeef->pl_set_item_flags (file_track, deadbeef->pl_get_item_flags (file_track) & ~DDB_TAG_MASK);
+    if (decoder->read_metadata (file_track) == 0) {
+        trkproperties_copy_written_track (track, file_track);
+    }
+    deadbeef->pl_item_unref (file_track);
+}
+
+static int
+_is_same_value (DB_metaInfo_t *a, DB_metaInfo_t *b) {
+    return a && b && a->valuesize == b->valuesize && !memcmp (a->value, b->value, a->valuesize);
+}
+
+void
+trkproperties_add_tags_of_file (DB_playItem_t *edited, DB_playItem_t *original) {
+    if ((deadbeef->pl_get_item_flags (original) & (DDB_IS_SUBTRACK | DDB_TAG_CUESHEET)) != DDB_IS_SUBTRACK || !_is_local (original)) {
+        return;
+    }
+    DB_decoder_t *decoder = trkproperties_decoder_of_track (original);
+    if (!decoder || !decoder->read_metadata) {
+        return;
+    }
+
+    DB_playItem_t *file_track = deadbeef->pl_item_alloc ();
+    deadbeef->pl_item_copy (file_track, original);
+    deadbeef->pl_set_item_flags (file_track, deadbeef->pl_get_item_flags (file_track) & ~DDB_TAG_MASK);
+    if (decoder->read_metadata (file_track) == 0) {
+        deadbeef->pl_lock ();
+        // the fields which were removed
+        for (DB_metaInfo_t *meta = deadbeef->pl_get_metadata_head (original); meta; meta = meta->next) {
+            if (meta->key[0] != ':' && meta->key[0] != '!' && !deadbeef->pl_meta_for_key (edited, meta->key)) {
+                deadbeef->pl_delete_meta (file_track, meta->key);
+            }
+        }
+        // the fields which were changed
+        for (DB_metaInfo_t *meta = deadbeef->pl_get_metadata_head (edited); meta; meta = meta->next) {
+            if (meta->key[0] != ':' && meta->key[0] != '!'
+                && !_is_same_value (meta, deadbeef->pl_meta_for_key (original, meta->key))) {
+                deadbeef->pl_delete_meta (file_track, meta->key);
+                deadbeef->pl_append_meta_full (file_track, meta->key, meta->value, meta->valuesize);
+            }
+        }
+        deadbeef->pl_unlock ();
+        trkproperties_copy_written_track (edited, file_track);
+    }
+    deadbeef->pl_item_unref (file_track);
+}
+
+void
+trkproperties_reload_tags (DB_playItem_t **tracks, int numtracks) {
+    for (int i = 0; i < numtracks; i++) {
+        if (!_is_local (tracks[i]) || (deadbeef->pl_get_item_flags (tracks[i]) & DDB_IS_SUBTRACK)) {
+            continue;
+        }
+        DB_decoder_t *decoder = trkproperties_decoder_of_track (tracks[i]);
+        if (decoder && decoder->read_metadata) {
+            _read_tags_of_file (tracks[i], decoder);
+        }
+    }
+}
+
 int
 trkproperties_write_track (DB_playItem_t *track) {
     DB_decoder_t *decoder = trkproperties_decoder_of_track (track);
@@ -278,15 +312,49 @@ trkproperties_write_track (DB_playItem_t *track) {
         return 0;
     }
 
-    // Some plugins remove the tags of the track before they fail, so they get another copy
-    DB_playItem_t *file_track = deadbeef->pl_item_alloc ();
-    deadbeef->pl_item_copy (file_track, track);
-    deadbeef->pl_set_item_flags (file_track, deadbeef->pl_get_item_flags (file_track) & ~DDB_TAG_MASK);
-    if (decoder->read_metadata (file_track) == 0) {
-        trkproperties_copy_written_track (track, file_track);
-    }
-    deadbeef->pl_item_unref (file_track);
+    _read_tags_of_file (track, decoder);
     return 0;
+}
+
+static int
+_compare_tracks (const void *a, const void *b) {
+    const DB_playItem_t *p = *(DB_playItem_t *const *)a;
+    const DB_playItem_t *q = *(DB_playItem_t *const *)b;
+    return (p > q) - (p < q);
+}
+
+void
+trkproperties_mark_playlists_modified (DB_playItem_t **tracks, int numtracks) {
+    if (numtracks <= 0) {
+        return;
+    }
+    // (pl_get_playlist would search all playlists for each of the tracks)
+    DB_playItem_t **sorted = malloc (numtracks * sizeof (DB_playItem_t *));
+    if (!sorted) {
+        return;
+    }
+    memcpy (sorted, tracks, numtracks * sizeof (DB_playItem_t *));
+    qsort (sorted, numtracks, sizeof (DB_playItem_t *), _compare_tracks);
+
+    deadbeef->pl_lock ();
+    int count = deadbeef->plt_get_count ();
+    for (int i = 0; i < count; i++) {
+        ddb_playlist_t *plt = deadbeef->plt_get_for_idx (i);
+        int found = 0;
+        DB_playItem_t *it = deadbeef->plt_get_first (plt, PL_MAIN);
+        while (it) {
+            found = bsearch (&it, sorted, numtracks, sizeof (DB_playItem_t *), _compare_tracks) != NULL;
+            DB_playItem_t *next = found ? NULL : deadbeef->pl_get_next (it, PL_MAIN);
+            deadbeef->pl_item_unref (it);
+            it = next;
+        }
+        if (found) {
+            deadbeef->plt_modified (plt);
+        }
+        deadbeef->plt_unref (plt);
+    }
+    deadbeef->pl_unlock ();
+    free (sorted);
 }
 
 void

@@ -23,9 +23,9 @@ fi
 mkdir -pv "$1/plugins"
 mkdir -pv "$1/pixmaps"
 mkdir -pv "$1/doc"
-# An empty config folder makes the package portable: the player keeps its configuration there, see src/main.c.
-# There is no default configuration: the default plugins are compiled in, see shared/default_plugins.h.
-mkdir -pv "$1/config"
+# No config folder: it would make the package portable, and the player would keep its configuration there instead of in
+# %APPDATA%\deadbeef, see src/main.c. There is no default configuration: the default plugins are compiled in, see
+# shared/default_plugins.h.
 mkdir -pv "$1/lib"
 
 # The GTK UI is optional (-Dgtk2, -Dgtk3 of Meson, off in ci_scripts/windows_build.sh): its files are only copied
@@ -33,11 +33,6 @@ mkdir -pv "$1/lib"
 have_gtk=0
 if compgen -G "$1/plugins/ddb_gui_GTK*.dll" > /dev/null; then
 	have_gtk=1
-fi
-# Plugins of the GTK UI (lyrics_gtk3 and so on) are only built together with it
-if [ $have_gtk = 0 ] && compgen -G "$1/plugins/*_gtk*.dll" > /dev/null; then
-	echo "GTK plugins found without a GTK UI plugin:" "$1"/plugins/*_gtk*.dll
-	exit 1
 fi
 
 # Doc files
@@ -68,6 +63,10 @@ while [ ${#queue[@]} -gt 0 ]; do
 		for dir in "$WINDOWS_CROSS_SYSROOT/bin" "$WINDOWS_CROSS_RUNTIME_BIN"; do
 			if [ -f "$dir/$dll" ]; then
 				cp -v "$dir/$dll" "$1/"
+				if [ "$dir" = "$WINDOWS_CROSS_RUNTIME_BIN" ]; then
+					# the toolchain has them with debug information
+					x86_64-w64-mingw32-strip "$1/$dll"
+				fi
 				queue+=("$dir/$dll")
 				break
 			fi
@@ -75,8 +74,16 @@ while [ ${#queue[@]} -gt 0 ]; do
 	done
 done
 
-# openssl is loaded dynamically by curl
-cp -v "$WINDOWS_CROSS_SYSROOT"/bin/libssl*.dll "$WINDOWS_CROSS_SYSROOT"/bin/libcrypto*.dll "$1/"
+# curl has to be the one of ci_scripts/windows_deps.sh, which uses the TLS and the certificates of Windows. The one of
+# MSYS2 needs OpenSSL and a certificate file, which isn't in the package: no https address would work.
+if [ -f "$1/libcurl-4.dll" ] && ! x86_64-w64-mingw32-objdump -p "$1/libcurl-4.dll" | grep -qi 'DLL Name: crypt32.dll'; then
+	echo "libcurl-4.dll doesn't use the TLS of Windows, run ci_scripts/windows_deps.sh" >&2
+	exit 1
+fi
+if [ -f "$1/libssl-4-x64.dll" ]; then
+	echo "OpenSSL is in the package, but nothing should need it" >&2
+	exit 1
+fi
 
 # Clean up
 # installed by Meson, not part of the application: import libraries and the plugin API headers
@@ -110,8 +117,3 @@ if [ $have_gtk = 1 ]; then
 
 	# Adwaita is not necessary anymore
 fi
-
-# ca-certs
-
-mkdir -p "$1/share/ssl"
-cp -R "$WINDOWS_CROSS_SYSROOT/etc/ssl/certs" "$1/share/ssl/"

@@ -2309,8 +2309,18 @@ process_output_block (streamblock_t *block, char *bytes, int bytes_available_siz
         required_size = sz;
     }
 
-    // Crash here to catch the buffer issues early, instead of corrupting sound.
-    assert (bytes_available_size >= required_size);
+    // The DSP chain and the conversion can make more data than the buffer was made for, for example from 8 bit and 8 kHz
+    // to 96 kHz float: drop the rest of the block, and never write past the end.
+    if (required_size > bytes_available_size) {
+        static int reported = 0;
+        if (!reported) {
+            reported = 1;
+            trace_err ("streamer: the output data of a block is too large (%d bytes, the buffer has %d)\n", required_size, bytes_available_size);
+        }
+        int input_ss = datafmt.channels * datafmt.bps / 8;
+        int output_ss = output->fmt.channels * output->fmt.bps / 8;
+        sz = bytes_available_size / output_ss * input_ss;
+    }
 
     if (need_convert) {
         sz = pcm_convert (&datafmt, dspbytes, &output->fmt, bytes, sz);
@@ -2522,9 +2532,10 @@ _output_ringbuf_setup (const ddb_waveformat_t *fmt) {
 }
 
 // Decode enough blocks to fill the _output_buffer, and update avg_bitrate
+// min_size: how many bytes are needed now. That can be more than conf_playback_buffer_size at low sample rates.
 // Returns 1 if the last track has ended: there is nothing left to decode, but the _output_buffer may still have data.
 static int
-_streamer_fill_playback_buffer (void) {
+_streamer_fill_playback_buffer (size_t min_size) {
     streamer_lock ();
     streamblock_t *block = streamreader_get_curr_block ();
     if (!block) {
@@ -2559,7 +2570,8 @@ _streamer_fill_playback_buffer (void) {
     size_t latency = _output_ringbuf_setup (&plug_get_output ()->fmt);
 
     while (block != NULL && decoded_blocks_have_free () &&
-           decoded_blocks_playback_time_total () < conf_playback_buffer_size &&
+           (_output_ringbuf.remaining < min_size ||
+            decoded_blocks_playback_time_total () < conf_playback_buffer_size) &&
            (_output_ringbuf.size - _output_ringbuf.remaining - latency) >= block->size * MAX_DSP_RATIO &&
            !memcmp (&block->fmt, &last_block_fmt, sizeof (ddb_waveformat_t))) {
         int rb = process_output_block (block, _dsp_process_buffer.buffer, block->size * MAX_DSP_RATIO);
@@ -2653,7 +2665,15 @@ streamer_read (char *bytes, int size) {
     int max_bytes = output->fmt.samplerate * ss;
 
     // Read into the output buffer
-    int ended = _streamer_fill_playback_buffer ();
+    size_t min_size = size > 0 ? size : 0;
+#ifndef ANDROID
+    // the spectrum needs a full window: 0.74 seconds at 11025 Hz
+    const size_t viz_window_size = (size_t)VIZ_FFT_SIZE * 2 * ss;
+    if (min_size < viz_window_size) {
+        min_size = viz_window_size;
+    }
+#endif
+    int ended = _streamer_fill_playback_buffer (min_size);
 
     // Process
 #ifndef ANDROID
@@ -2681,7 +2701,8 @@ streamer_read (char *bytes, int size) {
     }
 #    endif
     if (!_viz_process_from_decoder (wave_size, latency_ms)) {
-        ringbuf_read_keep_offset (&_output_ringbuf, _viz_read_buffer.buffer, viz_bytes, -offset);
+        // At the end of a track there is less: the rest of the _viz_read_buffer is from an earlier read.
+        viz_bytes = ringbuf_read_keep_offset (&_output_ringbuf, _viz_read_buffer.buffer, viz_bytes, -offset);
         viz_process (
             _viz_read_buffer.buffer,
             (int)viz_bytes,
@@ -3460,9 +3481,14 @@ streamer_set_output (DB_output_t *output) {
     }
     plug_set_output (output);
 
+    // The data in the buffer is in the format which the previous output had, so it's played in this one. That can be another
+    // one than the track has, when the device or its settings didn't allow that. After this data the output is asked for the
+    // format of the track again.
     if (fmt.channels) {
         output->setformat (&fmt);
     }
+    memset (&prev_output_format, 0, sizeof (prev_output_format));
+    memset (&last_block_fmt, 0, sizeof (last_block_fmt));
 
     int res = 0;
     if (state == DDB_PLAYBACK_STATE_PLAYING) {

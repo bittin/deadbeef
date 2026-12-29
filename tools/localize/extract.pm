@@ -23,12 +23,10 @@ my @ignore_paths_android = (
     'plugins/notify',
     'plugins/nullout',
     'plugins/oss',
-    'plugins/pltbrowser',
     'plugins/psf',
     'plugins/pulse',
     'plugins/rg_scanner',
     'plugins/shellexec',
-    'plugins/shellexecui',
     'plugins/shn',
     'plugins/sndio',
     'plugins/soundtouch',
@@ -107,7 +105,8 @@ sub extract {
                     }
                 }
             }
-            elsif (/^[^(]*DB_plugin_action_t .* \{?/ || /^[^(]*ddb_dialog_t .* \{?/) {
+            # a definition, not a pointer to one
+            elsif (/^[^(]*DB_plugin_action_t [^*]* \{?/ || /^[^(]*ddb_dialog_t [^*]* \{?/) {
                 # read until we hit title or };
                 my @actionLines = ($_);
                 while (<F>) {

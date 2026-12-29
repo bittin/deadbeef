@@ -31,6 +31,7 @@
 #include "tf.h"
 #include "tftintutil.h"
 #include "TemporaryConfigDir.h"
+#include "../plugins/mpris/lyricsformat.h"
 #include <dispatch/dispatch.h>
 #include <gtest/gtest.h>
 
@@ -279,6 +280,24 @@ TEST_F(TitleFormattingTests, test_If2FirstArgIsFalse_EvalToSecondArg) {
     tf_eval (&ctx, bc, buffer, sizeof (buffer));
     tf_free (bc);
     EXPECT_TRUE(!strcmp ("ghi", buffer));
+}
+
+TEST_F(TitleFormattingTests, test_mprisLyrics_foundInBothFields_emptyWithoutLyrics) {
+    ctx.flags = DDB_TF_CONTEXT_NO_DYNAMIC | DDB_TF_CONTEXT_MULTILINE;
+    char *bc = tf_compile (LYRICS_FORMAT);
+
+    EXPECT_EQ(tf_eval (&ctx, bc, buffer, sizeof (buffer)), 0);
+    EXPECT_STREQ(buffer, "");
+
+    pl_replace_meta (it, "unsynced lyrics", "Old\nname");
+    tf_eval (&ctx, bc, buffer, sizeof (buffer));
+    EXPECT_STREQ(buffer, "Old\nname");
+
+    pl_replace_meta (it, "lyrics", "New\nname");
+    tf_eval (&ctx, bc, buffer, sizeof (buffer));
+    EXPECT_STREQ(buffer, "New\nname");
+
+    tf_free (bc);
 }
 
 TEST_F(TitleFormattingTests, test_If3FirstArgIsTrue_EvalToFirstArg) {
@@ -2850,6 +2869,18 @@ TEST_F(TitleFormattingTests, test_putMetaData) {
     tf_eval (&ctx, bc, buffer, sizeof(buffer));
     tf_free (bc);
     EXPECT_STREQ(buffer, "TheAlbumArtist");
+}
+
+// The length of an argument is stored in 16 bits
+TEST_F(TitleFormattingTests, test_tooLongArgument_failsToCompile) {
+    std::string longest (0xffff, 'x');
+    char *bc = tf_compile (("$len(" + longest + ")").c_str ());
+    EXPECT_NE (bc, nullptr);
+    tf_free (bc);
+
+    bc = tf_compile (("$len(" + longest + "x)").c_str ());
+    EXPECT_EQ (bc, nullptr);
+    tf_free (bc);
 }
 
 TEST_F(TitleFormattingTests, test_upperCaseField) {

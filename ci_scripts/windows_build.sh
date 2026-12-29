@@ -4,9 +4,8 @@
 #
 #   ci_scripts/windows_build.sh [release|debug]...    (default: both)
 #
-# The CocoaUI plugin (cocoaui_windows) is the default UI, and the GTK UI is not built: no gtkui, and none of the plugins
-# which need it (lyrics, pltbrowser, shellexecui, converter_gtk3). To build with GTK, pass -Dgtk3=enabled in
-# DDB_MESON_ARGS.
+# The CocoaUI plugin (cocoaui_windows) is the default UI, and the GTK UI (gtkui) is not built. To build it, pass
+# -Dgtk3=enabled in DDB_MESON_ARGS.
 # DDB_MESON_ARGS: additional Meson options, e.g. -Dcocoaui_windows=disabled. They come after the options of this script,
 # and are applied to an existing build folder too (with "meson configure"; options of "meson setup" other than -D are
 # only used for a new folder).
@@ -31,18 +30,24 @@ for config in "$@"; do
     build="build/windows-$config"
     if [ "$config" = debug ]; then
         args="--buildtype=debug"
+        ndebug="-Db_ndebug=false"
         strip=""
     else
         args="--buildtype=debugoptimized -Ddebug=false"
+        # (existing build folders get it too)
+        ndebug="-Db_ndebug=true"
         strip="--strip"
     fi
     if [ ! -f "$build/build.ninja" ]; then
         meson setup "$build" --cross-file "$WINDOWS_CROSS_DIR/sysroot.ini" \
-            --cross-file meson/machines/windows-x86_64.ini --prefix=/deadbeef $args $options $DDB_MESON_ARGS
+            --cross-file meson/machines/windows-x86_64.ini --prefix=/deadbeef $args $ndebug $options $DDB_MESON_ARGS
     else
-        meson configure "$build" $options $DDB_MESON_ARGS
+        meson configure "$build" $ndebug $options $DDB_MESON_ARGS
     fi
     ninja -C "$build"
+    if [ "$config" != debug ]; then
+        python3 scripts/check_release_flags.py "$build"
+    fi
 
     # meson install into a staging folder, which windows_postbuild.sh completes
     rm -rf "$build/stage" "bin/$config"

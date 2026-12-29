@@ -40,12 +40,20 @@ void
 trkproperties_build_track_list_for_ctx (ddb_playlist_t *plt, int ctx, DB_playItem_t ***_tracks, int *_numtracks);
 
 /// Reads the tags of all the tracks from their files, whether they are selected or not. Streams and subtracks are left out.
+/// A track whose file can't be read keeps its tags.
 void
 trkproperties_reload_tags (DB_playItem_t **tracks, int numtracks);
 
 /// The plugin which plays the track, or NULL.
 DB_decoder_t *
 trkproperties_decoder_of_track (DB_playItem_t *track);
+
+/// Adds the tags which the file has, and the track in the playlist hasn't, to an edited copy of the track. It must be done
+/// before the copy is written, otherwise they would be removed from the file. Only a chapter or another subtrack can
+/// lack them, because reloading the tags leaves it out. Other tracks, and those of a CUE sheet, aren't changed.
+/// original: the track before the edit
+void
+trkproperties_add_tags_of_file (DB_playItem_t *edited, DB_playItem_t *original);
 
 /// Writes the tags of the track to its file, then reads them from the file, so that the track has what is really there.
 /// The tags aren't read for a stream and for a track of a CUE sheet, whose tags aren't those of the file. If they can't
@@ -58,6 +66,11 @@ trkproperties_write_track (DB_playItem_t *track);
 /// Replaces the tags of a track with those of its copy, and its internal fields with those which the copy has.
 void
 trkproperties_copy_written_track (DB_playItem_t *to, DB_playItem_t *from);
+
+/// Marks the playlists which have at least one of the tracks as changed, so that they are saved by pl_save_all. Tracks which
+/// aren't in a playlist, such as those of the media library, are ignored.
+void
+trkproperties_mark_playlists_modified (DB_playItem_t **tracks, int numtracks);
 
 int
 trkproperties_get_field_value (char *out, int size, const char *key, DB_playItem_t **tracks, int numtracks);

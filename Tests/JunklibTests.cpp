@@ -1215,3 +1215,310 @@ TEST_F(JunklibRemoveTXXXTests, test_writeFieldsWithTheSameBeginning_allAreWritte
         EXPECT_EQ(readValues ("catalogue"), values ({"3"}));
     }
 }
+
+/// The fields which are written to other frames than text frames, for both versions of the tag
+class JunklibCommentFrameTests: public JunklibUnicodeTests, public ::testing::WithParamInterface<int> {
+protected:
+    using List = std::vector<std::string>;
+
+    void write (uint32_t flags = JUNK_WRITE_ID3V2) {
+        ASSERT_EQ(junk_rewrite_tags (it, flags, GetParam (), NULL), 0);
+    }
+
+    // Replaces the track with one which has the tags of the file, as after a reload
+    void reload () {
+        playItem_t *res = pl_item_alloc_init (_testFile, "stdmpg");
+        DB_FILE *fp = vfs_fopen (_testFile);
+        junk_apev2_read (res, fp);
+        junk_id3v2_read (res, fp);
+        vfs_fclose (fp);
+        pl_item_unref (it);
+        it = res;
+    }
+
+    std::string valuesOfTrack (const char *key) {
+        DB_metaInfo_t *meta = pl_meta_for_key (it, key);
+        return meta ? std::string (meta->value, meta->valuesize) : "";
+    }
+
+    // The frames COMM, USLT and TXXX as "ID:description=text", with ASCII texts
+    List frames () {
+        List res;
+        DB_id3v2_tag_t id3v2;
+        memset (&id3v2, 0, sizeof (id3v2));
+        DB_FILE *fp = vfs_fopen (_testFile);
+        junk_id3v2_read_full (NULL, &id3v2, fp);
+        vfs_fclose (fp);
+        for (DB_id3v2_frame_t *f = id3v2.frames; f; f = f->next) {
+            std::string id = f->id;
+            if (id != "COMM" && id != "USLT" && id != "TXXX") {
+                continue;
+            }
+            size_t offset = id == "TXXX" ? 1 : 4; // the encoding, and the language
+            std::string data ((const char *)f->data + offset, f->size - offset);
+            size_t descriptionSize = data.find ('\0');
+            std::string text = data.substr (descriptionSize + 1);
+            res.push_back (id + ":" + data.substr (0, descriptionSize) + "=" + text.substr (0, text.find ('\0')));
+        }
+        junk_id3v2_free (&id3v2);
+        return res;
+    }
+
+    // The value of a text item of the APEv2 tag
+    std::string apev2Item (const char *key) {
+        std::string res;
+        DB_apev2_tag_t apev2;
+        memset (&apev2, 0, sizeof (apev2));
+        DB_FILE *fp = vfs_fopen (_testFile);
+        junk_apev2_read_full (NULL, &apev2, fp);
+        vfs_fclose (fp);
+        for (DB_apev2_frame_t *f = apev2.frames; f; f = f->next) {
+            if (!strcasecmp (f->key, key)) {
+                res.assign ((const char *)f->data, strnlen ((const char *)f->data, f->size));
+            }
+        }
+        junk_apev2_free (&apev2);
+        return res;
+    }
+
+    // Replaces the file with one which has different lyrics in USLT and TXXX, as older versions wrote it, and loads it
+    void loadFileWithTwoLyrics () {
+        std::string uslt = zero + "eng" + zero + "Real";
+        std::string txxx = zero + "lyrics" + zero + "Copy";
+        loadFile (frame ("USLT", uslt) + frame ("TXXX", txxx));
+        ASSERT_EQ(valuesOfTrack ("lyrics"), values ({"Real", "Copy"}));
+        ASSERT_EQ(valuesOfTrack ("unsynced lyrics"), "");
+    }
+
+    // The same file, with the fields of a track which an older version has loaded and saved in a playlist
+    void loadOldTrackWithTwoLyrics () {
+        loadFileWithTwoLyrics ();
+        pl_replace_meta (it, "lyrics", "Copy");
+        pl_replace_meta (it, "unsynced lyrics", "Real");
+    }
+
+    // Replaces the file with one which has these frames, and loads it
+    void loadFile (const std::string &frames, int version = 0) {
+        ASSERT_LT(frames.size (), 128);
+        std::ofstream f (_testFile, std::ios::binary | std::ios::trunc);
+        f << "ID3" << (char)(version ? version : GetParam ()) << std::string (5, '\0') << (char)frames.size () << frames
+          << std::string (512, '\0');
+        f.close ();
+        reload ();
+    }
+
+    static std::string frame (const std::string &id, const std::string &data) {
+        return id + std::string (3, '\0') + (char)data.size () + std::string (2, '\0') + data;
+    }
+};
+
+TEST_P(JunklibCommentFrameTests, test_writeComment_isWrittenOnce) {
+    pl_add_meta (it, "comment", "Text");
+    write ();
+    EXPECT_EQ(frames (), (List{"COMM:=Text"}));
+}
+
+TEST_P(JunklibCommentFrameTests, test_writeSeveralComments_allAreKeptAfterEachWrite) {
+    pl_append_meta (it, "comment", "One");
+    pl_append_meta (it, "comment", "Two");
+    for (int i = 0; i < 3; i++) {
+        write ();
+        EXPECT_EQ(frames (), (List{"COMM:=One", "COMM:2=Two"}));
+        reload ();
+        EXPECT_EQ(valuesOfTrack ("comment"), values ({"One", "Two"}));
+    }
+}
+
+TEST_P(JunklibCommentFrameTests, test_writeLyrics_areWrittenToUSLT) {
+    pl_add_meta (it, "lyrics", "Text");
+    write ();
+    EXPECT_EQ(frames (), (List{"USLT:=Text"}));
+    reload ();
+    EXPECT_EQ(valuesOfTrack ("lyrics"), values ({"Text"}));
+    EXPECT_EQ(valuesOfTrack ("unsynced lyrics"), "");
+}
+
+TEST_P(JunklibCommentFrameTests, test_readLyrics_ofVersion22) {
+    std::string ult = zero + "eng" + zero + "Text";
+    loadFile (std::string ("ULT") + zero + zero + (char)ult.size () + ult + std::string (10, '\0'), 2);
+    EXPECT_EQ(valuesOfTrack ("lyrics"), values ({"Text"}));
+    EXPECT_EQ(valuesOfTrack ("unsynced lyrics"), "");
+}
+
+TEST_P(JunklibCommentFrameTests, test_severalLyricsFrames_allTextsStayAfterEachWrite) {
+    loadFile (frame ("USLT", zero + "eng" + zero + "One") + frame ("USLT", zero + "deu" + "Text" + zero + "Two"));
+    for (int i = 0; i < 3; i++) {
+        EXPECT_EQ(valuesOfTrack ("lyrics"), values ({"One", "Two"}));
+        write ();
+        EXPECT_EQ(frames (), (List{"USLT:=One", "USLT:2=Two"}));
+        reload ();
+    }
+}
+
+TEST_P(JunklibCommentFrameTests, test_lyricsInUSLTAndAPEv2_eachTextStaysOnce) {
+    for (const char *key : { "lyrics", "unsynced lyrics" }) {
+        for (const char *text : { "Real", "Other" }) {
+            std::string uslt = frame ("USLT", zero + "eng" + zero + "Real");
+            bool same = !strcmp (text, "Real");
+            loadFile (uslt);
+            pl_delete_meta (it, "lyrics");
+            pl_add_meta (it, key, text);
+            write (JUNK_WRITE_APEV2);
+            ASSERT_EQ(apev2Item (key), text);
+            ASSERT_EQ(frames (), (List{"USLT:=Real"}));
+            reload ();
+            for (int i = 0; i < 2; i++) {
+                std::string lyrics = valuesOfTrack ("lyrics");
+                EXPECT_EQ(lyrics.size (), same ? 5 : 11) << key;
+                EXPECT_NE(lyrics.find ("Real"), std::string::npos) << key;
+                EXPECT_NE(lyrics.find (text), std::string::npos) << key;
+                EXPECT_EQ(valuesOfTrack ("unsynced lyrics"), "") << key;
+                write (JUNK_WRITE_ID3V2 | JUNK_WRITE_APEV2);
+                EXPECT_EQ(frames ().size (), same ? 1 : 2) << key;
+                EXPECT_EQ(apev2Item ("unsynced lyrics"), "") << key;
+                reload ();
+            }
+        }
+    }
+}
+
+TEST_P(JunklibCommentFrameTests, test_writeUnsyncedLyrics_areWrittenOnce) {
+    pl_add_meta (it, "unsynced lyrics", "Text");
+    write ();
+    EXPECT_EQ(frames (), (List{"USLT:=Text"}));
+}
+
+TEST_P(JunklibCommentFrameTests, test_editLyrics_fileHasUSLT_replacesText) {
+    pl_add_meta (it, "lyrics", "Old");
+    write ();
+    reload ();
+    pl_replace_meta (it, "lyrics", "New");
+    write ();
+    EXPECT_EQ(frames (), (List{"USLT:=New"}));
+}
+
+TEST_P(JunklibCommentFrameTests, test_editLyrics_fileHasTwoDifferentLyrics_editedOnesReplaceBoth) {
+    loadFileWithTwoLyrics ();
+    pl_replace_meta (it, "lyrics", "New");
+    write ();
+    EXPECT_EQ(frames (), (List{"USLT:=New"}));
+
+    for (const char *key : { "lyrics", "unsynced lyrics" }) {
+        loadOldTrackWithTwoLyrics ();
+        pl_replace_meta (it, key, "New");
+        write ();
+        EXPECT_EQ(frames (), (List{"USLT:=New"})) << key;
+    }
+}
+
+TEST_P(JunklibCommentFrameTests, test_removeLyrics_noneAreWritten) {
+    loadFileWithTwoLyrics ();
+    pl_delete_meta (it, "lyrics");
+    write ();
+    EXPECT_EQ(frames (), List ());
+
+    loadOldTrackWithTwoLyrics ();
+    pl_delete_meta (it, "lyrics");
+    pl_delete_meta (it, "unsynced lyrics");
+    write ();
+    EXPECT_EQ(frames (), List ());
+}
+
+TEST_P(JunklibCommentFrameTests, test_oldTrack_removeOneOfTwoLyrics_theOtherIsWrittenToUSLT) {
+    loadOldTrackWithTwoLyrics ();
+    pl_delete_meta (it, "lyrics");
+    write ();
+    EXPECT_EQ(frames (), (List{"USLT:=Real"}));
+
+    loadOldTrackWithTwoLyrics ();
+    pl_delete_meta (it, "unsynced lyrics");
+    write ();
+    EXPECT_EQ(frames (), (List{"USLT:=Copy"}));
+}
+
+TEST_P(JunklibCommentFrameTests, test_editTitle_fileHasTwoDifferentLyrics_bothStay) {
+    loadFileWithTwoLyrics ();
+    pl_replace_meta (it, "title", "New");
+    write ();
+    EXPECT_EQ(frames (), (List{"USLT:=Real", "USLT:2=Copy"}));
+
+    loadOldTrackWithTwoLyrics ();
+    pl_replace_meta (it, "title", "New");
+    write ();
+    EXPECT_EQ(frames (), (List{"USLT:=Copy", "USLT:2=Real"}));
+}
+
+TEST_P(JunklibCommentFrameTests, test_oldTrack_editLyrics_noOldTextStays) {
+    for (const char *key : { "lyrics", "unsynced lyrics" }) {
+        loadFile (frame ("USLT", zero + "eng" + zero + "Old"));
+        pl_delete_meta (it, "lyrics");
+        pl_add_meta (it, "unsynced lyrics", "Old");
+        pl_replace_meta (it, key, "New");
+        write (JUNK_WRITE_ID3V2 | JUNK_WRITE_APEV2);
+        EXPECT_EQ(frames (), (List{"USLT:=New"})) << key;
+        EXPECT_EQ(apev2Item (key), "New");
+        reload ();
+        EXPECT_EQ(valuesOfTrack ("lyrics"), values ({"New"})) << key;
+        EXPECT_EQ(valuesOfTrack ("unsynced lyrics"), "") << key;
+    }
+}
+
+TEST_P(JunklibCommentFrameTests, test_oldTrack_editTitle_lyricsAreWrittenOnce) {
+    loadFile (frame ("USLT", zero + "eng" + zero + "Text"));
+    pl_delete_meta (it, "lyrics");
+    pl_add_meta (it, "unsynced lyrics", "Text");
+    pl_replace_meta (it, "title", "New");
+    write ();
+    EXPECT_EQ(frames (), (List{"USLT:=Text"}));
+}
+
+TEST_P(JunklibCommentFrameTests, test_writeTwoDifferentLyrics_fileHasNone_bothAreWritten) {
+    pl_add_meta (it, "lyrics", "One");
+    pl_add_meta (it, "unsynced lyrics", "Two");
+    write ();
+    EXPECT_EQ(frames (), (List{"USLT:=One", "USLT:2=Two"}));
+}
+
+TEST_P(JunklibCommentFrameTests, test_editLyrics_fileHasAPEv2Too_noOldTextStays) {
+    pl_add_meta (it, "unsynced lyrics", "Old");
+    write (JUNK_WRITE_ID3V2 | JUNK_WRITE_APEV2);
+    EXPECT_EQ(apev2Item ("unsynced lyrics"), "Old");
+    reload ();
+    pl_replace_meta (it, "lyrics", "New");
+    write (JUNK_WRITE_ID3V2 | JUNK_WRITE_APEV2);
+    EXPECT_EQ(frames (), (List{"USLT:=New"}));
+    EXPECT_EQ(apev2Item ("lyrics"), "New");
+    EXPECT_EQ(apev2Item ("unsynced lyrics"), "");
+}
+
+TEST_P(JunklibCommentFrameTests, test_writeOnlyAPEv2_fieldsKeepTheirNames) {
+    pl_add_meta (it, "comment", "Text");
+    pl_add_meta (it, "lyrics", "One");
+    pl_add_meta (it, "unsynced lyrics", "Two");
+    write (JUNK_WRITE_APEV2);
+    EXPECT_EQ(apev2Item ("comment"), "Text");
+    EXPECT_EQ(apev2Item ("lyrics"), "One");
+    EXPECT_EQ(apev2Item ("unsynced lyrics"), "Two");
+}
+
+TEST_P(JunklibCommentFrameTests, test_writeTotals_withNumbers_areNotWrittenAgain) {
+    pl_add_meta (it, "track", "1");
+    pl_add_meta (it, "numtracks", "9");
+    pl_add_meta (it, "disc", "2");
+    pl_add_meta (it, "numdiscs", "3");
+    write ();
+    EXPECT_EQ(frames (), List ());
+    EXPECT_EQ(frameValue ("TRCK"), "1/9");
+    EXPECT_EQ(frameValue ("TPOS"), "2/3");
+}
+
+TEST_P(JunklibCommentFrameTests, test_writeTotals_withoutNumbers_areNotLost) {
+    pl_add_meta (it, "numtracks", "9");
+    pl_add_meta (it, "numdiscs", "3");
+    write ();
+    reload ();
+    EXPECT_EQ(valuesOfTrack ("numtracks"), values ({"9"}));
+    EXPECT_EQ(valuesOfTrack ("numdiscs"), values ({"3"}));
+}
+
+INSTANTIATE_TEST_SUITE_P(, JunklibCommentFrameTests, ::testing::Values (3, 4));

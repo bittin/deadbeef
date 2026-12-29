@@ -31,6 +31,13 @@ DdbOpenWindowCentered (NSWindow *window) {
     window.crCentersWhenFirstShown = YES;
 }
 
+const BOOL DdbMenuBarCanBeHidden = YES;
+
+void
+DdbSetMenuBarVisible (BOOL visible) {
+    NSMenu.menuBarVisible = visible;
+}
+
 const BOOL DdbTrayIconSupported = YES;
 
 StatusItemController *
@@ -39,6 +46,8 @@ DdbCreateStatusItemController (NSMenu *menu, NSWindow *window) {
 }
 
 const BOOL DdbFileManagerOpensWindowPerFile = NO;
+
+const BOOL DdbNewErrorRaisesOpenLog = YES;
 
 NSString * const DdbFileManagerName = N_(@"File Manager");
 

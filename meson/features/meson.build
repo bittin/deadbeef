@@ -97,18 +97,6 @@ if build['gtkui3']
     gtk_versions += '3'
 endif
 
-# Need a GTK version. The converter plugin itself doesn't (CocoaUI uses it too); only converter_gtk* does,
-# see plugins/converter/meson.build
-foreach name : ['lyrics', 'pltbrowser']
-    feature = get_option(name).require(have_gtk, error_message: missing.format(name, 'gtk2 or gtk3'))
-    build += {name: feature.allowed()}
-endforeach
-
-feature = get_option('shellexecui')
-feature = feature.require(have_gtk, error_message: missing.format('shellexecui', 'gtk2 or gtk3'))
-feature = feature.require(build['shellexec'], error_message: missing.format('shellexecui', 'shellexec'))
-build += {'shellexecui': feature.allowed()}
-
 feature = get_option('coreaudio').disable_auto_if(host_machine.system() != 'darwin')
 have_coreaudio_h = false
 if not feature.disabled()
@@ -158,7 +146,7 @@ if not artwork.disabled()
 endif
 build += {'artwork': have_artwork, 'artwork_network': have_artwork_network}
 
-# CocoaUI: disabled by default, one plugin per GTK version
+# CocoaUI: one plugin per GTK version, the GTK4 one is disabled by default
 # The plugins and libapekitten are built once per entry of cocoaui_versions, with deps['cocoaui_gtk<version>']
 cocoaui_versions = []
 foreach ver : ['3', '4']
@@ -173,6 +161,7 @@ foreach ver : ['3', '4']
             error_message: missing.format(name, 'x86_64 or aarch64'))
         feature = feature.require(fs.is_dir(meson.project_source_root() / 'external/ApeKitten/runtime'),
             error_message: missing.format(name, 'the external/ApeKitten submodule'))
+        feature = feature.require(have_objc, error_message: missing.format(name, 'clang for Objective-C (OBJC=clang)'))
         gtk_name = name == 'cocoaui_gtk4' ? 'GTK4 (libgtk-4-dev)' : 'GTK 3.24 or newer (libgtk-3-dev)'
         feature = feature.require(deps[name].found(), error_message: missing.format(name, gtk_name))
         foreach dep : ['jansson', 'curl', 'zlib']
@@ -212,9 +201,9 @@ build += {
 }
 
 summary_order = ['aac', 'adplug', 'alac', 'alsa', 'artwork', 'cdda', 'converter', 'coreaudio', 'dca', 'dsp_src',
-    'dumb', 'ffap', 'ffmpeg', 'flac', 'gme', 'gtkui3', 'gtkui', 'hotkeys', 'lastfm', 'libretro', 'lyrics', 'm3u',
+    'dumb', 'ffap', 'ffmpeg', 'flac', 'gme', 'gtkui3', 'gtkui', 'hotkeys', 'lastfm', 'libretro', 'm3u',
     'medialib', 'mms', 'mono2stereo', 'mp3', '    libmad', '    libmpg123', 'cocoaui-gtk3', 'cocoaui-gtk4',
-    'cocoaui-windows', 'mpris', 'musepack', 'notify', 'nullout', 'opus', 'oss', 'pltbrowser', 'portaudio', 'psf',
+    'cocoaui-windows', 'mpris', 'musepack', 'notify', 'nullout', 'opus', 'oss', 'portaudio', 'psf',
     'pipewire', 'pulse','rgscanner', 'sc68',
-    'shellexec', 'shellexecui', 'shn', 'sid', 'sndfile', 'soundtouch', 'stdio', 'supereq', 'tta', 'vfs_curl',
+    'shellexec', 'shn', 'sid', 'sndfile', 'soundtouch', 'stdio', 'supereq', 'tta', 'vfs_curl',
     'vfs_zip', 'vorbis', 'vtx', 'waveout', 'wavpack', 'wildmidi', 'wma']

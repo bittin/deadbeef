@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DeaDBeeF Player\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 00:40+0100\n"
+"POT-Creation-Date: 2026-12-28 23:35+0000\n"
 "PO-Revision-Date: 2013-08-15 06:35+0000\n"
 "Last-Translator: maku - <oottela@cs.helsinki.fi>, 2020\n"
 "Language-Team: Finnish\n"
@@ -22,84 +22,84 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: plugins/cocoaui/AppDelegate.m:321 plugins/cocoaui/AppDelegate.m:509
+#: plugins/cocoaui/AppDelegate.m:326 plugins/cocoaui/AppDelegate.m:514
 msgid "About DeaDBeeF"
 msgstr "Tietoja ohjelmasta DeaDBeeF"
 
-#: plugins/cocoaui/AppDelegate.m:323 plugins/cocoaui/AppDelegate.m:407
+#: plugins/cocoaui/AppDelegate.m:328 plugins/cocoaui/AppDelegate.m:412
 msgid "Settings…"
 msgstr "Asetukset…"
 
-#: plugins/cocoaui/AppDelegate.m:324 plugins/cocoaui/AppDelegate.m:408
+#: plugins/cocoaui/AppDelegate.m:329 plugins/cocoaui/AppDelegate.m:413
 msgid "Media Library Settings…"
 msgstr "Mediakirjaston asetukset…"
 
-#: plugins/cocoaui/AppDelegate.m:325 plugins/cocoaui/AppDelegate.m:409
+#: plugins/cocoaui/AppDelegate.m:330 plugins/cocoaui/AppDelegate.m:414
 msgid "Hotkey Settings…"
 msgstr "Pikanäppäinten asetukset…"
 
-#: plugins/cocoaui/AppDelegate.m:326 plugins/cocoaui/AppDelegate.m:410
+#: plugins/cocoaui/AppDelegate.m:331 plugins/cocoaui/AppDelegate.m:415
 msgid "DSP Settings…"
 msgstr "DSP-asetukset…"
 
-#: plugins/cocoaui/AppDelegate.m:327 plugins/cocoaui/AppDelegate.m:411
+#: plugins/cocoaui/AppDelegate.m:332 plugins/cocoaui/AppDelegate.m:416
 msgid "Custom Shell Commands…"
 msgstr "Mukautetut komentotulkkikomennot…"
 
-#: plugins/cocoaui/AppDelegate.m:330
+#: plugins/cocoaui/AppDelegate.m:335
 msgid "Services"
 msgstr "Palvelut"
 
-#: plugins/cocoaui/AppDelegate.m:333
+#: plugins/cocoaui/AppDelegate.m:338
 msgid "Hide DeaDBeeF"
 msgstr "Kätke DeaDBeeF"
 
-#: plugins/cocoaui/AppDelegate.m:334
+#: plugins/cocoaui/AppDelegate.m:339
 msgid "Hide Others"
 msgstr "Kätke muut"
 
-#: plugins/cocoaui/AppDelegate.m:335
+#: plugins/cocoaui/AppDelegate.m:340
 msgid "Show All"
 msgstr "Näytä kaikki"
 
-#: plugins/cocoaui/AppDelegate.m:337 plugins/cocoaui/AppDelegate.m:362
+#: plugins/cocoaui/AppDelegate.m:342 plugins/cocoaui/AppDelegate.m:367
 msgid "Quit DeaDBeeF"
 msgstr "Lopeta DeaDBeeF"
 
 #. Off Apple there is no application menu: its items are the last ones of the File, Edit and Help menus
 #. File menu
-#: plugins/cocoaui/AppDelegate.m:342 translation/plugins.c:80
+#: plugins/cocoaui/AppDelegate.m:347 translation/plugins.c:80
 #, no-c-format
 msgid "File"
 msgstr "Tiedosto"
 
-#: plugins/cocoaui/AppDelegate.m:343 translation/plugins.c:191
+#: plugins/cocoaui/AppDelegate.m:348 translation/plugins.c:191
 #, no-c-format
 msgid "Open File(s)"
 msgstr "Avaa Tiedosto(t)"
 
-#: plugins/cocoaui/AppDelegate.m:345
+#: plugins/cocoaui/AppDelegate.m:350
 msgid "Close Window"
 msgstr "Sulje ikkuna"
 
-#: plugins/cocoaui/AppDelegate.m:346
+#: plugins/cocoaui/AppDelegate.m:351
 msgid "Close Tab"
 msgstr "Sulje välilehti"
 
-#: plugins/cocoaui/AppDelegate.m:348 plugins/gtkui/deadbeef.glade:83
+#: plugins/cocoaui/AppDelegate.m:353 plugins/gtkui/deadbeef.glade:83
 #: plugins/gtkui/interface.c:158 translation/plugins.c:189
 #, no-c-format
 msgid "Add File(s)"
 msgstr "Lisää Tiedosto(t)"
 
-#: plugins/cocoaui/AppDelegate.m:349 plugins/gtkui/deadbeef.glade:104
+#: plugins/cocoaui/AppDelegate.m:354 plugins/gtkui/deadbeef.glade:104
 #: plugins/gtkui/interface.c:166 translation/plugins.c:187
 #, no-c-format
 msgid "Add Folder(s)"
 msgstr "Lisää Kansio(t)"
 
-#: plugins/cocoaui/AppDelegate.m:350 plugins/cocoaui/AppDelegate.m:570
-#: plugins/cocoaui/AppDelegate.m:1261 plugins/gtkui/deadbeef.glade:125
+#: plugins/cocoaui/AppDelegate.m:355 plugins/cocoaui/AppDelegate.m:575
+#: plugins/cocoaui/AppDelegate.m:1262 plugins/gtkui/deadbeef.glade:125
 #: plugins/gtkui/deadbeef.glade:8037 plugins/gtkui/fileman.c:215
 #: plugins/gtkui/interface.c:174 plugins/gtkui/interface.c:4097
 #: translation/plugins.c:185
@@ -107,150 +107,149 @@ msgstr "Lisää Kansio(t)"
 msgid "Add Location"
 msgstr "Lisää Sijainti"
 
-#: plugins/cocoaui/AppDelegate.m:352 plugins/cocoaui/AppDelegate.m:1293
+#: plugins/cocoaui/AppDelegate.m:357 plugins/cocoaui/AppDelegate.m:1294
 msgid "Add Apple Music Visualization Tap"
 msgstr "Lisää Apple Musicin äänen visualisointi"
 
-#: plugins/cocoaui/AppDelegate.m:355 plugins/cocoaui/AppDelegate.m:1195
+#: plugins/cocoaui/AppDelegate.m:360 plugins/cocoaui/AppDelegate.m:1196
 #: plugins/gtkui/deadbeef.glade:140 plugins/gtkui/fileman.c:84
 #: plugins/gtkui/interface.c:183 src/playlist.c:440 translation/plugins.c:249
 #, no-c-format
 msgid "New Playlist"
 msgstr "Uusi soittolista"
 
-#: plugins/cocoaui/AppDelegate.m:356 plugins/gtkui/actionhandlers.c:528
+#: plugins/cocoaui/AppDelegate.m:361 plugins/gtkui/actionhandlers.c:529
 #: plugins/gtkui/deadbeef.glade:149 plugins/gtkui/interface.c:187
 #: translation/plugins.c:245
 #, no-c-format
 msgid "Load Playlist"
 msgstr "Avaa Soittolista"
 
-#: plugins/cocoaui/AppDelegate.m:357 plugins/cocoaui/AppDelegate.m:1650
+#: plugins/cocoaui/AppDelegate.m:362 plugins/cocoaui/AppDelegate.m:1651
 #: plugins/gtkui/deadbeef.glade:158 plugins/gtkui/interface.c:191
 #: translation/plugins.c:243
 #, no-c-format
 msgid "Save Playlist"
 msgstr "Tallenna Soittolista"
 
-#: plugins/cocoaui/AppDelegate.m:359 plugins/gtkui/relocatedlg.c:296
+#: plugins/cocoaui/AppDelegate.m:364 plugins/gtkui/relocatedlg.c:296
 msgid "Relocate…"
 msgstr "Vaihda sijainti…"
 
 #. Edit menu
-#: plugins/cocoaui/AppDelegate.m:366
+#: plugins/cocoaui/AppDelegate.m:371
 #: plugins/cocoaui/ShellExecWindowController.m:107
-#: plugins/cocoaui/TrackProperties/TrackPropertiesListViewController.m:236
+#: plugins/cocoaui/TrackProperties/TrackPropertiesListViewController.m:209
 #: plugins/gtkui/deadbeef.glade:10831 plugins/gtkui/interface.c:5402
-#: plugins/shellexecui/interface.c:70 plugins/shellexecui/shellexec.glade:108
+#: plugins/gtkui/shellexecui/shellexec.glade:108
+#: plugins/gtkui/shellexecui/shellexecuiinterface.c:70
 #: translation/plugins.c:175
 #, no-c-format
 msgid "Edit"
 msgstr "Muokkaa"
 
-#: plugins/cocoaui/AppDelegate.m:367 plugins/gtkui/undointegration.c:74
+#: plugins/cocoaui/AppDelegate.m:372 plugins/gtkui/undointegration.c:74
 #: translation/plugins.c:269
 #, no-c-format
 msgid "Undo"
 msgstr "Kumoa"
 
-#: plugins/cocoaui/AppDelegate.m:368 plugins/gtkui/undointegration.c:81
+#: plugins/cocoaui/AppDelegate.m:373 plugins/gtkui/undointegration.c:81
 #: translation/plugins.c:271
 #, no-c-format
 msgid "Redo"
 msgstr "Tee uudelleen"
 
-#: plugins/cocoaui/AppDelegate.m:370
+#: plugins/cocoaui/AppDelegate.m:375
 #: plugins/cocoaui/DesignMode/WidgetMenuBuilder.m:127
 #: plugins/gtkui/widgets.c:823
 msgid "Cut"
 msgstr "Leikkaa"
 
-#: plugins/cocoaui/AppDelegate.m:371
+#: plugins/cocoaui/AppDelegate.m:376
 #: plugins/cocoaui/DesignMode/WidgetMenuBuilder.m:133
 #: plugins/gtkui/selpropertieswidget.c:342 plugins/gtkui/widgets.c:828
 msgid "Copy"
 msgstr "Kopioi"
 
-#: plugins/cocoaui/AppDelegate.m:372
+#: plugins/cocoaui/AppDelegate.m:377
 #: plugins/cocoaui/DesignMode/WidgetMenuBuilder.m:139
 #: plugins/gtkui/widgets.c:834
 msgid "Paste"
 msgstr "Liitä"
 
-#: plugins/cocoaui/AppDelegate.m:374
+#: plugins/cocoaui/AppDelegate.m:379
 msgid "Paste and Match Style"
 msgstr "Liitä ja sovita tyyli"
 
-#: plugins/cocoaui/AppDelegate.m:376
+#: plugins/cocoaui/AppDelegate.m:381
 #: plugins/cocoaui/DesignMode/WidgetMenuBuilder.m:121
 #: plugins/cocoaui/ShellExecWindowController.m:249
-#: plugins/cocoaui/Utility/TrackFileDeleter.m:193
-#: plugins/gtkui/gtkui_deletefromdisk.c:68 plugins/gtkui/widgets.c:818
-#: plugins/shellexecui/shellexecui.c:139
+#: plugins/cocoaui/Utility/TrackFileDeleter.m:221
+#: plugins/gtkui/gtkui_deletefromdisk.c:67
+#: plugins/gtkui/shellexecui/shellexecui.c:135 plugins/gtkui/widgets.c:818
 msgid "Delete"
 msgstr "Poista"
 
-#: plugins/cocoaui/AppDelegate.m:377 plugins/gtkui/deadbeef.glade:246
+#: plugins/cocoaui/AppDelegate.m:382 plugins/gtkui/deadbeef.glade:246
 #: plugins/gtkui/interface.c:231 translation/plugins.c:179
 #, no-c-format
 msgid "Select All"
 msgstr "Valitse Kaikki"
 
-#: plugins/cocoaui/AppDelegate.m:378 plugins/gtkui/deadbeef.glade:255
+#: plugins/cocoaui/AppDelegate.m:383 plugins/gtkui/deadbeef.glade:255
 #: plugins/gtkui/interface.c:235 translation/plugins.c:177
 #, no-c-format
 msgid "Deselect All"
 msgstr "Poista Valinta"
 
-#: plugins/cocoaui/AppDelegate.m:379 plugins/gtkui/deadbeef.glade:264
-#: plugins/gtkui/interface.c:239 translation/plugins.c:529
+#: plugins/cocoaui/AppDelegate.m:384 plugins/gtkui/deadbeef.glade:264
+#: plugins/gtkui/interface.c:239 translation/plugins.c:531
 #, no-c-format
 msgid "Invert Selection"
 msgstr "Teen Käänteinen Valinta"
 
-#: plugins/cocoaui/AppDelegate.m:381
+#: plugins/cocoaui/AppDelegate.m:386
 #: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:165
-#: plugins/cocoaui/Utility/TrackContextMenu.m:180
+#: plugins/cocoaui/Utility/TrackContextMenu.m:181
 #: plugins/gtkui/deadbeef.glade:1195 plugins/gtkui/interface.c:1081
-#: plugins/gtkui/plmenu.c:643 translation/plugins.c:193
+#: plugins/gtkui/plmenu.c:638 translation/plugins.c:193
 #, no-c-format
 msgid "Track Properties"
 msgstr "Raidan ominaisuudet"
 
-#: plugins/cocoaui/AppDelegate.m:383
+#: plugins/cocoaui/AppDelegate.m:388
 msgid "Clear Current Playlist"
 msgstr "Tyhjennä nykyinen soittolista"
 
-#: plugins/cocoaui/AppDelegate.m:385
+#: plugins/cocoaui/AppDelegate.m:390
 msgid "Sort Current Playlist By"
 msgstr "Järjestä nykyinen soittolista"
 
-#: plugins/cocoaui/AppDelegate.m:386 plugins/gtkui/interface.c:4407
+#: plugins/cocoaui/AppDelegate.m:391 plugins/gtkui/interface.c:4407
 msgid "Descending"
 msgstr "Laskeva"
 
-#: plugins/cocoaui/AppDelegate.m:388
+#: plugins/cocoaui/AppDelegate.m:393
 #: plugins/cocoaui/EditColumnWindowController.m:73
 #: plugins/cocoaui/ShellExecWindowController.m:90
-#: plugins/converter/converter.glade:1403 plugins/converter/convgui.c:1221
-#: plugins/converter/convgui.c:1787 plugins/converter/interface.c:653
 #: plugins/gtkui/deadbeef.glade:334 plugins/gtkui/interface.c:273
 #: plugins/gtkui/playlist/mainplaylist.c:263
 #: plugins/gtkui/playlist/plcommon.c:80
 #: plugins/gtkui/playlist/searchplaylist.c:193
 #: plugins/gtkui/prefwin/prefwinplugins.c:275
-#: plugins/shellexecui/shellexecui.c:324 src/actionhelp.c:66
+#: plugins/gtkui/shellexecui/shellexecui.c:320 src/actionhelp.c:66
 msgid "Title"
 msgstr "Nimi"
 
-#: plugins/cocoaui/AppDelegate.m:389
+#: plugins/cocoaui/AppDelegate.m:394
 #: plugins/cocoaui/EditColumnWindowController.m:75
 #: plugins/gtkui/deadbeef.glade:343 plugins/gtkui/interface.c:277
 #: plugins/gtkui/playlist/plcommon.c:83 translation/extra.c:12
 msgid "Track Number"
 msgstr "Raidan Numero"
 
-#: plugins/cocoaui/AppDelegate.m:390
+#: plugins/cocoaui/AppDelegate.m:395
 #: plugins/cocoaui/EditColumnWindowController.m:72
 #: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:73
 #: plugins/gtkui/deadbeef.glade:352 plugins/gtkui/interface.c:281
@@ -260,9 +259,9 @@ msgid "Album"
 msgstr "Albumi"
 
 #. Track properties dialog (shared/trkproperties_shared.c)
-#: plugins/cocoaui/AppDelegate.m:391
+#: plugins/cocoaui/AppDelegate.m:396
 #: plugins/cocoaui/EditColumnWindowController.m:71
-#: plugins/cocoaui/Playlist/PlaylistViewController.m:658
+#: plugins/cocoaui/Playlist/PlaylistViewController.m:665
 #: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:657
 #: plugins/gtkui/deadbeef.glade:361 plugins/gtkui/interface.c:285
 #: plugins/gtkui/playlist/plcommon.c:78 plugins/gtkui/playlist/plcommon.c:941
@@ -270,170 +269,170 @@ msgstr "Albumi"
 msgid "Artist"
 msgstr "Artisti"
 
-#: plugins/cocoaui/AppDelegate.m:392 plugins/gtkui/deadbeef.glade:370
+#: plugins/cocoaui/AppDelegate.m:397 plugins/gtkui/deadbeef.glade:370
 #: plugins/gtkui/interface.c:289 translation/extra.c:11
 msgid "Date"
 msgstr "Päivämäärä"
 
-#: plugins/cocoaui/AppDelegate.m:393 plugins/gtkui/deadbeef.glade:379
+#: plugins/cocoaui/AppDelegate.m:398 plugins/gtkui/deadbeef.glade:379
 #: plugins/gtkui/interface.c:293
 msgid "Random"
 msgstr "Satunnainen"
 
-#: plugins/cocoaui/AppDelegate.m:394
+#: plugins/cocoaui/AppDelegate.m:399
 #: plugins/cocoaui/EditColumnWindowController.m:77
-#: plugins/cocoaui/Playlist/PlaylistViewController.m:659
+#: plugins/cocoaui/Playlist/PlaylistViewController.m:666
 #: plugins/gtkui/deadbeef.glade:388 plugins/gtkui/interface.c:297
 #: plugins/gtkui/playlist/plcommon.c:87 plugins/gtkui/playlist/plcommon.c:945
 msgid "Custom"
 msgstr "Mukautettu"
 
-#: plugins/cocoaui/AppDelegate.m:398
+#: plugins/cocoaui/AppDelegate.m:403
 #: plugins/cocoaui/Playlist/SearchWindowController.m:39
 #: translation/plugins.c:265
 #, no-c-format
 msgid "Find"
 msgstr "Etsi"
 
-#: plugins/cocoaui/AppDelegate.m:399
+#: plugins/cocoaui/AppDelegate.m:404
 msgid "Find…"
 msgstr "Etsi…"
 
-#: plugins/cocoaui/AppDelegate.m:400
+#: plugins/cocoaui/AppDelegate.m:405
 msgid "Find Next"
 msgstr "Etsi seuraava"
 
-#: plugins/cocoaui/AppDelegate.m:401
+#: plugins/cocoaui/AppDelegate.m:406
 msgid "Find Previous"
 msgstr "Etsi edellinen"
 
-#: plugins/cocoaui/AppDelegate.m:402
+#: plugins/cocoaui/AppDelegate.m:407
 msgid "Use Selection for Find"
 msgstr "Käytä valintaa etsinnässä"
 
-#: plugins/cocoaui/AppDelegate.m:403
+#: plugins/cocoaui/AppDelegate.m:408
 msgid "Jump to Selection"
 msgstr "Siirry valintaan"
 
 #. Spelling, substitutions, transformations and speech are services of macOS text views
-#: plugins/cocoaui/AppDelegate.m:415
+#: plugins/cocoaui/AppDelegate.m:420
 msgid "Spelling and Grammar"
 msgstr "Oikeinkirjoitus ja kielioppi"
 
-#: plugins/cocoaui/AppDelegate.m:416
+#: plugins/cocoaui/AppDelegate.m:421
 msgid "Spelling"
 msgstr "Oikeinkirjoitus"
 
-#: plugins/cocoaui/AppDelegate.m:417
+#: plugins/cocoaui/AppDelegate.m:422
 msgid "Show Spelling and Grammar"
 msgstr "Näytä oikeinkirjoitus ja kielioppi"
 
-#: plugins/cocoaui/AppDelegate.m:418
+#: plugins/cocoaui/AppDelegate.m:423
 msgid "Check Document Now"
 msgstr "Tarkista dokumentti nyt"
 
-#: plugins/cocoaui/AppDelegate.m:420
+#: plugins/cocoaui/AppDelegate.m:425
 msgid "Check Spelling While Typing"
 msgstr "Tarkista oikeinkirjoitus kirjoitettaessa"
 
-#: plugins/cocoaui/AppDelegate.m:421
+#: plugins/cocoaui/AppDelegate.m:426
 msgid "Check Grammar with Spelling"
 msgstr "Tarkista kielioppi oikeinkirjoituksen ohessa"
 
-#: plugins/cocoaui/AppDelegate.m:422
+#: plugins/cocoaui/AppDelegate.m:427
 msgid "Correct Spelling Automatically"
 msgstr "Korjaa oikeinkirjoitus automaattisesti"
 
-#: plugins/cocoaui/AppDelegate.m:424
+#: plugins/cocoaui/AppDelegate.m:429
 msgid "Substitutions"
 msgstr "Korvaukset"
 
-#: plugins/cocoaui/AppDelegate.m:425
+#: plugins/cocoaui/AppDelegate.m:430
 msgid "Show Substitutions"
 msgstr "Näytä korvaukset"
 
-#: plugins/cocoaui/AppDelegate.m:427
+#: plugins/cocoaui/AppDelegate.m:432
 msgid "Smart Copy/Paste"
 msgstr "Älykäs kopiointi/liittäminen"
 
-#: plugins/cocoaui/AppDelegate.m:428
+#: plugins/cocoaui/AppDelegate.m:433
 msgid "Smart Quotes"
 msgstr "Kaarevat lainausmerkit"
 
-#: plugins/cocoaui/AppDelegate.m:429
+#: plugins/cocoaui/AppDelegate.m:434
 msgid "Smart Dashes"
 msgstr "Ajatusviivat"
 
-#: plugins/cocoaui/AppDelegate.m:430
+#: plugins/cocoaui/AppDelegate.m:435
 msgid "Smart Links"
 msgstr "Älykkäät linkit"
 
-#: plugins/cocoaui/AppDelegate.m:431
+#: plugins/cocoaui/AppDelegate.m:436
 msgid "Data Detectors"
 msgstr "Datatunnistimet"
 
-#: plugins/cocoaui/AppDelegate.m:432
+#: plugins/cocoaui/AppDelegate.m:437
 msgid "Text Replacement"
 msgstr "Tekstin korvaus"
 
-#: plugins/cocoaui/AppDelegate.m:434
+#: plugins/cocoaui/AppDelegate.m:439
 msgid "Transformations"
 msgstr "Muunnokset"
 
-#: plugins/cocoaui/AppDelegate.m:435
+#: plugins/cocoaui/AppDelegate.m:440
 msgid "Make Upper Case"
 msgstr "Muuta isoiksi kirjaimiksi"
 
-#: plugins/cocoaui/AppDelegate.m:436
+#: plugins/cocoaui/AppDelegate.m:441
 msgid "Make Lower Case"
 msgstr "Muuta pieniksi kirjaimiksi"
 
-#: plugins/cocoaui/AppDelegate.m:437
-#: plugins/cocoaui/TrackProperties/TrackPropertiesListViewController.m:261
+#: plugins/cocoaui/AppDelegate.m:442
+#: plugins/cocoaui/TrackProperties/TrackPropertiesListViewController.m:234
 msgid "Capitalize"
 msgstr "Isot Alkukirjaimet"
 
-#: plugins/cocoaui/AppDelegate.m:439
+#: plugins/cocoaui/AppDelegate.m:444
 msgid "Speech"
 msgstr "Puhe"
 
-#: plugins/cocoaui/AppDelegate.m:440
+#: plugins/cocoaui/AppDelegate.m:445
 msgid "Start Speaking"
 msgstr "Aloita puhuminen"
 
-#: plugins/cocoaui/AppDelegate.m:441
+#: plugins/cocoaui/AppDelegate.m:446
 msgid "Stop Speaking"
 msgstr "Lopeta puhuminen"
 
 #. View menu
-#: plugins/cocoaui/AppDelegate.m:445 translation/plugins.c:223
+#: plugins/cocoaui/AppDelegate.m:450 translation/plugins.c:223
 #, no-c-format
 msgid "View"
 msgstr "Näkymä"
 
-#: plugins/cocoaui/AppDelegate.m:446
+#: plugins/cocoaui/AppDelegate.m:451
 msgid "Show Toolbar"
 msgstr "Näytä työkalupalkki"
 
-#: plugins/cocoaui/AppDelegate.m:448
+#: plugins/cocoaui/AppDelegate.m:453
 msgid "Show Sidebar"
 msgstr "Näytä sivupalkki"
 
-#: plugins/cocoaui/AppDelegate.m:449 plugins/cocoaui/AppDelegate.m:1871
+#: plugins/cocoaui/AppDelegate.m:454 plugins/cocoaui/AppDelegate.m:1872
 msgid "Show Status Bar"
 msgstr "Näytä tilapalkki"
 
-#: plugins/cocoaui/AppDelegate.m:450
+#: plugins/cocoaui/AppDelegate.m:455
 msgid "Enter Full Screen"
 msgstr "Siirry koko näytön tilaan"
 
-#: plugins/cocoaui/AppDelegate.m:452 plugins/cocoaui/AppDelegate.m:1932
+#: plugins/cocoaui/AppDelegate.m:457 plugins/cocoaui/AppDelegate.m:1933
 #: plugins/gtkui/deadbeef.glade:449 plugins/gtkui/interface.c:325
 msgid "Design Mode"
 msgstr "Suunnittelutila"
 
 #. Playback menu
-#: plugins/cocoaui/AppDelegate.m:455
+#: plugins/cocoaui/AppDelegate.m:460
 #: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutActions.m:288
 #: plugins/cocoaui/Preferences/PreferencesWindowController.m:205
 #: plugins/cocoaui/Preferences/PreferencesWindowController.m:206
@@ -443,55 +442,59 @@ msgstr "Suunnittelutila"
 msgid "Playback"
 msgstr "Toisto"
 
-#: plugins/cocoaui/AppDelegate.m:457 plugins/cocoaui/AppDelegate.m:530
+#: plugins/cocoaui/AppDelegate.m:462 plugins/cocoaui/AppDelegate.m:535
 #: plugins/gtkui/deadbeef.glade:937 plugins/gtkui/interface.c:850
-#: translation/plugins.c:553
+#: translation/plugins.c:555
 #, no-c-format
 msgid "Previous"
 msgstr "Edellinen"
 
-#: plugins/cocoaui/AppDelegate.m:458 plugins/cocoaui/AppDelegate.m:531
+#: plugins/cocoaui/AppDelegate.m:463 plugins/cocoaui/AppDelegate.m:536
 #: plugins/gtkui/deadbeef.glade:895 plugins/gtkui/interface.c:834
-#: translation/plugins.c:549
+#: translation/plugins.c:551
 #, no-c-format
 msgid "Play"
 msgstr "Soita"
 
-#: plugins/cocoaui/AppDelegate.m:459 plugins/cocoaui/AppDelegate.m:532
+#: plugins/cocoaui/AppDelegate.m:464 plugins/cocoaui/AppDelegate.m:537
 #: plugins/gtkui/deadbeef.glade:916 plugins/gtkui/interface.c:842
 msgid "Pause"
 msgstr "Tauko"
 
-#: plugins/cocoaui/AppDelegate.m:460 plugins/cocoaui/AppDelegate.m:533
+#: plugins/cocoaui/AppDelegate.m:465 plugins/cocoaui/AppDelegate.m:538
 #: plugins/gtkui/deadbeef.glade:874 plugins/gtkui/interface.c:826
-#: translation/plugins.c:551
+#: translation/plugins.c:553
 #, no-c-format
 msgid "Stop"
 msgstr "Pysäytä"
 
-#: plugins/cocoaui/AppDelegate.m:461 plugins/cocoaui/AppDelegate.m:534
+#: plugins/cocoaui/AppDelegate.m:466 plugins/cocoaui/AppDelegate.m:539
 #: plugins/gtkui/deadbeef.glade:958 plugins/gtkui/interface.c:858
-#: translation/plugins.c:555
+#: translation/plugins.c:557
 #, no-c-format
 msgid "Next"
 msgstr "Seuraava"
 
-#: plugins/cocoaui/AppDelegate.m:462
+#: plugins/cocoaui/AppDelegate.m:467
 msgid "Play Random Track"
 msgstr "Soita satunnainen kappale"
 
-#: plugins/cocoaui/AppDelegate.m:465 plugins/gtkui/deadbeef.glade:482
+#: plugins/cocoaui/AppDelegate.m:470 plugins/gtkui/deadbeef.glade:482
 #: plugins/gtkui/interface.c:340
 msgid "Shuffle"
 msgstr "Sekoita"
 
-#: plugins/cocoaui/AppDelegate.m:466 plugins/cocoaui/AppDelegate.m:472
+#. The tags are the values of "autosort_enabled"
+#. The indexes are the values of "autosort_enabled"
+#: plugins/cocoaui/AppDelegate.m:471 plugins/cocoaui/AppDelegate.m:477
+#: plugins/cocoaui/Utility/PlaylistContextMenu.m:60
 #: plugins/gtkui/deadbeef.glade:491 plugins/gtkui/deadbeef.glade:568
 #: plugins/gtkui/interface.c:347 plugins/gtkui/interface.c:390
+#: plugins/gtkui/pltmenu.c:108
 msgid "Off"
 msgstr "Sammutettu"
 
-#: plugins/cocoaui/AppDelegate.m:467
+#: plugins/cocoaui/AppDelegate.m:472
 #: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutActions.m:290
 #: plugins/cocoaui/Preferences/MediaLibraryPreferencesViewController.m:44
 #: plugins/gtkui/deadbeef.glade:501 plugins/gtkui/interface.c:353
@@ -500,128 +503,127 @@ msgstr "Sammutettu"
 msgid "Tracks"
 msgstr "Raidat"
 
-#: plugins/cocoaui/AppDelegate.m:468 plugins/gtkui/deadbeef.glade:512
+#: plugins/cocoaui/AppDelegate.m:473 plugins/gtkui/deadbeef.glade:512
 #: plugins/gtkui/interface.c:359
 msgid "Albums"
 msgstr "Albumit"
 
-#: plugins/cocoaui/AppDelegate.m:469 plugins/gtkui/deadbeef.glade:523
+#: plugins/cocoaui/AppDelegate.m:474 plugins/gtkui/deadbeef.glade:523
 #: plugins/gtkui/interface.c:365
 msgid "Random Tracks"
 msgstr "Satunnaiset Raidat"
 
-#: plugins/cocoaui/AppDelegate.m:471 plugins/gtkui/deadbeef.glade:538
+#: plugins/cocoaui/AppDelegate.m:476 plugins/gtkui/deadbeef.glade:538
 #: plugins/gtkui/interface.c:371
 msgid "Repeat"
 msgstr "Uudelleentoisto"
 
-#: plugins/cocoaui/AppDelegate.m:473 plugins/gtkui/deadbeef.glade:547
+#: plugins/cocoaui/AppDelegate.m:478 plugins/gtkui/deadbeef.glade:547
 #: plugins/gtkui/interface.c:378
 msgid "All Tracks"
 msgstr "Kaikki Kappaleet"
 
-#: plugins/cocoaui/AppDelegate.m:474 plugins/gtkui/deadbeef.glade:557
+#: plugins/cocoaui/AppDelegate.m:479 plugins/gtkui/deadbeef.glade:557
 #: plugins/gtkui/interface.c:384
 msgid "One Track"
 msgstr "Yksi Kappale"
 
-#: plugins/cocoaui/AppDelegate.m:476 plugins/gtkui/deadbeef.glade:593
+#: plugins/cocoaui/AppDelegate.m:481 plugins/gtkui/deadbeef.glade:593
 #: plugins/gtkui/interface.c:401
 msgid "Cursor Follows Playback"
 msgstr "Hiiren osoitin seuraa toistoa"
 
-#: plugins/cocoaui/AppDelegate.m:477 plugins/gtkui/deadbeef.glade:583
+#: plugins/cocoaui/AppDelegate.m:482 plugins/gtkui/deadbeef.glade:583
 #: plugins/gtkui/interface.c:396
 msgid "Scroll Follows Playback"
 msgstr "Vieritys seuraa toistoa"
 
-#: plugins/cocoaui/AppDelegate.m:478 plugins/gtkui/deadbeef.glade:603
+#: plugins/cocoaui/AppDelegate.m:483 plugins/gtkui/deadbeef.glade:603
 #: plugins/gtkui/interface.c:405
 msgid "Stop After Current Track"
 msgstr "Pysäytä nykyisen kappaleen jälkeen"
 
-#: plugins/cocoaui/AppDelegate.m:479 plugins/gtkui/deadbeef.glade:613
+#: plugins/cocoaui/AppDelegate.m:484 plugins/gtkui/deadbeef.glade:613
 #: plugins/gtkui/interface.c:409
 msgid "Stop After Current Album"
 msgstr "Pysäytä nykyisen albumin jälkeen"
 
-#: plugins/cocoaui/AppDelegate.m:480 plugins/gtkui/deadbeef.glade:623
+#: plugins/cocoaui/AppDelegate.m:485 plugins/gtkui/deadbeef.glade:623
 #: plugins/gtkui/interface.c:413
 msgid "Stop After Playback Queue"
 msgstr "Pysäytä toistojonon jälkeen"
 
 #. Window menu
-#: plugins/cocoaui/AppDelegate.m:483
+#: plugins/cocoaui/AppDelegate.m:488
 msgid "Window"
 msgstr "Ikkuna"
 
-#: plugins/cocoaui/AppDelegate.m:487
+#: plugins/cocoaui/AppDelegate.m:492
 msgid "Minimize"
 msgstr "Pienennä"
 
-#: plugins/cocoaui/AppDelegate.m:488
+#: plugins/cocoaui/AppDelegate.m:493
 msgid "Zoom"
 msgstr "Zoomaa"
 
-#: plugins/cocoaui/AppDelegate.m:491
+#: plugins/cocoaui/AppDelegate.m:496
 msgid "Bring All to Front"
 msgstr "Tuo kaikki eteen"
 
-#: plugins/cocoaui/AppDelegate.m:494
+#: plugins/cocoaui/AppDelegate.m:499
 msgid "Main Window"
 msgstr "Pääikkuna"
 
-#: plugins/cocoaui/AppDelegate.m:496
+#: plugins/cocoaui/AppDelegate.m:501
 msgid "Equalizer Window"
 msgstr "Taajuuskorjainikkuna"
 
-#: plugins/cocoaui/AppDelegate.m:497
+#: plugins/cocoaui/AppDelegate.m:502
 msgid "Log Window"
 msgstr "Loki-ikkuna"
 
 #. Help menu
-#: plugins/cocoaui/AppDelegate.m:500 plugins/cocoaui/HelpWindowController.m:32
-#: plugins/converter/convgui.c:1816 plugins/converter/convgui.c:1824
-#: plugins/gtkui/actionhandlers.c:311 plugins/gtkui/callbacks.c:569
+#: plugins/cocoaui/AppDelegate.m:505 plugins/cocoaui/HelpWindowController.m:32
+#: plugins/gtkui/actionhandlers.c:311 plugins/gtkui/callbacks.c:574
 #: plugins/gtkui/deadbeef.glade:1144 plugins/gtkui/interface.c:1008
 #: translation/plugins.c:195
 #, no-c-format
 msgid "Help"
 msgstr "Ohje"
 
-#: plugins/cocoaui/AppDelegate.m:502
+#: plugins/cocoaui/AppDelegate.m:507
 msgid "DeaDBeeF Help"
 msgstr "DeaDBeeF-ohje"
 
-#: plugins/cocoaui/AppDelegate.m:503
+#: plugins/cocoaui/AppDelegate.m:508
 msgid "ChangeLog"
 msgstr "Muutosloki"
 
-#: plugins/cocoaui/AppDelegate.m:505
+#: plugins/cocoaui/AppDelegate.m:510
 msgid "GPLv2"
 msgstr "GPLv2"
 
-#: plugins/cocoaui/AppDelegate.m:506
+#: plugins/cocoaui/AppDelegate.m:511
 msgid "LGPLv2.1"
 msgstr "LGPLv2.1"
 
-#: plugins/cocoaui/AppDelegate.m:522 plugins/gtkui/deadbeef.glade:1021
+#: plugins/cocoaui/AppDelegate.m:527 plugins/gtkui/deadbeef.glade:1021
 #: plugins/gtkui/interface.c:888 translation/plugins.c:181
 #, no-c-format
 msgid "Quit"
 msgstr "Lopeta"
 
-#: plugins/cocoaui/AppDelegate.m:550 plugins/gtkui/hotkeys.c:325
+#: plugins/cocoaui/AppDelegate.m:555 plugins/gtkui/hotkeys.c:325
 #: plugins/gtkui/hotkeys.c:424
 msgid "Now playing"
 msgstr "Nyt soi"
 
-#: plugins/cocoaui/AppDelegate.m:577 plugins/gtkui/deadbeef.glade:1239
+#: plugins/cocoaui/AppDelegate.m:582 plugins/gtkui/deadbeef.glade:1239
 #: plugins/gtkui/interface.c:1099
 msgid "Location:"
 msgstr "Sijainti:"
 
-#: plugins/cocoaui/AppDelegate.m:583
+#: plugins/cocoaui/AppDelegate.m:588
 msgid "Type URL here"
 msgstr "Kirjoita URL-osoite tähän"
 
@@ -629,10 +631,10 @@ msgstr "Kirjoita URL-osoite tähän"
 #. Escape is set explicitly: AppKit gives it only to a button with the English title "Cancel".
 #. It takes the place of Return, so that no key resets the hotkeys by accident.
 #. Escape is set explicitly: AppKit gives it only to a button with the English title "Cancel"
-#: plugins/cocoaui/AppDelegate.m:588 plugins/cocoaui/AppDelegate.m:636
-#: plugins/cocoaui/AppDelegate.m:684 plugins/cocoaui/AppDelegate.m:1744
-#: plugins/cocoaui/ConverterWindowController.m:254
-#: plugins/cocoaui/ConverterWindowController.m:895
+#: plugins/cocoaui/AppDelegate.m:593 plugins/cocoaui/AppDelegate.m:641
+#: plugins/cocoaui/AppDelegate.m:689 plugins/cocoaui/AppDelegate.m:1745
+#: plugins/cocoaui/ConverterWindowController.m:257
+#: plugins/cocoaui/ConverterWindowController.m:937
 #: plugins/cocoaui/EditColumnWindowController.m:125
 #: plugins/cocoaui/GroupByCustomWindowController.m:58
 #: plugins/cocoaui/KeyboardShortcuts/AddShortcutActionWindowController.m:106
@@ -648,48 +650,50 @@ msgstr "Kirjoita URL-osoite tähän"
 #: plugins/cocoaui/TrackProperties/EditSingleValue/EditSingleValueWindowController.m:97
 #: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:213
 #: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:273
-#: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:1248
+#: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:1173
 #: plugins/cocoaui/Utility/FileManagerOpener.m:108
 #: plugins/cocoaui/Utility/RenamePlaylistViewController.m:40
-#: plugins/cocoaui/Utility/TrackFileDeleter.m:192
-#: plugins/gtkui/actionhandlers.c:609 plugins/gtkui/deadbeef.glade:11335
-#: plugins/gtkui/deadbeef.glade:11463 plugins/gtkui/gtkui_deletefromdisk.c:67
+#: plugins/cocoaui/Utility/TrackFileDeleter.m:220
+#: plugins/gtkui/actionhandlers.c:610 plugins/gtkui/deadbeef.glade:11335
+#: plugins/gtkui/deadbeef.glade:11463 plugins/gtkui/gtkui_deletefromdisk.c:66
 #: plugins/gtkui/interface.c:5666 plugins/gtkui/interface.c:5730
 #: plugins/gtkui/relocatedlg.c:85 plugins/gtkui/relocatedlg.c:117
 msgid "Cancel"
 msgstr "Peruuta"
 
-#: plugins/cocoaui/AppDelegate.m:592
+#: plugins/cocoaui/AppDelegate.m:597
 #: plugins/cocoaui/KeyboardShortcuts/AddShortcutActionWindowController.m:108
 #: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutEditorViewController.m:139
 #: plugins/cocoaui/Preferences/MediaLibraryPreferencesViewController.m:101
 #: plugins/cocoaui/Preferences/NetworkPreferencesViewController.m:170
 #: plugins/cocoaui/Scriptable/ScriptableNodeEditorViewController.m:99
 #: plugins/cocoaui/ShellExecWindowController.m:105
-#: plugins/converter/converter.glade:1467 plugins/converter/interface.c:672
-#: plugins/shellexecui/interface.c:62 plugins/shellexecui/shellexec.glade:74
+#: plugins/gtkui/shellexecui/shellexec.glade:74
+#: plugins/gtkui/shellexecui/shellexecuiinterface.c:62
 msgid "Add"
 msgstr "Lisää"
 
-#: plugins/cocoaui/AppDelegate.m:623 plugins/gtkui/progress.c:62
+#: plugins/cocoaui/AppDelegate.m:628 plugins/gtkui/progress.c:62
 msgid "Adding Files…"
 msgstr "Lisätään tiedostoja…"
 
-#: plugins/cocoaui/AppDelegate.m:661
+#: plugins/cocoaui/AppDelegate.m:666
 msgid "Custom Sort"
 msgstr "Mukautettu järjestys"
 
-#: plugins/cocoaui/AppDelegate.m:669
+#: plugins/cocoaui/AppDelegate.m:674
 msgid "Sort pattern:"
 msgstr "Järjestyksen kaava:"
 
-#: plugins/cocoaui/AppDelegate.m:681
+#: plugins/cocoaui/AppDelegate.m:686
 msgid "Sort in descending order"
 msgstr "Laskeva järjestys"
 
-#: plugins/cocoaui/AppDelegate.m:688 plugins/cocoaui/AppDelegate.m:1702
-#: plugins/cocoaui/ConverterWindowController.m:780
+#: plugins/cocoaui/AppDelegate.m:693 plugins/cocoaui/AppDelegate.m:1703
+#: plugins/cocoaui/ConverterWindowController.m:784
+#: plugins/cocoaui/ConverterWindowController.m:925
 #: plugins/cocoaui/EditColumnWindowController.m:129
+#: plugins/cocoaui/EqualizerWindowController.m:313
 #: plugins/cocoaui/GroupByCustomWindowController.m:63
 #: plugins/cocoaui/Preferences/DspPreferencesViewController.m:115
 #: plugins/cocoaui/RelocateWindowController.m:112
@@ -700,47 +704,48 @@ msgstr "Laskeva järjestys"
 #: plugins/cocoaui/TrackProperties/EditMultipleValues/EditMultipleValuesWindowController.m:169
 #: plugins/cocoaui/TrackProperties/EditSingleValue/EditSingleValueWindowController.m:102
 #: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:217
-#: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:1144
+#: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:1093
 #: plugins/cocoaui/Utility/RenamePlaylistViewController.m:35
+#: plugins/cocoaui/Utility/TrackFileDeleter.m:115
 #: plugins/gtkui/relocatedlg.c:119
 msgid "OK"
 msgstr "OK"
 
-#: plugins/cocoaui/AppDelegate.m:777 plugins/cocoaui/AppDelegate.m:781
+#: plugins/cocoaui/AppDelegate.m:785 plugins/cocoaui/AppDelegate.m:789
 #: plugins/gtkui/layoutmenu.c:304
 msgid "UI Layouts"
 msgstr "Käyttöliittymän asettelut"
 
-#: plugins/cocoaui/AppDelegate.m:811 plugins/gtkui/layoutmenu.c:262
+#: plugins/cocoaui/AppDelegate.m:819 plugins/gtkui/layoutmenu.c:262
 msgid "No Layouts Found"
 msgstr "Asetteluja ei löytynyt"
 
-#: plugins/cocoaui/AppDelegate.m:814 plugins/gtkui/layoutmenu.c:265
+#: plugins/cocoaui/AppDelegate.m:822 plugins/gtkui/layoutmenu.c:265
 msgid "Built-in Layouts:"
 msgstr "Sisäänrakennetut asettelut:"
 
-#: plugins/cocoaui/AppDelegate.m:821 plugins/gtkui/layoutmenu.c:271
+#: plugins/cocoaui/AppDelegate.m:829 plugins/gtkui/layoutmenu.c:271
 msgid "User Layouts:"
 msgstr "Käyttäjän asettelut:"
 
-#: plugins/cocoaui/AppDelegate.m:827 plugins/gtkui/layoutmenu.c:275
+#: plugins/cocoaui/AppDelegate.m:835 plugins/gtkui/layoutmenu.c:275
 msgid "Load from File…"
 msgstr "Lataa tiedostosta…"
 
-#: plugins/cocoaui/AppDelegate.m:831 plugins/gtkui/layoutmenu.c:276
+#: plugins/cocoaui/AppDelegate.m:839 plugins/gtkui/layoutmenu.c:276
 msgid "Save to File…"
 msgstr "Tallenna tiedostoon…"
 
-#: plugins/cocoaui/AppDelegate.m:835
+#: plugins/cocoaui/AppDelegate.m:843
 #, objc-format
 msgid "Browse User Layouts in %@"
 msgstr "Selaa käyttäjän asetteluja sovelluksessa %@"
 
-#: plugins/cocoaui/AppDelegate.m:862
+#: plugins/cocoaui/AppDelegate.m:863
 msgid "Do you really want to quit now?"
 msgstr "Haluatko varmasti lopettaa nyt?"
 
-#: plugins/cocoaui/AppDelegate.m:863 plugins/gtkui/gtkui.c:1799
+#: plugins/cocoaui/AppDelegate.m:864 plugins/gtkui/gtkui.c:1805
 msgid ""
 "The player is currently running background tasks. If you quit now, the tasks "
 "will be cancelled or interrupted. This may result in data loss."
@@ -749,26 +754,26 @@ msgstr ""
 "tehtävät joko peruutetaan tai keskeytetään. Tämä saattaa johtaa datan "
 "menettämiseen."
 
-#: plugins/cocoaui/AppDelegate.m:864
-#: plugins/cocoaui/ConverterWindowController.m:892
+#: plugins/cocoaui/AppDelegate.m:865
+#: plugins/cocoaui/ConverterWindowController.m:934
 #: plugins/cocoaui/ShellExecWindowController.m:252
-#: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:1246
+#: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:1171
 #: plugins/cocoaui/Utility/DeletePlaylistConfirmationController.m:19
-#: src/playlist.c:4195
+#: src/playlist.c:4215
 msgid "No"
 msgstr "Ei"
 
-#: plugins/cocoaui/AppDelegate.m:865
-#: plugins/cocoaui/ConverterWindowController.m:893
+#: plugins/cocoaui/AppDelegate.m:866
+#: plugins/cocoaui/ConverterWindowController.m:935
 #: plugins/cocoaui/Scriptable/ScriptableNodeEditorWindowController.m:121
 #: plugins/cocoaui/ShellExecWindowController.m:251
-#: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:1245
+#: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:1170
 #: plugins/cocoaui/Utility/DeletePlaylistConfirmationController.m:20
-#: src/playlist.c:4195
+#: src/playlist.c:4215
 msgid "Yes"
 msgstr "Kyllä"
 
-#: plugins/cocoaui/AppDelegate.m:882
+#: plugins/cocoaui/AppDelegate.m:883
 msgid ""
 "DeaDBeeF is currently running background tasks, which would be cancelled or "
 "interrupted."
@@ -776,7 +781,7 @@ msgstr ""
 "DeaDBeeF suorittaa parhaillaan taustatehtäviä, jotka peruutettaisiin tai "
 "keskeytettäisiin."
 
-#: plugins/cocoaui/AppDelegate.m:1135
+#: plugins/cocoaui/AppDelegate.m:1136
 #: plugins/cocoaui/MediaLibrary/MediaLibraryOutlineViewController.m:538
 #: plugins/gtkui/fileman.c:137 plugins/gtkui/medialib/medialibwidget.c:701
 #: plugins/gtkui/playlist/mainplaylist.c:118
@@ -784,30 +789,32 @@ msgstr ""
 msgid "Add Files"
 msgstr "Lisää tiedostoja"
 
-#: plugins/cocoaui/AppDelegate.m:1224 plugins/gtkui/fileman.c:106
+#: plugins/cocoaui/AppDelegate.m:1225 plugins/gtkui/fileman.c:106
 msgid "Add Folders"
 msgstr "Lisää kansioita"
 
-#: plugins/cocoaui/AppDelegate.m:1674
+#: plugins/cocoaui/AppDelegate.m:1675
 #, objc-format
 msgid "Supported file types: %@"
 msgstr "Tuetut tiedostotyypit: %@"
 
-#: plugins/cocoaui/AppDelegate.m:1697 plugins/gtkui/actionhandlers.c:551
+#: plugins/cocoaui/AppDelegate.m:1698 plugins/gtkui/actionhandlers.c:552
 msgid "Failed to save the playlist"
 msgstr "Soittolistan tallennus epäonnistui"
 
-#: plugins/cocoaui/AppDelegate.m:1700 plugins/gtkui/actionhandlers.c:552
+#: plugins/cocoaui/AppDelegate.m:1701
+#: plugins/cocoaui/EqualizerWindowController.m:311
+#: plugins/gtkui/actionhandlers.c:553 plugins/gtkui/eq.c:148
 #, c-format
 msgid "Couldn't write to %s"
 msgstr "Kirjoittaminen epäonnistui: %s"
 
-#: plugins/cocoaui/AppDelegate.m:1740 plugins/gtkui/actionhandlers.c:598
+#: plugins/cocoaui/AppDelegate.m:1741 plugins/gtkui/actionhandlers.c:599
 #, c-format
 msgid "Some tracks can't be saved to \"%s\""
 msgstr "Joitakin kappaleita ei voi tallentaa tiedostoon \"%s\""
 
-#: plugins/cocoaui/AppDelegate.m:1742 plugins/gtkui/actionhandlers.c:602
+#: plugins/cocoaui/AppDelegate.m:1743 plugins/gtkui/actionhandlers.c:603
 #, c-format
 msgid ""
 "%d track in this playlist comes from a CUE sheet or a file with several "
@@ -828,42 +835,42 @@ msgstr[1] ""
 "vain kokonaisia tiedostoja, joten kappaleet jätetään pois. Jos haluat "
 "säilyttää ne, tallenna soittolista .dbpl-muodossa."
 
-#: plugins/cocoaui/AppDelegate.m:1745 plugins/gtkui/actionhandlers.c:610
+#: plugins/cocoaui/AppDelegate.m:1746 plugins/gtkui/actionhandlers.c:611
 msgid "Save Anyway"
 msgstr "Tallenna silti"
 
-#: plugins/cocoaui/AppDelegate.m:1784 plugins/gtkui/relocatedlg.c:242
+#: plugins/cocoaui/AppDelegate.m:1785 plugins/gtkui/relocatedlg.c:242
 msgid "No Matching Tracks Found"
 msgstr "Vastaavia kappaleita ei löytynyt"
 
-#: plugins/cocoaui/AppDelegate.m:1785 plugins/gtkui/relocatedlg.c:246
+#: plugins/cocoaui/AppDelegate.m:1786 plugins/gtkui/relocatedlg.c:246
 msgid "No playlist entries matched the specified source path."
 msgstr "Mikään soittolistojen kappale ei vastannut annettua lähdepolkua."
 
-#: plugins/cocoaui/AppDelegate.m:1788 plugins/gtkui/relocatedlg.c:255
+#: plugins/cocoaui/AppDelegate.m:1789 plugins/gtkui/relocatedlg.c:255
 msgid "Relocation Complete"
 msgstr "Sijainti vaihdettu"
 
 #. Two sentences: a text can have the plural forms of one number only
-#: plugins/cocoaui/AppDelegate.m:1790 plugins/gtkui/relocatedlg.c:262
+#: plugins/cocoaui/AppDelegate.m:1791 plugins/gtkui/relocatedlg.c:262
 #, c-format
 msgid "%zu track was updated."
 msgid_plural "%zu tracks were updated."
 msgstr[0] "%zu kappale päivitettiin."
 msgstr[1] "%zu kappaletta päivitettiin."
 
-#: plugins/cocoaui/AppDelegate.m:1791 plugins/gtkui/relocatedlg.c:267
+#: plugins/cocoaui/AppDelegate.m:1792 plugins/gtkui/relocatedlg.c:267
 #, c-format
 msgid "%zu playlist was changed."
 msgid_plural "%zu playlists were changed."
 msgstr[0] "%zu soittolista muuttui."
 msgstr[1] "%zu soittolistaa muuttui."
 
-#: plugins/cocoaui/AppDelegate.m:1871
+#: plugins/cocoaui/AppDelegate.m:1872
 msgid "Hide Status Bar"
 msgstr "Piilota tilapalkki"
 
-#: plugins/cocoaui/AppDelegate.m:1933
+#: plugins/cocoaui/AppDelegate.m:1934
 msgid ""
 "Use the right click menu to customize UI elements. Use Splitter and Tabs "
 "elements to place multiple elements."
@@ -872,166 +879,196 @@ msgstr ""
 "painikkeella. Voit sijoittaa useita osia Jakaja- ja Välilehdet-widgettien "
 "avulla."
 
-#: plugins/cocoaui/AppDelegate.m:1935
+#: plugins/cocoaui/AppDelegate.m:1936
 msgid "Do not show this message again"
 msgstr "Älä näytä tätä viestiä enää"
 
-#: plugins/cocoaui/AppDelegate.m:1964 plugins/gtkui/layoutmenu.c:90
+#: plugins/cocoaui/AppDelegate.m:1965 plugins/gtkui/layoutmenu.c:90
 msgid "Failed to load the layout"
 msgstr "Asettelun lataaminen epäonnistui"
 
-#: plugins/cocoaui/AppDelegate.m:1968 plugins/gtkui/layoutmenu.c:98
+#: plugins/cocoaui/AppDelegate.m:1969 plugins/gtkui/layoutmenu.c:98
 msgid "The layout contains invalid widgets."
 msgstr "Asettelu sisältää virheellisiä widgettejä."
 
-#: plugins/cocoaui/AppDelegate.m:1969 plugins/gtkui/layoutmenu.c:98
+#: plugins/cocoaui/AppDelegate.m:1970 plugins/gtkui/layoutmenu.c:98
 msgid "Failed to apply the layout"
 msgstr "Asettelun käyttöönotto epäonnistui"
 
-#: plugins/cocoaui/AppDelegate.m:1999
+#: plugins/cocoaui/AppDelegate.m:2000
 msgid "Layout"
 msgstr "Asettelu"
 
-#: plugins/cocoaui/AppDelegate.m:2013 plugins/gtkui/layoutmenu.c:185
+#: plugins/cocoaui/AppDelegate.m:2014 plugins/gtkui/layoutmenu.c:185
 msgid "Failed to save the layout"
 msgstr "Asettelun tallennus epäonnistui"
 
-#: plugins/cocoaui/ConverterWindowController.m:152
+#: plugins/cocoaui/ConverterWindowController.m:155
 msgid "Converter"
 msgstr "Muunnin"
 
 #. Left column labels
-#: plugins/cocoaui/ConverterWindowController.m:162
-#: plugins/converter/converter.glade:91 plugins/converter/interface.c:103
+#: plugins/cocoaui/ConverterWindowController.m:165
+#: plugins/gtkui/converter/converter.glade:91
+#: plugins/gtkui/converter/converteruiinterface.c:98
 msgid "Output folder:"
 msgstr "Ulostulokansio:"
 
-#: plugins/cocoaui/ConverterWindowController.m:163
+#: plugins/cocoaui/ConverterWindowController.m:166
 msgid "Output path format:"
 msgstr "Polun muoto:"
 
-#: plugins/cocoaui/ConverterWindowController.m:164
-#: plugins/converter/converter.glade:345 plugins/converter/interface.c:164
+#: plugins/cocoaui/ConverterWindowController.m:167
+#: plugins/gtkui/converter/converter.glade:345
+#: plugins/gtkui/converter/converteruiinterface.c:159
 msgid "Encoder:"
 msgstr "Enkooderi:"
 
-#: plugins/cocoaui/ConverterWindowController.m:165
+#: plugins/cocoaui/ConverterWindowController.m:168
 #: plugins/cocoaui/Preferences/DspPreferencesViewController.m:60
-#: plugins/converter/converter.glade:437 plugins/converter/interface.c:188
-#: plugins/gtkui/dspconfig.c:241
+#: plugins/gtkui/converter/converter.glade:400
+#: plugins/gtkui/converter/converteruiinterface.c:171
+#: plugins/gtkui/dspconfig.c:249
 msgid "DSP preset:"
 msgstr "DSP-esiasetus:"
 
-#: plugins/cocoaui/ConverterWindowController.m:166
-#: plugins/converter/converter.glade:587 plugins/converter/interface.c:224
+#: plugins/cocoaui/ConverterWindowController.m:169
+#: plugins/gtkui/converter/converter.glade:512
+#: plugins/gtkui/converter/converteruiinterface.c:195
 msgid "Output sample format:"
 msgstr "Ulostulon näytemuoto:"
 
-#: plugins/cocoaui/ConverterWindowController.m:167
-#: plugins/converter/converter.glade:645 plugins/converter/interface.c:242
+#: plugins/cocoaui/ConverterWindowController.m:170
+#: plugins/gtkui/converter/converter.glade:570
+#: plugins/gtkui/converter/converteruiinterface.c:213
 msgid "When file exists:"
 msgstr "Kun tiedosto on jo olemassa:"
 
-#: plugins/cocoaui/ConverterWindowController.m:183
-#: plugins/converter/converter.glade:174 plugins/converter/interface.c:120
+#: plugins/cocoaui/ConverterWindowController.m:186
+#: plugins/gtkui/converter/converter.glade:174
+#: plugins/gtkui/converter/converteruiinterface.c:115
 msgid "Write to source track folder"
 msgstr "Tallenna lähdekansioon"
 
-#: plugins/cocoaui/ConverterWindowController.m:184
-#: plugins/converter/converter.glade:193 plugins/converter/interface.c:124
+#: plugins/cocoaui/ConverterWindowController.m:187
+#: plugins/gtkui/converter/converter.glade:193
+#: plugins/gtkui/converter/converteruiinterface.c:119
 msgid "Preserve folder structure"
 msgstr "Säilytä kansiorakenne"
 
-#: plugins/cocoaui/ConverterWindowController.m:185
-#: plugins/converter/converter.glade:213 plugins/converter/interface.c:128
+#: plugins/cocoaui/ConverterWindowController.m:188
+#: plugins/gtkui/converter/converter.glade:213
+#: plugins/gtkui/converter/converteruiinterface.c:123
 msgid "Copy if the format is not changing"
 msgstr "Kopioi jos formaatti ei ole vaihtuva"
 
-#: plugins/cocoaui/ConverterWindowController.m:186
-#: plugins/converter/converter.glade:233 plugins/converter/interface.c:132
+#: plugins/cocoaui/ConverterWindowController.m:189
+#: plugins/gtkui/converter/converter.glade:233
+#: plugins/gtkui/converter/converteruiinterface.c:127
 msgid "Re-tag after copy"
 msgstr "Uudelleentagaa kopioinnin jälkeen"
 
-#: plugins/cocoaui/ConverterWindowController.m:191
+#: plugins/cocoaui/ConverterWindowController.m:194
 #, objc-format
 msgid "Default value: %@"
 msgstr "Oletusarvo: %@"
 
-#: plugins/cocoaui/ConverterWindowController.m:209
-#: plugins/converter/interface.c:231
+#: plugins/cocoaui/ConverterWindowController.m:212
+#: plugins/gtkui/converter/converteruiinterface.c:202
 msgid "Keep source format"
 msgstr "Pidä lähteen tiedostomuoto"
 
-#: plugins/cocoaui/ConverterWindowController.m:210
-#: plugins/converter/interface.c:232
+#: plugins/cocoaui/ConverterWindowController.m:213
+#: plugins/gtkui/converter/converteruiinterface.c:203
 msgid "8-bit signed int"
 msgstr "8 bit signed int"
 
-#: plugins/cocoaui/ConverterWindowController.m:211
-#: plugins/converter/interface.c:233
+#: plugins/cocoaui/ConverterWindowController.m:214
+#: plugins/gtkui/converter/converteruiinterface.c:204
 msgid "16-bit signed int"
 msgstr "16 bit signed int"
 
-#: plugins/cocoaui/ConverterWindowController.m:212
-#: plugins/converter/interface.c:234
+#: plugins/cocoaui/ConverterWindowController.m:215
+#: plugins/gtkui/converter/converteruiinterface.c:205
 msgid "24-bit signed int"
 msgstr "24 bit signed int"
 
-#: plugins/cocoaui/ConverterWindowController.m:213
-#: plugins/converter/interface.c:235
+#: plugins/cocoaui/ConverterWindowController.m:216
+#: plugins/gtkui/converter/converteruiinterface.c:206
 msgid "32-bit signed int"
 msgstr "32 bit signed int"
 
-#: plugins/cocoaui/ConverterWindowController.m:214
-#: plugins/converter/interface.c:236 plugins/gtkui/interface.c:1925
+#: plugins/cocoaui/ConverterWindowController.m:217
+#: plugins/gtkui/converter/converteruiinterface.c:207
+#: plugins/gtkui/interface.c:1925
 msgid "32-bit float"
 msgstr "32 bit float"
 
-#: plugins/cocoaui/ConverterWindowController.m:221
-#: plugins/converter/interface.c:249
+#: plugins/cocoaui/ConverterWindowController.m:224
+#: plugins/gtkui/converter/converteruiinterface.c:220
 msgid "Skip"
 msgstr "Ohita"
 
-#: plugins/cocoaui/ConverterWindowController.m:221
-#: plugins/converter/interface.c:250
+#: plugins/cocoaui/ConverterWindowController.m:224
+#: plugins/gtkui/converter/converteruiinterface.c:221
 msgid "Prompt"
 msgstr "Kysy"
 
-#: plugins/cocoaui/ConverterWindowController.m:221
-#: plugins/converter/interface.c:251
+#: plugins/cocoaui/ConverterWindowController.m:224
+#: plugins/gtkui/converter/converteruiinterface.c:222
 msgid "Overwrite"
 msgstr "Ylikirjoita"
 
-#: plugins/cocoaui/ConverterWindowController.m:244
+#: plugins/cocoaui/ConverterWindowController.m:247
 msgid "Preview"
 msgstr "Esikatselu"
 
-#. plugins/converter/convgui.c
-#: plugins/cocoaui/ConverterWindowController.m:258
-#: plugins/cocoaui/Utility/TrackContextMenu.m:153 translation/plugins.c:113
+#. plugins/gtkui/converter/converterui.c
+#: plugins/cocoaui/ConverterWindowController.m:261
+#: plugins/cocoaui/Utility/TrackContextMenu.m:154 translation/plugins.c:158
 #, no-c-format
 msgid "Convert"
 msgstr "Muunna"
 
-#: plugins/cocoaui/ConverterWindowController.m:374
-#: plugins/converter/convgui.c:367
+#: plugins/cocoaui/ConverterWindowController.m:377
+#: plugins/gtkui/converter/converterui.c:435
 msgid "Converting…"
 msgstr "Muunnetaan…"
 
-#: plugins/cocoaui/ConverterWindowController.m:705
+#: plugins/cocoaui/ConverterWindowController.m:709
 msgid "Choose Output Folder"
 msgstr "Valitse ulostulokansio"
 
-#: plugins/cocoaui/ConverterWindowController.m:781
+#: plugins/cocoaui/ConverterWindowController.m:785
 msgid "Encoder is not selected."
 msgstr "Enkooderia ei ole valittu."
 
-#: plugins/cocoaui/ConverterWindowController.m:782
+#: plugins/cocoaui/ConverterWindowController.m:786
 msgid "Please select one of the encoders from the list."
 msgstr "Valitse jokin luettelon enkoodereista."
 
-#: plugins/cocoaui/ConverterWindowController.m:896
-#: plugins/converter/convgui.c:160
+#: plugins/cocoaui/ConverterWindowController.m:918
+#: plugins/cocoaui/MediaLibrary/MediaLibraryOutlineViewController.m:674
+#: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:1086
+#: plugins/cocoaui/Utility/TrackFileDeleter.m:108
+#: plugins/gtkui/converter/converterui.c:209
+#: plugins/gtkui/gtkui_deletefromdisk.c:130 plugins/gtkui/trkproperties.c:640
+#, c-format
+msgid "+ %ld more item"
+msgid_plural "+ %ld more items"
+msgstr[0] "+ %ld kohde lisää"
+msgstr[1] "+ %ld kohdetta lisää"
+
+#: plugins/cocoaui/ConverterWindowController.m:923
+#: plugins/gtkui/converter/converterui.c:212
+#, c-format
+msgid "%u file couldn't be converted."
+msgid_plural "%u files couldn't be converted."
+msgstr[0] "%u tiedostoa ei voitu muuntaa."
+msgstr[1] "%u tiedostoa ei voitu muuntaa."
+
+#: plugins/cocoaui/ConverterWindowController.m:938
+#: plugins/gtkui/converter/converterui.c:246
 msgid "The file already exists. Overwrite?"
 msgstr "Tiedosto on jo olemassa. Ylikirjoita?"
 
@@ -1043,26 +1080,26 @@ msgstr "Muuta asettelua"
 msgid "Apply Layout"
 msgstr "Ota asettelu käyttöön"
 
-#: plugins/cocoaui/DesignMode/LayoutManager.m:177 plugins/gtkui/layoutmenu.c:82
+#: plugins/cocoaui/DesignMode/LayoutManager.m:178 plugins/gtkui/layoutmenu.c:82
 msgid "The file is not a valid layout file."
 msgstr "Tiedosto ei ole kelvollinen asettelutiedosto."
 
-#: plugins/cocoaui/DesignMode/LayoutManager.m:185 plugins/gtkui/layoutmenu.c:75
+#: plugins/cocoaui/DesignMode/LayoutManager.m:186 plugins/gtkui/layoutmenu.c:75
 msgid "The file is not a DeaDBeeF layout file."
 msgstr "Tiedosto ei ole DeaDBeeFin asettelutiedosto."
 
-#: plugins/cocoaui/DesignMode/LayoutManager.m:193
+#: plugins/cocoaui/DesignMode/LayoutManager.m:194
 msgid "The layout file has an invalid version."
 msgstr "Asettelutiedoston versio on virheellinen."
 
-#: plugins/cocoaui/DesignMode/LayoutManager.m:200 plugins/gtkui/layoutmenu.c:77
+#: plugins/cocoaui/DesignMode/LayoutManager.m:201 plugins/gtkui/layoutmenu.c:77
 msgid ""
 "The layout file was created by a newer version of DeaDBeeF. Please update "
 "DeaDBeeF."
 msgstr ""
 "Asettelutiedosto on luotu DeaDBeeFin uudemmalla versiolla. Päivitä DeaDBeeF."
 
-#: plugins/cocoaui/DesignMode/LayoutManager.m:208
+#: plugins/cocoaui/DesignMode/LayoutManager.m:209
 msgid "The layout file doesn't contain a layout."
 msgstr "Asettelutiedosto ei sisällä asettelua."
 
@@ -1073,21 +1110,20 @@ msgstr "Paikanvaraaja"
 #: plugins/cocoaui/DesignMode/WidgetFactory.m:78
 #: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:194
 #: plugins/gtkui/deadbeef.glade:4411 plugins/gtkui/deadbeef.glade:5993
-#: plugins/gtkui/gtkui.c:1527 plugins/gtkui/hotkeys.c:423
+#: plugins/gtkui/gtkui.c:1533 plugins/gtkui/hotkeys.c:423
 #: plugins/gtkui/interface.c:2380 plugins/gtkui/interface.c:2825
 msgid "Playlist"
 msgstr "Soittolista"
 
-#. register widget types
-#: plugins/cocoaui/DesignMode/WidgetFactory.m:81 plugins/gtkui/gtkui.c:1526
+#: plugins/cocoaui/DesignMode/WidgetFactory.m:81 plugins/gtkui/gtkui.c:1532
 msgid "Playlist with Tabs"
 msgstr "Soittolista välilehdillä"
 
-#: plugins/cocoaui/DesignMode/WidgetFactory.m:84 plugins/gtkui/gtkui.c:1530
+#: plugins/cocoaui/DesignMode/WidgetFactory.m:84 plugins/gtkui/gtkui.c:1536
 msgid "Splitter (Top and Bottom)"
 msgstr "Jakaja (ylä- ja alapuoli)"
 
-#: plugins/cocoaui/DesignMode/WidgetFactory.m:87 plugins/gtkui/gtkui.c:1531
+#: plugins/cocoaui/DesignMode/WidgetFactory.m:87 plugins/gtkui/gtkui.c:1537
 msgid "Splitter (Left and Right)"
 msgstr "Jakaja (vasen ja oikea)"
 
@@ -1098,15 +1134,15 @@ msgstr "Spektrianalysaattori"
 
 #: plugins/cocoaui/DesignMode/WidgetFactory.m:93
 #: plugins/cocoaui/Visualization/Scope/Preferences/ScopePreferencesWindowController.m:31
-#: plugins/gtkui/gtkui.c:1542
+#: plugins/gtkui/gtkui.c:1548
 msgid "Oscilloscope"
 msgstr "Oskilloskooppi"
 
-#: plugins/cocoaui/DesignMode/WidgetFactory.m:96 plugins/gtkui/gtkui.c:1544
+#: plugins/cocoaui/DesignMode/WidgetFactory.m:96 plugins/gtkui/gtkui.c:1550
 msgid "Spectrogram"
 msgstr "Spektrogrammi"
 
-#: plugins/cocoaui/DesignMode/WidgetFactory.m:99 plugins/gtkui/gtkui.c:1545
+#: plugins/cocoaui/DesignMode/WidgetFactory.m:99 plugins/gtkui/gtkui.c:1551
 msgid "Vectorscope"
 msgstr "Vektoriskooppi"
 
@@ -1116,25 +1152,25 @@ msgstr "Vektoriskooppi"
 msgid "Album Art"
 msgstr "Albumin Kuvitus"
 
-#: plugins/cocoaui/DesignMode/WidgetFactory.m:105 plugins/gtkui/gtkui.c:1533
+#: plugins/cocoaui/DesignMode/WidgetFactory.m:105 plugins/gtkui/gtkui.c:1539
 msgid "Tabs"
 msgstr "Välilehdet"
 
-#: plugins/cocoaui/DesignMode/WidgetFactory.m:108
-#: plugins/pltbrowser/pltbrowser.c:887
+#: plugins/cocoaui/DesignMode/WidgetFactory.m:108 plugins/gtkui/gtkui.c:1531
 msgid "Playlist Browser"
 msgstr "Soittolistaselain"
 
-#: plugins/cocoaui/DesignMode/WidgetFactory.m:111 plugins/lyrics/lyrics.c:279
+#. register widget types (the menus of the design mode list them in the reverse order)
+#: plugins/cocoaui/DesignMode/WidgetFactory.m:111 plugins/gtkui/gtkui.c:1530
 #: translation/extra.c:22
 msgid "Lyrics"
 msgstr "Sanoitukset"
 
-#: plugins/cocoaui/DesignMode/WidgetFactory.m:114 plugins/gtkui/gtkui.c:1552
+#: plugins/cocoaui/DesignMode/WidgetFactory.m:114 plugins/gtkui/gtkui.c:1558
 msgid "Chiptune Voices"
 msgstr "Chiptune-äänet"
 
-#: plugins/cocoaui/DesignMode/WidgetFactory.m:117 plugins/gtkui/gtkui.c:1536
+#: plugins/cocoaui/DesignMode/WidgetFactory.m:117 plugins/gtkui/gtkui.c:1542
 msgid "Selection Properties"
 msgstr "Valinnan ominaisuudet"
 
@@ -1169,17 +1205,17 @@ msgid "Paste Widget"
 msgstr "Liitä widget"
 
 #: plugins/cocoaui/DesignMode/Widgets/AlbumArt/AlbumArtWidgetViewController.m:232
-#: plugins/gtkui/covermanager/albumartwidget.c:414
+#: plugins/gtkui/covermanager/albumartwidget.c:418
 msgid "Playing Track"
 msgstr "Soiva kappale"
 
 #: plugins/cocoaui/DesignMode/Widgets/AlbumArt/AlbumArtWidgetViewController.m:237
-#: plugins/gtkui/covermanager/albumartwidget.c:418
+#: plugins/gtkui/covermanager/albumartwidget.c:422
 msgid "Selected Track"
 msgstr "Valittu kappale"
 
 #: plugins/cocoaui/DesignMode/Widgets/AlbumArt/AlbumArtWidgetViewController.m:242
-#: plugins/gtkui/covermanager/albumartwidget.c:422
+#: plugins/gtkui/covermanager/albumartwidget.c:426
 msgid "Playing or Selected Track"
 msgstr "Soiva tai valittu kappale"
 
@@ -1200,36 +1236,37 @@ msgid "Unavailable: %@"
 msgstr "Ei saatavilla: %@"
 
 #: plugins/cocoaui/DesignMode/Widgets/Lyrics/LyricsViewController.m:15
-#: plugins/lyrics/lyrics.c:62
+#: plugins/gtkui/widgets/w_lyrics.c:51
 msgid "Lyrics Not Available"
 msgstr "Sanoituksia ei saatavilla"
 
 #: plugins/cocoaui/DesignMode/Widgets/PlaylistBrowser/PlaylistBrowserViewController.m:76
 #: plugins/cocoaui/ReplayGainScannerController.m:246
-#: plugins/cocoaui/TrackProperties/TrackPropertiesListViewController.m:189
+#: plugins/cocoaui/TrackProperties/TrackPropertiesListViewController.m:162
 #: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:576
 #: plugins/gtkui/rg.c:309 plugins/gtkui/selpropertieswidget.c:330
-#: plugins/gtkui/trkproperties.c:536 plugins/gtkui/trkproperties_artwork.c:498
-#: plugins/pltbrowser/pltbrowser.c:826 src/actionhelp.c:72
+#: plugins/gtkui/trkproperties.c:526 plugins/gtkui/trkproperties_artwork.c:498
+#: plugins/gtkui/widgets/w_pltbrowser.c:837 src/actionhelp.c:72
 msgid "Name"
 msgstr "Nimi"
 
 #: plugins/cocoaui/DesignMode/Widgets/PlaylistBrowser/PlaylistBrowserViewController.m:84
 #: plugins/cocoaui/DesignMode/Widgets/PlaylistBrowser/PlaylistBrowserViewController.m:109
-#: plugins/pltbrowser/pltbrowser.c:382 plugins/pltbrowser/pltbrowser.c:835
+#: plugins/gtkui/widgets/w_pltbrowser.c:378
+#: plugins/gtkui/widgets/w_pltbrowser.c:846
 msgid "Items"
 msgstr "alkiota"
 
 #: plugins/cocoaui/DesignMode/Widgets/PlaylistBrowser/PlaylistBrowserViewController.m:92
 #: plugins/cocoaui/DesignMode/Widgets/PlaylistBrowser/PlaylistBrowserViewController.m:113
 #: plugins/cocoaui/EditColumnWindowController.m:74
-#: plugins/cocoaui/Playlist/PlaylistViewController.m:452
+#: plugins/cocoaui/Playlist/PlaylistViewController.m:446
 #: plugins/cocoaui/Playlist/SearchViewController.m:46
 #: plugins/gtkui/playlist/mainplaylist.c:264
 #: plugins/gtkui/playlist/plcommon.c:82
 #: plugins/gtkui/playlist/searchplaylist.c:194
-#: plugins/pltbrowser/pltbrowser.c:383 plugins/pltbrowser/pltbrowser.c:840
-#: translation/extra.c:26
+#: plugins/gtkui/widgets/w_pltbrowser.c:379
+#: plugins/gtkui/widgets/w_pltbrowser.c:851 translation/extra.c:26
 msgid "Duration"
 msgstr "Kesto"
 
@@ -1240,29 +1277,30 @@ msgstr "Sarakkeet:"
 
 #: plugins/cocoaui/DesignMode/Widgets/PlaylistBrowser/PlaylistBrowserViewController.m:105
 #: plugins/cocoaui/EditColumnWindowController.m:67
-#: plugins/cocoaui/Playlist/PlaylistViewController.m:444
-#: plugins/gtkui/playlist/plcommon.c:74 plugins/pltbrowser/pltbrowser.c:381
+#: plugins/cocoaui/Playlist/PlaylistViewController.m:438
+#: plugins/gtkui/playlist/plcommon.c:74
+#: plugins/gtkui/widgets/w_pltbrowser.c:377
 msgid "Playing"
 msgstr "Soitetaan"
 
-#: plugins/cocoaui/DesignMode/Widgets/PlaylistBrowser/PlaylistBrowserViewController.m:385
-#: plugins/pltbrowser/pltbrowser.c:142
+#: plugins/cocoaui/DesignMode/Widgets/PlaylistBrowser/PlaylistBrowserViewController.m:393
+#: plugins/gtkui/widgets/w_pltbrowser.c:138
 msgid " (paused)"
 msgstr " (tauolla)"
 
-#: plugins/cocoaui/DesignMode/Widgets/PlaylistBrowser/PlaylistBrowserViewController.m:388
-#: plugins/pltbrowser/pltbrowser.c:145
+#: plugins/cocoaui/DesignMode/Widgets/PlaylistBrowser/PlaylistBrowserViewController.m:396
+#: plugins/gtkui/widgets/w_pltbrowser.c:141
 msgid " (stopped)"
 msgstr " (pysäytetty)"
 
-#: plugins/cocoaui/DesignMode/Widgets/PlaylistBrowser/PlaylistBrowserViewController.m:391
-#: plugins/pltbrowser/pltbrowser.c:148
+#: plugins/cocoaui/DesignMode/Widgets/PlaylistBrowser/PlaylistBrowserViewController.m:399
+#: plugins/gtkui/widgets/w_pltbrowser.c:144
 msgid " (playing)"
 msgstr " (toistaa)"
 
 #. NOTE: localizable because of the "d" suffix for days
-#: plugins/cocoaui/DesignMode/Widgets/PlaylistBrowser/PlaylistBrowserViewController.m:417
-#: plugins/pltbrowser/pltbrowser.c:189
+#: plugins/cocoaui/DesignMode/Widgets/PlaylistBrowser/PlaylistBrowserViewController.m:425
+#: plugins/gtkui/widgets/w_pltbrowser.c:185
 #, c-format
 msgid "%dd %d:%02d:%02d"
 msgstr "%d vrk %d:%02d:%02d"
@@ -1372,18 +1410,18 @@ msgid "<Missing Label>"
 msgstr "<Nimike puuttuu>"
 
 #: plugins/cocoaui/EditColumnWindowController.m:39
-#: plugins/cocoaui/Playlist/PlaylistViewController.m:642
+#: plugins/cocoaui/Playlist/PlaylistViewController.m:649
 #: plugins/gtkui/playlist/plcommon.c:758 plugins/gtkui/playlist/plcommon.c:898
 msgid "Add Column"
 msgstr "Lisää sarake"
 
 #: plugins/cocoaui/EditColumnWindowController.m:48
 #: plugins/cocoaui/ShellExecWindowController.m:315
-#: plugins/converter/converter.glade:817 plugins/converter/interface.c:418
 #: plugins/gtkui/deadbeef.glade:1961 plugins/gtkui/deadbeef.glade:7977
-#: plugins/gtkui/gtkui.c:639 plugins/gtkui/interface.c:1367
-#: plugins/gtkui/interface.c:3994 plugins/gtkui/widgets/w_tabs.c:190
-#: plugins/shellexecui/interface.c:163 plugins/shellexecui/shellexec.glade:245
+#: plugins/gtkui/gtkui.c:643 plugins/gtkui/interface.c:1367
+#: plugins/gtkui/interface.c:3994 plugins/gtkui/shellexecui/shellexec.glade:245
+#: plugins/gtkui/shellexecui/shellexecuiinterface.c:163
+#: plugins/gtkui/widgets/w_tabs.c:190
 msgid "Title:"
 msgstr "Nimi:"
 
@@ -1460,56 +1498,54 @@ msgstr "Oikea"
 msgid "Text color:"
 msgstr "Tekstin väri:"
 
-#: plugins/cocoaui/EqualizerWindowController.m:127
+#: plugins/cocoaui/EqualizerWindowController.m:106
 #: plugins/gtkui/deadbeef.glade:439 plugins/gtkui/interface.c:321
 msgid "Equalizer"
 msgstr "Taajuuskorjain"
 
 #. plugins/notify/notify.c
-#: plugins/cocoaui/EqualizerWindowController.m:137
+#: plugins/cocoaui/EqualizerWindowController.m:116
 #: plugins/cocoaui/Scriptable/ScriptableNodeEditorViewController.m:569
-#: plugins/gtkui/eq.c:320 translation/plugins.c:333
+#: plugins/gtkui/eq.c:309 translation/plugins.c:345
 #, no-c-format
 msgid "Enable"
 msgstr "Kytke päälle"
 
-#: plugins/cocoaui/EqualizerWindowController.m:141 plugins/gtkui/eq.c:329
+#: plugins/cocoaui/EqualizerWindowController.m:120 plugins/gtkui/eq.c:317
 msgid "Zero All"
 msgstr "Nolla kaikki"
 
-#: plugins/cocoaui/EqualizerWindowController.m:145 plugins/gtkui/eq.c:336
+#: plugins/cocoaui/EqualizerWindowController.m:124 plugins/gtkui/eq.c:324
 msgid "Zero Preamp"
 msgstr "Nollaa esivahvistin"
 
-#: plugins/cocoaui/EqualizerWindowController.m:149 plugins/gtkui/eq.c:343
+#: plugins/cocoaui/EqualizerWindowController.m:128 plugins/gtkui/eq.c:331
 msgid "Zero Bands"
 msgstr "Nollaa kanavat"
 
-#: plugins/cocoaui/EqualizerWindowController.m:153
-#: plugins/converter/converter.glade:1764 plugins/converter/interface.c:852
-#: plugins/gtkui/eq.c:350
+#: plugins/cocoaui/EqualizerWindowController.m:132 plugins/gtkui/eq.c:338
 msgid "Presets"
 msgstr "Esiasetukset"
 
-#: plugins/cocoaui/EqualizerWindowController.m:167 plugins/gtkui/eq.c:286
+#: plugins/cocoaui/EqualizerWindowController.m:146 plugins/gtkui/eq.c:275
 msgid "Load Preset"
 msgstr "Lataa esiasetus"
 
-#: plugins/cocoaui/EqualizerWindowController.m:170 plugins/gtkui/eq.c:278
+#: plugins/cocoaui/EqualizerWindowController.m:149 plugins/gtkui/eq.c:267
 msgid "Save Preset"
 msgstr "Tallenna esiasetus"
 
-#: plugins/cocoaui/EqualizerWindowController.m:173 plugins/gtkui/eq.c:294
+#: plugins/cocoaui/EqualizerWindowController.m:152 plugins/gtkui/eq.c:283
 msgid "Import Foobar2000 Preset"
 msgstr "Tuo Foobar2000 EQ Esiasetus"
 
-#: plugins/cocoaui/EqualizerWindowController.m:334 plugins/gtkui/eq.c:145
+#: plugins/cocoaui/EqualizerWindowController.m:298 plugins/gtkui/eq.c:128
 msgid "Save DeaDBeeF EQ Preset"
 msgstr "Tallenna DeaDBeeF EQ esiasetus"
 
 #: plugins/cocoaui/GroupByCustomWindowController.m:31
-#: plugins/cocoaui/Playlist/PlaylistViewController.m:652
-#: plugins/cocoaui/Playlist/PlaylistViewController.m:661
+#: plugins/cocoaui/Playlist/PlaylistViewController.m:659
+#: plugins/cocoaui/Playlist/PlaylistViewController.m:668
 #: plugins/gtkui/playlist/plcommon.c:926
 msgid "Group By"
 msgstr "Ryhmittele"
@@ -1656,27 +1692,33 @@ msgctxt "key"
 msgid "Space"
 msgstr "Välilyönti"
 
-#: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutConverter.m:125
+#. (keyboards of the Mac don't have it)
+#: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutConverter.m:121
+msgctxt "key"
+msgid "Menu"
+msgstr "Valikko"
+
+#: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutConverter.m:130
 msgctxt "key"
 msgid "Ctrl"
 msgstr "Ctrl"
 
-#: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutConverter.m:128
+#: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutConverter.m:133
 msgctxt "key"
 msgid "Alt"
 msgstr "Alt"
 
-#: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutConverter.m:131
+#: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutConverter.m:136
 msgctxt "key"
 msgid "Shift"
 msgstr "Vaihto"
 
-#: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutConverter.m:135
+#: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutConverter.m:140
 msgctxt "key"
 msgid "Win"
 msgstr "Win"
 
-#: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutConverter.m:137
+#: plugins/cocoaui/KeyboardShortcuts/KeyboardShortcutConverter.m:142
 msgctxt "key"
 msgid "Super"
 msgstr "Super"
@@ -1700,10 +1742,10 @@ msgstr "Palauta oletukset"
 #: plugins/cocoaui/Preferences/NetworkPreferencesViewController.m:171
 #: plugins/cocoaui/Scriptable/ScriptableNodeEditorViewController.m:102
 #: plugins/cocoaui/ShellExecWindowController.m:106
-#: plugins/cocoaui/TrackProperties/TrackPropertiesListViewController.m:242
-#: plugins/converter/converter.glade:1484 plugins/converter/interface.c:676
+#: plugins/cocoaui/TrackProperties/TrackPropertiesListViewController.m:215
 #: plugins/gtkui/deadbeef.glade:10849 plugins/gtkui/interface.c:5410
-#: plugins/shellexecui/interface.c:66 plugins/shellexecui/shellexec.glade:91
+#: plugins/gtkui/shellexecui/shellexec.glade:91
+#: plugins/gtkui/shellexecui/shellexecuiinterface.c:66
 msgid "Remove"
 msgstr "Poista"
 
@@ -1777,14 +1819,14 @@ msgstr "Lineaarinen asteikko"
 msgid "Cubic Scale"
 msgstr "Kuutiollinen asteikko"
 
-#: plugins/cocoaui/MainWindowController.m:429 plugins/gtkui/gtkui.c:200
-#: src/tf.c:2943
+#: plugins/cocoaui/MainWindowController.m:429 plugins/gtkui/gtkui.c:204
+#: src/tf.c:2942
 #, c-format
 msgid "1 day %d:%02d:%02d"
 msgstr "1 päivä %d:%02d:%02d"
 
-#: plugins/cocoaui/MainWindowController.m:432 plugins/gtkui/gtkui.c:203
-#: src/tf.c:2946
+#: plugins/cocoaui/MainWindowController.m:432 plugins/gtkui/gtkui.c:207
+#: src/tf.c:2945
 #, c-format
 msgid "%d days %d:%02d:%02d"
 msgstr "%d päivää %d:%02d:%02d"
@@ -1796,32 +1838,32 @@ msgid_plural "%d tracks"
 msgstr[0] "%d kappale"
 msgstr[1] "%d kappaletta"
 
-#: plugins/cocoaui/MainWindowController.m:454 plugins/gtkui/gtkui.c:248
+#: plugins/cocoaui/MainWindowController.m:454 plugins/gtkui/gtkui.c:252
 msgid "total playtime"
 msgstr "kokonaistoistoaika"
 
 #: plugins/cocoaui/MainWindowController.m:692
 #: plugins/cocoaui/MainWindowController.m:699
-#: plugins/cocoaui/MainWindowController.m:705 plugins/gtkui/gtkui.c:463
-#: plugins/gtkui/gtkui.c:468
+#: plugins/cocoaui/MainWindowController.m:705 plugins/gtkui/gtkui.c:467
+#: plugins/gtkui/gtkui.c:472
 msgid "Stopped"
 msgstr "Pysäytetty"
 
 #: plugins/cocoaui/MainWindowController.m:697
-#: plugins/cocoaui/MainWindowController.m:703 plugins/gtkui/gtkui.c:456
-#: plugins/gtkui/gtkui.c:467
+#: plugins/cocoaui/MainWindowController.m:703 plugins/gtkui/gtkui.c:460
+#: plugins/gtkui/gtkui.c:471
 msgid "Paused"
 msgstr "Tauko"
 
 #: plugins/cocoaui/MainWindowController.m:697
-#: plugins/cocoaui/MainWindowController.m:703 plugins/gtkui/gtkui.c:457
-#: plugins/gtkui/gtkui.c:467
+#: plugins/cocoaui/MainWindowController.m:703 plugins/gtkui/gtkui.c:461
+#: plugins/gtkui/gtkui.c:471
 msgid "bit"
 msgstr "bitti"
 
 #: plugins/cocoaui/MainWindowController.m:697
-#: plugins/cocoaui/MainWindowController.m:699 plugins/gtkui/gtkui.c:458
-#: plugins/gtkui/gtkui.c:464
+#: plugins/cocoaui/MainWindowController.m:699 plugins/gtkui/gtkui.c:462
+#: plugins/gtkui/gtkui.c:468
 msgid "selection playtime"
 msgstr "valinnan soittoaika"
 
@@ -1861,107 +1903,98 @@ msgstr "Tallennetaan…"
 #: plugins/cocoaui/MediaLibrary/MediaLibraryOutlineViewController.m:468
 #: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:159
 #: plugins/gtkui/medialib/medialibwidget.c:716
-#: plugins/gtkui/prefwin/prefwinplayback.c:90 src/main.c:599 src/playlist.c:564
-#: src/playlist.c:2954
+#: plugins/gtkui/prefwin/prefwinplayback.c:90 src/main.c:603 src/playlist.c:590
+#: src/playlist.c:2974
 msgid "Default"
 msgstr "Oletus"
 
-#: plugins/cocoaui/MediaLibrary/MediaLibraryOutlineViewController.m:674
-#: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:1137
-#: plugins/gtkui/trkproperties.c:657
-#, c-format
-msgid "+ %ld more item"
-msgid_plural "+ %ld more items"
-msgstr[0] "+ %ld kohde lisää"
-msgstr[1] "+ %ld kohdetta lisää"
-
-#: plugins/cocoaui/Platform/apple/DdbPlatform.m:41 translation/extra.c:44
+#: plugins/cocoaui/Platform/apple/DdbPlatform.m:49 translation/extra.c:44
 msgid "Finder"
 msgstr "Finder"
 
-#: plugins/cocoaui/Platform/apple/DdbPlatform.m:43
-#: plugins/cocoaui/Platform/linux/DdbPlatform.m:44
+#: plugins/cocoaui/Platform/apple/DdbPlatform.m:51
+#: plugins/cocoaui/Platform/linux/DdbPlatform.m:53
 msgid "Use Trash"
 msgstr "Käytä roskakoria"
 
-#: plugins/cocoaui/Platform/apple/DdbPlatform.m:44
-#: plugins/cocoaui/Platform/linux/DdbPlatform.m:45
+#: plugins/cocoaui/Platform/apple/DdbPlatform.m:52
+#: plugins/cocoaui/Platform/linux/DdbPlatform.m:54
 msgid "The file will be moved to the Trash."
 msgstr "Tiedosto siirretään roskakoriin."
 
-#: plugins/cocoaui/Platform/apple/DdbPlatform.m:45
-#: plugins/cocoaui/Platform/linux/DdbPlatform.m:46
+#: plugins/cocoaui/Platform/apple/DdbPlatform.m:53
+#: plugins/cocoaui/Platform/linux/DdbPlatform.m:55
 msgid "The files will be moved to the Trash."
 msgstr "Tiedostot siirretään roskakoriin."
 
-#: plugins/cocoaui/Platform/linux/DdbPlatform.m:42
-#: plugins/cocoaui/Platform/windows/DdbPlatform.m:43 translation/extra.c:45
+#: plugins/cocoaui/Platform/linux/DdbPlatform.m:51
+#: plugins/cocoaui/Platform/windows/DdbPlatform.m:52 translation/extra.c:45
 msgid "File Manager"
 msgstr "Tiedostonhallinta"
 
-#: plugins/cocoaui/Platform/windows/DdbPlatform.m:45
+#: plugins/cocoaui/Platform/windows/DdbPlatform.m:54
 msgid "Use Recycle Bin"
 msgstr "Käytä roskakoria"
 
-#: plugins/cocoaui/Platform/windows/DdbPlatform.m:46
+#: plugins/cocoaui/Platform/windows/DdbPlatform.m:55
 msgid "The file will be moved to the Recycle Bin."
 msgstr "Tiedosto siirretään roskakoriin."
 
-#: plugins/cocoaui/Platform/windows/DdbPlatform.m:47
+#: plugins/cocoaui/Platform/windows/DdbPlatform.m:56
 msgid "The files will be moved to the Recycle Bin."
 msgstr "Tiedostot siirretään roskakoriin."
 
-#: plugins/cocoaui/Playlist/PlaylistContentView.m:201
+#: plugins/cocoaui/Playlist/PlaylistContentView.m:219
 #: plugins/cocoaui/Playlist/PlaylistDropHandler.m:63
 #: plugins/cocoaui/Playlist/PlaylistDropHandler.m:208
 #: plugins/gtkui/fileman.c:375
 msgid "Drag & Drop"
 msgstr "Vedä ja pudota"
 
-#: plugins/cocoaui/Playlist/PlaylistViewController.m:446
+#: plugins/cocoaui/Playlist/PlaylistViewController.m:440
 #: plugins/gtkui/playlist/mainplaylist.c:261
 #: plugins/gtkui/playlist/searchplaylist.c:191
 msgid "Artist / Album"
 msgstr "Artisti / Albumi"
 
-#: plugins/cocoaui/Playlist/PlaylistViewController.m:450
+#: plugins/cocoaui/Playlist/PlaylistViewController.m:444
 #: plugins/cocoaui/Playlist/SearchViewController.m:44
 #: plugins/gtkui/playlist/mainplaylist.c:262
 #: plugins/gtkui/playlist/searchplaylist.c:192
 msgid "Track No"
 msgstr "Raita nro"
 
-#: plugins/cocoaui/Playlist/PlaylistViewController.m:451
+#: plugins/cocoaui/Playlist/PlaylistViewController.m:445
 msgid "Title / Track Artist"
 msgstr "Nimi / Kappaleen artisti"
 
-#: plugins/cocoaui/Playlist/PlaylistViewController.m:644
+#: plugins/cocoaui/Playlist/PlaylistViewController.m:651
 #: plugins/gtkui/playlist/plcommon.c:800 plugins/gtkui/playlist/plcommon.c:902
 msgid "Edit Column"
 msgstr "Muokkaa saraketta"
 
-#: plugins/cocoaui/Playlist/PlaylistViewController.m:645
+#: plugins/cocoaui/Playlist/PlaylistViewController.m:652
 #: plugins/gtkui/playlist/plcommon.c:906
 msgid "Remove Column"
 msgstr "Poista sarake"
 
-#: plugins/cocoaui/Playlist/PlaylistViewController.m:646
+#: plugins/cocoaui/Playlist/PlaylistViewController.m:653
 #: plugins/gtkui/playlist/plcommon.c:921
 msgid "Pin Groups When Scrolling"
 msgstr "Kiinnitä ryhmät vierittäessä"
 
-#: plugins/cocoaui/Playlist/PlaylistViewController.m:656
+#: plugins/cocoaui/Playlist/PlaylistViewController.m:663
 #: plugins/cocoaui/Preferences/MediaLibraryPreferencesViewController.m:44
 #: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:79
-#: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:236
+#: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:246
 #: plugins/gtkui/interface.c:2072 plugins/gtkui/playlist/plcommon.c:933
 #: plugins/gtkui/widgets/w_button.c:303 plugins/gtkui/widgets/w_spectrum.c:634
-#: translation/plugins.c:129
+#: translation/plugins.c:126
 #, no-c-format
 msgid "None"
 msgstr "Ei mitään"
 
-#: plugins/cocoaui/Playlist/PlaylistViewController.m:657
+#: plugins/cocoaui/Playlist/PlaylistViewController.m:664
 #: plugins/gtkui/playlist/plcommon.c:937
 msgid "Artist/Date/Album"
 msgstr "Artisti/Pvm/Albumi"
@@ -1985,7 +2018,7 @@ msgid "Custom visualization background color"
 msgstr "Mukautettu visualisoinnin taustaväri"
 
 #: plugins/cocoaui/Preferences/DspPreferencesViewController.m:48
-#: plugins/gtkui/dspconfig.c:192
+#: plugins/gtkui/dspconfig.c:201
 msgid "This is the active DSP chain. Changes here affect playback immediately."
 msgstr "Tämä on käytössä oleva DSP-ketju. Muutokset vaikuttavat toistoon heti."
 
@@ -1995,11 +2028,11 @@ msgid "New Preset"
 msgstr "Uusi esiasetus"
 
 #: plugins/cocoaui/Preferences/DspPreferencesViewController.m:103
-#: plugins/gtkui/dspconfig.c:82 plugins/gtkui/trkproperties.c:1267
+#: plugins/gtkui/dspconfig.c:82 plugins/gtkui/trkproperties.c:1247
 msgid "Name:"
 msgstr "Nimi:"
 
-#: plugins/cocoaui/Preferences/DspPreferencesViewController.m:207
+#: plugins/cocoaui/Preferences/DspPreferencesViewController.m:206
 #: plugins/gtkui/dspconfig.c:106
 msgid "Save as Preset"
 msgstr "Tallenna esiasetukseksi"
@@ -2029,7 +2062,7 @@ msgstr "Käsittele ID3v2 TPE2 -kehys albumin artistina yhtyeen sijaan"
 #: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:74
 #: plugins/gtkui/deadbeef.glade:4167 plugins/gtkui/interface.c:2329
 msgid "Display selection playback time in status bar"
-msgstr "Näytä valinnan toistoaika tehtäväpalkissa"
+msgstr "Näytä valinnan toistoaika tilapalkissa"
 
 #: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:79
 msgid "Show icon in the system tray"
@@ -2090,7 +2123,7 @@ msgid "Auto-name playlists when adding a single folder"
 msgstr "Nimeä soittolista automaattisesti lisättäessä yksittäinen kansio"
 
 #: plugins/cocoaui/Preferences/GuiPreferencesWindowController.m:134
-#: plugins/cocoaui/Utility/TrackContextMenu.m:159 plugins/gtkui/plmenu.c:609
+#: plugins/cocoaui/Utility/TrackContextMenu.m:160 plugins/gtkui/plmenu.c:604
 #: translation/plugins.c:183
 #, no-c-format
 msgid "Delete from Disk"
@@ -2203,8 +2236,8 @@ msgstr "Sisältötyypit"
 
 #. ReplayGain
 #: plugins/cocoaui/Preferences/PlaybackPreferencesViewController.m:70
-#: plugins/cocoaui/Utility/TrackContextMenu.m:116
-#: plugins/cocoaui/Utility/TrackContextMenu.m:132 translation/plugins.c:163
+#: plugins/cocoaui/Utility/TrackContextMenu.m:117
+#: plugins/cocoaui/Utility/TrackContextMenu.m:133 translation/plugins.c:163
 #, no-c-format
 msgid "ReplayGain"
 msgstr "ReplayGain"
@@ -2346,7 +2379,7 @@ msgstr "Näytä vain liitännäiset, joilla on asetuksia"
 #: plugins/cocoaui/Preferences/PreferencesWindowController.m:77
 #: plugins/cocoaui/Visualization/Scope/ScopeVisualizationViewController.m:175
 #: plugins/cocoaui/Visualization/Spectrogram/SpectrogramVisualizationViewController.m:297
-#: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:248
+#: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:258
 #: plugins/cocoaui/Visualization/Vectorscope/VectorscopeVisualizationViewController.m:252
 #: plugins/gtkui/deadbeef.glade:407 plugins/gtkui/deadbeef.glade:1370
 #: plugins/gtkui/deadbeef.glade:2343 plugins/gtkui/deadbeefapp.c:101
@@ -2579,21 +2612,21 @@ msgid "Unknown error"
 msgstr "Tuntematon virhe"
 
 #: plugins/cocoaui/Scriptable/ScriptableErrorViewer.m:25
-#: plugins/gtkui/scriptable/gtkScriptableListEditViewController.c:774
+#: plugins/gtkui/scriptable/gtkScriptableListEditViewController.c:789
 msgid "Preset with this name already exists."
 msgstr "Tämän niminen esiasetus on jo olemassa."
 
 #: plugins/cocoaui/Scriptable/ScriptableErrorViewer.m:26
 #: plugins/cocoaui/Scriptable/ScriptableErrorViewer.m:36
-#: plugins/gtkui/scriptable/gtkScriptableListEditViewController.c:775
-#: plugins/gtkui/scriptable/gtkScriptableListEditViewController.c:890
+#: plugins/gtkui/scriptable/gtkScriptableListEditViewController.c:790
+#: plugins/gtkui/scriptable/gtkScriptableListEditViewController.c:905
 msgid "Try a different name."
 msgstr "Kokeile toista nimeä."
 
 #: plugins/cocoaui/Scriptable/ScriptableErrorViewer.m:35
 #: plugins/cocoaui/TrackProperties/AddField/AddNewFieldWindowController.m:145
-#: plugins/gtkui/scriptable/gtkScriptableListEditViewController.c:889
-#: plugins/gtkui/trkproperties.c:1279
+#: plugins/gtkui/scriptable/gtkScriptableListEditViewController.c:904
+#: plugins/gtkui/trkproperties.c:1259
 msgid "This name is not allowed."
 msgstr "Tämä nimi ei ole sallittu."
 
@@ -2601,7 +2634,6 @@ msgstr "Tämä nimi ei ole sallittu."
 #: plugins/cocoaui/SplitViewMainWindow/MainWindowSidebarViewController.m:29
 #: plugins/cocoaui/SplitViewMainWindow/MainWindowSidebarViewController.m:31
 #: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:204
-#: plugins/converter/converter.glade:1501 plugins/converter/interface.c:680
 #: plugins/gtkui/medialib/medialibwidget.c:1154
 msgid "Configure"
 msgstr "Tee asetukset"
@@ -2611,7 +2643,7 @@ msgid "Duplicate"
 msgstr "Monista"
 
 #: plugins/cocoaui/Scriptable/ScriptableNodeEditorViewController.m:154
-#: plugins/cocoaui/TrackProperties/TrackPropertiesListViewController.m:373
+#: plugins/cocoaui/TrackProperties/TrackPropertiesListViewController.m:346
 #: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:198
 #: plugins/gtkui/deadbeef.glade:1736 plugins/gtkui/interface.c:1237
 #: plugins/gtkui/selpropertieswidget.c:94
@@ -2625,7 +2657,8 @@ msgstr "Ominaisuudet"
 #: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:371
 #: plugins/gtkui/scriptable/gtkScriptableListEditWindowController.c:108
 #: plugins/gtkui/scriptable/gtkScriptablePropertySheetEditWindowController.c:109
-#: plugins/shellexecui/interface.c:88 plugins/shellexecui/shellexec.glade:41
+#: plugins/gtkui/shellexecui/shellexec.glade:41
+#: plugins/gtkui/shellexecui/shellexecuiinterface.c:88
 msgid "Close"
 msgstr "Sulje"
 
@@ -2644,18 +2677,19 @@ msgid "Selecting Yes will discard your local changes."
 msgstr "Jos valitset Kyllä, paikalliset muutoksesi hylätään."
 
 #: plugins/cocoaui/Scriptable/ScriptableTableDataSource.m:55
-#: plugins/gtkui/scriptable/gtkScriptableListEditViewController.c:709
+#: plugins/gtkui/scriptable/gtkScriptableListEditViewController.c:724
 #, c-format
 msgid "%s (Copy)"
 msgstr "%s (kopio)"
 
 #: plugins/cocoaui/ShellExecWindowController.m:82
-#: plugins/shellexecui/interface.c:46 plugins/shellexecui/shellexec.glade:9
+#: plugins/gtkui/shellexecui/shellexec.glade:9
+#: plugins/gtkui/shellexecui/shellexecuiinterface.c:46
 msgid "Custom Shell Commands"
 msgstr "Mukautetut komentotulkkikomennot"
 
 #: plugins/cocoaui/ShellExecWindowController.m:230
-#: plugins/shellexecui/shellexecui.c:96
+#: plugins/gtkui/shellexecui/shellexecui.c:92
 msgid "Add Command"
 msgstr "Lisää komento"
 
@@ -2664,17 +2698,19 @@ msgid "New Command"
 msgstr "Uusi komento"
 
 #: plugins/cocoaui/ShellExecWindowController.m:250
-#: plugins/shellexecui/shellexecui.c:141
+#: plugins/gtkui/shellexecui/shellexecui.c:137
 msgid "This action will delete the selected shell command. Are you sure?"
 msgstr "Tämä toiminto poistaa valikoidun komentotulkkikomennon. Oletko varma?"
 
 #: plugins/cocoaui/ShellExecWindowController.m:311
-#: plugins/shellexecui/interface.c:185 plugins/shellexecui/shellexec.glade:323
+#: plugins/gtkui/shellexecui/shellexec.glade:323
+#: plugins/gtkui/shellexecui/shellexecuiinterface.c:185
 msgid "ID:"
 msgstr "Tunniste:"
 
 #: plugins/cocoaui/ShellExecWindowController.m:312
-#: plugins/shellexecui/interface.c:205 plugins/shellexecui/shellexec.glade:373
+#: plugins/gtkui/shellexecui/shellexec.glade:373
+#: plugins/gtkui/shellexecui/shellexecuiinterface.c:205
 msgid ""
 "Command ID, normally it should be something short, for example "
 "\"youtube_open\". It must be unique."
@@ -2683,17 +2719,20 @@ msgstr ""
 "\"youtube_open\" ja sen täytyy olla uniikki."
 
 #: plugins/cocoaui/ShellExecWindowController.m:316
-#: plugins/shellexecui/interface.c:197 plugins/shellexecui/shellexec.glade:351
+#: plugins/gtkui/shellexecui/shellexec.glade:351
+#: plugins/gtkui/shellexecui/shellexecuiinterface.c:197
 msgid "Free-form name, for example \"My Shell Command\""
 msgstr "Vapaamuotoinen nimi, esim. \"Minun komentotulkkikomentoni\""
 
 #: plugins/cocoaui/ShellExecWindowController.m:317
-#: plugins/shellexecui/interface.c:170 plugins/shellexecui/shellexec.glade:273
+#: plugins/gtkui/shellexecui/shellexec.glade:273
+#: plugins/gtkui/shellexecui/shellexecuiinterface.c:170
 msgid "Command:"
 msgstr "Komento:"
 
 #: plugins/cocoaui/ShellExecWindowController.m:318
-#: plugins/shellexecui/interface.c:182 plugins/shellexecui/shellexec.glade:301
+#: plugins/gtkui/shellexecui/shellexec.glade:301
+#: plugins/gtkui/shellexecui/shellexecuiinterface.c:182
 msgid ""
 "Arbitrary shell command. Will be executed in the shell context which the "
 "main application was started from. Title formatting can be used. Example: "
@@ -2704,52 +2743,62 @@ msgstr ""
 "käyttää. Esimerkiksi: xdg-open %D"
 
 #: plugins/cocoaui/ShellExecWindowController.m:323
-#: plugins/shellexecui/interface.c:208 plugins/shellexecui/shellexec.glade:404
+#: plugins/gtkui/shellexecui/shellexec.glade:404
+#: plugins/gtkui/shellexecui/shellexecuiinterface.c:208
 msgid "Single Tracks"
 msgstr "Yksittäiset raidat"
 
 #: plugins/cocoaui/ShellExecWindowController.m:323
-#: plugins/shellexecui/interface.c:211 plugins/shellexecui/shellexec.glade:402
+#: plugins/gtkui/shellexecui/shellexec.glade:402
+#: plugins/gtkui/shellexecui/shellexecuiinterface.c:211
 msgid "Works on single track."
 msgstr "Toimii yksittäisillä raidoilla"
 
 #: plugins/cocoaui/ShellExecWindowController.m:324
-#: plugins/shellexecui/interface.c:213 plugins/shellexecui/shellexec.glade:424
+#: plugins/gtkui/shellexecui/shellexec.glade:424
+#: plugins/gtkui/shellexecui/shellexecuiinterface.c:213
 msgid "Multiple Tracks"
 msgstr "Useat raidat"
 
 #: plugins/cocoaui/ShellExecWindowController.m:325
-#: plugins/shellexecui/interface.c:216 plugins/shellexecui/shellexec.glade:422
+#: plugins/gtkui/shellexecui/shellexec.glade:422
+#: plugins/gtkui/shellexecui/shellexecuiinterface.c:216
 msgid "Works on multiple tracks."
 msgstr "Toimii useilla raidoilla"
 
 #: plugins/cocoaui/ShellExecWindowController.m:327
-#: plugins/shellexecui/interface.c:218 plugins/shellexecui/shellexec.glade:444
+#: plugins/gtkui/shellexecui/shellexec.glade:444
+#: plugins/gtkui/shellexecui/shellexecuiinterface.c:218
 msgid "Local"
 msgstr "Paikallinen"
 
 #: plugins/cocoaui/ShellExecWindowController.m:327
-#: plugins/shellexecui/interface.c:221 plugins/shellexecui/shellexec.glade:442
+#: plugins/gtkui/shellexecui/shellexec.glade:442
+#: plugins/gtkui/shellexecui/shellexecuiinterface.c:221
 msgid "Works on local files."
 msgstr "Toimii paikallisilla tiedostoilla."
 
 #: plugins/cocoaui/ShellExecWindowController.m:328
-#: plugins/shellexecui/interface.c:223 plugins/shellexecui/shellexec.glade:464
+#: plugins/gtkui/shellexecui/shellexec.glade:464
+#: plugins/gtkui/shellexecui/shellexecuiinterface.c:223
 msgid "Remote"
 msgstr "Etä"
 
 #: plugins/cocoaui/ShellExecWindowController.m:329
-#: plugins/shellexecui/interface.c:226 plugins/shellexecui/shellexec.glade:462
+#: plugins/gtkui/shellexecui/shellexec.glade:462
+#: plugins/gtkui/shellexecui/shellexecuiinterface.c:226
 msgid "Works on remote files (e.g. http:// streams)"
 msgstr "Toimii etätiedostoilla (esim. http:// suoratoistot)"
 
 #: plugins/cocoaui/ShellExecWindowController.m:331
-#: plugins/shellexecui/interface.c:228 plugins/shellexecui/shellexec.glade:484
+#: plugins/gtkui/shellexecui/shellexec.glade:484
+#: plugins/gtkui/shellexecui/shellexecuiinterface.c:228
 msgid "Generic (Main Menu)"
 msgstr "Yleinen (Päävalikko)"
 
 #: plugins/cocoaui/ShellExecWindowController.m:332
-#: plugins/shellexecui/interface.c:231 plugins/shellexecui/shellexec.glade:482
+#: plugins/gtkui/shellexecui/shellexec.glade:482
+#: plugins/gtkui/shellexecui/shellexecuiinterface.c:231
 msgid "Item should appear in the main menu"
 msgstr "Kohteen pitäisi näkyä päävalikossa"
 
@@ -2764,27 +2813,29 @@ msgstr ""
 "versiossa."
 
 #: plugins/cocoaui/ShellExecWindowController.m:409
-#: plugins/shellexecui/interface.c:149 plugins/shellexecui/shellexec.glade:171
+#: plugins/gtkui/shellexecui/shellexec.glade:171
+#: plugins/gtkui/shellexecui/shellexecuiinterface.c:149
 msgid "Edit Command"
 msgstr "Muokkaa komentoa"
 
 #: plugins/cocoaui/ShellExecWindowController.m:442
-#: plugins/shellexecui/shellexecui.c:229
+#: plugins/gtkui/shellexecui/shellexecui.c:225
 msgid "ID must be non-empty and unique.\n"
 msgstr "Tunnisteen pitää olla uniikki, eikä sitä saa jättää tyhjäksi.\n"
 
 #: plugins/cocoaui/ShellExecWindowController.m:445
-#: plugins/shellexecui/shellexecui.c:235
+#: plugins/gtkui/shellexecui/shellexecui.c:231
 msgid "Title must be non-empty.\n"
 msgstr "Otsikko ei voi olla tyhjä.\n"
 
 #: plugins/cocoaui/ShellExecWindowController.m:448
-#: plugins/shellexecui/shellexecui.c:241
+#: plugins/gtkui/shellexecui/shellexecui.c:237
 msgid "Shell Command must be non-empty.\n"
 msgstr "Komentotulkkikomento ei voi olla tyhjä.\n"
 
 #: plugins/cocoaui/ShellExecWindowController.m:453
-#: plugins/shellexecui/shellexecui.c:248 plugins/shellexecui/shellexecui.c:252
+#: plugins/gtkui/shellexecui/shellexecui.c:244
+#: plugins/gtkui/shellexecui/shellexecui.c:248
 msgid "Invalid Values"
 msgstr "Virheellinen arvo"
 
@@ -2822,12 +2873,12 @@ msgid "Individual Values"
 msgstr "Yksittäiset arvot"
 
 #: plugins/cocoaui/TrackProperties/EditMultipleValues/EditMultipleValuesWindowController.m:132
-#: plugins/gtkui/trkproperties.c:1057
+#: plugins/gtkui/trkproperties.c:1037
 msgid "Item"
 msgstr "Kohde"
 
 #: plugins/cocoaui/TrackProperties/EditMultipleValues/EditMultipleValuesWindowController.m:140
-#: plugins/gtkui/trkproperties.c:1058
+#: plugins/gtkui/trkproperties.c:1038
 msgid "Field"
 msgstr "Kenttä"
 
@@ -2843,29 +2894,29 @@ msgstr "Erota useat arvot ;-merkillä."
 msgid "Field value:"
 msgstr "Kentän arvo:"
 
-#: plugins/cocoaui/TrackProperties/TrackPropertiesListViewController.m:197
-#: plugins/gtkui/selpropertieswidget.c:332 plugins/gtkui/trkproperties.c:537
-#: plugins/gtkui/trkproperties.c:550
+#: plugins/cocoaui/TrackProperties/TrackPropertiesListViewController.m:170
+#: plugins/gtkui/selpropertieswidget.c:332 plugins/gtkui/trkproperties.c:527
+#: plugins/gtkui/trkproperties.c:540
 msgid "Value"
 msgstr "Arvo"
 
-#: plugins/cocoaui/TrackProperties/TrackPropertiesListViewController.m:239
+#: plugins/cocoaui/TrackProperties/TrackPropertiesListViewController.m:212
 #: plugins/gtkui/deadbeef.glade:10840 plugins/gtkui/interface.c:5406
 msgid "Edit in Place"
 msgstr "Muokkaa (näkymässä)"
 
-#: plugins/cocoaui/TrackProperties/TrackPropertiesListViewController.m:245
+#: plugins/cocoaui/TrackProperties/TrackPropertiesListViewController.m:218
 #: plugins/gtkui/deadbeef.glade:303 plugins/gtkui/deadbeef.glade:10858
 #: plugins/gtkui/interface.c:258 plugins/gtkui/interface.c:5414
 msgid "Crop"
 msgstr "Rajaa"
 
-#: plugins/cocoaui/TrackProperties/TrackPropertiesListViewController.m:271
+#: plugins/cocoaui/TrackProperties/TrackPropertiesListViewController.m:244
 #: plugins/gtkui/deadbeef.glade:10867 plugins/gtkui/interface.c:5418
 msgid "Add New Field…"
 msgstr "Lisää uusi kenttä…"
 
-#: plugins/cocoaui/TrackProperties/TrackPropertiesListViewController.m:364
+#: plugins/cocoaui/TrackProperties/TrackPropertiesListViewController.m:337
 #: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:191
 #: plugins/gtkui/deadbeef.glade:1582 plugins/gtkui/interface.c:1191
 #: plugins/gtkui/selpropertieswidget.c:98
@@ -2873,8 +2924,8 @@ msgstr "Lisää uusi kenttä…"
 msgid "Metadata"
 msgstr "Metatiedot"
 
-#: plugins/cocoaui/TrackProperties/TrackPropertiesListViewController.m:448
-#: plugins/gtkui/trkproperties.c:328
+#: plugins/cocoaui/TrackProperties/TrackPropertiesListViewController.m:421
+#: plugins/gtkui/trkproperties.c:318
 msgid "[Multiple Values] "
 msgstr "[Useita arvoja] "
 
@@ -2941,7 +2992,7 @@ msgstr "Poista APEv2"
 
 #: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:323
 #: plugins/gtkui/deadbeef.glade:9221 plugins/gtkui/interface.c:4630
-#: translation/plugins.c:452
+#: translation/plugins.c:454
 #, no-c-format
 msgid "ID3v2 version"
 msgstr "ID3v2 versio"
@@ -3091,7 +3142,7 @@ msgid "No artwork found."
 msgstr "Kansikuvaa ei löytynyt."
 
 #: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:969
-#: plugins/gtkui/trkproperties.c:567
+#: plugins/gtkui/trkproperties.c:557
 msgid "[Multiple Values]"
 msgstr "[Useita arvoja]"
 
@@ -3099,19 +3150,20 @@ msgstr "[Useita arvoja]"
 msgid "[Nothing Selected]"
 msgstr "[Ei valintaa]"
 
-#: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:1141
-#: plugins/gtkui/trkproperties.c:653
+#: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:1090
+#: plugins/gtkui/trkproperties.c:636
 #, c-format
 msgid "The tags of %ld file couldn't be written."
 msgid_plural "The tags of %ld files couldn't be written."
 msgstr[0] "%ld tiedoston tageja ei voitu kirjoittaa."
 msgstr[1] "%ld tiedoston tageja ei voitu kirjoittaa."
 
-#: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:1249
+#: plugins/cocoaui/TrackProperties/TrackPropertiesWindowController.m:1174
 msgid "Save changes?"
 msgstr "Tallennetaanko muutokset?"
 
-#: plugins/cocoaui/Utility/BrowseButton.m:35 plugins/converter/convgui.c:723
+#: plugins/cocoaui/Utility/BrowseButton.m:35
+#: plugins/gtkui/converter/converterui.c:788
 msgid "Select Folder…"
 msgstr "Valitse kansio…"
 
@@ -3120,7 +3172,7 @@ msgid "Open File…"
 msgstr "Avaa tiedosto…"
 
 #: plugins/cocoaui/Utility/DeletePlaylistConfirmationController.m:17
-#: plugins/gtkui/gtkui.c:669
+#: plugins/gtkui/gtkui.c:673
 msgid "Removing Playlist"
 msgstr "Poistetaan soittolistaa"
 
@@ -3130,7 +3182,7 @@ msgid "Do you really want to remove the playlist '%@'?"
 msgstr "Haluatko varmasti poistaa soittolistan '%@'?"
 
 #: plugins/cocoaui/Utility/FileManagerOpener.m:100
-#: plugins/cocoaui/Utility/TrackContextMenu.m:156
+#: plugins/cocoaui/Utility/TrackContextMenu.m:157
 #, objc-format
 msgid "Show in %@"
 msgstr "Näytä sovelluksessa %@"
@@ -3159,12 +3211,12 @@ msgstr[0] ""
 msgstr[1] ""
 "Haluatko varmasti näyttää %u kansiota? Jokainen kansio avaa oman ikkunansa."
 
-#: plugins/cocoaui/Utility/PlaylistContextMenu.m:49 plugins/gtkui/pltmenu.c:148
+#: plugins/cocoaui/Utility/PlaylistContextMenu.m:49 plugins/gtkui/pltmenu.c:170
 msgid "Add New Playlist"
 msgstr "Lisää Uusi Soittolista"
 
-#: plugins/cocoaui/Utility/PlaylistContextMenu.m:51 plugins/gtkui/gtkui.c:636
-#: plugins/gtkui/pltmenu.c:133
+#: plugins/cocoaui/Utility/PlaylistContextMenu.m:51 plugins/gtkui/gtkui.c:640
+#: plugins/gtkui/pltmenu.c:155
 msgid "Rename Playlist"
 msgstr "Nimeä Soittolista"
 
@@ -3172,11 +3224,12 @@ msgstr "Nimeä Soittolista"
 msgid "Delete Playlist"
 msgstr "Poista soittolista"
 
-#: plugins/cocoaui/Utility/PlaylistContextMenu.m:56 plugins/gtkui/pltmenu.c:157
-msgid "Enable Autosort"
-msgstr "Kytke Automaattijärjestys Päälle"
+#: plugins/cocoaui/Utility/PlaylistContextMenu.m:56
+#: plugins/cocoaui/Utility/PlaylistContextMenu.m:58 plugins/gtkui/pltmenu.c:179
+msgid "Autosort"
+msgstr "Automaattijärjestys"
 
-#: plugins/cocoaui/Utility/PlaylistContextMenu.m:58 plugins/gtkui/pltmenu.c:158
+#: plugins/cocoaui/Utility/PlaylistContextMenu.m:57 plugins/gtkui/pltmenu.c:180
 msgid ""
 "Re-apply the last sort you chose every time when adding new files to this "
 "playlist"
@@ -3184,73 +3237,89 @@ msgstr ""
 "Käytä viimeksi valittua järjestystä uudelleen aina, kun tähän soittolistaan "
 "lisätään uusia tiedostoja"
 
+#: plugins/cocoaui/Utility/PlaylistContextMenu.m:61 plugins/gtkui/pltmenu.c:108
+msgid "Entire Playlist"
+msgstr "Koko soittolista"
+
+#: plugins/cocoaui/Utility/PlaylistContextMenu.m:62 plugins/gtkui/pltmenu.c:108
+msgid "Only New Tracks"
+msgstr "Vain uudet kappaleet"
+
 #: plugins/cocoaui/Utility/RenamePlaylistViewController.m:23
 msgid "Rename playlist:"
 msgstr "Nimeä soittolista uudelleen:"
 
-#: plugins/cocoaui/Utility/TrackContextMenu.m:113 plugins/gtkui/plmenu.c:521
-#: translation/plugins.c:471
+#: plugins/cocoaui/Utility/TrackContextMenu.m:114 plugins/gtkui/plmenu.c:516
+#: translation/plugins.c:473
 #, no-c-format
 msgid "Reload Metadata"
 msgstr "Uudelleenlataa Metadata"
 
-#: plugins/cocoaui/Utility/TrackContextMenu.m:121 translation/plugins.c:173
+#: plugins/cocoaui/Utility/TrackContextMenu.m:122 translation/plugins.c:173
 #, no-c-format
 msgid "Scan Per-File Track Gain If Not Scanned"
 msgstr "Skannaa Tiedostokohtainen Kappaleen Vahvistus Jos Ei Vielä Skannattu"
 
-#: plugins/cocoaui/Utility/TrackContextMenu.m:123 translation/plugins.c:171
+#: plugins/cocoaui/Utility/TrackContextMenu.m:124 translation/plugins.c:171
 #, no-c-format
 msgid "Scan Per-File Track Gain"
 msgstr "Skannaa Tiedostokohtainen Kappaleen Vahvistus"
 
-#: plugins/cocoaui/Utility/TrackContextMenu.m:125 translation/plugins.c:169
+#: plugins/cocoaui/Utility/TrackContextMenu.m:126 translation/plugins.c:169
 #, no-c-format
 msgid "Scan Selection as Single Album"
 msgstr "Skannaa Valinta Yksittäisenä Albumina"
 
-#: plugins/cocoaui/Utility/TrackContextMenu.m:127 translation/plugins.c:167
+#: plugins/cocoaui/Utility/TrackContextMenu.m:128 translation/plugins.c:167
 #, no-c-format
 msgid "Scan Selection as Albums (By Tags)"
 msgstr "Skannaa Valinta Albumeina (Tagien Perusteella)"
 
-#: plugins/cocoaui/Utility/TrackContextMenu.m:129 translation/plugins.c:165
+#: plugins/cocoaui/Utility/TrackContextMenu.m:130 translation/plugins.c:165
 #, no-c-format
 msgid "Remove ReplayGain Information"
 msgstr "Poista ReplayGain Informaatio"
 
-#: plugins/cocoaui/Utility/TrackContextMenu.m:137 plugins/gtkui/plmenu.c:479
+#: plugins/cocoaui/Utility/TrackContextMenu.m:138 plugins/gtkui/plmenu.c:474
 msgid "Play Next"
 msgstr "Soita seuraavaksi"
 
-#: plugins/cocoaui/Utility/TrackContextMenu.m:140 plugins/gtkui/plmenu.c:484
+#: plugins/cocoaui/Utility/TrackContextMenu.m:141 plugins/gtkui/plmenu.c:479
 msgid "Play Later"
 msgstr "Soita myöhemmin"
 
-#: plugins/cocoaui/Utility/TrackContextMenu.m:143 plugins/gtkui/plmenu.c:489
-#: translation/plugins.c:533
+#: plugins/cocoaui/Utility/TrackContextMenu.m:144 plugins/gtkui/plmenu.c:484
+#: translation/plugins.c:535
 #, no-c-format
 msgid "Remove from Playback Queue"
 msgstr "Poista toistojonosta"
 
-#: plugins/cocoaui/Utility/TrackContextMenu.m:146
+#: plugins/cocoaui/Utility/TrackContextMenu.m:147
 #: plugins/gtkui/deadbeef.glade:282 plugins/gtkui/interface.c:250
-#: plugins/gtkui/plmenu.c:596
+#: plugins/gtkui/plmenu.c:591
 msgid "Remove From Playlist"
 msgstr "Poista soittolistalta"
 
-#: plugins/cocoaui/Utility/TrackFileDeleter.m:162
+#: plugins/cocoaui/Utility/TrackFileDeleter.m:113
+#: plugins/gtkui/gtkui_deletefromdisk.c:133
+#, c-format
+msgid "%u file couldn't be deleted."
+msgid_plural "%u files couldn't be deleted."
+msgstr[0] "%u tiedostoa ei voitu poistaa."
+msgstr[1] "%u tiedostoa ei voitu poistaa."
+
+#: plugins/cocoaui/Utility/TrackFileDeleter.m:190
 msgid "Do you really want to delete the selected file?"
 msgstr "Haluatko varmasti poistaa valitun tiedoston?"
 
-#: plugins/cocoaui/Utility/TrackFileDeleter.m:165
+#: plugins/cocoaui/Utility/TrackFileDeleter.m:193
 #, c-format
 msgid "Do you really want to delete %u selected file?"
 msgid_plural "Do you really want to delete all %u selected files?"
 msgstr[0] "Haluatko varmasti poistaa %u valitun tiedoston?"
 msgstr[1] "Haluatko varmasti poistaa kaikki %u valittua tiedostoa?"
 
-#: plugins/cocoaui/Utility/TrackFileDeleter.m:169
+#: plugins/cocoaui/Utility/TrackFileDeleter.m:197
 #, c-format
 msgid "Do you really want to delete %u file from the current playlist?"
 msgid_plural ""
@@ -3259,24 +3328,24 @@ msgstr[0] "Haluatko varmasti poistaa %u tiedoston nykyisestä soittolistasta?"
 msgstr[1] ""
 "Haluatko varmasti poistaa kaikki %u tiedostoa nykyisestä soittolistasta?"
 
-#: plugins/cocoaui/Utility/TrackFileDeleter.m:172
+#: plugins/cocoaui/Utility/TrackFileDeleter.m:200
 msgid "Do you really want to delete the currently playing file?"
 msgstr "Haluatko varmasti poistaa parhaillaan soivan tiedoston?"
 
-#: plugins/cocoaui/Utility/TrackFileDeleter.m:179
+#: plugins/cocoaui/Utility/TrackFileDeleter.m:207
 msgid "The file will be deleted permanently."
 msgstr "Tiedosto poistetaan pysyvästi."
 
-#: plugins/cocoaui/Utility/TrackFileDeleter.m:179
+#: plugins/cocoaui/Utility/TrackFileDeleter.m:207
 msgid "The files will be deleted permanently."
 msgstr "Tiedostot poistetaan pysyvästi."
 
-#: plugins/cocoaui/Utility/TrackFileDeleter.m:187
-#: plugins/gtkui/gtkui_deletefromdisk.c:65
+#: plugins/cocoaui/Utility/TrackFileDeleter.m:215
+#: plugins/gtkui/gtkui_deletefromdisk.c:64
 msgid "Delete Files from Disk"
 msgstr "Poista tiedostot levyltä"
 
-#: plugins/cocoaui/Utility/TrackFileDeleter.m:189
+#: plugins/cocoaui/Utility/TrackFileDeleter.m:217
 msgid "(This dialog can be turned off in the Settings)"
 msgstr "(Tämän ikkunan voi poistaa käytöstä asetuksista)"
 
@@ -3317,14 +3386,14 @@ msgid "Multichannel"
 msgstr "Monikanavainen"
 
 #: plugins/cocoaui/Visualization/Scope/ScopeVisualizationViewController.m:160
-#: plugins/gtkui/widgets/w_scope.c:570 src/playlist.c:3640
+#: plugins/gtkui/widgets/w_scope.c:570 src/playlist.c:3660
 msgid "Mono"
 msgstr "Mono"
 
 #: plugins/cocoaui/Visualization/Scope/ScopeVisualizationViewController.m:162
 #: plugins/cocoaui/Visualization/Vectorscope/VectorscopeVisualizationViewController.m:224
 #: plugins/gtkui/widgets/w_scope.c:581
-#: plugins/gtkui/widgets/w_vectorscope.c:1188 translation/plugins.c:404
+#: plugins/gtkui/widgets/w_vectorscope.c:1188 translation/plugins.c:406
 #, no-c-format
 msgid "Auto"
 msgstr "Automaattinen"
@@ -3453,73 +3522,73 @@ msgstr "Käytä mukautettua huippujen väriä"
 msgid "Use custom bar color"
 msgstr "Käytä mukautettua palkkien väriä"
 
-#: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:226
+#: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:236
 #: plugins/cocoaui/Visualization/Vectorscope/VectorscopeVisualizationViewController.m:219
 #: plugins/gtkui/widgets/w_vectorscope.c:1176
 msgid "Mode"
 msgstr "Tila"
 
-#: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:227
+#: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:237
 #: plugins/gtkui/widgets/w_spectrum.c:629
 msgid "Gap Size"
 msgstr "Välin koko"
 
-#: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:232
+#: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:242
 #: plugins/gtkui/widgets/w_spectrum.c:616
 msgid "Discrete Frequencies"
 msgstr "Diskreetit taajuudet"
 
-#: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:233
+#: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:243
 #: plugins/gtkui/widgets/w_spectrum.c:619
 msgid "1/12 Octave Bands"
 msgstr "1/12 oktaavin kaistat"
 
-#: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:234
+#: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:244
 #: plugins/gtkui/widgets/w_spectrum.c:622
 msgid "1/24 Octave Bands"
 msgstr "1/24 oktaavin kaistat"
 
-#: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:237
+#: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:247
 #: plugins/gtkui/widgets/w_spectrum.c:637
 msgid "1/2 Bar"
 msgstr "1/2 palkki"
 
-#: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:238
+#: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:248
 #: plugins/gtkui/widgets/w_spectrum.c:640
 msgid "1/3 Bar"
 msgstr "1/3 palkki"
 
-#: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:239
+#: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:249
 #: plugins/gtkui/widgets/w_spectrum.c:643
 msgid "1/4 Bar"
 msgstr "1/4 palkki"
 
-#: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:240
+#: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:250
 #: plugins/gtkui/widgets/w_spectrum.c:646
 msgid "1/5 Bar"
 msgstr "1/5 palkki"
 
-#: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:241
+#: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:251
 #: plugins/gtkui/widgets/w_spectrum.c:649
 msgid "1/6 Bar"
 msgstr "1/6 palkki"
 
-#: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:242
+#: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:252
 #: plugins/gtkui/widgets/w_spectrum.c:652
 msgid "1/7 Bar"
 msgstr "1/7 palkki"
 
-#: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:243
+#: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:253
 #: plugins/gtkui/widgets/w_spectrum.c:655
 msgid "1/8 Bar"
 msgstr "1/8 palkki"
 
-#: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:244
+#: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:254
 #: plugins/gtkui/widgets/w_spectrum.c:658
 msgid "1/9 Bar"
 msgstr "1/9 palkki"
 
-#: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:245
+#: plugins/cocoaui/Visualization/SpectrumAnalyzer/SpectrumAnalyzerVisualizationViewController.m:255
 #: plugins/gtkui/widgets/w_spectrum.c:661
 msgid "1/10 Bar"
 msgstr "1/10 palkki"
@@ -3612,256 +3681,6 @@ msgstr "Jälkihehku"
 msgid "Correlation Meter"
 msgstr "Korrelaatiomittari"
 
-#: plugins/converter/converter.glade:258 plugins/converter/interface.c:140
-msgid "Output file name:"
-msgstr "Ulostulotiedoston nimi:"
-
-#: plugins/converter/converter.glade:289 plugins/converter/interface.c:151
-msgid ""
-"Extension (e.g. .mp3) will be appended automatically.\n"
-"Leave the field empty for default ([%tracknumber%. ][%artist% - ]%title%)."
-msgstr ""
-"Tiedostopääte (esim. .mp3) lisätään tiedostonimen loppuun automaattisesti.\n"
-"Jätä kenttä tyhjäksi oletusasetusta käyttääksesi ([%tracknumber%. ][%artist% "
-"- ]%title%)."
-
-#: plugins/converter/converter.glade:529 plugins/converter/interface.c:211
-msgid "Number of threads:"
-msgstr "Säikeiden määrä:"
-
-#: plugins/converter/converter.glade:612
-msgid ""
-"Keep source format\n"
-"8-bit signed int\n"
-"16-bit signed int\n"
-"24-bit signed int\n"
-"32-bit signed int\n"
-"32-bit float"
-msgstr ""
-"Pidä lähteen tiedostomuoto\n"
-"8 bit signed int\n"
-"16 bit signed int\n"
-"24 bit signed int\n"
-"32 bit signed int\n"
-"32 bit float"
-
-#: plugins/converter/converter.glade:670
-msgid ""
-"Skip\n"
-"Prompt\n"
-"Overwrite"
-msgstr ""
-"Ohita\n"
-"Kehote\n"
-"Ylikirjoita"
-
-#: plugins/converter/converter.glade:741 plugins/converter/interface.c:402
-msgid "Edit Encoder Preset"
-msgstr "Muokkaa enkooderin esiasetusta"
-
-#: plugins/converter/converter.glade:846 plugins/converter/interface.c:425
-msgid "Untitled Encoder"
-msgstr "Nimeämätön enkooderi"
-
-#: plugins/converter/converter.glade:874 plugins/converter/interface.c:433
-msgid "Output file extension:"
-msgstr "Ulostulon tiedostopääte:"
-
-#: plugins/converter/converter.glade:899 plugins/converter/interface.c:440
-msgid "E.g. mp3"
-msgstr "Esim. mp3"
-
-#: plugins/converter/converter.glade:932 plugins/converter/interface.c:448
-msgid "Command line:"
-msgstr "Komentorivi:"
-
-#: plugins/converter/converter.glade:963 plugins/converter/interface.c:459
-#, c-format
-msgid ""
-"Example: lame - %o\n"
-"%i for input file, %o for output file, - for stdin"
-msgstr ""
-"Esimerkki: lame - %o\n"
-"%i on sisääntulotiedosto, %o on ulostulotiedosto, - on stdin"
-
-#: plugins/converter/converter.glade:1014 plugins/converter/interface.c:469
-#, c-format
-msgid ""
-"<small>%o - output file name\n"
-"%i - temporary input file name</small>"
-msgstr ""
-"<small>%o - ulostulotiedoston nimi\n"
-"%i - väliaikaisen sisääntulotiedoston nimi</small>"
-
-#: plugins/converter/converter.glade:1046 plugins/converter/interface.c:478
-msgid "Method:"
-msgstr "Menetelmä:"
-
-#: plugins/converter/converter.glade:1071
-msgid ""
-"Pipe\n"
-"Temp File\n"
-"Source File"
-msgstr ""
-"Putki\n"
-"Väliaikaistiedosto\n"
-"Lähdetiedosto"
-
-#: plugins/converter/converter.glade:1124 plugins/converter/interface.c:504
-msgid "APEv2"
-msgstr "APEv2"
-
-#: plugins/converter/converter.glade:1146 plugins/converter/interface.c:510
-msgid "ID3v1"
-msgstr "ID3v1"
-
-#: plugins/converter/converter.glade:1168 plugins/converter/interface.c:516
-msgid "OggVorbis"
-msgstr "Ogg Vorbis"
-
-#: plugins/converter/converter.glade:1190 plugins/converter/interface.c:522
-msgid "FLAC"
-msgstr "FLAC"
-
-#: plugins/converter/converter.glade:1218 plugins/converter/interface.c:534
-msgid "ID3v2"
-msgstr "ID3v2"
-
-#: plugins/converter/converter.glade:1261 plugins/converter/interface.c:544
-msgid "MP4"
-msgstr "MP4"
-
-#: plugins/converter/converter.glade:1286 plugins/converter/interface.c:550
-msgid "<b>Tag writer</b>"
-msgstr "<b>Tagikirjoittaja</b>"
-
-#: plugins/converter/converter.glade:1327 plugins/converter/interface.c:637
-msgid "DSP Preset Editor"
-msgstr "DSP-esiasetuksen muokkain"
-
-#: plugins/converter/converter.glade:1432 plugins/converter/interface.c:660
-msgid "Untitled DSP Preset"
-msgstr "Nimeämätön DSP-esiasetus"
-
-#: plugins/converter/converter.glade:1631 plugins/converter/interface.c:781
-#: plugins/gtkui/deadbeef.glade:8856 plugins/gtkui/interface.c:4466
-msgid "Select DSP Plugin"
-msgstr "Valitse DSP-liitännäinen"
-
-#: plugins/converter/converter.glade:1707 plugins/converter/convgui.c:1530
-#: plugins/converter/interface.c:797 plugins/gtkui/deadbeef.glade:8932
-#: plugins/gtkui/interface.c:4482
-msgid "Plugin"
-msgstr "Liitännäinen"
-
-#: plugins/converter/convgui.c:98 shared/scriptable/scriptable_localized.h:106
-#, c-format
-msgid "[Built-in] %s"
-msgstr "[Sisäänrakennettu] %s"
-
-#: plugins/converter/convgui.c:162
-msgid "Converter Warning"
-msgstr "Muuntimen varoitus"
-
-#: plugins/converter/convgui.c:341
-msgid "Please select encoder"
-msgstr "Valitse koodekki"
-
-#: plugins/converter/convgui.c:343
-msgid "Converter Error"
-msgstr "Muuntimen virhe"
-
-#: plugins/converter/convgui.c:995
-msgid "Failed to save encoder preset"
-msgstr "Enkooderin esiasetuksen tallentaminen epäonnistui."
-
-#: plugins/converter/convgui.c:997 plugins/converter/convgui.c:1566
-msgid ""
-"Check preset folder permissions, try to pick different title, or free up "
-"some disk space"
-msgstr ""
-"Tarkista esiasetuskansion käyttöoikeudet, yritä keksiä toinen nimi tai "
-"vapauta levytilaa."
-
-#: plugins/converter/convgui.c:997 plugins/converter/convgui.c:1566
-msgid "Preset with the same name already exists. Try to pick another title."
-msgstr "Esiasetus samalla nimellä on jo olemassa. Yritä keksiä toinen nimi."
-
-#: plugins/converter/convgui.c:998 plugins/converter/convgui.c:1567
-#: plugins/gtkui/actionhandlers.c:553 plugins/gtkui/ctmapping.c:203
-#: plugins/gtkui/ctmapping.c:231 plugins/gtkui/ctmapping.c:263
-msgid "Error"
-msgstr "Virhe"
-
-#: plugins/converter/convgui.c:1052 plugins/converter/convgui.c:1196
-msgid "Add New Encoder"
-msgstr "Lisää uusi enkooderi"
-
-#: plugins/converter/convgui.c:1082
-msgid "Edit Encoder"
-msgstr "Muokkaa enkooderia"
-
-#: plugins/converter/convgui.c:1114 plugins/converter/convgui.c:1708
-msgid "Remove Preset"
-msgstr "Poista esiasetus"
-
-#: plugins/converter/convgui.c:1116 plugins/converter/convgui.c:1710
-msgid "This action will delete the selected preset. Are you sure?"
-msgstr "Tämä toiminto poistaa valikoidun esiasetuksen. Oletko varma?"
-
-#: plugins/converter/convgui.c:1117 plugins/converter/convgui.c:1711
-#: plugins/gtkui/actionhandlers.c:608 plugins/gtkui/gtkui.c:674
-#: plugins/gtkui/gtkui.c:1802 plugins/gtkui/gtkui_deletefromdisk.c:71
-#: plugins/gtkui/hotkeys.c:840 plugins/gtkui/prefwin/prefwin.c:141
-#: plugins/gtkui/trkproperties.c:161 plugins/gtkui/trkproperties.c:663
-msgid "Warning"
-msgstr "Varoitus"
-
-#: plugins/converter/convgui.c:1211
-msgid "Encoders"
-msgstr "Enkooderit"
-
-#: plugins/converter/convgui.c:1286
-msgid "Add Plugin to DSP Chain"
-msgstr "Lisää liitännäinen DSP-ketjuun"
-
-#: plugins/converter/convgui.c:1565
-msgid "Failed to save DSP preset"
-msgstr "DSP-esiasetuksen tallennus epäonnistui"
-
-#: plugins/converter/convgui.c:1629 plugins/converter/convgui.c:1674
-msgid "New DSP Preset"
-msgstr "Uusi DSP-esiasetus"
-
-#: plugins/converter/convgui.c:1758
-msgid "Edit DSP Preset"
-msgstr "Muokkaa DSP-esiasetusta"
-
-#: plugins/converter/convgui.c:1778 shared/scriptable/scriptable_localized.h:80
-msgid "DSP Presets"
-msgstr "DSP-esiasetukset"
-
-#: plugins/converter/interface.c:485
-msgid "Pipe"
-msgstr "Putki"
-
-#: plugins/converter/interface.c:486
-msgid "Temp File"
-msgstr "Väliaikaistiedosto"
-
-#: plugins/converter/interface.c:487
-msgid "Source File"
-msgstr "Lähdetiedosto"
-
-#: plugins/converter/support.c:90 plugins/converter/support.c:114
-#: plugins/gtkui/support.c:91 plugins/gtkui/support.c:115
-#: plugins/lyrics/support.c:90 plugins/lyrics/support.c:114
-#: plugins/pltbrowser/support.c:90 plugins/pltbrowser/support.c:114
-#: plugins/shellexecui/support.c:90 plugins/shellexecui/support.c:114
-#, c-format
-msgid "Couldn't find pixmap file: %s"
-msgstr "Bittikarttatiedostoa ei löydetty: %s"
-
 #: plugins/gtkui/actionhandlers.c:61
 msgid "Open File(s)…"
 msgstr "Avaa tiedosto(ja)…"
@@ -3878,24 +3697,97 @@ msgstr "Lisää kansio(ita) soittolistalle…"
 msgid "help.txt"
 msgstr "help.txt"
 
-#: plugins/gtkui/actionhandlers.c:619
+#: plugins/gtkui/actionhandlers.c:554 plugins/gtkui/ctmapping.c:203
+#: plugins/gtkui/ctmapping.c:231 plugins/gtkui/ctmapping.c:263
+#: plugins/gtkui/eq.c:149
+msgid "Error"
+msgstr "Virhe"
+
+#: plugins/gtkui/actionhandlers.c:609 plugins/gtkui/gtkui.c:678
+#: plugins/gtkui/gtkui.c:1808 plugins/gtkui/gtkui_deletefromdisk.c:70
+#: plugins/gtkui/gtkui_deletefromdisk.c:136 plugins/gtkui/hotkeys.c:840
+#: plugins/gtkui/prefwin/prefwin.c:141 plugins/gtkui/trkproperties.c:159
+#: plugins/gtkui/trkproperties.c:646
+msgid "Warning"
+msgstr "Varoitus"
+
+#: plugins/gtkui/actionhandlers.c:620
 msgid "Save Playlist As"
 msgstr "Tallenna Soittolista Nimellä"
 
-#: plugins/gtkui/callbacks.c:320
+#: plugins/gtkui/callbacks.c:325
 #, c-format
 msgid "About DeaDBeeF %s"
 msgstr "Tietoja ohjelmasta DeaDBeeF %s"
 
-#: plugins/gtkui/callbacks.c:331
+#: plugins/gtkui/callbacks.c:336
 #, c-format
 msgid "DeaDBeeF %s ChangeLog"
 msgstr "DeaDBeeF %s:n muutosloki"
 
-#: plugins/gtkui/callbacks.c:559
+#: plugins/gtkui/callbacks.c:564
 #, c-format
 msgid "DeaDBeeF Translators"
 msgstr "DeaDBeeFin kääntäjät"
+
+#: plugins/gtkui/converter/converter.glade:258
+#: plugins/gtkui/converter/converteruiinterface.c:135
+msgid "Output file name:"
+msgstr "Ulostulotiedoston nimi:"
+
+#: plugins/gtkui/converter/converter.glade:289
+#: plugins/gtkui/converter/converteruiinterface.c:146
+msgid ""
+"Extension (e.g. .mp3) will be appended automatically.\n"
+"Leave the field empty for default ([%tracknumber%. ][%artist% - ]%title%)."
+msgstr ""
+"Tiedostopääte (esim. .mp3) lisätään tiedostonimen loppuun automaattisesti.\n"
+"Jätä kenttä tyhjäksi oletusasetusta käyttääksesi ([%tracknumber%. ][%artist% "
+"- ]%title%)."
+
+#: plugins/gtkui/converter/converter.glade:454
+#: plugins/gtkui/converter/converteruiinterface.c:182
+msgid "Number of threads:"
+msgstr "Säikeiden määrä:"
+
+#: plugins/gtkui/converter/converter.glade:537
+msgid ""
+"Keep source format\n"
+"8-bit signed int\n"
+"16-bit signed int\n"
+"24-bit signed int\n"
+"32-bit signed int\n"
+"32-bit float"
+msgstr ""
+"Pidä lähteen tiedostomuoto\n"
+"8 bit signed int\n"
+"16 bit signed int\n"
+"24 bit signed int\n"
+"32 bit signed int\n"
+"32 bit float"
+
+#: plugins/gtkui/converter/converter.glade:595
+msgid ""
+"Skip\n"
+"Prompt\n"
+"Overwrite"
+msgstr ""
+"Ohita\n"
+"Kehote\n"
+"Ylikirjoita"
+
+#: plugins/gtkui/converter/converterui.c:215
+#: plugins/gtkui/converter/converterui.c:248
+msgid "Converter Warning"
+msgstr "Muuntimen varoitus"
+
+#: plugins/gtkui/converter/converterui.c:424
+msgid "Please select encoder"
+msgstr "Valitse koodekki"
+
+#: plugins/gtkui/converter/converterui.c:426
+msgid "Converter Error"
+msgstr "Muuntimen virhe"
 
 #: plugins/gtkui/ctmapping.c:200
 msgid "Invalid value(s)."
@@ -4000,7 +3892,7 @@ msgid "_Translators"
 msgstr "_Kääntäjät"
 
 #: plugins/gtkui/deadbeef.glade:979 plugins/gtkui/interface.c:866
-#: translation/plugins.c:567
+#: translation/plugins.c:569
 #, no-c-format
 msgid "Play Random"
 msgstr "Toista satunnainen"
@@ -4416,7 +4308,7 @@ msgstr "URL:"
 #: plugins/gtkui/deadbeef.glade:8295 plugins/gtkui/deadbeef.glade:10673
 #: plugins/gtkui/deadbeef.glade:10775 plugins/gtkui/interface.c:4126
 #: plugins/gtkui/interface.c:5324 plugins/gtkui/interface.c:5352
-#: plugins/gtkui/plmenu.c:630
+#: plugins/gtkui/plmenu.c:625
 msgid "Set Custom Title"
 msgstr "Aseta Itsemääritelty Otsikko"
 
@@ -4439,6 +4331,14 @@ msgid ""
 msgstr ""
 "Nouseva\n"
 "Laskeva"
+
+#: plugins/gtkui/deadbeef.glade:8856 plugins/gtkui/interface.c:4466
+msgid "Select DSP Plugin"
+msgstr "Valitse DSP-liitännäinen"
+
+#: plugins/gtkui/deadbeef.glade:8932 plugins/gtkui/interface.c:4482
+msgid "Plugin"
+msgstr "Liitännäinen"
 
 #: plugins/gtkui/deadbeef.glade:9246
 msgid ""
@@ -4515,23 +4415,23 @@ msgstr "_Näytä loki-ikkuna"
 msgid "_About DeaDBeeF"
 msgstr "_Tietoja ohjelmasta DeaDBeeF"
 
-#: plugins/gtkui/eq.c:152
+#: plugins/gtkui/eq.c:135
 msgid "DeaDBeeF EQ preset files (*.ddbeq)"
 msgstr "DeaDBeeF EQ esiasetustiedostot (*.ddbeq)"
 
-#: plugins/gtkui/eq.c:192
+#: plugins/gtkui/eq.c:181
 msgid "Load DeaDBeeF EQ Preset…"
 msgstr "Lataa DeaDBeeF EQ esiasetus…"
 
-#: plugins/gtkui/eq.c:196
+#: plugins/gtkui/eq.c:185
 msgid "DeaDBeeF EQ presets (*.ddbeq)"
 msgstr "DeaDBeeF EQ esiasetukset (*.ddbeq)"
 
-#: plugins/gtkui/eq.c:233
+#: plugins/gtkui/eq.c:222
 msgid "Import Foobar2000 EQ Preset…"
 msgstr "Tuo Foobar2000 EQ esiasetus…"
 
-#: plugins/gtkui/eq.c:237
+#: plugins/gtkui/eq.c:226
 msgid "Foobar2000 EQ presets (*.feq)"
 msgstr "Foobar2000 EQ esiasetukset (*.feq)"
 
@@ -4563,69 +4463,69 @@ msgstr "DeaDBeeFin soittolistatiedostot (*.dbpl)"
 msgid "Follow symlinks"
 msgstr "Seuraa symbolisia linkkejä"
 
-#: plugins/gtkui/gtkui.c:672
+#: plugins/gtkui/gtkui.c:676
 #, c-format
 msgid "Do you really want to remove the playlist '%s'?"
 msgstr "Haluatko varmasti poistaa soittolistan '%s'?"
 
-#: plugins/gtkui/gtkui.c:1534
+#: plugins/gtkui/gtkui.c:1540
 msgid "Playlist Tabs"
 msgstr "Soittolista välilehdet"
 
-#: plugins/gtkui/gtkui.c:1541
+#: plugins/gtkui/gtkui.c:1547
 msgid "Album Art Display"
 msgstr "Albumin kuvituksen näyttö"
 
-#: plugins/gtkui/gtkui.c:1543
+#: plugins/gtkui/gtkui.c:1549
 msgid "Spectrum"
 msgstr "Spektri"
 
-#: plugins/gtkui/gtkui.c:1546
+#: plugins/gtkui/gtkui.c:1552
 msgid "HBox"
 msgstr "HBox"
 
-#: plugins/gtkui/gtkui.c:1547
+#: plugins/gtkui/gtkui.c:1553
 msgid "VBox"
 msgstr "VBox"
 
-#: plugins/gtkui/gtkui.c:1548 plugins/gtkui/widgets/w_button.c:208
+#: plugins/gtkui/gtkui.c:1554 plugins/gtkui/widgets/w_button.c:208
 #: plugins/gtkui/widgets/w_button.c:295
 msgid "Button"
 msgstr "Painike"
 
-#: plugins/gtkui/gtkui.c:1549
+#: plugins/gtkui/gtkui.c:1555
 msgid "Seekbar"
 msgstr "Etsintäpalkki"
 
-#: plugins/gtkui/gtkui.c:1550
+#: plugins/gtkui/gtkui.c:1556
 msgid "Playback Controls"
 msgstr "Toistosäätimet"
 
-#: plugins/gtkui/gtkui.c:1551
+#: plugins/gtkui/gtkui.c:1557
 msgid "Volume Bar"
 msgstr "Äänenvoimakkuuspalkki"
 
-#: plugins/gtkui/gtkui.c:1553
+#: plugins/gtkui/gtkui.c:1559
 msgid "Log Viewer"
 msgstr "Lokitiedostonäkymä"
 
-#: plugins/gtkui/gtkui.c:1554
+#: plugins/gtkui/gtkui.c:1560
 msgid "Media Library Viewer"
 msgstr "Mediakirjaston selain"
 
-#: plugins/gtkui/gtkui.c:1764
+#: plugins/gtkui/gtkui.c:1770
 msgid "Failed while reading help file"
 msgstr "Virhe ohjetiedostoa avattaessa"
 
-#: plugins/gtkui/gtkui.c:1781
+#: plugins/gtkui/gtkui.c:1787
 msgid "Failed to load help file"
 msgstr "Ohjetiedoston avaaminen epäonnistui"
 
-#: plugins/gtkui/gtkui.c:1801
+#: plugins/gtkui/gtkui.c:1807
 msgid "Do you still want to quit?"
 msgstr "Haluatko silti poistua?"
 
-#: plugins/gtkui/gtkui_deletefromdisk.c:46
+#: plugins/gtkui/gtkui_deletefromdisk.c:45
 msgid ""
 " The files will be moved to trash.\n"
 "\n"
@@ -4635,7 +4535,7 @@ msgstr ""
 "\n"
 "(Tämän ikkunan voi poistaa käytöstä GTKUI-liitännäisen asetuksista)"
 
-#: plugins/gtkui/gtkui_deletefromdisk.c:47
+#: plugins/gtkui/gtkui_deletefromdisk.c:46
 msgid ""
 " The files will be lost.\n"
 "\n"
@@ -4645,23 +4545,23 @@ msgstr ""
 "\n"
 "(Tämän ikkunan voi poistaa käytöstä GTKUI-liitännäisen asetuksista)"
 
-#: plugins/gtkui/gtkui_deletefromdisk.c:52
+#: plugins/gtkui/gtkui_deletefromdisk.c:51
 #, c-format
 msgid "Do you really want to delete the selected file?%s"
 msgstr "Haluatko varmasti poistaa valitun tiedoston?%s"
 
-#: plugins/gtkui/gtkui_deletefromdisk.c:54
+#: plugins/gtkui/gtkui_deletefromdisk.c:53
 #, c-format
 msgid "Do you really want to delete all %d selected files?%s"
 msgstr "Haluatko varmasti poistaa kaikki %d valittua tiedostoa?%s"
 
-#: plugins/gtkui/gtkui_deletefromdisk.c:59
+#: plugins/gtkui/gtkui_deletefromdisk.c:58
 #, c-format
 msgid "Do you really want to delete all %d files from the current playlist?%s"
 msgstr ""
 "Haluatko varmasti poistaa kaikki %d tiedostoa nykyisestä soittolistasta?%s"
 
-#: plugins/gtkui/gtkui_deletefromdisk.c:62
+#: plugins/gtkui/gtkui_deletefromdisk.c:61
 #, c-format
 msgid "Do you really want to delete the currently playing file?%s"
 msgstr "Haluatko varmasti poistaa parhaillaan soivan tiedoston?%s"
@@ -4788,19 +4688,19 @@ msgstr "Koodekki"
 msgid "Bitrate"
 msgstr "Bittitaajuus"
 
-#: plugins/gtkui/plmenu.c:535
+#: plugins/gtkui/plmenu.c:530
 msgid "Cu_t"
 msgstr "_Leikkaa"
 
-#: plugins/gtkui/plmenu.c:551
+#: plugins/gtkui/plmenu.c:546
 msgid "_Copy"
 msgstr "_Kopioi"
 
-#: plugins/gtkui/plmenu.c:568
+#: plugins/gtkui/plmenu.c:563
 msgid "_Paste"
 msgstr "L_iitä"
 
-#: plugins/gtkui/pltmenu.c:140
+#: plugins/gtkui/pltmenu.c:162
 msgid "Remove Playlist"
 msgstr "Poista Soittolista"
 
@@ -4825,8 +4725,8 @@ msgstr "Alustetaan…"
 msgid "Select"
 msgstr "Valitse"
 
-#: plugins/gtkui/scriptable/gtkScriptableListEditViewController.c:773
-#: plugins/gtkui/scriptable/gtkScriptableListEditViewController.c:888
+#: plugins/gtkui/scriptable/gtkScriptableListEditViewController.c:788
+#: plugins/gtkui/scriptable/gtkScriptableListEditViewController.c:903
 msgid "Can't Do That"
 msgstr "Ei onnistu"
 
@@ -4835,35 +4735,56 @@ msgid "Search [(%list_total% results)]"
 msgstr "Etsi [(%list_total% tulosta)]"
 
 #: plugins/gtkui/selpropertieswidget.c:285
-#: plugins/gtkui/widgets/w_playlist.c:104 plugins/pltbrowser/pltbrowser.c:782
+#: plugins/gtkui/widgets/w_playlist.c:104
+#: plugins/gtkui/widgets/w_pltbrowser.c:785
 msgid "Show Column Headers"
 msgstr "Näytä sarakkeiden otsakkeet"
 
-#: plugins/gtkui/trkproperties.c:158
+#: plugins/gtkui/shellexecui/shellexec.glade:502
+#: plugins/gtkui/shellexecui/shellexecuiinterface.c:233
+msgid ""
+"<small>If you want to add the command to main menu, make sure that title "
+"contains the menu path like this: \"File/My Command\", where File is the "
+"menu name in the English version.</small>"
+msgstr ""
+"<small>Jos haluat lisätä komennon päävalikkoon, varmista että otsikko "
+"sisältää valikkopolun tähän tapaan: \"File/Minun komentoni\", jossa File on "
+"Tiedosto-valikon nimi englanninkielisessä versiossa.</small>"
+
+#: plugins/gtkui/shellexecui/shellexecui.c:139
+msgid "Confirm Remove"
+msgstr "Vahvista Poistaminen"
+
+#: plugins/gtkui/support.c:91 plugins/gtkui/support.c:115
+#, c-format
+msgid "Couldn't find pixmap file: %s"
+msgstr "Bittikarttatiedostoa ei löydetty: %s"
+
+#: plugins/gtkui/trkproperties.c:156
 msgid "You've modified data for this track."
 msgstr "Olet muokannut tämän raidan dataa."
 
-#: plugins/gtkui/trkproperties.c:160
+#: plugins/gtkui/trkproperties.c:158
 msgid "Really close the window?"
 msgstr "Haluatko varmasti sulkea tämän ikkunan?"
 
-#: plugins/gtkui/trkproperties.c:549
+#: plugins/gtkui/trkproperties.c:539
 msgid "Key"
 msgstr "Avain"
 
-#: plugins/gtkui/trkproperties.c:777
+#: plugins/gtkui/trkproperties.c:757
 msgid "Writing Tags…"
 msgstr "Kirjoitetaan tageja…"
 
-#: plugins/gtkui/trkproperties.c:1264
+#: plugins/gtkui/trkproperties.c:1244
 msgid "Field Name"
 msgstr "Kentän nimi"
 
-#: plugins/gtkui/trkproperties.c:1280 plugins/gtkui/trkproperties.c:1324
+#: plugins/gtkui/trkproperties.c:1260 plugins/gtkui/trkproperties.c:1304
 msgid "Cannot Add Field"
 msgstr "Kenttää ei voi lisätä"
 
-#: plugins/gtkui/trkproperties.c:1323
+#: plugins/gtkui/trkproperties.c:1303
 msgid "Field with such name already exists, please try different name."
 msgstr "Samanniminen kenttä on jo olemassa, yritä toista nimeä."
 
@@ -4932,6 +4853,10 @@ msgstr "Täytä"
 #: plugins/gtkui/widgets/w_playlist.c:98
 msgid "Toggle Column Headers"
 msgstr "Vaihda sarakkeiden otsakkeet"
+
+#: plugins/gtkui/widgets/w_pltbrowser.c:840
+msgid "♫"
+msgstr "♫"
 
 #: plugins/gtkui/widgets/w_scope.c:381
 msgid "Change Oscilloscope Settings"
@@ -5059,24 +4984,6 @@ msgstr "_Lineaarinen asteikko"
 msgid "_Cubic Scale"
 msgstr "_Kuutiollinen asteikko"
 
-#: plugins/pltbrowser/pltbrowser.c:829
-msgid "♫"
-msgstr "♫"
-
-#: plugins/shellexecui/interface.c:233 plugins/shellexecui/shellexec.glade:502
-msgid ""
-"<small>If you want to add the command to main menu, make sure that title "
-"contains the menu path like this: \"File/My Command\", where File is the "
-"menu name in the English version.</small>"
-msgstr ""
-"<small>Jos haluat lisätä komennon päävalikkoon, varmista että otsikko "
-"sisältää valikkopolun tähän tapaan: \"File/Minun komentoni\", jossa File on "
-"Tiedosto-valikon nimi englanninkielisessä versiossa.</small>"
-
-#: plugins/shellexecui/shellexecui.c:143
-msgid "Confirm Remove"
-msgstr "Vahvista Poistaminen"
-
 #: plugins/wildmidi/wildmidiplug.c:197
 msgid ""
 "wildmidi: freepats config file not found. Please install timidity-freepats "
@@ -5106,67 +5013,76 @@ msgstr "Uusi"
 msgid "Media Library Presets"
 msgstr "Mediakirjaston esiasetukset"
 
+#: shared/scriptable/scriptable_localized.h:80
+msgid "DSP Presets"
+msgstr "DSP-esiasetukset"
+
 #: shared/scriptable/scriptable_localized.h:83
 msgid "Encoder Presets"
 msgstr "Enkooderin esiasetukset"
 
-#: src/actionhandlers.c:825
+#: shared/scriptable/scriptable_localized.h:106
+#, c-format
+msgid "[Built-in] %s"
+msgstr "[Sisäänrakennettu] %s"
+
+#: src/actionhandlers.c:798
 #, c-format
 msgid "Copy of %s"
 msgstr "Kopio: %s"
 
-#: src/actionhandlers.c:828
+#: src/actionhandlers.c:801
 #, c-format
 msgid "Copy of %s (%d)"
 msgstr "Kopio: %s (%d)"
 
-#: src/main.c:138
+#: src/main.c:139
 #, c-format
 msgid "Usage: deadbeef [options] [--] [file(s)]\n"
 msgstr "Käyttö: deadbeef [asetukset] [--] [tiedosto(t)]\n"
 
-#: src/main.c:139
+#: src/main.c:140
 #, c-format
 msgid "Options:\n"
 msgstr "Valitsimet:\n"
 
 #. All option descriptions start at column 26 (2 spaces indent + 22 option column + 2 spaces gap).
-#: src/main.c:142
+#: src/main.c:143
 #, c-format
 msgid "  --help, -h            Print help (this message) and exit\n"
 msgstr "  --help, -h            Näytä ohje (tämä viesti) ja poistu\n"
 
-#: src/main.c:143
+#: src/main.c:144
 #, c-format
 msgid "  --quit                Quit player\n"
 msgstr "  --quit                Sulje soitin\n"
 
-#: src/main.c:144
+#: src/main.c:145
 #, c-format
 msgid "  --version             Print version info and exit\n"
 msgstr "  --version             Näytä versiotiedot ja poistu\n"
 
-#: src/main.c:145
+#: src/main.c:146
 #, c-format
 msgid "  --play                Start playback\n"
 msgstr "  --play                Aloita toisto\n"
 
-#: src/main.c:146
+#: src/main.c:147
 #, c-format
 msgid "  --stop                Stop playback\n"
 msgstr "  --stop                Pysäytä toisto\n"
 
-#: src/main.c:147
+#: src/main.c:148
 #, c-format
 msgid "  --pause               Pause playback\n"
 msgstr "  --pause               Keskeytä toisto\n"
 
-#: src/main.c:148
+#: src/main.c:149
 #, c-format
 msgid "  --toggle-pause        Toggle pause\n"
 msgstr "  --toggle-pause        Vaihda keskeytyksen ja toiston välillä\n"
 
-#: src/main.c:149
+#: src/main.c:150
 #, c-format
 msgid ""
 "  --play-pause          Start playback if stopped, toggle pause otherwise\n"
@@ -5174,41 +5090,41 @@ msgstr ""
 "  --play-pause          Aloita toisto, jos pysäytetty, muuten vaihda "
 "keskeytyksen ja toiston välillä\n"
 
-#: src/main.c:150
+#: src/main.c:151
 #, c-format
 msgid "  --next                Next song in playlist\n"
 msgstr "  --next                Seuraava kappale soittolistalla\n"
 
-#: src/main.c:151
+#: src/main.c:152
 #, c-format
 msgid "  --prev                Previous song in playlist\n"
 msgstr "  --prev                Edellinen kappale soittolistalla\n"
 
-#: src/main.c:152
+#: src/main.c:153
 #, c-format
 msgid "  --random              Random song in playlist\n"
 msgstr "  --random              Satunnainen kappale soittolistalla\n"
 
-#: src/main.c:153
+#: src/main.c:154
 #, c-format
 msgid "  --queue               Append file(s) to existing playlist\n"
 msgstr ""
 "  --queue               Lisää tiedosto(t) olemassa olevaan soittolistaan\n"
 
-#: src/main.c:154
+#: src/main.c:157
 #, c-format
 msgid ""
-"  --gui PLUGIN          Tells which GUI plugin to use, default is \"GTK3\"\n"
+"  --gui PLUGIN          Tells which GUI plugin to use, default is \"%s\"\n"
 msgstr ""
 "  --gui PLUGIN          Määrittää käytettävän käyttöliittymäliitännäisen, "
-"oletus on \"GTK3\"\n"
+"oletus on \"%s\"\n"
 
-#: src/main.c:155
+#: src/main.c:159
 #, c-format
 msgid "  --nowplaying FMT      Print formatted track name to stdout\n"
 msgstr "  --nowplaying FMT      Tulosta muotoiltu raidan nimi stdoutiin\n"
 
-#: src/main.c:158
+#: src/main.c:162
 #, c-format
 msgid ""
 "                        FMT %%-syntax: [a]rtist, [t]itle, al[b]um,\n"
@@ -5219,7 +5135,7 @@ msgstr ""
 "                        [l]ength, track[n]umber, [y]ear, [c]omment,\n"
 "                        copy[r]ight, [e]lapsed\n"
 
-#: src/main.c:161
+#: src/main.c:165
 #, c-format
 msgid ""
 "                        example: --nowplaying \"%%a - %%t\" should print "
@@ -5228,17 +5144,17 @@ msgstr ""
 "                        esimerkki: --nowplaying \"%%a - %%t\" :n pitäisi "
 "tulostaa \"artisti - kappalenimi\"\n"
 
-#: src/main.c:164
+#: src/main.c:168
 #, c-format
 msgid "                        for more info, see %s\n"
 msgstr "                        lisätietoja saadaksesi, katso %s\n"
 
-#: src/main.c:166
+#: src/main.c:170
 #, c-format
 msgid "                        NOTE: --nowplaying is deprecated.\n"
 msgstr "                        HUOM: --nowplaying on vanhentunut.\n"
 
-#: src/main.c:169
+#: src/main.c:173
 #, c-format
 msgid ""
 "  --nowplaying-tf FMT   Print formatted track name to stdout, using the new "
@@ -5247,7 +5163,7 @@ msgstr ""
 "  --nowplaying-tf FMT   Tulosta muotoiltu kappaleennimi stdout virtaan "
 "käyttämällä uutta otsikon muotoilua\n"
 
-#: src/main.c:172
+#: src/main.c:176
 #, c-format
 msgid ""
 "                        FMT syntax: http://github.com/DeaDBeeF-Player/"
@@ -5256,7 +5172,7 @@ msgstr ""
 "                        FMT syntaksi: http://github.com/DeaDBeeF-Player/"
 "deadbeef/wiki/Title-formatting-2.0\n"
 
-#: src/main.c:175
+#: src/main.c:179
 #, c-format
 msgid ""
 "                        example: --nowplaying-tf \"%%artist%% - %%title%%\" "
@@ -5265,13 +5181,13 @@ msgstr ""
 "                        esimerkki: --nowplaying-tf \"%%artist%% - %%title%%"
 "\" pitäisi tulostaa \"artisti - kappalenimi\"\n"
 
-#: src/main.c:176
+#: src/main.c:180
 #, c-format
 msgid "  --volume [NUM]        Print or set deadbeef volume level.\n"
 msgstr ""
 "  --volume [NUM]        Tulosta tai aseta deadbeef:in äänen voimakkuus.\n"
 
-#: src/main.c:179
+#: src/main.c:183
 #, c-format
 msgid ""
 "                        The NUM parameter can be specified in percents "
@@ -5280,12 +5196,12 @@ msgstr ""
 "                        NUM parametri voidaan määritellä prosentteina "
 "(absoluuttinen arvo tai lisäyksenä/vähennyksenä)\n"
 
-#: src/main.c:180
+#: src/main.c:184
 #, c-format
 msgid "                        or in dB [-50, 0] (if with suffix).\n"
 msgstr "                        tai dB:issä [-50, 0] (jos yksikön kanssa).\n"
 
-#: src/main.c:181
+#: src/main.c:185
 #, c-format
 msgid ""
 "                        Examples: --volume 80, --volume +10, --volume -5 or "
@@ -5294,24 +5210,24 @@ msgstr ""
 "                        Esimerkit: --volume 80, --volume +10, --volume -5 "
 "tai --volume -20dB\n"
 
-#: src/main.c:182
+#: src/main.c:186
 #, c-format
 msgid "  --actions             List all available actions.\n"
 msgstr ""
 "  --actions             Luettele kaikki käytettävissä olevat toiminnot.\n"
 
-#: src/main.c:183
+#: src/main.c:187
 #, c-format
 msgid "  --perform-action=ACT  Perform an action.\n"
 msgstr "  --perform-action=ACT  Suorita toiminto.\n"
 
-#: src/main.c:184
+#: src/main.c:188
 #, c-format
 msgid "                        Example: --perform-action=skip_to_next_album.\n"
 msgstr ""
 "                        Esimerkki: --perform-action=skip_to_next_album.\n"
 
-#: src/main.c:187
+#: src/main.c:191
 #, c-format
 msgid ""
 "  --plugin=[PLUG]       Send commands to a specific plugin. Use PLUG=main to "
@@ -5320,7 +5236,7 @@ msgstr ""
 "  --plugin=[PLUG]       Lähetä komentoja tietylle liitännäiselle. Käytä "
 "PLUG=main lähettääksesi komentoja itse deadbeefille.\n"
 
-#: src/main.c:188
+#: src/main.c:192
 #, c-format
 msgid ""
 "                        To get plugin-specific commands use --plugin=[PLUG] "
@@ -5329,7 +5245,7 @@ msgstr ""
 "                        Näet liitännäiskohtaiset komennot valinnalla --"
 "plugin=[PLUG] --help\n"
 
-#: src/main.c:191
+#: src/main.c:195
 #, c-format
 msgid ""
 "  --plugin-list         List all available plugins including indication for "
@@ -5338,7 +5254,7 @@ msgstr ""
 "  --plugin-list         Luettele kaikki käytettävissä olevat liitännäiset ja "
 "merkitse komentoja tukevat liitännäiset.\n"
 
-#: src/main.c:489
+#: src/main.c:493
 #, c-format
 msgid "Failed to perform action \"%s\"\n"
 msgstr "Toiminnon \"%s\" suorittaminen epäonnistui\n"
@@ -5348,15 +5264,15 @@ msgstr "Toiminnon \"%s\" suorittaminen epäonnistui\n"
 msgid "New Playlist (%d)"
 msgstr "Uusi soittolista (%d)"
 
-#: src/playlist.c:3640
+#: src/playlist.c:3660
 msgid "Stereo"
 msgstr "Stereo"
 
-#: src/tf.c:2373
+#: src/tf.c:2372
 msgid "mono"
 msgstr "mono"
 
-#: src/tf.c:2376 src/tf.c:2380
+#: src/tf.c:2375 src/tf.c:2379
 msgid "stereo"
 msgstr "stereo"
 
@@ -5470,7 +5386,7 @@ msgid "Use Metal for visualizations"
 msgstr "Käytä Metalia visualisointeihin"
 
 #. plugins/supereq/supereq.c
-#: translation/extra.c:43 translation/plugins.c:413
+#: translation/extra.c:43 translation/plugins.c:415
 #, no-c-format
 msgid "Preamp"
 msgstr "Esivahvistin"
@@ -5722,101 +5638,101 @@ msgid "Use cdparanoia error correction when ripping"
 msgstr "Käytä cdparanoia -virheenkorjausta kopioidessa"
 
 #. plugins/dsp_libsrc/src.c
-#: translation/plugins.c:116
+#: translation/plugins.c:113
 #, no-c-format
 msgid "Autodetect samplerate from output device"
 msgstr "Tunnista näytteenottotaajuus automaattisesti ulostulolaitteesta"
 
-#: translation/plugins.c:118
+#: translation/plugins.c:115
 #, no-c-format
 msgid "Set samplerate directly"
 msgstr "Aseta näytteenottotaajuus suoraan"
 
-#: translation/plugins.c:120
+#: translation/plugins.c:117
 #, no-c-format
 msgid "Quality / Algorithm"
 msgstr "Laatu / Algoritmi"
 
 #. plugins/dumb/cdumb.c
-#: translation/plugins.c:123
+#: translation/plugins.c:120
 #, no-c-format
 msgid "Resampling quality"
 msgstr "Uudelleensamplauksen laatu"
 
-#: translation/plugins.c:125
+#: translation/plugins.c:122
 #, no-c-format
 msgid "Internal DUMB volume"
 msgstr "Sisäinen DUMB ääni"
 
-#: translation/plugins.c:127
+#: translation/plugins.c:124
 #, no-c-format
 msgid "Volume ramping"
 msgstr "Äänenvoimakkuuden kasvatus"
 
-#: translation/plugins.c:131
+#: translation/plugins.c:128
 #, no-c-format
 msgid "On/Off Only"
 msgstr "Vain On/Off"
 
-#: translation/plugins.c:133
+#: translation/plugins.c:130
 #, no-c-format
 msgid "Full"
 msgstr "Täysi"
 
-#: translation/plugins.c:135
+#: translation/plugins.c:132
 #, no-c-format
 msgid "8-bit output"
 msgstr "8-bittinen ulostulo"
 
 #. plugins/ffmpeg/ffmpeg.c
-#: translation/plugins.c:138
+#: translation/plugins.c:135
 #, no-c-format
 msgid "Use all extensions supported by ffmpeg"
 msgstr "Käytä kaikkia ffmpeg:in tukemia laajennuksia"
 
-#: translation/plugins.c:140
+#: translation/plugins.c:137
 #, no-c-format
 msgid "File Extensions (separate with ';')"
 msgstr "Tiedostopäätteet (erota \";\"-merkillä)"
 
-#: translation/plugins.c:142
+#: translation/plugins.c:139
 #, no-c-format
 msgid "Enable DoP output"
 msgstr "Ota DoP-ulostulo käyttöön"
 
-#: translation/plugins.c:144
+#: translation/plugins.c:141
 #, no-c-format
 msgid "Enable network streams"
 msgstr "Ota verkkovirrat käyttöön"
 
 #. plugins/flac/flac.c
-#: translation/plugins.c:147
+#: translation/plugins.c:144
 #, no-c-format
 msgid "Ignore bad header errors"
 msgstr "Sivuuta \"viallinen otsake\" -virheilmoitukset"
 
-#: translation/plugins.c:149
+#: translation/plugins.c:146
 #, no-c-format
 msgid "Ignore unparsable stream errors"
 msgstr "Sivuuta \"äänivirta ei parsittavissa\" -virheilmoitukset"
 
 #. plugins/gme/cgme.c
-#: translation/plugins.c:152
+#: translation/plugins.c:149
 #, no-c-format
 msgid "Max song length (in minutes)"
 msgstr "Kappaleen maksimipituus (minuuteissa)"
 
-#: translation/plugins.c:154
+#: translation/plugins.c:151
 #, no-c-format
 msgid "Fadeout length (seconds)"
 msgstr "Loppuhäivytyksen pituus (sekunneissa)"
 
-#: translation/plugins.c:156
+#: translation/plugins.c:153
 #, no-c-format
 msgid "Play loops nr. of times (if available)"
 msgstr "Toistojen määrä (jos käytössä)"
 
-#: translation/plugins.c:158
+#: translation/plugins.c:155
 #, no-c-format
 msgid "ColecoVision BIOS (for SGC file format)"
 msgstr "ColecoVision BIOS (SGC tiedostoformaateille)"
@@ -6007,659 +5923,792 @@ msgstr "Käytä unicode-merkkejä kuvien sijaan raidan tilan näyttämiseksi"
 msgid "Disable seekbar overlay text"
 msgstr "Piilota toistopalkin päällysteksti"
 
-#. plugins/lastfm/lastfm.c
-#: translation/plugins.c:298
+#: translation/plugins.c:297
 #, no-c-format
-msgid "Lookup on Last.fm"
-msgstr "Etsi Last.fm:stä"
+msgid "Lyrics:"
+msgstr "Sanoitukset:"
 
-#: translation/plugins.c:300
-#, no-c-format
-msgid "Enable scrobbler"
-msgstr "Ota käyttöön scrobbler"
-
-#: translation/plugins.c:302
-#, no-c-format
-msgid "Disable nowplaying"
-msgstr "Ota nowplaying pois käytöstö"
-
-#: translation/plugins.c:304
-#, no-c-format
-msgid "Username"
-msgstr "Käyttäjänimi"
-
-#: translation/plugins.c:306
-#, no-c-format
-msgid "Password"
-msgstr "Salasana"
-
-#: translation/plugins.c:308
-#, no-c-format
-msgid "Scrobble URL"
-msgstr "Scrobble URL"
-
-#: translation/plugins.c:310
-#, no-c-format
-msgid "Prefer Album Artist over Artist field"
-msgstr "Suosi Albumin artistia Artisti-kentän edelle"
-
-#: translation/plugins.c:312
-#, no-c-format
-msgid "Send MusicBrainz ID"
-msgstr "Lähetä MusicBrainz ID"
-
-#: translation/plugins.c:314
-#, no-c-format
-msgid "Submit tracks shorter than 30 seconds (not recommended)"
-msgstr "Lähetä alle 30 sekuntia pitkät kappaleet (ei suositella)"
-
-#. plugins/lyrics/lyrics.c
-#: translation/plugins.c:317
+#: translation/plugins.c:299
 #, no-c-format
 msgid "Search in metadata fields (; separated)"
 msgstr "Hae metatietokentistä (eroteltu ;)"
 
-#. plugins/mono2stereo/mono2stereo.c
-#: translation/plugins.c:320
+#: translation/plugins.c:301
 #, no-c-format
-msgid "Left mix"
-msgstr "Vasemmalle miksaus"
+msgid "Playlist Browser:"
+msgstr "Soittolistaselain:"
 
-#: translation/plugins.c:322
-#, no-c-format
-msgid "Right mix"
-msgstr "Oikealle miksaus"
-
-#. plugins/mp3/mp3.c
-#: translation/plugins.c:325
-#, no-c-format
-msgid "Force 16 bit output"
-msgstr "Pakota 16-bittinen ulostulo"
-
-#: translation/plugins.c:327
-#, no-c-format
-msgid "Backend"
-msgstr "Backend"
-
-#. plugins/mpris/mpris.c
-#: translation/plugins.c:330
-#, no-c-format
-msgid "Disable shuffle and repeat"
-msgstr "Poista sekoitus ja uudelleentoisto käytöstä"
-
-#: translation/plugins.c:335
-#, no-c-format
-msgid "Notification title format"
-msgstr "Ilmoituksen otsikon muoto"
-
-#: translation/plugins.c:337
-#, no-c-format
-msgid "Notification content format"
-msgstr "Ilmoituksen sisällön muoto"
-
-#: translation/plugins.c:339
-#, no-c-format
-msgid "Show album art"
-msgstr "Näytä albumin kansi"
-
-#: translation/plugins.c:341
-#, no-c-format
-msgid "Album art size (px)"
-msgstr "Albumin kannen koko (px)"
-
-#: translation/plugins.c:343
-#, no-c-format
-msgid "Don't reuse notifications (KDE quirk)"
-msgstr "Älä käytä ilmoituksia uudelleen (KDE:n erikoisuus)"
-
-#. plugins/nullout/nullout.c
-#: translation/plugins.c:346
-#, no-c-format
-msgid "Realtime pace"
-msgstr "Reaaliaikainen tahti"
-
-#. plugins/oss/oss.c
-#: translation/plugins.c:349
-#, no-c-format
-msgid "Device file"
-msgstr "Laitetiedosto"
-
-#. plugins/pltbrowser/pltbrowser.c
-#: translation/plugins.c:352
+#: translation/plugins.c:303
 #, no-c-format
 msgid "Close playlists with middle mouse button in the Playlist Browser"
 msgstr ""
 "Sulje soittolistoja hiiren keskimmäisellä painikkeella soittolistaselaimessa"
 
-#: translation/plugins.c:354
+#: translation/plugins.c:305
 #, no-c-format
 msgid "Highlight current playlist"
 msgstr "Korosta nykyinen soittolista"
 
-#: translation/plugins.c:356
+#: translation/plugins.c:307
 #, no-c-format
 msgid "Play on double-click"
 msgstr "Toista tuplaklikatessa"
 
+#. plugins/gtkui/shellexecui/shellexecui.c
+#: translation/plugins.c:310
+#, no-c-format
+msgid "Configure Custom Shell Commands"
+msgstr "Aseta Mukautetut Shell-komennot"
+
+#. plugins/lastfm/lastfm.c
+#: translation/plugins.c:313
+#, no-c-format
+msgid "Lookup on Last.fm"
+msgstr "Etsi Last.fm:stä"
+
+#: translation/plugins.c:315
+#, no-c-format
+msgid "Enable scrobbler"
+msgstr "Ota käyttöön scrobbler"
+
+#: translation/plugins.c:317
+#, no-c-format
+msgid "Disable nowplaying"
+msgstr "Ota nowplaying pois käytöstö"
+
+#: translation/plugins.c:319
+#, no-c-format
+msgid "Username"
+msgstr "Käyttäjänimi"
+
+#: translation/plugins.c:321
+#, no-c-format
+msgid "Password"
+msgstr "Salasana"
+
+#: translation/plugins.c:323
+#, no-c-format
+msgid "Scrobble URL"
+msgstr "Scrobble URL"
+
+#: translation/plugins.c:325
+#, no-c-format
+msgid "Prefer Album Artist over Artist field"
+msgstr "Suosi Albumin artistia Artisti-kentän edelle"
+
+#: translation/plugins.c:327
+#, no-c-format
+msgid "Send MusicBrainz ID"
+msgstr "Lähetä MusicBrainz ID"
+
+#: translation/plugins.c:329
+#, no-c-format
+msgid "Submit tracks shorter than 30 seconds (not recommended)"
+msgstr "Lähetä alle 30 sekuntia pitkät kappaleet (ei suositella)"
+
+#. plugins/mono2stereo/mono2stereo.c
+#: translation/plugins.c:332
+#, no-c-format
+msgid "Left mix"
+msgstr "Vasemmalle miksaus"
+
+#: translation/plugins.c:334
+#, no-c-format
+msgid "Right mix"
+msgstr "Oikealle miksaus"
+
+#. plugins/mp3/mp3.c
+#: translation/plugins.c:337
+#, no-c-format
+msgid "Force 16 bit output"
+msgstr "Pakota 16-bittinen ulostulo"
+
+#: translation/plugins.c:339
+#, no-c-format
+msgid "Backend"
+msgstr "Backend"
+
+#. plugins/mpris/mpris.c
+#: translation/plugins.c:342
+#, no-c-format
+msgid "Disable shuffle and repeat"
+msgstr "Poista sekoitus ja uudelleentoisto käytöstä"
+
+#: translation/plugins.c:347
+#, no-c-format
+msgid "Notification title format"
+msgstr "Ilmoituksen otsikon muoto"
+
+#: translation/plugins.c:349
+#, no-c-format
+msgid "Notification content format"
+msgstr "Ilmoituksen sisällön muoto"
+
+#: translation/plugins.c:351
+#, no-c-format
+msgid "Show album art"
+msgstr "Näytä albumin kansi"
+
+#: translation/plugins.c:353
+#, no-c-format
+msgid "Album art size (px)"
+msgstr "Albumin kannen koko (px)"
+
+#: translation/plugins.c:355
+#, no-c-format
+msgid "Don't reuse notifications (KDE quirk)"
+msgstr "Älä käytä ilmoituksia uudelleen (KDE:n erikoisuus)"
+
+#. plugins/nullout/nullout.c
+#: translation/plugins.c:358
+#, no-c-format
+msgid "Realtime pace"
+msgstr "Reaaliaikainen tahti"
+
+#. plugins/oss/oss.c
+#: translation/plugins.c:361
+#, no-c-format
+msgid "Device file"
+msgstr "Laitetiedosto"
+
 #. plugins/portaudio/portaudio.c
-#: translation/plugins.c:359
+#: translation/plugins.c:364
 #, no-c-format
 msgid "Buffer size (0 = auto, -1 = portaudio default)"
 msgstr "Puskurin koko (0 = automaattinen, -1 = PortAudion oletus)"
 
-#: translation/plugins.c:361
+#: translation/plugins.c:366
 #, no-c-format
 msgid "Device name encoding"
 msgstr "Laitteen nimen enkoodaus"
 
-#: translation/plugins.c:363
+#: translation/plugins.c:368
 #, no-c-format
 msgid "ASCII / UTF-8"
 msgstr "ASCII / UTF-8"
 
-#: translation/plugins.c:365
+#: translation/plugins.c:370
 #, no-c-format
 msgid "cp1250"
 msgstr "cp1250"
 
-#: translation/plugins.c:367
+#: translation/plugins.c:372
 #, no-c-format
 msgid "Defined below"
 msgstr "Määritelty alla"
 
-#: translation/plugins.c:369
+#: translation/plugins.c:374
 #, no-c-format
 msgid "Custom device name encoding"
 msgstr "Mukautettu laitenimen enkoodaus"
 
 #. plugins/pulse/pulse.c
-#: translation/plugins.c:372
+#: translation/plugins.c:377
 #, no-c-format
 msgid "PulseAudio server (leave empty for default)"
 msgstr "PulseAudio palvelin (jätä tyhjäksi oletuspalvelinta käyttääksesi)"
 
 #. plugins/sc68/in_sc68.c
-#: translation/plugins.c:375
+#: translation/plugins.c:380
 #, no-c-format
 msgid "Default song length (in minutes)"
 msgstr "Oletuskappalepituus (minuuteissa)"
 
-#: translation/plugins.c:377
+#: translation/plugins.c:382
 #, no-c-format
 msgid "Samplerate"
 msgstr "Näytetaajuus"
 
-#: translation/plugins.c:379
+#: translation/plugins.c:384
 #, no-c-format
 msgid "Skip when shorter than (sec)"
 msgstr "Ohita kun lyhyempi kuin (sekuntia)"
 
-#. plugins/shellexecui/shellexecui.c
-#: translation/plugins.c:382
-#, no-c-format
-msgid "Configure Custom Shell Commands"
-msgstr "Aseta Mukautetut Shell-komennot"
-
 #. plugins/shn/shnplugin.c
-#: translation/plugins.c:385
+#: translation/plugins.c:387
 #, no-c-format
 msgid "Relative seek table path"
 msgstr "Suhteellinen hakutalukon polku"
 
-#: translation/plugins.c:387
+#: translation/plugins.c:389
 #, no-c-format
 msgid "Absolute seek table path"
 msgstr "Absoluuttiinen hakutaulukon polku"
 
-#: translation/plugins.c:389
+#: translation/plugins.c:391
 #, no-c-format
 msgid "Swap audio bytes (toggle if all you hear is static)"
 msgstr "Vaihda audiotavuja (käytä jos kuulet pelkkää kohinaa)"
 
 #. plugins/sid/plugin.c
-#: translation/plugins.c:392
+#: translation/plugins.c:394
 #, no-c-format
 msgid "Enable HVSC Songlength DB"
 msgstr "Ota käyttöön HVSC kappaleiden pituustietokanta"
 
-#: translation/plugins.c:394
+#: translation/plugins.c:396
 #, no-c-format
 msgid "Full path to Songlengths.md5/.txt"
 msgstr "Koko polku tiedostoon Songlenghts.md5/.txt"
 
-#: translation/plugins.c:396
+#: translation/plugins.c:398
 #, no-c-format
 msgid "Bits per sample"
 msgstr "Bittiä per näyte"
 
-#: translation/plugins.c:398
+#: translation/plugins.c:400
 #, no-c-format
 msgid "Default song length (sec)"
 msgstr "Kappaleen oletuspituus (sek)"
 
-#: translation/plugins.c:400
+#: translation/plugins.c:402
 #, no-c-format
 msgid "Mono synth"
 msgstr "Mono synth"
 
-#: translation/plugins.c:402
+#: translation/plugins.c:404
 #, no-c-format
 msgid "Clock speed"
 msgstr "Kellotaajuus"
 
-#: translation/plugins.c:406
+#: translation/plugins.c:408
 #, no-c-format
 msgid "Emulation engine"
 msgstr "Emulointimoottori"
 
-#: translation/plugins.c:408
+#: translation/plugins.c:410
 #, no-c-format
 msgid "reSIDfp (accurate)"
 msgstr "reSIDfp (tarkka)"
 
-#: translation/plugins.c:410
+#: translation/plugins.c:412
 #, no-c-format
 msgid "SIDLite (faster)"
 msgstr "SIDLite (nopeampi)"
 
-#: translation/plugins.c:415
+#: translation/plugins.c:417
 #, no-c-format
 msgid "1.2K"
 msgstr "1.2K"
 
-#: translation/plugins.c:417
+#: translation/plugins.c:419
 #, no-c-format
 msgid "1.8K"
 msgstr "1.8K"
 
-#: translation/plugins.c:419
+#: translation/plugins.c:421
 #, no-c-format
 msgid "2.5K"
 msgstr "2.5K"
 
-#: translation/plugins.c:421
+#: translation/plugins.c:423
 #, no-c-format
 msgid "3.5K"
 msgstr "3.5K"
 
-#: translation/plugins.c:423
+#: translation/plugins.c:425
 #, no-c-format
 msgid "5K"
 msgstr "5K"
 
-#: translation/plugins.c:425
+#: translation/plugins.c:427
 #, no-c-format
 msgid "7K"
 msgstr "7K"
 
-#: translation/plugins.c:427
+#: translation/plugins.c:429
 #, no-c-format
 msgid "10K"
 msgstr "10K"
 
-#: translation/plugins.c:429
+#: translation/plugins.c:431
 #, no-c-format
 msgid "14K"
 msgstr "14K"
 
-#: translation/plugins.c:431
+#: translation/plugins.c:433
 #, no-c-format
 msgid "20K"
 msgstr "20K"
 
 #. plugins/wavpack/wavpack.c
-#: translation/plugins.c:434
+#: translation/plugins.c:436
 #, no-c-format
 msgid "Enable DoP output for DSD"
 msgstr "Ota DoP-ulostulo käyttöön DSD:lle"
 
 #. plugins/wildmidi/wildmidiplug.c
-#: translation/plugins.c:437
+#: translation/plugins.c:439
 #, no-c-format
 msgid "Timidity++ bank configuration file"
 msgstr "Timidity++ asetustiedosto"
 
 #. shared/scriptable/scriptable_encoder.c
-#: translation/plugins.c:440
+#: translation/plugins.c:442
 #, no-c-format
 msgid "File extension"
 msgstr "Tiedostopääte"
 
-#: translation/plugins.c:442
+#: translation/plugins.c:444
 #, no-c-format
 msgid "Encoder command line"
 msgstr "Enkooderin komentorivi"
 
-#: translation/plugins.c:444
+#: translation/plugins.c:446
 #, no-c-format
 msgid "Data transfer method"
 msgstr "Tiedonsiirtomenetelmä"
 
-#: translation/plugins.c:446
+#: translation/plugins.c:448
 #, no-c-format
 msgid "Pipe (stdin)"
 msgstr "Putki (stdin)"
 
-#: translation/plugins.c:448
+#: translation/plugins.c:450
 #, no-c-format
 msgid "Temporary file"
 msgstr "Väliaikaistiedosto"
 
-#: translation/plugins.c:450
+#: translation/plugins.c:452
 #, no-c-format
 msgid "Source file"
 msgstr "Lähdetiedosto"
 
-#: translation/plugins.c:454
+#: translation/plugins.c:456
 #, no-c-format
 msgid "Write ID3v2 tag"
 msgstr "Kirjoita ID3v2-tagi"
 
-#: translation/plugins.c:456
+#: translation/plugins.c:458
 #, no-c-format
 msgid "Write ID3v1 tag"
 msgstr "Kirjoita ID3v1-tagi"
 
-#: translation/plugins.c:458
+#: translation/plugins.c:460
 #, no-c-format
 msgid "Write APEv2 tag"
 msgstr "Kirjoita APEv2-tagi"
 
-#: translation/plugins.c:460
+#: translation/plugins.c:462
 #, no-c-format
 msgid "Write FLAC tag"
 msgstr "Kirjoita FLAC-tagi"
 
-#: translation/plugins.c:462
+#: translation/plugins.c:464
 #, no-c-format
 msgid "Write OggVorbis tag"
 msgstr "Kirjoita OggVorbis-tagi"
 
-#: translation/plugins.c:464
+#: translation/plugins.c:466
 #, no-c-format
 msgid "Write MP4 tag"
 msgstr "Kirjoita MP4-tagi"
 
 #. src/coreplugin.c
-#: translation/plugins.c:467
+#: translation/plugins.c:469
 #, no-c-format
 msgid "Previous or Restart Current Track"
 msgstr "Edellinen tai aloita nykyinen kappale alusta"
 
-#: translation/plugins.c:469
+#: translation/plugins.c:471
 #, no-c-format
 msgid "Duplicate Playlist"
 msgstr "Monista soittolista"
 
-#: translation/plugins.c:473
+#: translation/plugins.c:475
 #, no-c-format
 msgid "Jump to Currently Playing Track"
 msgstr "Siirry parhaillaan soivaan kappaleeseen"
 
-#: translation/plugins.c:475
+#: translation/plugins.c:477
 #, no-c-format
 msgid "Skip to"
 msgstr "Siirry"
 
-#: translation/plugins.c:477
+#: translation/plugins.c:479
 #, no-c-format
 msgid "Previous Genre"
 msgstr "Edellinen tyylilaji"
 
-#: translation/plugins.c:479
+#: translation/plugins.c:481
 #, no-c-format
 msgid "Previous Composer"
 msgstr "Edellinen säveltäjä"
 
-#: translation/plugins.c:481
+#: translation/plugins.c:483
 #, no-c-format
 msgid "Previous Artist"
 msgstr "Edellinen artisti"
 
-#: translation/plugins.c:483
+#: translation/plugins.c:485
 #, no-c-format
 msgid "Previous Album"
 msgstr "Edellinen albumi"
 
-#: translation/plugins.c:485
+#: translation/plugins.c:487
 #, no-c-format
 msgid "Next Genre"
 msgstr "Seuraava tyylilaji"
 
-#: translation/plugins.c:487
+#: translation/plugins.c:489
 #, no-c-format
 msgid "Next Composer"
 msgstr "Seuraava säveltäjä"
 
-#: translation/plugins.c:489
+#: translation/plugins.c:491
 #, no-c-format
 msgid "Next Artist"
 msgstr "Seuraava artisti"
 
-#: translation/plugins.c:491
+#: translation/plugins.c:493
 #, no-c-format
 msgid "Next Album"
 msgstr "Seuraava albumi"
 
-#: translation/plugins.c:493
+#: translation/plugins.c:495
 #, no-c-format
 msgid "Next Playlist"
 msgstr "Seuraava Soittolista"
 
-#: translation/plugins.c:495
+#: translation/plugins.c:497
 #, no-c-format
 msgid "Previous Playlist"
 msgstr "Edellinen soittolista"
 
-#: translation/plugins.c:497
+#: translation/plugins.c:499
 #, no-c-format
 msgid "Switch to Playlist 10"
 msgstr "Vaihda soittolistaan 10"
 
-#: translation/plugins.c:499
+#: translation/plugins.c:501
 #, no-c-format
 msgid "Switch to Playlist 9"
 msgstr "Vaihda soittolistaan 9"
 
-#: translation/plugins.c:501
+#: translation/plugins.c:503
 #, no-c-format
 msgid "Switch to Playlist 8"
 msgstr "Vaihda soittolistaan 8"
 
-#: translation/plugins.c:503
+#: translation/plugins.c:505
 #, no-c-format
 msgid "Switch to Playlist 7"
 msgstr "Vaihda soittolistaan 7"
 
-#: translation/plugins.c:505
+#: translation/plugins.c:507
 #, no-c-format
 msgid "Switch to Playlist 6"
 msgstr "Vaihda soittolistaan 6"
 
-#: translation/plugins.c:507
+#: translation/plugins.c:509
 #, no-c-format
 msgid "Switch to Playlist 5"
 msgstr "Vaihda soittolistaan 5"
 
-#: translation/plugins.c:509
+#: translation/plugins.c:511
 #, no-c-format
 msgid "Switch to Playlist 4"
 msgstr "Vaihda soittolistaan 4"
 
-#: translation/plugins.c:511
+#: translation/plugins.c:513
 #, no-c-format
 msgid "Switch to Playlist 3"
 msgstr "Vaihda soittolistaan 3"
 
-#: translation/plugins.c:513
+#: translation/plugins.c:515
 #, no-c-format
 msgid "Switch to Playlist 2"
 msgstr "Vaihda soittolistaan 2"
 
-#: translation/plugins.c:515
+#: translation/plugins.c:517
 #, no-c-format
 msgid "Switch to Playlist 1"
 msgstr "Vaihda soittolistaan 1"
 
-#: translation/plugins.c:517
+#: translation/plugins.c:519
 #, no-c-format
 msgid "Sort Randomize"
 msgstr "Järjestä Satunnaisesti"
 
-#: translation/plugins.c:519
+#: translation/plugins.c:521
 #, no-c-format
 msgid "Sort by Date"
 msgstr "Järjestä päivämäärän mukaan"
 
-#: translation/plugins.c:521
+#: translation/plugins.c:523
 #, no-c-format
 msgid "Sort by Artist"
 msgstr "Järjestä artistin mukaan"
 
-#: translation/plugins.c:523
+#: translation/plugins.c:525
 #, no-c-format
 msgid "Sort by Album"
 msgstr "Järjestä albumin mukaan"
 
-#: translation/plugins.c:525
+#: translation/plugins.c:527
 #, no-c-format
 msgid "Sort by Track Number"
 msgstr "Järjestä kappalenumeron mukaan"
 
-#: translation/plugins.c:527
+#: translation/plugins.c:529
 #, no-c-format
 msgid "Sort by Title"
 msgstr "Järjestä nimen mukaan"
 
-#: translation/plugins.c:531
+#: translation/plugins.c:533
 #, no-c-format
 msgid "Clear Playlist"
 msgstr "Tyhjennä Soittolista"
 
-#: translation/plugins.c:535
+#: translation/plugins.c:537
 #, no-c-format
 msgid "Add to Playback Queue"
 msgstr "Lisää toistojonoon"
 
-#: translation/plugins.c:537
+#: translation/plugins.c:539
 #, no-c-format
 msgid "Add to Front of Playback Queue"
 msgstr "Lisää toistojonon alkuun"
 
-#: translation/plugins.c:539
+#: translation/plugins.c:541
 #, no-c-format
 msgid "Toggle in Playback Queue"
 msgstr "Lisää toistojonoon\\/poista toistojonosta"
 
-#: translation/plugins.c:541
+#: translation/plugins.c:543
 #, no-c-format
 msgid "Move"
 msgstr "Siirrä"
 
-#: translation/plugins.c:543
+#: translation/plugins.c:545
 #, no-c-format
 msgid "Move Tracks Down"
 msgstr "Siirrä Raitoja Alas"
 
-#: translation/plugins.c:545
+#: translation/plugins.c:547
 #, no-c-format
 msgid "Move Tracks Up"
 msgstr "Siirrä Raitoja Ylös"
 
-#: translation/plugins.c:547
+#: translation/plugins.c:549
 #, no-c-format
 msgid "Toggle Mute"
 msgstr "Kytke Vaiennus Päälle\\/Pois"
 
-#: translation/plugins.c:557
+#: translation/plugins.c:559
 #, no-c-format
 msgid "Toggle Pause"
 msgstr "Kytke Tauko Päälle\\/Pois"
 
-#: translation/plugins.c:559
+#: translation/plugins.c:561
 #, no-c-format
 msgid "Play\\/Pause"
 msgstr "Toista\\/Tauko"
 
-#: translation/plugins.c:561
+#: translation/plugins.c:563
 #, no-c-format
 msgid "Play Next Album"
 msgstr "Soita seuraava albumi"
 
-#: translation/plugins.c:563
+#: translation/plugins.c:565
 #, no-c-format
 msgid "Play Previous Album"
 msgstr "Soita edellinen albumi"
 
-#: translation/plugins.c:565
+#: translation/plugins.c:567
 #, no-c-format
 msgid "Play Random Album"
 msgstr "Soita satunnainen albumi"
 
-#: translation/plugins.c:569
+#: translation/plugins.c:571
 #, no-c-format
 msgid "Seek 1s Forward"
 msgstr "Siirry 1s Eteenpäin"
 
-#: translation/plugins.c:571
+#: translation/plugins.c:573
 #, no-c-format
 msgid "Seek 1s Backward"
 msgstr "Siirry 1s Taaksepäin"
 
-#: translation/plugins.c:573
+#: translation/plugins.c:575
 #, no-c-format
 msgid "Seek 5s Forward"
 msgstr "Siirry 5s Eteenpäin"
 
-#: translation/plugins.c:575
+#: translation/plugins.c:577
 #, no-c-format
 msgid "Seek 5s Backward"
 msgstr "Siirry 5s Taaksepäin"
 
-#: translation/plugins.c:577
+#: translation/plugins.c:579
 #, no-c-format
 msgid "Seek 1% Forward"
 msgstr "Siirry 1% Eteenpäin"
 
-#: translation/plugins.c:579
+#: translation/plugins.c:581
 #, no-c-format
 msgid "Seek 1% Backward"
 msgstr "Siirry 1% Taaksepäin"
 
-#: translation/plugins.c:581
+#: translation/plugins.c:583
 #, no-c-format
 msgid "Seek 5% Forward"
 msgstr "Siirry 5% Eteenpäin"
 
-#: translation/plugins.c:583
+#: translation/plugins.c:585
 #, no-c-format
 msgid "Seek 5% Backward"
 msgstr "Siirry 5% Taaksepäin"
 
-#: translation/plugins.c:585
+#: translation/plugins.c:587
 #, no-c-format
 msgid "Volume Up"
 msgstr "Lisää Äänenvoimakkuutta"
 
-#: translation/plugins.c:587
+#: translation/plugins.c:589
 #, no-c-format
 msgid "Volume Down"
 msgstr "Laske Äänenvoimakkuutta"
 
-#: translation/plugins.c:589
+#: translation/plugins.c:591
 #, no-c-format
 msgid "Toggle Stop After Current Track"
 msgstr "Kytke Pysähtyminen Nykyisen Kappaleen Jälkeen Päälle\\/Pois"
 
-#: translation/plugins.c:591
+#: translation/plugins.c:593
 #, no-c-format
 msgid "Toggle Stop After Queue"
 msgstr "Kytke Pysähtyminen Jonon Jälkeen Päälle\\/Pois"
 
-#: translation/plugins.c:593
+#: translation/plugins.c:595
 #, no-c-format
 msgid "Toggle Stop After Current Album"
 msgstr "Kytke Pysähtyminen Nykyisen Albumin Jälkeen Päälle\\/Pois"
+
+#~ msgid "Show Menu Bar"
+#~ msgstr "Näytä valikkopalkki"
+
+#~ msgid "Hide Menu Bar"
+#~ msgstr "Piilota valikkopalkki"
+
+#~ msgid "Edit Encoder Preset"
+#~ msgstr "Muokkaa enkooderin esiasetusta"
+
+#~ msgid "Untitled Encoder"
+#~ msgstr "Nimeämätön enkooderi"
+
+#~ msgid "Output file extension:"
+#~ msgstr "Ulostulon tiedostopääte:"
+
+#~ msgid "E.g. mp3"
+#~ msgstr "Esim. mp3"
+
+#~ msgid "Command line:"
+#~ msgstr "Komentorivi:"
+
+#, c-format
+#~ msgid ""
+#~ "Example: lame - %o\n"
+#~ "%i for input file, %o for output file, - for stdin"
+#~ msgstr ""
+#~ "Esimerkki: lame - %o\n"
+#~ "%i on sisääntulotiedosto, %o on ulostulotiedosto, - on stdin"
+
+#, c-format
+#~ msgid ""
+#~ "<small>%o - output file name\n"
+#~ "%i - temporary input file name</small>"
+#~ msgstr ""
+#~ "<small>%o - ulostulotiedoston nimi\n"
+#~ "%i - väliaikaisen sisääntulotiedoston nimi</small>"
+
+#~ msgid "Method:"
+#~ msgstr "Menetelmä:"
+
+#~ msgid ""
+#~ "Pipe\n"
+#~ "Temp File\n"
+#~ "Source File"
+#~ msgstr ""
+#~ "Putki\n"
+#~ "Väliaikaistiedosto\n"
+#~ "Lähdetiedosto"
+
+#~ msgid "APEv2"
+#~ msgstr "APEv2"
+
+#~ msgid "ID3v1"
+#~ msgstr "ID3v1"
+
+#~ msgid "OggVorbis"
+#~ msgstr "Ogg Vorbis"
+
+#~ msgid "FLAC"
+#~ msgstr "FLAC"
+
+#~ msgid "ID3v2"
+#~ msgstr "ID3v2"
+
+#~ msgid "MP4"
+#~ msgstr "MP4"
+
+#~ msgid "<b>Tag writer</b>"
+#~ msgstr "<b>Tagikirjoittaja</b>"
+
+#~ msgid "DSP Preset Editor"
+#~ msgstr "DSP-esiasetuksen muokkain"
+
+#~ msgid "Untitled DSP Preset"
+#~ msgstr "Nimeämätön DSP-esiasetus"
+
+#~ msgid "Failed to save encoder preset"
+#~ msgstr "Enkooderin esiasetuksen tallentaminen epäonnistui."
+
+#~ msgid ""
+#~ "Check preset folder permissions, try to pick different title, or free up "
+#~ "some disk space"
+#~ msgstr ""
+#~ "Tarkista esiasetuskansion käyttöoikeudet, yritä keksiä toinen nimi tai "
+#~ "vapauta levytilaa."
+
+#~ msgid "Preset with the same name already exists. Try to pick another title."
+#~ msgstr "Esiasetus samalla nimellä on jo olemassa. Yritä keksiä toinen nimi."
+
+#~ msgid "Add New Encoder"
+#~ msgstr "Lisää uusi enkooderi"
+
+#~ msgid "Edit Encoder"
+#~ msgstr "Muokkaa enkooderia"
+
+#~ msgid "Remove Preset"
+#~ msgstr "Poista esiasetus"
+
+#~ msgid "This action will delete the selected preset. Are you sure?"
+#~ msgstr "Tämä toiminto poistaa valikoidun esiasetuksen. Oletko varma?"
+
+#~ msgid "Encoders"
+#~ msgstr "Enkooderit"
+
+#~ msgid "Add Plugin to DSP Chain"
+#~ msgstr "Lisää liitännäinen DSP-ketjuun"
+
+#~ msgid "Failed to save DSP preset"
+#~ msgstr "DSP-esiasetuksen tallennus epäonnistui"
+
+#~ msgid "New DSP Preset"
+#~ msgstr "Uusi DSP-esiasetus"
+
+#~ msgid "Edit DSP Preset"
+#~ msgstr "Muokkaa DSP-esiasetusta"
+
+#~ msgid "Pipe"
+#~ msgstr "Putki"
+
+#~ msgid "Temp File"
+#~ msgstr "Väliaikaistiedosto"
+
+#~ msgid "Source File"
+#~ msgstr "Lähdetiedosto"
 
 #~ msgid "This changes the tags of the whole audio file"
 #~ msgstr "Tämä muuttaa koko äänitiedoston tageja"

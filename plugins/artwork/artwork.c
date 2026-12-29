@@ -30,7 +30,6 @@
 #include <dispatch/dispatch.h>
 #include <errno.h>
 #include <fnmatch.h>
-#include <libgen.h>
 #include <limits.h>
 #include <stddef.h>
 #include <string.h>
@@ -724,6 +723,10 @@ mp4_extract_art (ddb_cover_info_t *cover) {
     }
 
     mp4p_atom_t *covr = mp4_get_cover_atom (mp4file);
+    // When the atom is not writable, it indicates it wasn't parsed: its data is not a mp4p_ilst_meta_t
+    while (covr && (mp4p_atom_type_compare (covr, "covr") || !covr->write)) {
+        covr = covr->next;
+    }
     if (!covr) {
         goto error;
     }
@@ -1033,7 +1036,7 @@ recheck_missing_artwork (const char *input_fname, const time_t cache_mtime) {
         }
 
         /* Recheck local artwork if the directory contents have changed */
-        char *dname = strdup (dirname (fname));
+        char *dname = make_folder_path (fname);
         res = artwork_enable_local && _is_path_newer_than_time (dname, cache_mtime);
         free (dname);
     }
@@ -1078,17 +1081,18 @@ _expose_blob (ddb_cover_info_t *cover) {
     cover->image_data_size = cover->priv->blob_image_size;
 }
 
+// Saves the blob in the cache. After a failure there's no @c image_filename. (Most users of the plugin only show covers which
+// have a file, so the image isn't returned in memory then.)
 static void
 _consume_blob (ddb_cover_info_t *cover, const char *cache_path) {
-    if (cover->image_filename != NULL) {
-        _free_blob (cover);
-        return;
-    }
-    if (cover->priv->blob != NULL) {
-        write_file (cache_path, cover->priv->blob + cover->priv->blob_image_offset, cover->priv->blob_image_size);
+    if (cover->image_filename == NULL && cover->priv->blob != NULL
+        && !write_file (
+            cache_path,
+            cover->priv->blob + cover->priv->blob_image_offset,
+            cover->priv->blob_image_size)) {
         cover->image_filename = strdup (cache_path);
-        _free_blob (cover);
     }
+    _free_blob (cover);
 }
 
 typedef enum {
@@ -1325,13 +1329,11 @@ find_local_cover (ddb_cover_info_t *cover) {
     }
 
     /* Search in file directory */
-    if (!local_image_file (dirname (vfs_fname ? vfs_fname : fname_copy), NULL, NULL, cover)) {
-        free (fname_copy);
-        return 0;
-    }
-
+    char *folder = make_folder_path (vfs_fname ? vfs_fname : fname_copy);
+    int res = local_image_file (folder, NULL, NULL, cover);
+    free (folder);
     free (fname_copy);
-    return -1;
+    return res;
 }
 
 // Handles the regular queries with @c DDB_ARTWORK_FLAG_SKIP_CACHE: local files and embedded covers only,
@@ -1430,7 +1432,7 @@ process_query (ddb_cover_info_t *cover) {
     if (artwork_enable_embedded && islocal) {
         if (!extract_embedded_art (cover)) {
             _consume_blob (cover, simplified_cache ? cover->priv->album_cache_path : cover->priv->track_cache_path);
-            cover->cover_found = 1;
+            cover->cover_found = cover->image_filename != NULL;
             return;
         }
     }
@@ -1900,10 +1902,11 @@ squash_query (ddb_cover_callback_t callback, ddb_cover_query_t *query) {
 }
 
 static void
-callback_and_free_squashed (ddb_cover_info_t *cover, ddb_cover_query_t *query) {
+callback_and_free_squashed (ddb_cover_info_t *cover, ddb_cover_query_t *query, int64_t job_idx) {
     __block artwork_query_t *squashed_queries = NULL;
     dispatch_sync (sync_queue, ^{
-        if (!(cover->priv->query_flags & DDB_ARTWORK_FLAG_SKIP_CACHE)) {
+        // A cancelled query says nothing about whether there's a cover
+        if (job_idx >= cancellation_idx && !(cover->priv->query_flags & DDB_ARTWORK_FLAG_SKIP_CACHE)) {
             cover_update_cache (cover);
         }
         // find & remove from the queries list
@@ -2089,7 +2092,7 @@ cover_get (ddb_cover_query_t *query, ddb_cover_callback_t callback) {
             });
 
             if (cancel_job) {
-                callback_and_free_squashed (cover, query);
+                callback_and_free_squashed (cover, query, job_idx);
                 dispatch_semaphore_signal (fetch_semaphore);
                 return;
             }
@@ -2106,7 +2109,7 @@ cover_get (ddb_cover_query_t *query, ddb_cover_callback_t callback) {
 #endif
 
                 // update queue, and notity the caller
-                callback_and_free_squashed (cover, query);
+                callback_and_free_squashed (cover, query, job_idx);
                 dispatch_semaphore_signal (fetch_semaphore);
             });
         }

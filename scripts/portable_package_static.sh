@@ -76,8 +76,6 @@ tar jcvf ../../portable_out/build/$OUTNAME\
     $PLUGDIR/nullout.so\
     $PLUGDIR/oss.so\
     $PLUGDIR/shellexec.so\
-    $PLUGDIR/shellexecui_gtk2.so\
-    $PLUGDIR/shellexecui_gtk3.so\
     $PLUGDIR/sid.so\
     $PLUGDIR/sndfile.so\
     $PLUGDIR/supereq.so\
@@ -93,8 +91,6 @@ tar jcvf ../../portable_out/build/$OUTNAME\
     $PLUGDIR/ddb_shn.so\
     $PLUGDIR/ddb_dumb.so\
     $PLUGDIR/converter.so\
-    $PLUGDIR/converter_gtk2.so\
-    $PLUGDIR/converter_gtk3.so\
     $PLUGDIR/convpresets\
     $PLUGDIR/ui_layouts\
     $PLUGDIR/pulse.so\
@@ -105,14 +101,10 @@ tar jcvf ../../portable_out/build/$OUTNAME\
     $PLUGDIR/alac.so\
     $PLUGDIR/wma.so\
     $PLUGDIR/rg_scanner.so\
-    $PLUGDIR/pltbrowser_gtk2.so\
-    $PLUGDIR/pltbrowser_gtk3.so\
     $PLUGDIR/in_sc68.so\
     $PLUGDIR/ddb_soundtouch.so\
     $PLUGDIR/data68\
     $PLUGDIR/medialib.so\
-    $PLUGDIR/lyrics_gtk2.so\
-    $PLUGDIR/lyrics_gtk3.so\
     $PLUGDIR/mpris.so\
     $PIXMAPDIR\
     $SRCDIR/locale\

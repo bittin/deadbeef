@@ -35,11 +35,13 @@
 #import "DdbTitleFormattingHelpButton.h"
 #import "conf.h"
 #import "CoverManager.h"
+#import "DdbPlatform.h"
 #import "DdbPlatformKeys.h"
 #import "DdbShared.h"
 #import "DdbUndoBufferRetainer.h"
 #import "DesignModeDefs.h"
 #import "DesignModeState.h"
+#include "eqpreset.h"
 #import "EqualizerWindowController.h"
 #import "HelpWindowController.h"
 #import "junklib.h"
@@ -53,6 +55,7 @@
 #import "Localization.h"
 #import "LogWindowController.h"
 #import "MainStatusBarController.h"
+#import "MenuBarVisibility.h"
 #import "NowPlayable.h"
 #import "NSMenu+ActionItems.h"
 #import "RelocateWindowController.h"
@@ -267,12 +270,14 @@ static int file_added (ddb_fileadd_data_t *data, void *user_data) {
         // HACK: we want to set the label asynchronously, to minimize delays,
         // but we also want to avoid sending multiple labels, because that's meaningless.
         // So we use a basic flag, to see if the label is being set already.
-        NSString *s = @(uri);
-        _settingLabel = YES;
-        dispatch_async(dispatch_get_main_queue(), ^{
-            appDelegate.addFilesLabel.stringValue = s;
-            _settingLabel = NO;
-        });
+        @autoreleasepool { // the files may be added on a thread of the core, which has none
+            NSString *s = @(uri);
+            _settingLabel = YES;
+            dispatch_async(dispatch_get_main_queue(), ^{
+                appDelegate.addFilesLabel.stringValue = s;
+                _settingLabel = NO;
+            });
+        }
     }
     return fileadd_cancelled ? -1 : 0;
 }
@@ -722,6 +727,9 @@ addSubmenu (NSMenu *parent, NSString *englishTitle) {
 }
 
 - (void)setupUI {
+    if (DdbMenuBarCanBeHidden) {
+        [MenuBarVisibility restore];
+    }
     [self buildMainMenu];
     [self buildUtilityPanels];
 
@@ -839,14 +847,7 @@ addSubmenu (NSMenu *parent, NSString *englishTitle) {
 }
 
 - (BOOL)equalizerAvailable {
-    ddb_dsp_context_t *dsp = deadbeef->streamer_get_dsp_chain ();
-    while (dsp) {
-        if (!strcmp (dsp->plugin->plugin.id, "supereq")) {
-            return YES;
-        }
-        dsp = dsp->next;
-    }
-    return NO;
+    return eq_get_enabled () >= 0;
 }
 
 - (void)initEqualizerWindow {
@@ -1809,8 +1810,8 @@ countSkippedSubtracks (ddb_playlist_t *plt) {
 #ifndef __APPLE__
     // There is no Info.plist on Linux and Windows: the panel gets the name, version and copyright from here
     options[@"ApplicationName"] = @"DeaDBeeF";
-#ifdef VERSION
-    options[@"ApplicationVersion"] = @VERSION;
+#ifdef VERSION_DETAILS
+    options[@"ApplicationVersion"] = @VERSION_DETAILS;
 #endif
     if (!copyright) {
         options[@"Copyright"] = [NSString stringWithFormat:@"Copyright © 2009-%@ Oleksiy Yakovenko and other contributors. All rights reserved.", yearString];

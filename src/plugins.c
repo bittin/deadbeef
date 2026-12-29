@@ -1003,6 +1003,30 @@ gui_plugin_loaded (const char *gui_name) {
 }
 #endif
 
+int
+plug_get_gui_load_order (const char *const *names, const char *selected, const char **order) {
+    const char *const preferred[] = { selected, "GTK3", "GTK2" };
+    const int num_preferred = sizeof (preferred) / sizeof (preferred[0]);
+    int count = 0;
+
+    // the last round adds all that are left
+    for (int p = 0; p <= num_preferred; p++) {
+        for (int i = 0; names[i]; i++) {
+            if (p < num_preferred && strcmp (names[i], preferred[p])) {
+                continue;
+            }
+            int added = 0;
+            for (int n = 0; n < count && !added; n++) {
+                added = order[n] == names[i];
+            }
+            if (!added) {
+                order[count++] = names[i];
+            }
+        }
+    }
+    return count;
+}
+
 static int
 load_gui_plugin (const char **plugdirs) {
 #if defined HAVE_COCOAUI || defined HAVE_XGUI
@@ -1013,43 +1037,93 @@ load_gui_plugin (const char **plugdirs) {
     conf_get_str ("gui_plugin", DDB_DEFAULT_GUI_PLUGIN, conf_gui_plug, sizeof (conf_gui_plug));
     char name[100];
 
-    // try to load selected plugin
-    for (int i = 0; g_gui_names[i]; i++) {
-        trace ("checking GUI plugin: %s\n", g_gui_names[i]);
-        if (!strcmp (g_gui_names[i], conf_gui_plug)) {
-            trace ("found selected GUI plugin: %s\n", g_gui_names[i]);
-            for (int n = 0; plugdirs[n]; n++) {
-                snprintf (name, sizeof (name), "ddb_gui_%s" PLUGINEXT, conf_gui_plug);
-                if (!load_plugin (plugdirs[n], name, (int)strlen (name))) {
-#ifdef __MINGW32__
-                    gui_plugin_loaded (conf_gui_plug);
-#endif
-                    return 0;
-                }
-            }
-            break;
-        }
-    }
-    trace ("selected GUI plugin not found or failed to load, trying to find another GUI plugin\n");
+    trace ("selected GUI plugin: %s\n", conf_gui_plug);
 
-    // try any plugin
-    for (int i = 0; g_gui_names[i]; i++) {
+    const char *order[MAX_GUI_PLUGINS];
+    int count = plug_get_gui_load_order ((const char *const *)g_gui_names, conf_gui_plug, order);
+    for (int i = 0; i < count; i++) {
+        snprintf (name, sizeof (name), "ddb_gui_%s" PLUGINEXT, order[i]);
         for (int n = 0; plugdirs[n]; n++) {
-            snprintf (name, sizeof (name), "ddb_gui_%s" PLUGINEXT, g_gui_names[i]);
             if (!load_plugin (plugdirs[n], name, (int)strlen (name))) {
+                trace ("loaded GUI plugin: %s\n", order[i]);
 #ifdef __MINGW32__
-                gui_plugin_loaded (g_gui_names[i]);
+                gui_plugin_loaded (order[i]);
 #endif
                 return 0;
             }
-            else {
-                trace ("the plugin not found or failed to load\n");
-            }
         }
+        trace ("GUI plugin %s failed to load, trying to find another one\n", order[i]);
     }
     return -1;
 #endif
 }
+
+#ifndef ANDROID
+// Plugins of older versions which are part of the program now, under another name or in another plugin. Their files can
+// be left in a plugin folder, for example when a portable package was unpacked over an older one, and would add the same
+// features twice. They are not loaded.
+// File names without the extension. Not for plugins which were removed without a replacement: these still work.
+static const char *const merged_plugins[] = {
+    "converter_gtk2", // ddb_gui_GTK2
+    "converter_gtk3", // ddb_gui_GTK3
+    "converter_gtkui", // ddb_gui_GTK2
+    "converter_gtkui.fallback", // ddb_gui_GTK2
+    "ddb_ao", // psf
+    "lyrics_gtk2", // ddb_gui_GTK2
+    "lyrics_gtk3", // ddb_gui_GTK3
+    "mpgmad", // mp3
+    "pltbrowser_gtk2", // ddb_gui_GTK2
+    "pltbrowser_gtk3", // ddb_gui_GTK3
+    "shellexecui_gtk2", // ddb_gui_GTK2
+    "shellexecui_gtk3", // ddb_gui_GTK3
+    NULL
+};
+
+// The files of such plugins which were found
+static char **merged_plugin_files;
+static int num_merged_plugin_files;
+
+static int
+is_merged_plugin (const char *name) {
+    size_t len = strlen (name);
+    if (len < sizeof (PLUGINEXT) - 1 || strcasecmp (name + len - (sizeof (PLUGINEXT) - 1), PLUGINEXT)) {
+        return 0;
+    }
+    len -= sizeof (PLUGINEXT) - 1;
+    for (int i = 0; merged_plugins[i]; i++) {
+        if (strlen (merged_plugins[i]) == len && !strncmp (merged_plugins[i], name, len)) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+static void
+add_merged_plugin_file (const char *plugdir, const char *d_name) {
+    size_t size = strlen (plugdir) + strlen (d_name) + 2;
+    char *path = malloc (size);
+    snprintf (path, size, "%s/%s", plugdir, d_name);
+    merged_plugin_files = realloc (merged_plugin_files, (num_merged_plugin_files + 1) * sizeof (char *));
+    merged_plugin_files[num_merged_plugin_files++] = path;
+}
+
+// One message for all files. It's an error, because only errors are kept until the log window exists.
+static void
+report_merged_plugin_files (void) {
+    if (num_merged_plugin_files == 0) {
+        return;
+    }
+    trace_err ("These plugins of an older version were not loaded. They are part of the program now, and the files can be deleted:\n");
+    for (int i = 0; i < num_merged_plugin_files; i++) {
+        // separately, since the length of a log text is limited
+        trace_err ("%s\n", merged_plugin_files[i]);
+        free (merged_plugin_files[i]);
+    }
+    free (merged_plugin_files);
+    merged_plugin_files = NULL;
+    num_merged_plugin_files = 0;
+}
+#endif
 
 static int
 load_plugin_dir (const char *plugdir, int gui_scan) {
@@ -1077,10 +1151,10 @@ load_plugin_dir (const char *plugdir, int gui_scan) {
         int i;
         for (i = 0; i < n; i++)
         {
-            // skip hidden files and fallback plugins
+            // skip hidden files and fallback plugins, but report the merged ones
             while (namelist[i]->d_name[0] != '.'
 #if !defined(ANDROID) && !defined(OSX_APPBUNDLE)
-                    && !strstr (namelist[i]->d_name, ".fallback.")
+                    && (!strstr (namelist[i]->d_name, ".fallback.") || is_merged_plugin (namelist[i]->d_name))
 #elif !defined(ANDROID)
                     && !strstr (namelist[i]->d_name, "libdeadbeef")
 #endif
@@ -1116,6 +1190,12 @@ load_plugin_dir (const char *plugdir, int gui_scan) {
                 }
                 if (!p) {
                     trace ("plugin %s is blacklisted in config file\n", d_name);
+                    break;
+                }
+                if (is_merged_plugin (d_name)) {
+                    if (!gui_scan) {
+                        add_merged_plugin_file (plugdir, d_name);
+                    }
                     break;
                 }
 #endif
@@ -1271,6 +1351,7 @@ plug_load_all (void) {
         }
         load_plugin_dir (plugdir, 0);
     }
+    report_merged_plugin_files ();
 #endif
 
 #ifdef ANDROID

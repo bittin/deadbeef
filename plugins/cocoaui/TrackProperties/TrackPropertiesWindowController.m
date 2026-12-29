@@ -979,65 +979,6 @@ artwork_cover_callback (int error, ddb_cover_query_t *query, ddb_cover_info_t *c
     [self reloadArtwork];
 }
 
-- (NSSet<NSString *> *)specialFields {
-    static NSSet<NSString *> *specialFields;
-
-    if (specialFields == nil) {
-        specialFields = [[NSSet alloc] initWithArray:@[
-            @"comment",
-            @"lyrics",
-        ]];
-    }
-
-    return specialFields;
-}
-
-// tracks: one for each track of the list
-- (void)setMetadata:(TrackPropertiesListItem *)dict forTracks:(DB_playItem_t **)tracks {
-    NSString *key = dict.key;
-    const char *skey = key.UTF8String;
-    NSMutableArray<NSString *> *values = dict.values;
-
-    // Internal fields (such as :URI, the location of the file) are not tags, and removing them would break the track
-    if (key.length == 0 || skey[0] == ':' || skey[0] == '!') {
-        return;
-    }
-
-    for (int i = 0; i < self.metadataListViewController.numtracks; i++) {
-        NSString *value = values[i];
-        NSArray *components;
-
-        // Don't split up special fields, which are not supposed to be multi-value
-        if (![[self specialFields] containsObject:key.lowercaseString]) {
-            components = [value componentsSeparatedByString:@";"];
-        }
-        else {
-            components = @[value];
-        }
-
-        NSMutableArray *transformedValues = [NSMutableArray new];
-        for (NSString *val in components) {
-            NSUInteger j = 0;
-            while ((j < val.length)
-                   && [[NSCharacterSet whitespaceCharacterSet] characterIsMember:[val characterAtIndex:j]]) {
-                j++;
-            }
-            // empty or whitespace-only?
-            if (j == val.length) {
-                continue;
-            }
-            [transformedValues addObject: (j == 0 ? val : [val substringFromIndex:j])];
-        }
-
-        deadbeef->pl_delete_meta (tracks[i], skey);
-        for (NSString *val in transformedValues) {
-            if (val.length) {
-                deadbeef->pl_append_meta (tracks[i], skey, val.UTF8String);
-            }
-        }
-    }
-}
-
 // The number of files which are named in the message about tags which couldn't be written
 #define MAX_NAMED_FILES 5
 
@@ -1077,6 +1018,8 @@ artwork_cover_callback (int error, ddb_cover_query_t *query, ddb_cover_info_t *c
                 self.currentTrackPath.stringValue = uri;
                 deadbeef->pl_item_unref (track);
             });
+            // (the tracks of the list can't change while isWriting is set)
+            trkproperties_add_tags_of_file (track, self.metadataListViewController.tracks[t]);
             if (trkproperties_write_track (track) != 0) {
                 [failedFiles addObject:uri];
                 [notWritten addIndex:t];
@@ -1093,20 +1036,26 @@ artwork_cover_callback (int error, ddb_cover_query_t *query, ddb_cover_info_t *c
     [NSApp endSheet:self.progressPanel];
 
     // The playlist must not show values which are not in the file
-    for (int i = 0; i < self.metadataListViewController.numtracks; i++) {
+    int numtracks = self.metadataListViewController.numtracks;
+    DB_playItem_t **writtenTracks = calloc (MAX (numtracks, 1), sizeof (DB_playItem_t *));
+    int numWritten = 0;
+    for (int i = 0; i < numtracks; i++) {
         if (![notWritten containsIndex:i] && ![sharedCueTracks containsIndex:i]) {
             trkproperties_copy_written_track (self.metadataListViewController.tracks[i], editedTracks[i]);
+            writtenTracks[numWritten++] = self.metadataListViewController.tracks[i];
+            for (TrackPropertiesListItem *item in self.metadataListViewController.store) {
+                [item loadFromTrack:editedTracks[i] atIndex:i];
+            }
         }
         deadbeef->pl_item_unref (editedTracks[i]);
     }
     free (editedTracks);
-    deadbeef->sendmessage (DB_EV_PLAYLISTCHANGED, 0, DDB_PLAYLIST_CHANGE_CONTENT, 0);
 
-    ddb_playlist_t *plt = deadbeef->plt_get_curr ();
-    if (plt) {
-        deadbeef->plt_modified (plt);
-        deadbeef->plt_unref (plt);
-    }
+    // (the playlist of the window may be another one than the current)
+    trkproperties_mark_playlists_modified (writtenTracks, numWritten);
+    free (writtenTracks);
+    deadbeef->pl_save_all ();
+    deadbeef->sendmessage (DB_EV_PLAYLISTCHANGED, 0, DDB_PLAYLIST_CHANGE_CONTENT, 0);
 
     // The list keeps the changes which are not written, so that they can be applied again
     self.metadataListViewController.isModified = notWritten.count > 0;
@@ -1190,34 +1139,10 @@ artwork_cover_callback (int error, ddb_cover_query_t *query, ddb_cover_info_t *c
     }
     NSIndexSet *sharedCueTracks = [self findSharedCueTracks];
 
+    // A removed field is in the list too, with an empty value
     deadbeef->pl_lock ();
-    NSMutableArray<TrackPropertiesListItem *> *store = self.metadataListViewController.store;
-
-    // delete all metadata properties that are not in the listview
-    for (int i = 0; i < self.metadataListViewController.numtracks; i++) {
-        DB_metaInfo_t *meta = deadbeef->pl_get_metadata_head (editedTracks[i]);
-        while (meta) {
-            DB_metaInfo_t *next = meta->next;
-            if (meta->key[0] != ':' && meta->key[0] != '!' && meta->key[0] != '_') {
-                TrackPropertiesListItem *item;
-                for (item in store) {
-                    if (!strcasecmp (item.key.UTF8String, meta->key)) {
-                        // field found, don't delete
-                        break;
-                    }
-                }
-
-                if (item == NULL) {
-                    // field not found, delete
-                    deadbeef->pl_delete_metadata (editedTracks[i], meta);
-                }
-            }
-            meta = next;
-        }
-    }
-    // put all metainfo into track
-    for (TrackPropertiesListItem *item in store) {
-        [self setMetadata:item forTracks:editedTracks];
+    for (TrackPropertiesListItem *item in self.metadataListViewController.store) {
+        [item storeInTracks:editedTracks];
     }
     deadbeef->pl_unlock ();
 

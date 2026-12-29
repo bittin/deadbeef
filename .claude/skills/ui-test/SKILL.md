@@ -1,12 +1,12 @@
 ---
 name: ui-test
-description: Check DeaDBeeF by mouse and keyboard on a real Windows, Linux (GNOME) or macOS desktop in the throwaway test machines of ../ddb-windows-cross/uilab, and record the results in docs/plans/ready-to-test.md. Use in the stabilization phase at the end of a cycle (when all approved items are finished), when the user asks for UI tests, for the open points of the checklist, or to see how something looks or behaves on a real system. During development use Wine and the containers instead.
+description: Check DeaDBeeF by mouse and keyboard on a real Windows, Linux (GNOME) or macOS desktop in the throwaway test machines of ../ddb-windows-cross/uilab, and record the results in ../deadbeef-attachments/plans/task_history.md. Use in the stabilization phase at the end of a cycle (when all approved items are finished), when the user asks for UI tests, or to see how something looks or behaves on a real system. During development use Wine and the containers instead.
 ---
 
 # UI tests in the test machines
 
-Arguments: the machine, `win11`, `ubuntu` or `mac`, and optionally the points to check. Without points: all open ones of that
-system in `docs/plans/ready-to-test.md`.
+Arguments: the machine, `win11`, `ubuntu` or `mac`, and optionally the points to check. Without points: what the items of the
+current cycle changed on that system. Write these points into a test plan in the scratch folder first.
 
 ## Before you start
 
@@ -22,7 +22,7 @@ system in `docs/plans/ready-to-test.md`.
 
 ## Steps
 
-1. **Choose the points.** Read the open ones, and for each the steps and the expected result. Leave out what the machine can't
+1. **Choose the points.** Write down for each the steps and the expected result. Leave out what the machine can't
    show (sound, smoothness, real graphics cards, several monitors, media keys) and matters of taste: those get "needs you",
    with screenshots. Never test GTK4, Narrator or `GDK_BACKEND=x11`.
 2. **Get the build.** Use the skill `jetrunner`: look for a finished build of the exact commit first, and start one only if
@@ -51,10 +51,10 @@ system in `docs/plans/ready-to-test.md`.
 Each of these looked like a fault of the player and was a mistake of the test.
 
 Setup:
-- **Settings not read.** The Windows package is portable: its settings are in `deadbeef-x86_64\config\config`, not in
-  `%APPDATA%\deadbeef`. On the Mac they are in `~/Library/Preferences/deadbeef/config`, on Linux in
-  `$XDG_CONFIG_HOME/deadbeef/config`. Prove that yours were read before the first check: one hotkey and one other setting from
-  the file must work. If *nothing* works, suspect the setup, not the player.
+- **Settings not read.** On Windows they are in `%APPDATA%\deadbeef\config`, but in `deadbeef-x86_64\config\config` if the
+  package has a `config` folder (all zip packages before 1.11.0-RC1 have one). On the Mac they are in
+  `~/Library/Preferences/deadbeef/config`, on Linux in `$XDG_CONFIG_HOME/deadbeef/config`. Prove that yours were read before
+  the first check: one hotkey and one other setting from the file must work. If *nothing* works, suspect the setup, not the player.
 - **Quit the player before you change its settings**, it writes them when it quits.
 - **Keep your hotkeys off the default ones.** F9 shows the sidebar on Windows and F11 the full screen; a second action on F9 never
   ran. Settings > Hotkeys marks conflicts with a triangle.
@@ -102,14 +102,13 @@ whether the change caused it. If you were wrong, say so, and add the trap to thi
 
 ## Recording the results
 
-Read `ready-to-test.md` again right before the edit; other agents write to it as well.
+There is no checklist for the maintainer: your result counts, and the maintainer reports what they notice in daily use.
 
-- Add a line below the point, and leave the maintainer's text and ticks as they are:
-  `  - Claude, 2026-12-26, mac (macOS 27.3), 96848c3ed (JetRunner 233): passed. What was done and seen, in a few words.`
+- Add the result to the item in `../deadbeef-attachments/plans/task_history.md`. Read the entry again right before the edit;
+  other agents write to the file as well:
+  `Claude, 2026-12-26, mac (macOS 27.3), 96848c3ed (JetRunner 233): passed. What was done and seen, in a few words.`
 - The result is `passed`, `failed` or `needs you`. Name every part that wasn't tried.
-- The box `[ ]` is the maintainer's. Tick it only when the maintainer has said that your result is enough for that list, and
-  then say at the head of the list that it was you.
-- Screenshots which show a fault go to `docs/plans/screenshots/`, named after the item. The rest stays in the data folder.
+- Screenshots which show a fault go to `../deadbeef-attachments/screenshots/`, named after the item. The rest stays in the data folder.
 - **A failure isn't fixed at once.** Check `task_history.md` and the backlogs for it first, then add it to "New" with the
   steps, the machine, the build and the probable cause, marked as such.
 

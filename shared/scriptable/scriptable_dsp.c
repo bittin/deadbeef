@@ -1,4 +1,3 @@
-#include <assert.h>
 #include <dirent.h>
 #include <limits.h>
 #include <stdlib.h>
@@ -379,8 +378,10 @@ scriptableDspPresetNodeSaveToString (scriptableItem_t *node) {
 
 static int
 scriptableDspPresetSaveAtPath(scriptableItem_t *item, char *path) {
+    char target[PATH_MAX];
     char temp_path[PATH_MAX];
-    if (snprintf (temp_path, sizeof (temp_path), "%s.tmp", path) >= sizeof (temp_path)) {
+    if (platform_resolve_link (path, target, sizeof (target)) != 0
+        || platform_temp_path_for (target, ".tmp", temp_path, sizeof (temp_path)) != 0) {
         return -1;
     }
 
@@ -406,11 +407,13 @@ scriptableDspPresetSaveAtPath(scriptableItem_t *item, char *path) {
         fprintf (fp, "}\n");
     }
 
+    // the disk can be full
+    int err = ferror (fp);
     if (fclose (fp) != 0) {
-        return -1;
+        err = 1;
     }
 
-    if (!rename(temp_path, path)) {
+    if (!err && !rename(temp_path, target)) {
         return 0;
     }
 
@@ -674,8 +677,10 @@ scriptableDspInitContextFromItem(scriptableItem_t *c, ddb_dsp_context_t *ctx, DB
                 }
             }
         }
-        assert (value);
-        dsp->set_param (ctx, i, value);
+        // The preset file can have fewer parameters than the plugin, and the dialog no default for the rest
+        if (value) {
+            dsp->set_param (ctx, i, value);
+        }
     }
 
     if (dsp->configdialog) {
@@ -794,5 +799,21 @@ scriptableDspPresetUpdateFromDspChain (scriptableItem_t *preset, ddb_dsp_context
         }
     }
     return 0;
+}
+
+scriptableItem_t *
+scriptableDspPresetFromPlayingChain (void) {
+    deadbeef->pl_lock ();
+    scriptableItem_t *preset = scriptableDspPresetFromDspChain (deadbeef->streamer_get_dsp_chain ());
+    deadbeef->pl_unlock ();
+    return preset;
+}
+
+int
+scriptableDspPresetUpdateFromPlayingChain (scriptableItem_t *preset) {
+    deadbeef->pl_lock ();
+    int res = scriptableDspPresetUpdateFromDspChain (preset, deadbeef->streamer_get_dsp_chain ());
+    deadbeef->pl_unlock ();
+    return res;
 }
 
