@@ -73,6 +73,7 @@ gtkui_add_dirs (GSList *lst) {
     }
 
     dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
+        char *new_title = NULL;
         int is_empty = 0 == deadbeef->plt_get_item_count (plt_curr, PL_MAIN);
         int is_single_item = g_slist_length (lst) == 1;
         int is_autorename_enabled = deadbeef->conf_get_int ("gtkui.name_playlist_from_folder", 1);
@@ -92,7 +93,7 @@ gtkui_add_dirs (GSList *lst) {
                 if (!folder) {
                     folder = lst->data;
                 }
-                deadbeef->plt_set_title (plt_curr, folder+1);
+                new_title = strdup (folder+1);
             }
         }
         g_slist_foreach(lst, gtkpl_adddir_cb, plt);
@@ -109,6 +110,12 @@ gtkui_add_dirs (GSList *lst) {
                 deadbeef->pl_item_unref (tail);
             }
 
+            // here, to have it in the same undo step
+            if (new_title != NULL) {
+                deadbeef->plt_set_title (plt_curr, new_title);
+                free (new_title);
+            }
+
             deadbeef->plt_save_config (plt_curr);
             deadbeef->plt_add_files_end (plt_curr, 0);
             deadbeef->plt_unref (plt_curr);
@@ -118,8 +125,8 @@ gtkui_add_dirs (GSList *lst) {
     });
 }
 
-void
-gtkui_add_files (struct _GSList *lst) {
+static void
+_add_files (struct _GSList *lst, int clear) {
     ddb_playlist_t *plt_curr = deadbeef->plt_get_curr ();
     ddb_playlist_t *plt = deadbeef->plt_alloc ("add-files");
 
@@ -133,6 +140,10 @@ gtkui_add_files (struct _GSList *lst) {
     dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
         gtkpl_add_files (plt, lst);
         gtkui_dispatch_on_main (^{
+            // here, to have it in the same undo step
+            if (clear) {
+                deadbeef->plt_clear (plt_curr);
+            }
             ddb_playItem_t *tail = deadbeef->plt_get_tail_item (plt_curr, PL_MAIN);
             ddb_undo->set_action_name (_("Add Files"));
             deadbeef->plt_move_all_items (plt_curr, plt, tail);
@@ -150,14 +161,13 @@ gtkui_add_files (struct _GSList *lst) {
 }
 
 void
+gtkui_add_files (struct _GSList *lst) {
+    _add_files (lst, 0);
+}
+
+void
 gtkui_open_files (struct _GSList *lst) {
-    ddb_playlist_t *plt_curr = deadbeef->plt_get_curr ();
-    deadbeef->plt_clear (plt_curr);
-    deadbeef->plt_unref (plt_curr);
-
-    deadbeef->sendmessage (DB_EV_PLAYLISTCHANGED, 0, DDB_PLAYLIST_CHANGE_CONTENT, 0);
-
-    gtkui_add_files(lst);
+    _add_files (lst, 1);
 }
 
 void
@@ -658,7 +668,8 @@ get_file_chooser  (const gchar          *title,
 #ifdef USE_GTK_NATIVE_FILE_CHOOSER
     GtkFileChooserNative *dlg = gtk_file_chooser_native_new (title, GTK_WINDOW (mainwin), action, NULL, NULL);
 #else
-    GtkWidget *dlg = gtk_file_chooser_dialog_new (title, GTK_WINDOW (mainwin), action, GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL, GTK_STOCK_OPEN, GTK_RESPONSE_ACCEPT, NULL);
+    const char *accept_button = action == GTK_FILE_CHOOSER_ACTION_SAVE ? GTK_STOCK_SAVE : GTK_STOCK_OPEN;
+    GtkWidget *dlg = gtk_file_chooser_dialog_new (title, GTK_WINDOW (mainwin), action, GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL, accept_button, GTK_RESPONSE_ACCEPT, NULL);
 
     if (action == GTK_FILE_CHOOSER_ACTION_SELECT_FOLDER) {
         GtkWidget *box = gtk_hbox_new (FALSE, 8);

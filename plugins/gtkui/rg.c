@@ -26,11 +26,15 @@
 #include <gtk/gtk.h>
 #include <sys/time.h>
 #include <math.h>
+#include "gtkui.h"
 #include "interface.h"
 #include "support.h"
+#include "trkproperties.h"
+#include "trkproperties_write.h"
 #include <deadbeef/deadbeef.h>
 
 #include "../rg_scanner/rg_scanner.h"
+#include "../../shared/localization.h"
 
 extern DB_functions_t *deadbeef;
 
@@ -221,9 +225,49 @@ _ctl_dismiss_cb (void *ctx) {
     return FALSE;
 }
 
+// The number of files which are named in the message about tags which couldn't be written
+#define MAX_FAILED_FILE_NAMES 5
+
+typedef struct {
+    char *names;
+    int count;
+} failed_files_t;
+
+static gboolean
+_report_failed_files_cb (void *ctx) {
+    failed_files_t *failed = ctx;
+
+    // the list may show the values which were being written
+    deadbeef->sendmessage (DB_EV_PLAYLISTCHANGED, 0, DDB_PLAYLIST_CHANGE_CONTENT, 0);
+
+    GtkWidget *dlg = trkproperties_create_failed_files_dialog (GTK_WINDOW (mainwin), failed->names, failed->count);
+    // (not gtk_dialog_run, which would run a main loop inside of this callback)
+    g_signal_connect ((gpointer) dlg, "response", G_CALLBACK (gtk_widget_destroy), NULL);
+    gtk_widget_show (dlg);
+
+    free (failed->names);
+    free (failed);
+    return FALSE;
+}
+
+// One message for all files of the run which couldn't be written; called by the thread which writes
+static void
+_report_failed_files (rgs_controller_t *ctl, const trkproperties_write_result_t *results) {
+    failed_files_t *failed = calloc (1, sizeof (failed_files_t));
+    failed->names = trkproperties_failed_file_names (ctl->_rg_settings.tracks, ctl->_rg_settings.num_tracks, results, MAX_FAILED_FILE_NAMES, &failed->count);
+    if (failed->count == 0) {
+        free (failed->names);
+        free (failed);
+        return;
+    }
+    g_idle_add (_report_failed_files_cb, failed);
+}
+
 static void
 _update_tags (void *ctx) {
     rgs_controller_t *ctl = ctx;
+    // (zero means written)
+    trkproperties_write_result_t *results = calloc (ctl->_rg_settings.num_tracks, sizeof (trkproperties_write_result_t));
 
     for (int i = 0; i < ctl->_rg_settings.num_tracks; i++) {
         if (ctl->_abortTagWriting) {
@@ -241,11 +285,16 @@ _update_tags (void *ctx) {
             if (ctl->_rg_settings.mode != DDB_RG_SCAN_MODE_TRACK) {
                 flags |= (1<<DDB_REPLAYGAIN_ALBUMGAIN)|(1<<DDB_REPLAYGAIN_ALBUMPEAK);
             }
-            _rg->apply (ctl->_rg_settings.tracks[i], flags, ctl->_rg_settings.results[i].track_gain, ctl->_rg_settings.results[i].track_peak, ctl->_rg_settings.results[i].album_gain, ctl->_rg_settings.results[i].album_peak);
+            if (_rg->apply (ctl->_rg_settings.tracks[i], flags, ctl->_rg_settings.results[i].track_gain, ctl->_rg_settings.results[i].track_peak, ctl->_rg_settings.results[i].album_gain, ctl->_rg_settings.results[i].album_peak) != 0) {
+                results[i] = TRKPROPERTIES_FAILED;
+            }
         }
     }
 
     deadbeef->pl_save_all ();
+
+    _report_failed_files (ctl, results);
+    free (results);
 
     g_idle_add (_ctl_dismiss_cb, ctl);
 }
@@ -256,10 +305,12 @@ on_update_progress_cancel_btn (GtkWidget *button, void *user_data) {
     ctl->_abortTagWriting = 1;
 }
 
-static void
+static gboolean
 on_update_progress_delete_event (GtkWidget *window, GdkEvent *event, void *user_data) {
     rgs_controller_t *ctl = user_data;
     ctl->_abortTagWriting = 1;
+    // the thread is still writing, and the window is used until it has finished
+    return TRUE;
 }
 
 static void
@@ -393,10 +444,12 @@ on_progress_cancel_btn (GtkButton *button, gpointer user_data) {
     ctl->_abort_flag = 1;
 }
 
-static void
+static gboolean
 on_progress_delete_event (GtkWidget *widget, GdkEvent *event, gpointer user_data) {
     rgs_controller_t *ctl = user_data;
     ctl->_abort_flag = 1;
+    // the scanner is still running, and the window is used until it has finished
+    return TRUE;
 }
 
 static int
@@ -633,9 +686,12 @@ action_rg_scan_selection_as_album_handler (struct DB_plugin_action_s *action, dd
 static void
 _remove_rg_tags (void *ctx) {
     rgs_controller_t *ctl = ctx;
+    trkproperties_write_result_t *results = calloc (ctl->_rg_settings.num_tracks, sizeof (trkproperties_write_result_t));
 
     for (int i = 0; i < ctl->_rg_settings.num_tracks; i++) {
-        _rg->remove (ctl->_rg_settings.tracks[i]);
+        if (_rg->remove (ctl->_rg_settings.tracks[i]) != 0) {
+            results[i] = TRKPROPERTIES_FAILED;
+        }
         if (ctl->_abortTagWriting) {
             break;
         }
@@ -649,6 +705,9 @@ _remove_rg_tags (void *ctx) {
 
     deadbeef->pl_save_all ();
     deadbeef->background_job_decrement ();
+
+    _report_failed_files (ctl, results);
+    free (results);
 
     g_idle_add (_ctl_dismiss_cb, ctl);
 }
@@ -680,6 +739,13 @@ action_rg_remove_info_handler (struct DB_plugin_action_s *action, ddb_action_con
     ctl->_rg_settings.tracks = tracks;
     ctl->_rg_settings.num_tracks = count;
     ctl->update_progress_window = create_rg_scan_progress ();
+    GtkWidget *cancel_btn = lookup_widget (ctl->update_progress_window, "rg_scan_progress_cancel");
+    g_signal_connect ((gpointer) cancel_btn, "clicked",
+            G_CALLBACK (on_update_progress_cancel_btn),
+            ctl);
+    g_signal_connect ((gpointer) ctl->update_progress_window, "delete-event",
+            G_CALLBACK (on_update_progress_delete_event),
+            ctl);
 
     gtk_widget_show (ctl->update_progress_window);
     ctl->_abortTagWriting = 0;

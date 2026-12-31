@@ -351,7 +351,10 @@ cvorbis_init (DB_fileinfo_t *_info, DB_playItem_t *it) {
         _info->fmt.channelmask |= 1 << i;
     }
 
-    deadbeef->pl_set_meta_int (it, ":TRACKNUM", 0);
+    // the track of a chained file keeps the number of its part
+    if (ov_streams (&info->vorbis_file) <= 1) {
+        deadbeef->pl_set_meta_int (it, ":TRACKNUM", 0);
+    }
     deadbeef->pl_set_meta_int (it, ":CHANNELS", vi->channels);
     deadbeef->pl_set_meta_int (it, ":SAMPLERATE", (int)vi->rate);
     deadbeef->pl_replace_meta (it, "!FILETYPE", "Ogg Vorbis");
@@ -687,6 +690,27 @@ static int
 vorbis_stop (void) {
     return 0;
 }
+
+// Returns the number of the part of a chained file which the track is
+static int
+link_of_track (DB_playItem_t *it, OggVorbis_File *vorbis_file) {
+    int link = deadbeef->pl_find_meta_int (it, ":TRACKNUM", 0);
+    int64_t startsample = deadbeef->pl_item_get_startsample (it);
+    if (link != 0 || startsample <= 0) {
+        return link;
+    }
+    // Former versions set the number to 0 when the track was played, and playlists have that stored
+    int64_t end = 0;
+    int num_links = (int)ov_streams (vorbis_file);
+    for (int i = 0; i < num_links; i++) {
+        end += ov_pcm_total (vorbis_file, i);
+        if (startsample < end) {
+            return i;
+        }
+    }
+    return link;
+}
+
 int
 cvorbis_read_metadata (DB_playItem_t *it) {
     DB_FILE *fp = NULL;
@@ -718,7 +742,8 @@ cvorbis_read_metadata (DB_playItem_t *it) {
         deadbeef->fclose(fp);
         return -1;
     }
-    int tracknum = deadbeef->pl_find_meta_int (it, ":TRACKNUM", -1);
+    int tracknum = ov_streams (&vorbis_file) > 1 ? link_of_track (it, &vorbis_file)
+                                                 : deadbeef->pl_find_meta_int (it, ":TRACKNUM", -1);
     vi = ov_info (&vorbis_file, tracknum);
     if (!vi) {
         trace ("cvorbis_read_metadata: failed to ov_open %s\n", uri);
@@ -747,7 +772,7 @@ split_tag(vorbis_comment *tags, const char *key, const char *value, int valuesiz
 }
 
 static vorbis_comment *
-tags_list(DB_playItem_t *it, OggVorbis_File *vorbis_file)
+tags_list(DB_playItem_t *it, OggVorbis_File *vorbis_file, int link)
 {
     vorbis_comment *tags = calloc (1, sizeof (vorbis_comment));
     if (!tags)
@@ -786,9 +811,8 @@ tags_list(DB_playItem_t *it, OggVorbis_File *vorbis_file)
         }
     }
 
-    // Keep the pictures which are in the file now. The tags are always written to the first link of a chained file,
-    // which is also the one that ov_test_callbacks has read.
-    const vorbis_comment *vc = ov_comment (vorbis_file, -1);
+    // Keep the pictures which are in the file now, in the part of a chained file which is written
+    const vorbis_comment *vc = ov_comment (vorbis_file, link);
     for (int i = 0; vc && i < vc->comments; i++) {
         if (is_picture_comment (vc->user_comments[i])) {
             vorbis_comment_add (tags, vc->user_comments[i]);
@@ -815,25 +839,50 @@ cvorbis_write_metadata (DB_playItem_t *it) {
         .tell_func = cvorbis_ftell
     };
     OggVorbis_File vorbis_file;
-    int err = ov_test_callbacks (fp, &vorbis_file, NULL, 0, ovcb);
+    // a full open, which finds the parts of a chained file
+    int err = ov_open_callbacks (fp, &vorbis_file, NULL, 0, ovcb);
     if (err != 0) {
-        trace ("ov_test_callbacks returned %d\n", err);
+        trace ("ov_open_callbacks returned %d\n", err);
         deadbeef->fclose (fp);
         return -1;
     }
 
-    vorbis_comment *tags = tags_list(it, &vorbis_file);
+    // The track of a chained file is one part of it, and its tags belong there
+    int num_links = (int)ov_streams (&vorbis_file);
+    int link = 0;
+    if (num_links > 1) {
+        link = link_of_track (it, &vorbis_file);
+    }
+    if (link < 0 || link >= num_links) {
+        trace ("cvorbis_write_metadata: %s has no part %d\n", fname, link);
+        ov_clear (&vorbis_file);
+        return -1;
+    }
+    uint32_t serial = (uint32_t)ov_serialnumber (&vorbis_file, link);
+
+    vorbis_comment *tags = tags_list (it, &vorbis_file, link);
     ov_clear(&vorbis_file);
     if (!tags) {
         trace("cvorbis_write_metadata: tags list allocation failed\n");
         return -1;
     }
 
+    off_t offset = 0;
+    if (link > 0) {
+        offset = oggedit_link_offset (deadbeef->fopen (fname), "Vorbis", num_links, link, serial);
+        if (offset <= 0) {
+            trace ("cvorbis_write_metadata: can't find part %d of %s, code %d\n", link, fname, (int)offset);
+            vorbis_comment_clear (tags);
+            free (tags);
+            return -1;
+        }
+    }
+
     deadbeef->pl_lock();
     const char *stream_size_string = deadbeef->pl_find_meta(it, ":STREAM SIZE");
     const size_t stream_size = stream_size_string ? (off_t)atoll(stream_size_string) : 0;
     deadbeef->pl_unlock();
-    const off_t file_size = oggedit_write_vorbis_metadata (deadbeef->fopen(fname), fname, 0, stream_size, tags->comments, tags->user_comments);
+    const off_t file_size = oggedit_write_vorbis_metadata (deadbeef->fopen(fname), fname, offset, stream_size, tags->comments, tags->user_comments);
     vorbis_comment_clear(tags);
     free(tags);
 
@@ -843,8 +892,6 @@ cvorbis_write_metadata (DB_playItem_t *it) {
         trace ("cvorbis_write_metadata: failed to write tags to %s, code %d\n", fname, file_size);
         res = -1;
     }
-
-    ov_clear (&vorbis_file);
 
     if (!res) {
         set_meta_ll(it, ":FILE_SIZE", (int64_t)file_size);

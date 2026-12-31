@@ -25,6 +25,7 @@
 #import "DdbShared.h"
 #import "EditSingleValueWindowController.h"
 #import "EditMultipleValuesWindowController.h"
+#import "FilesNotWrittenAlert.h"
 #import "Localization.h"
 #import "MediaLibraryItem.h"
 #import "TrackPropertiesListViewController.h"
@@ -38,6 +39,43 @@
 #include "trkproperties_shared.h"
 
 extern DB_functions_t *deadbeef;
+
+/// The tracks which the window shows, or is asked to show
+@interface TrackPropertiesContent : NSObject {
+@public
+    ddb_playlist_t *_playlist; // NULL for the media library
+    DB_playItem_t **_tracks;
+    int _numtracks;
+}
+@end
+
+@implementation TrackPropertiesContent
+
+- (void)dealloc {
+    trkproperties_free_track_list (&_tracks, &_numtracks);
+    if (_playlist != NULL) {
+        deadbeef->plt_unref (_playlist);
+    }
+}
+
+- (BOOL)hasSameTracksAs:(TrackPropertiesContent *)other {
+    if (other == nil || _numtracks != other->_numtracks) {
+        return NO;
+    }
+    // (the order doesn't matter, the playlist may have been sorted)
+    NSMutableSet<NSValue *> *tracks = [NSMutableSet new];
+    for (int i = 0; i < _numtracks; i++) {
+        [tracks addObject:[NSValue valueWithPointer:_tracks[i]]];
+    }
+    for (int i = 0; i < other->_numtracks; i++) {
+        if (![tracks containsObject:[NSValue valueWithPointer:other->_tracks[i]]]) {
+            return NO;
+        }
+    }
+    return YES;
+}
+
+@end
 
 @interface TrackPropertiesWindowController () <TrackPropertiesListViewControllerDelegate>
 
@@ -62,9 +100,9 @@ extern DB_functions_t *deadbeef;
 // Identifies the artwork queries of this window, so that they can be cancelled in bulk
 @property (nonatomic) int64_t artworkSourceId;
 
-@property (nonatomic) ddb_playlist_t *playlist;
-@property (nonatomic) ddb_action_context_t context;
-@property (nonatomic) NSArray<MediaLibraryItem *> *mediaLibraryItems;
+@property (nonatomic) TrackPropertiesContent *content;
+// The tracks to show when the question about the unsaved changes is answered
+@property (nonatomic) TrackPropertiesContent *requestedContent;
 
 // trkproperties window
 @property (unsafe_unretained) IBOutlet NSTextField *filename;
@@ -131,26 +169,79 @@ extern DB_functions_t *deadbeef;
     if (self.isWriting) {
         return; // the tracks are in use, and the window shows the progress
     }
-    if (_playlist) {
-        deadbeef->plt_unref (_playlist);
+    TrackPropertiesContent *content = [TrackPropertiesContent new];
+    if (plt) {
+        deadbeef->plt_ref (plt);
+        content->_playlist = plt;
+        trkproperties_build_track_list_for_ctx (plt, context, &content->_tracks, &content->_numtracks);
     }
-    _playlist = plt;
-    if (_playlist) {
-        deadbeef->plt_ref (_playlist);
-    }
-    _context = context;
-
-    [self reloadContent];
+    [self requestContent:content];
 }
 
 - (void)setMediaLibraryItems:(NSArray<MediaLibraryItem *> *)mediaLibraryItems {
     if (self.isWriting) {
         return; // see setPlaylist:context:
     }
-    _mediaLibraryItems = mediaLibraryItems;
-    [self reloadContent];
+    TrackPropertiesContent *content = [TrackPropertiesContent new];
+    content->_tracks = calloc (MAX (mediaLibraryItems.count, 1), sizeof (DB_playItem_t *));
+    for (MediaLibraryItem *item in mediaLibraryItems) {
+        ddb_playItem_t *track = item.playItem;
+        if (track) {
+            deadbeef->pl_item_ref (track);
+            content->_tracks[content->_numtracks++] = track;
+        }
+    }
+    [self requestContent:content];
 }
 
+// Shows the tracks, or asks first what to do with the unsaved changes of those which are shown.
+// The callers show the window afterwards, which brings it to the front.
+- (void)requestContent:(TrackPropertiesContent *)content {
+    NSWindow *window = self.window; // loads it, with the lists
+    if (self.requestedContent != nil) {
+        self.requestedContent = content; // the question is on screen already
+        return;
+    }
+
+    TrackPropertiesListViewController *list = self.metadataListViewController;
+    if (list.isModified || list.hasTypedText) {
+        if ([content hasSameTracksAs:self.content]) {
+            return;
+        }
+        if (window.attachedSheet != nil) {
+            return; // a dialog is open, which has to be closed first
+        }
+        [list takeOverTypedText];
+        if (list.isModified) {
+            self.requestedContent = content;
+            [self askToSaveChanges:^(NSModalResponse returnCode) {
+                if (returnCode == NSAlertFirstButtonReturn) {
+                    [self applyTrackPropertiesAction:nil];
+                }
+                else if (returnCode == NSAlertSecondButtonReturn) {
+                    self.metadataListViewController.isModified = NO;
+                    [self showRequestedContent];
+                }
+                else {
+                    self.requestedContent = nil;
+                }
+            }];
+            return;
+        }
+    }
+
+    self.content = content;
+    [self loadContent];
+}
+
+- (void)showRequestedContent {
+    if (self.requestedContent == nil) {
+        return;
+    }
+    self.content = self.requestedContent;
+    self.requestedContent = nil;
+    [self loadContent];
+}
 
 - (NSNibName)windowNibName {
     return @"";
@@ -942,20 +1033,16 @@ artwork_cover_callback (int error, ddb_cover_query_t *query, ddb_cover_info_t *c
     return cell;
 }
 
-- (void)reloadContent {
-    if (!self.window) {
-        return;
-    }
+// Loads the tracks of the window into it
+- (void)loadContent {
     self.close_after_writing = NO;
 
-    if (self.playlist) {
-        [self.metadataListViewController loadFromPlaylist:self.playlist context:self.context flags:TrackPropertiesListFlagMetadata|TrackPropertiesListFlagEditable];
-        [self.propertiesListViewController loadFromPlaylist:self.playlist context:self.context flags:TrackPropertiesListFlagProperties];
+    TrackPropertiesContent *content = self.content;
+    if (content == nil) {
+        return;
     }
-    else if (self.mediaLibraryItems) {
-        [self.metadataListViewController loadFromMediaLibraryItems:self.mediaLibraryItems flags:TrackPropertiesListFlagMetadata|TrackPropertiesListFlagEditable];
-        [self.propertiesListViewController loadFromMediaLibraryItems:self.mediaLibraryItems flags:TrackPropertiesListFlagProperties];
-    }
+    [self.metadataListViewController loadTracks:content->_tracks count:content->_numtracks flags:TrackPropertiesListFlagMetadata|TrackPropertiesListFlagEditable];
+    [self.propertiesListViewController loadTracks:content->_tracks count:content->_numtracks flags:TrackPropertiesListFlagProperties];
 
     NSString *fname;
 
@@ -978,9 +1065,6 @@ artwork_cover_callback (int error, ddb_cover_query_t *query, ddb_cover_info_t *c
 
     [self reloadArtwork];
 }
-
-// The number of files which are named in the message about tags which couldn't be written
-#define MAX_NAMED_FILES 5
 
 // editedTracks: copies of the tracks with the new values. The tracks of the playlist get them when the file is written.
 // sharedCueTracks: tracks which are never written, because they share their file through a CUE sheet.
@@ -1057,7 +1141,8 @@ artwork_cover_callback (int error, ddb_cover_query_t *query, ddb_cover_info_t *c
     deadbeef->pl_save_all ();
     deadbeef->sendmessage (DB_EV_PLAYLISTCHANGED, 0, DDB_PLAYLIST_CHANGE_CONTENT, 0);
 
-    // The list keeps the changes which are not written, so that they can be applied again
+    // The list keeps the changes which are not written, so that they can be applied again.
+    // Then the window stays with these tracks, and those which it was asked to show are forgotten.
     self.metadataListViewController.isModified = notWritten.count > 0;
     if (notWritten.count == 0) {
         // The list shows what is in the files now, and the old values of the tracks which can't be written
@@ -1065,7 +1150,9 @@ artwork_cover_callback (int error, ddb_cover_query_t *query, ddb_cover_info_t *c
         if (self.close_after_writing) {
             [self.window close];
         }
+        [self showRequestedContent];
     }
+    self.requestedContent = nil;
     self.close_after_writing = NO;
 
     [self.delegate trackPropertiesWindowControllerDidUpdateTracks:self];
@@ -1076,21 +1163,7 @@ artwork_cover_callback (int error, ddb_cover_query_t *query, ddb_cover_info_t *c
 }
 
 - (void)reportFilesNotWritten:(NSArray<NSString *> *)paths {
-    NSInteger count = paths.count;
-    NSMutableArray<NSString *> *lines = [NSMutableArray new];
-    for (NSInteger i = 0; i < MIN (count, MAX_NAMED_FILES); i++) {
-        [lines addObject:paths[i].lastPathComponent];
-    }
-    NSInteger more = count - MAX_NAMED_FILES;
-    if (more > 0) {
-        [lines addObject:[NSString stringWithFormat:P_(@"+ %ld more item", @"+ %ld more items", more), (long)more]];
-    }
-
-    NSAlert *alert = [NSAlert new];
-    alert.messageText = [NSString stringWithFormat:P_(@"The tags of %ld file couldn't be written.", @"The tags of %ld files couldn't be written.", count), (long)count];
-    alert.informativeText = [lines componentsJoinedByString:@"\n"];
-    alert.alertStyle = NSAlertStyleWarning;
-    [alert addButtonWithTitle:_(@"OK")];
+    NSAlert *alert = DdbAlertForFilesNotWritten (paths);
     [alert beginSheetModalForWindow:self.window completionHandler:^(NSModalResponse returnCode) {
     }];
 }
@@ -1103,6 +1176,7 @@ artwork_cover_callback (int error, ddb_cover_query_t *query, ddb_cover_info_t *c
         if (self.close_after_writing) {
             [self close];
         }
+        [self showRequestedContent];
         return;
     }
 
@@ -1131,6 +1205,7 @@ artwork_cover_callback (int error, ddb_cover_query_t *query, ddb_cover_info_t *c
     int numtracks = self.metadataListViewController.numtracks;
     DB_playItem_t **editedTracks = calloc (MAX (numtracks, 1), sizeof (DB_playItem_t *));
     if (editedTracks == NULL) {
+        self.requestedContent = nil;
         return;
     }
     for (int i = 0; i < numtracks; i++) {
@@ -1166,18 +1241,10 @@ artwork_cover_callback (int error, ddb_cover_query_t *query, ddb_cover_info_t *c
     [self.metadataListViewController takeOverTypedText];
 
     if (self.metadataListViewController.isModified) {
-        NSAlert *alert = [NSAlert new];
-        [alert addButtonWithTitle:_(@"Yes")];
-        [alert addButtonWithTitle:_(@"No")];
-        // Escape is set explicitly: AppKit gives it only to a button with the English title "Cancel"
-        [alert addButtonWithTitle:_(@"Cancel")].keyEquivalent = @"\033";
-        alert.messageText = _(@"Save changes?");
-        alert.alertStyle = NSAlertStyleWarning;
-
-        [alert beginSheetModalForWindow:self.window completionHandler:^(NSModalResponse returnCode) {
+        [self askToSaveChanges:^(NSModalResponse returnCode) {
             if (returnCode == NSAlertFirstButtonReturn) {
                 self.close_after_writing = YES;
-                [self applyTrackPropertiesAction:alert];
+                [self applyTrackPropertiesAction:nil];
             }
             else if (returnCode == NSAlertSecondButtonReturn){
                 self.metadataListViewController.isModified = NO;
@@ -1188,6 +1255,19 @@ artwork_cover_callback (int error, ddb_cover_query_t *query, ddb_cover_info_t *c
         return NO;
     }
     return YES;
+}
+
+/// The buttons are Yes, No and Cancel
+- (void)askToSaveChanges:(void (^)(NSModalResponse returnCode))completion {
+    NSAlert *alert = [NSAlert new];
+    [alert addButtonWithTitle:_(@"Yes")];
+    [alert addButtonWithTitle:_(@"No")];
+    // Escape is set explicitly: AppKit gives it only to a button with the English title "Cancel"
+    [alert addButtonWithTitle:_(@"Cancel")].keyEquivalent = @"\033";
+    alert.messageText = _(@"Save changes?");
+    alert.alertStyle = NSAlertStyleWarning;
+
+    [alert beginSheetModalForWindow:self.window completionHandler:completion];
 }
 
 // FIXME: move to its own windowcontroller
@@ -1240,12 +1320,12 @@ artwork_cover_callback (int error, ddb_cover_query_t *query, ddb_cover_info_t *c
     trkproperties_reload_tags (self.metadataListViewController.tracks, self.metadataListViewController.numtracks);
 
     // (the playlist of the window may be another one than the current)
-    if (self.playlist != NULL) {
-        deadbeef->plt_modified (self.playlist);
+    if (self.content != nil && self.content->_playlist != NULL) {
+        deadbeef->plt_modified (self.content->_playlist);
     }
     deadbeef->pl_save_all ();
     deadbeef->sendmessage (DB_EV_PLAYLISTCHANGED, 0, DDB_PLAYLIST_CHANGE_CONTENT, 0);
-    [self reloadContent];
+    [self loadContent];
 }
 
 - (IBAction)cancelTrackPropertiesAction:(id)sender {

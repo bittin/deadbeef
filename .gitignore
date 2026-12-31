@@ -45,6 +45,7 @@ portable_out
 static
 /static-deps
 osx/build
+osx/icons/pdf/
 .vscode/c_cpp_properties.json
 *.make
 Makefile
@@ -57,6 +58,7 @@ build/
 dist/
 .DS_Store
 /docs/plans/
+/docs/memories/
 
 # autotools output: of tools/glade, and left in the source folder by in-tree builds of older versions
 aclocal.m4

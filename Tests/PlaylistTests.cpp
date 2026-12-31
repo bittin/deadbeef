@@ -11,6 +11,7 @@
 #include "conf.h"
 #include "logger.h"
 #include "messagepump.h"
+#include "playlist.h"
 #include "plmeta.h"
 #include "plpaste.h"
 #include "pltmeta.h"
@@ -53,6 +54,123 @@ TEST(PlaylistTests, test_FreeWithRemovedPlaylistInUndoHistory_ReleasesTheHistory
     pl_init ();
     pl_item_unref (it);
     messagepump_free ();
+}
+
+class PlaylistUndoTests : public ::testing::Test {
+protected:
+    void SetUp () override {
+        ddb_logger_init ();
+        conf_init ();
+        conf_enable_saving (0);
+        messagepump_init ();
+        ddb_undomanager_shared_init (NULL);
+        plt = plt_get_for_idx (plt_add (plt_get_count (), "old title"));
+    }
+
+    void TearDown () override {
+        plt_unref (plt);
+        pl_free ();
+        pl_init ();
+        messagepump_free ();
+    }
+
+    static void append (playlist_t *to, const char *uri) {
+        playItem_t *it = pl_item_alloc_init (uri, NULL);
+        playItem_t *tail = plt_get_last (to, PL_MAIN);
+        plt_insert_item (to, tail, it);
+        if (tail != NULL) {
+            pl_item_unref (tail);
+        }
+        pl_item_unref (it);
+    }
+
+    static std::string title (playlist_t *of) {
+        char buffer[100];
+        plt_get_title (of, buffer, sizeof (buffer));
+        return buffer;
+    }
+
+    static std::vector<std::string> uris (playlist_t *of) {
+        std::vector<std::string> result;
+        pl_lock ();
+        for (playItem_t *it = of->head[PL_MAIN]; it != NULL; it = it->next[PL_MAIN]) {
+            result.push_back (pl_find_meta (it, ":URI"));
+        }
+        pl_unlock ();
+        return result;
+    }
+
+    // Takes what was recorded since the last call
+    static ddb_undobuffer_t *consume () {
+        return ddb_undomanager_consume_buffer (ddb_undomanager_shared ());
+    }
+
+    // Executes and frees the step, returns the opposite one
+    static ddb_undobuffer_t *execute (ddb_undobuffer_t *step) {
+        ddb_undobuffer_execute (step, ddb_undomanager_get_buffer (ddb_undomanager_shared ()));
+        ddb_undobuffer_free (step);
+        return consume ();
+    }
+
+    playlist_t *plt = nullptr;
+};
+
+TEST_F(PlaylistUndoTests, test_SetTitle_UndoAndRedo_ChangeTheTitle) {
+    plt_set_title (plt, "new title");
+
+    ddb_undobuffer_t *redo = execute (consume ());
+    EXPECT_EQ (title (plt), "old title");
+
+    ddb_undobuffer_t *undo = execute (redo);
+    EXPECT_EQ (title (plt), "new title");
+
+    ddb_undobuffer_free (undo);
+}
+
+TEST_F(PlaylistUndoTests, test_SetTitleToTheSame_RecordsNothing) {
+    plt_set_title (plt, "old title");
+    EXPECT_FALSE (ddb_undobuffer_has_operations (ddb_undomanager_get_buffer (ddb_undomanager_shared ())));
+}
+
+TEST_F(PlaylistUndoTests, test_SetTitleOfTemporaryPlaylist_RecordsNothing) {
+    playlist_t *temp = plt_alloc ("temp");
+    plt_set_title (temp, "other");
+    EXPECT_EQ (title (temp), "other");
+    EXPECT_FALSE (ddb_undobuffer_has_operations (ddb_undomanager_get_buffer (ddb_undomanager_shared ())));
+    plt_unref (temp);
+}
+
+TEST_F(PlaylistUndoTests, test_ReplaceContentsAndTitle_IsOneStep) {
+    append (plt, "/own1");
+    append (plt, "/own2");
+    ddb_undobuffer_free (consume ());
+
+    playlist_t *temp = plt_alloc ("temp");
+    append (temp, "/loaded1");
+    append (temp, "/loaded2");
+    append (temp, "/loaded3");
+    plt_add_meta (temp, "autosort_mode", "random");
+
+    plt_replace_contents (plt, temp);
+    plt_set_title (plt, "loaded");
+    plt_unref (temp);
+
+    const std::vector<std::string> own = { "/own1", "/own2" };
+    const std::vector<std::string> loaded = { "/loaded1", "/loaded2", "/loaded3" };
+    EXPECT_EQ (uris (plt), loaded);
+    pl_lock ();
+    EXPECT_STREQ (plt_find_meta (plt, "autosort_mode"), "random");
+    pl_unlock ();
+
+    ddb_undobuffer_t *redo = execute (consume ());
+    EXPECT_EQ (uris (plt), own);
+    EXPECT_EQ (title (plt), "old title");
+
+    ddb_undobuffer_t *undo = execute (redo);
+    EXPECT_EQ (uris (plt), loaded);
+    EXPECT_EQ (title (plt), "loaded");
+
+    ddb_undobuffer_free (undo);
 }
 
 TEST(PlaylistTests, test_SearchForValueInSingleValueItems_FindsTheItem) {
@@ -942,4 +1060,44 @@ TEST_F(PlaylistPasteTests, test_EmptyItems_DoesNothing) {
     EXPECT_THAT (Titles (), ::testing::ElementsAre ("A", "B"));
     EXPECT_EQ (deadbeef->plt_getselcount (_plt), 1);
     EXPECT_EQ (deadbeef->plt_get_cursor (_plt, PL_MAIN), 0);
+}
+
+// longer than any buffer of a path
+TEST(PlaylistTests, test_FormatTitle_LongPathWithBackslashes_IsComplete) {
+    std::string path;
+    for (int i = 0; i < 1000; i++) {
+        path += "folder name/";
+    }
+    path += "file.mp3";
+    std::string expected = path;
+    for (char &c : expected) {
+        if (c == '/') {
+            c = '\\';
+        }
+    }
+
+    playItem_t *it = pl_item_alloc ();
+    pl_add_meta (it, ":URI", path.c_str ());
+    int windows_paths = pl_format_title_windows_paths;
+    pl_format_title_windows_paths = 1;
+    std::vector<char> output (2 * path.size () + 100);
+    pl_format_title (it, -1, output.data (), (int)output.size (), -1, "%F|%F");
+    EXPECT_EQ (std::string (output.data ()), expected + "|" + expected);
+    pl_format_title_escaped (it, -1, output.data (), (int)output.size (), -1, "%F");
+    EXPECT_EQ (std::string (output.data ()), "'" + expected + "'");
+    char small[10];
+    pl_format_title (it, -1, small, sizeof (small), -1, "%F");
+    EXPECT_EQ (std::string (small), expected.substr (0, 9));
+    pl_format_title_windows_paths = windows_paths;
+    pl_item_unref (it);
+}
+
+TEST(PlaylistTests, test_FormatTitle_NumberColumnLongerThanTheBuffer_IsCutAndTerminated) {
+    playItem_t *it = pl_item_alloc ();
+    char output[8];
+    memset (output, 'x', sizeof (output));
+    EXPECT_EQ (pl_format_title (it, 12344, output, 3, DB_COLUMN_FILENUMBER, NULL), 2);
+    EXPECT_EQ (std::string (output), "12");
+    EXPECT_EQ (output[3], 'x');
+    pl_item_unref (it);
 }

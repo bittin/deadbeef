@@ -765,6 +765,9 @@
 		2D5C7B103100000300A0B0C4 /* ScriptablePropertySheetDataSource.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DF55C422270FF7E002C44DC /* ScriptablePropertySheetDataSource.m */; };
 		2D5C7B103100000200A0B0C1 /* ScriptableSelectViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DF55C282270F415002C44DC /* ScriptableSelectViewController.m */; };
 		2D5C7B103100000200A0B0C2 /* ScriptableSelectViewControllerTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D5C7B103100000200A0B0C3 /* ScriptableSelectViewControllerTests.m */; };
+		2D5C7B103200000100A0B0C1 /* MediaLibraryOutlineViewControllerTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D5C7B103200000100A0B0C2 /* MediaLibraryOutlineViewControllerTests.m */; };
+		2D5C7B103200000100A0B0C3 /* MediaLibraryOutlineViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D8EE27324D03601005C5B4B /* MediaLibraryOutlineViewController.m */; };
+		2D5C7B103200000100A0B0C4 /* MediaLibraryItem.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D887BE424B1C86D0078392F /* MediaLibraryItem.m */; };
 		2D5C7B103100000100A0B0C1 /* ScriptableTableDataSource.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D71C2691DC88E5C00247CEF /* ScriptableTableDataSource.m */; };
 		2D5C7B103100000100A0B0C2 /* ScriptableTableDataSourceTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D5C7B103100000100A0B0C3 /* ScriptableTableDataSourceTests.m */; };
 		2D135EF4226E47CE00BAAE84 /* ScriptableTests.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2D135EF3226E47CE00BAAE84 /* ScriptableTests.cpp */; };
@@ -777,9 +780,9 @@
 		2D1DC09C1DCB3A1500441A08 /* ddb_mono2stereo.dylib in Copy Plugins */ = {isa = PBXBuildFile; fileRef = 2D1DC0961DCB39EC00441A08 /* ddb_mono2stereo.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		2D1DC09F1DCB3B7500441A08 /* alac_plugin.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D1DC09E1DCB3B7500441A08 /* alac_plugin.c */; };
 		2D1E1D9727AD9F07004DEF1D /* buffered_file_writer.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D1E1D8527AD9B25004DEF1D /* buffered_file_writer.c */; };
-		2D1E1DCB27B90051004DEF1D /* libavcodec.62.dylib in Copy Plugins */ = {isa = PBXBuildFile; fileRef = 2DD376FC2739B854007AD315 /* libavcodec.62.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
-		2D1E1DCC27B90051004DEF1D /* libavformat.62.dylib in Copy Plugins */ = {isa = PBXBuildFile; fileRef = 2DD376FE2739B854007AD315 /* libavformat.62.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
-		2D1E1DCD27B90051004DEF1D /* libavutil.60.dylib in Copy Plugins */ = {isa = PBXBuildFile; fileRef = 2DD376FD2739B854007AD315 /* libavutil.60.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		2D1E1DCB27B90051004DEF1D /* libavcodec.63.dylib in Copy Plugins */ = {isa = PBXBuildFile; fileRef = 2DD376FC2739B854007AD315 /* libavcodec.63.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		2D1E1DCC27B90051004DEF1D /* libavformat.63.dylib in Copy Plugins */ = {isa = PBXBuildFile; fileRef = 2DD376FE2739B854007AD315 /* libavformat.63.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		2D1E1DCD27B90051004DEF1D /* libavutil.61.dylib in Copy Plugins */ = {isa = PBXBuildFile; fileRef = 2DD376FD2739B854007AD315 /* libavutil.61.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		2D1E215724F9826C00E2895D /* DdbPlayItemPasteboardSerializer.h in Headers */ = {isa = PBXBuildFile; fileRef = 2D1E215524F9826C00E2895D /* DdbPlayItemPasteboardSerializer.h */; };
 		2D1E215824F9826C00E2895D /* DdbPlayItemPasteboardSerializer.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D1E215624F9826C00E2895D /* DdbPlayItemPasteboardSerializer.m */; };
 		2D208EAF2CE8D5FA002E4892 /* MetalBufferLoop.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D208EAE2CE8D5FA002E4892 /* MetalBufferLoop.m */; };
@@ -972,6 +975,16 @@
 		2D3CD9372409A091005875A9 /* PinnedGroupTitleView.h in Headers */ = {isa = PBXBuildFile; fileRef = 2D3CD9352409A091005875A9 /* PinnedGroupTitleView.h */; };
 		2D3CD9382409A091005875A9 /* PinnedGroupTitleView.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D3CD9362409A091005875A9 /* PinnedGroupTitleView.m */; };
 		2D3E0E1C1B39AAC20007ECC3 /* btnBrowseTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = 2D3E0E1B1B39AAC20007ECC3 /* btnBrowseTemplate.pdf */; };
+		2D51A50F7F914CD649B7DFC1 /* dragTracksTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = 2D5B33141C3A723742335DD3 /* dragTracksTemplate.pdf */; };
+		2DBBC373CFC4D7ECF5ED56C4 /* iconWarning.pdf in Resources */ = {isa = PBXBuildFile; fileRef = 2DD3757BB52E8DD67B23DF8F /* iconWarning.pdf */; };
+		2D988FCDE60DD7DCD3173640 /* btnCancelTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = 2DBDA4A6DBE1593821C204F5 /* btnCancelTemplate.pdf */; };
+		2D5C7B303200000100A0B0C1 /* btnCollapseTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = 2D5C7B303200000100A0B0C2 /* btnCollapseTemplate.pdf */; };
+		2D5C7B303200000100A0B0C3 /* btnCollapseTemplate.png in CopyFiles */ = {isa = PBXBuildFile; fileRef = 2D5C7B303200000100A0B0C5 /* btnCollapseTemplate.png */; };
+		2D5C7B303200000100A0B0C4 /* btnCollapseTemplate.png in CopyFiles */ = {isa = PBXBuildFile; fileRef = 2D5C7B303200000100A0B0C5 /* btnCollapseTemplate.png */; };
+		2D9DE6DB12DE8EFB25A72A8B /* btnPresetsTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = 2DE2F5851792A825DBCB9CBB /* btnPresetsTemplate.pdf */; };
+		2D7097F3FFEC49C9D0F7518A /* btnConfigureTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = 2D4F662A1979A59AD92ECF4E /* btnConfigureTemplate.pdf */; };
+		2DF6EA1E5BD1A5D477BC527D /* btnRemoveTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = 2D946F475098F0D118BAC9E8 /* btnRemoveTemplate.pdf */; };
+		2DA78B9CEDDF38DFB3D77B35 /* btnAddTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = 2DEB26C52F4AFDF6A3D93A57 /* btnAddTemplate.pdf */; };
 		2D40208F1F27BD7200D4EA4F /* cueutil.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D40208D1F27BD7200D4EA4F /* cueutil.c */; };
 		2D4020901F27BD7200D4EA4F /* cueutil.h in Headers */ = {isa = PBXBuildFile; fileRef = 2D40208E1F27BD7200D4EA4F /* cueutil.h */; };
 		2D4458DF1C04F1FF00230939 /* vfs_zip.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D4458DE1C04F1FF00230939 /* vfs_zip.c */; };
@@ -1568,6 +1581,19 @@
 		2D7DE4A51E64CD7700AA0F83 /* streamreader.c in Sources */ = {isa = PBXBuildFile; fileRef = 4D62C0C51E4C9ACA005F9482 /* streamreader.c */; };
 		2D7DE4A61E64CD7700AA0F83 /* dsp.c in Sources */ = {isa = PBXBuildFile; fileRef = 4DC96E6D1E4CC9670093CFD3 /* dsp.c */; };
 		2D7F38031B2858AC00692A7B /* JunklibTests.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2D7F38021B2858AC00692A7B /* JunklibTests.cpp */; };
+		2DA76010310A000100A0B0D1 /* tagpriority.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DA76010310A000100A0B0C1 /* tagpriority.c */; };
+		2DA76010310A000100A0B0D2 /* tagpriority.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DA76010310A000100A0B0C1 /* tagpriority.c */; };
+		2DA76010310A000100A0B0D3 /* tagpriority.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DA76010310A000100A0B0C1 /* tagpriority.c */; };
+		2DA76010310A000100A0B0E5 /* tagpriority.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DA76010310A000100A0B0C1 /* tagpriority.c */; };
+		2DA76010310A000100A0B0E4 /* tagpriority.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DA76010310A000100A0B0C1 /* tagpriority.c */; };
+		2DA76010310A000100A0B0E3 /* tagpriority.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DA76010310A000100A0B0C1 /* tagpriority.c */; };
+		2DA76010310A000100A0B0E2 /* tagpriority.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DA76010310A000100A0B0C1 /* tagpriority.c */; };
+		2DA76010310A000100A0B0E1 /* tagpriority.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DA76010310A000100A0B0C1 /* tagpriority.c */; };
+		2DA76010310A000100A0B0D4 /* Mp3TagPriorityTests.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2DA76010310A000100A0B0C3 /* Mp3TagPriorityTests.cpp */; };
+		2DA77010310A000100A0B0D1 /* dsd2pcm.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DA77010310A000100A0B0C1 /* dsd2pcm.c */; };
+		2DA77010310A000100A0B0D2 /* dsd2pcm.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DA77010310A000100A0B0C1 /* dsd2pcm.c */; };
+		2DA77010310A000100A0B0D3 /* Dsd2PcmTests.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2DA77010310A000100A0B0C3 /* Dsd2PcmTests.cpp */; };
+		2DA76010310A000100A0B0D5 /* ApeTtaTagPriorityTests.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2DA76010310A000100A0B0C4 /* ApeTtaTagPriorityTests.cpp */; };
 		2D8030CD24B261A400539F9F /* MediaLibraryItem.h in Headers */ = {isa = PBXBuildFile; fileRef = 2D8030CC24B261A400539F9F /* MediaLibraryItem.h */; };
 		2D828E5B19E56B4D00EE874F /* SearchViewController.h in Headers */ = {isa = PBXBuildFile; fileRef = 2D828E5919E56B4D00EE874F /* SearchViewController.h */; };
 		2D828E5C19E56B4D00EE874F /* SearchViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D828E5A19E56B4D00EE874F /* SearchViewController.m */; };
@@ -1971,6 +1997,12 @@
 		2DA3721B2370B854005E64A3 /* NowPlayable.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DA372192370B854005E64A3 /* NowPlayable.h */; };
 		2DA3721C2370B854005E64A3 /* NowPlayable.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DA3721A2370B854005E64A3 /* NowPlayable.m */; };
 		2DFF400331000001004C03E7 /* LongPathTests.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF400231000001004C03E7 /* LongPathTests.cpp */; };
+		2DFF40053300000100A0B004 /* FilesNotWrittenAlert.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DFF40053300000100A0B001 /* FilesNotWrittenAlert.h */; };
+		2DFF40053300000100A0B005 /* FilesNotWrittenAlert.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF40053300000100A0B002 /* FilesNotWrittenAlert.m */; };
+		2DFF40053300000100A0B006 /* FilesNotWrittenAlert.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF40053300000100A0B002 /* FilesNotWrittenAlert.m */; };
+		2DFF40053300000100A0B007 /* ReplayGainScannerTests.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF40053300000100A0B003 /* ReplayGainScannerTests.cpp */; };
+		2DFF40053300000100A0B008 /* rg_scanner.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D27AEE61D9D871600842D76 /* rg_scanner.c */; };
+		2DFF40053300000100A0B009 /* ebur128.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D27AEEB1D9D873E00842D76 /* ebur128.c */; };
 		2DFF400531000001004C03E7 /* ReplayGainTests.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF400431000001004C03E7 /* ReplayGainTests.cpp */; };
 		2DA59D9125D00A8E00947C19 /* M3UTests.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2DA59D9025D00A8E00947C19 /* M3UTests.cpp */; };
 		2DA59DD125D00A9A00947C19 /* m3u.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DCB281919E86183008E9DF6 /* m3u.c */; };
@@ -2225,6 +2257,9 @@
 		2DAC72A03100000100A0B033 /* PlaylistCommands.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DAC72A03100000100A0B032 /* PlaylistCommands.m */; };
 		2DAC72A03100000100A0B034 /* PlaylistCommands.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DAC72A03100000100A0B032 /* PlaylistCommands.m */; };
 		2DAC72A03100000100A0B036 /* PlaylistCommandsTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DAC72A03100000100A0B035 /* PlaylistCommandsTests.m */; };
+		2DA1C7A231A0000000D1B0A5 /* PlaylistTabStripTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DA1C7A131A0000000D1B0A5 /* PlaylistTabStripTests.m */; };
+		2DA1C7A331A0000000D1B0A5 /* DdbTabStrip.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D61723019B7A1BE008D4A26 /* DdbTabStrip.m */; };
+		2DA1C7A431A0000000D1B0A5 /* PlaylistDropHandler.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DF7D39430CBDD2D0036A807 /* PlaylistDropHandler.m */; };
 		2DAC72A03100000100A0B037 /* DeletePlaylistConfirmationController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DC65806274A876300583E14 /* DeletePlaylistConfirmationController.m */; };
 		2DAC72A03100000100A0B038 /* RenamePlaylistViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DC657F6274A7C4600583E14 /* RenamePlaylistViewController.m */; };
 		2DAC72A03100000100A0B092 /* RenameTabViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DC657BD2746F67600583E14 /* RenameTabViewController.m */; };
@@ -2473,6 +2508,9 @@
 		2DC65827274AB03800583E14 /* LyricsWidget.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DC65822274AB03700583E14 /* LyricsWidget.h */; };
 		2DC65829274AB03800583E14 /* LyricsWidget.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DC65824274AB03700583E14 /* LyricsWidget.m */; };
 		2DC6582A274AB03800583E14 /* LyricsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DC65825274AB03700583E14 /* LyricsViewController.m */; };
+		2DA1D70133000000A0B0C1D0 /* LyricsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DC65825274AB03700583E14 /* LyricsViewController.m */; };
+		2DA1D70233000000A0B0C1D0 /* LyricsWidget.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DC65824274AB03700583E14 /* LyricsWidget.m */; };
+		2DA1D70333000000A0B0C1D0 /* LyricsWidgetTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DA1D70033000000A0B0C1D0 /* LyricsWidgetTests.m */; };
 		2DC6583D274C361C00583E14 /* HolderWidget.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DC6583B274C361C00583E14 /* HolderWidget.h */; };
 		2DC6583E274C361C00583E14 /* HolderWidget.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DC6583B274C361C00583E14 /* HolderWidget.h */; };
 		2DC6583F274C361C00583E14 /* HolderWidget.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DC6583C274C361C00583E14 /* HolderWidget.m */; };
@@ -2593,12 +2631,12 @@
 		2DD062DA2EC145D5006F3223 /* EditSingleValueWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DD062D62EC145D5006F3223 /* EditSingleValueWindowController.m */; };
 		2DD062DF2EC14A1A006F3223 /* EditMultipleValuesWindowController.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DD062DC2EC14A1A006F3223 /* EditMultipleValuesWindowController.h */; };
 		2DD062E12EC14A1A006F3223 /* EditMultipleValuesWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DD062DD2EC14A1A006F3223 /* EditMultipleValuesWindowController.m */; };
-		2DD376F92739B5FF007AD315 /* libavcodec.62.28.102.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 2DD376F12739B5B7007AD315 /* libavcodec.62.28.102.dylib */; };
-		2DD376FA2739B601007AD315 /* libavformat.62.12.102.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 2DD376F02739B5B7007AD315 /* libavformat.62.12.102.dylib */; };
-		2DD376FB2739B603007AD315 /* libavutil.60.26.102.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 2DD376F22739B5B8007AD315 /* libavutil.60.26.102.dylib */; };
-		2DD376FF2739B865007AD315 /* libavcodec.62.dylib in Copy Plugins */ = {isa = PBXBuildFile; fileRef = 2DD376FC2739B854007AD315 /* libavcodec.62.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
-		2DD377002739B867007AD315 /* libavformat.62.dylib in Copy Plugins */ = {isa = PBXBuildFile; fileRef = 2DD376FE2739B854007AD315 /* libavformat.62.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
-		2DD377012739B869007AD315 /* libavutil.60.dylib in Copy Plugins */ = {isa = PBXBuildFile; fileRef = 2DD376FD2739B854007AD315 /* libavutil.60.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		2DD376F92739B5FF007AD315 /* libavcodec.63.24.100.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 2DD376F12739B5B7007AD315 /* libavcodec.63.24.100.dylib */; };
+		2DD376FA2739B601007AD315 /* libavformat.63.16.100.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 2DD376F02739B5B7007AD315 /* libavformat.63.16.100.dylib */; };
+		2DD376FB2739B603007AD315 /* libavutil.61.19.100.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 2DD376F22739B5B8007AD315 /* libavutil.61.19.100.dylib */; };
+		2DD376FF2739B865007AD315 /* libavcodec.63.dylib in Copy Plugins */ = {isa = PBXBuildFile; fileRef = 2DD376FC2739B854007AD315 /* libavcodec.63.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		2DD377002739B867007AD315 /* libavformat.63.dylib in Copy Plugins */ = {isa = PBXBuildFile; fileRef = 2DD376FE2739B854007AD315 /* libavformat.63.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		2DD377012739B869007AD315 /* libavutil.61.dylib in Copy Plugins */ = {isa = PBXBuildFile; fileRef = 2DD376FD2739B854007AD315 /* libavutil.61.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		2DD3774627404401007AD315 /* AppearancePreferencesViewController.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DD3774427404401007AD315 /* AppearancePreferencesViewController.h */; };
 		2DD3774727404401007AD315 /* AppearancePreferencesViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DD3774527404401007AD315 /* AppearancePreferencesViewController.m */; };
 		2DD3774A27404E11007AD315 /* VisualizationSettingsUtil.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DD3774827404E11007AD315 /* VisualizationSettingsUtil.h */; };
@@ -2686,7 +2724,7 @@
 		2DDBA26123E5EA3800051320 /* PlaylistLocalDragDropHolder.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DDBA25F23E5EA3800051320 /* PlaylistLocalDragDropHolder.m */; };
 		2DDBA26423E5F14A00051320 /* PlaylistHeaderView.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DDBA26223E5F14A00051320 /* PlaylistHeaderView.h */; };
 		2DDBA26523E5F14A00051320 /* PlaylistHeaderView.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DDBA26323E5F14A00051320 /* PlaylistHeaderView.m */; };
-		2DDBDA392436678700C12A75 /* btnduplicateTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = 2DDBDA2B2436678700C12A75 /* btnduplicateTemplate.pdf */; };
+		2DDBDA392436678700C12A75 /* btnDuplicateTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = 2DDBDA2B2436678700C12A75 /* btnDuplicateTemplate.pdf */; };
 		2DDD76C825E152BF00FA6FE5 /* DesignModeDefs.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DDD76C625E152BF00FA6FE5 /* DesignModeDefs.h */; };
 		2DDD76C925E152BF00FA6FE5 /* DesignModeDefs.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DDD76C625E152BF00FA6FE5 /* DesignModeDefs.h */; };
 		2DDD778E25E153D000FA6FE5 /* WidgetFactory.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DDD778C25E153D000FA6FE5 /* WidgetFactory.h */; };
@@ -2824,6 +2862,7 @@
 		2DE7A7B119A689E600F8C0B8 /* bufferingTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = 2DE7A7B019A689E600F8C0B8 /* bufferingTemplate.pdf */; };
 		2DE92F561BAFFBEE00F37154 /* wavpack.dylib in Copy Plugins */ = {isa = PBXBuildFile; fileRef = 2DE92F2F1BAFFB4F00F37154 /* wavpack.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		2DEAA7CE2789A256005416CA /* MediaLibTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DAA405A269B6308006D2754 /* MediaLibTests.m */; };
+		2D5C7B203200000100A0B0C1 /* MedialibTFQueryTests.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2D5C7B203200000100A0B0C2 /* MedialibTFQueryTests.cpp */; };
 		2DEBA1D223E207A3000E4135 /* EqualizerWindowController.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DEBA1CF23E207A3000E4135 /* EqualizerWindowController.h */; };
 		2DEBA1D323E207A3000E4135 /* EqualizerWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DEBA1D023E207A3000E4135 /* EqualizerWindowController.m */; };
 		2DEE302829BC8D1900A293AD /* coreaudio.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DEE302729BC8D1900A293AD /* coreaudio.c */; };
@@ -2941,6 +2980,7 @@
 		2DE9A47131F0000100A0B0C1 /* MergedPluginsTests.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2DE9A47031F0000100A0B0C1 /* MergedPluginsTests.cpp */; };
 		2DFF2B1130A00001004C03E7 /* MessagePumpTests.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF2B1030A00001004C03E7 /* MessagePumpTests.cpp */; };
 		2DFF2B2130A00001004C03E7 /* PlayQueueTests.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF2B2030A00001004C03E7 /* PlayQueueTests.cpp */; };
+		7C41D9A13201000100C0E001 /* PluginReplaceTests.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 7C41D9A03201000100C0E001 /* PluginReplaceTests.cpp */; };
 		2DE9A48D31F0000100A0B0C1 /* converterplugin.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DE9A48C31F0000100A0B0C1 /* converterplugin.c */; };
 		2DE9A48E31F0000100A0B0C1 /* platformprocess.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF280330980001004C03E7 /* platformprocess.c */; };
 		2DE9A49131F0000100A0B0C1 /* failedfiles.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DE9A48F31F0000100A0B0C1 /* failedfiles.c */; };
@@ -2959,6 +2999,10 @@
 		2DFF2F1130E00001004C03E7 /* trkproperties_write.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF2F0030E00001004C03E7 /* trkproperties_write.c */; };
 		2DFF2F1230E00001004C03E7 /* trkproperties_write.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF2F0030E00001004C03E7 /* trkproperties_write.c */; };
 		2DFF2F1330E00001004C03E7 /* GtkTrackPropertiesWriteTests.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF2F0230E00001004C03E7 /* GtkTrackPropertiesWriteTests.cpp */; };
+		2DFF311031000001004C03E7 /* medialibtreestate.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF310031000001004C03E7 /* medialibtreestate.c */; };
+		2DFF311131000001004C03E7 /* medialibtreestate.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF310031000001004C03E7 /* medialibtreestate.c */; };
+		2DFF311231000001004C03E7 /* medialibtreestate.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF310031000001004C03E7 /* medialibtreestate.c */; };
+		2DFF311331000001004C03E7 /* GtkMedialibTreeStateTests.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF310231000001004C03E7 /* GtkMedialibTreeStateTests.cpp */; };
 		2DFF2E1030D00001004C03E7 /* CommandLineFiles.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF2E0030D00001004C03E7 /* CommandLineFiles.m */; };
 		2DFF2E1130D00001004C03E7 /* CommandLineFiles.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF2E0030D00001004C03E7 /* CommandLineFiles.m */; };
 		2DFF2E1230D00001004C03E7 /* CommandLineFilesTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF2E0230D00001004C03E7 /* CommandLineFilesTests.m */; };
@@ -4774,6 +4818,7 @@
 			dstPath = pixmaps;
 			dstSubfolderSpec = 7;
 			files = (
+				2D5C7B303200000100A0B0C3 /* btnCollapseTemplate.png in CopyFiles */,
 				2DC6577E274428F200583E14 /* buffering_16.png in CopyFiles */,
 				2DC6577F274428F200583E14 /* play_16.png in CopyFiles */,
 				2DC65780274428F200583E14 /* pause_16.png in CopyFiles */,
@@ -4851,6 +4896,7 @@
 			dstPath = pixmaps;
 			dstSubfolderSpec = 7;
 			files = (
+				2D5C7B303200000100A0B0C4 /* btnCollapseTemplate.png in CopyFiles */,
 				2DD81CFD25152DC5008C716C /* buffering_16.png in CopyFiles */,
 				2DD81CBB25152DC0008C716C /* play_16.png in CopyFiles */,
 				2DD81CFB25152DC1008C716C /* pause_16.png in CopyFiles */,
@@ -4869,9 +4915,9 @@
 				2D8DDA6729571BEA0015D3B5 /* libsidplayfp.dylib in Copy Plugins */,
 				2DC6C8AA29570D0900A63CEB /* sid.dylib in Copy Plugins */,
 				2DC6C65A29539AAE00A63CEB /* ddb_dsp_libretro.dylib in Copy Plugins */,
-				2DD376FF2739B865007AD315 /* libavcodec.62.dylib in Copy Plugins */,
-				2DD377002739B867007AD315 /* libavformat.62.dylib in Copy Plugins */,
-				2DD377012739B869007AD315 /* libavutil.60.dylib in Copy Plugins */,
+				2DD376FF2739B865007AD315 /* libavcodec.63.dylib in Copy Plugins */,
+				2DD377002739B867007AD315 /* libavformat.63.dylib in Copy Plugins */,
+				2DD377012739B869007AD315 /* libavutil.61.dylib in Copy Plugins */,
 				2DA5AC1E25D0393C00947C19 /* libwavpacklib.dylib in Copy Plugins */,
 				2DC8263F24A7438A00DB756B /* ffmpeg.dylib in Copy Plugins */,
 				2D00F33124351EDF000FC130 /* ddb_soundtouch.dylib in Copy Plugins */,
@@ -4937,9 +4983,9 @@
 			dstSubfolderSpec = 13;
 			files = (
 				2D255AC82E48CA3700DA3757 /* ddb_dsp_libretro.dylib in Copy Plugins */,
-				2D1E1DCB27B90051004DEF1D /* libavcodec.62.dylib in Copy Plugins */,
-				2D1E1DCC27B90051004DEF1D /* libavformat.62.dylib in Copy Plugins */,
-				2D1E1DCD27B90051004DEF1D /* libavutil.60.dylib in Copy Plugins */,
+				2D1E1DCB27B90051004DEF1D /* libavcodec.63.dylib in Copy Plugins */,
+				2D1E1DCC27B90051004DEF1D /* libavformat.63.dylib in Copy Plugins */,
+				2D1E1DCD27B90051004DEF1D /* libavutil.61.dylib in Copy Plugins */,
 				2DA5AB0625D033AA00947C19 /* libwavpacklib.dylib in Copy Plugins */,
 				2D1BEB962435BE4E003EFD61 /* ddb_soundtouch.dylib in Copy Plugins */,
 				2DA04EB223B6A4D40070AC01 /* shellexec.dylib in Copy Plugins */,
@@ -5681,6 +5727,7 @@
 		2D5C7B103100000400A0B0C3 /* PlaylistSelectionTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PlaylistSelectionTests.m; sourceTree = "<group>"; };
 		2D5C7B103100000300A0B0C3 /* ScriptableNodeEditorTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ScriptableNodeEditorTests.m; sourceTree = "<group>"; };
 		2D5C7B103100000200A0B0C3 /* ScriptableSelectViewControllerTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ScriptableSelectViewControllerTests.m; sourceTree = "<group>"; };
+		2D5C7B103200000100A0B0C2 /* MediaLibraryOutlineViewControllerTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MediaLibraryOutlineViewControllerTests.m; sourceTree = "<group>"; };
 		2D5C7B103100000100A0B0C3 /* ScriptableTableDataSourceTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ScriptableTableDataSourceTests.m; sourceTree = "<group>"; };
 		2D135EF3226E47CE00BAAE84 /* ScriptableTests.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ScriptableTests.cpp; sourceTree = "<group>"; };
 		2D15721523785BD900985E47 /* VfsCurlTests.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = VfsCurlTests.cpp; sourceTree = "<group>"; };
@@ -5862,6 +5909,15 @@
 		2D3CD9362409A091005875A9 /* PinnedGroupTitleView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PinnedGroupTitleView.m; sourceTree = "<group>"; };
 		2D3CD9462409A1B7005875A9 /* DdbListviewDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DdbListviewDelegate.h; sourceTree = "<group>"; };
 		2D3E0E1B1B39AAC20007ECC3 /* btnBrowseTemplate.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = btnBrowseTemplate.pdf; sourceTree = "<group>"; };
+		2D5B33141C3A723742335DD3 /* dragTracksTemplate.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = dragTracksTemplate.pdf; sourceTree = "<group>"; };
+		2DD3757BB52E8DD67B23DF8F /* iconWarning.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = iconWarning.pdf; sourceTree = "<group>"; };
+		2DBDA4A6DBE1593821C204F5 /* btnCancelTemplate.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = btnCancelTemplate.pdf; sourceTree = "<group>"; };
+		2DE2F5851792A825DBCB9CBB /* btnPresetsTemplate.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = btnPresetsTemplate.pdf; sourceTree = "<group>"; };
+		2D5C7B303200000100A0B0C2 /* btnCollapseTemplate.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = btnCollapseTemplate.pdf; sourceTree = "<group>"; };
+		2D5C7B303200000100A0B0C5 /* btnCollapseTemplate.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = btnCollapseTemplate.png; sourceTree = "<group>"; };
+		2D4F662A1979A59AD92ECF4E /* btnConfigureTemplate.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = btnConfigureTemplate.pdf; sourceTree = "<group>"; };
+		2D946F475098F0D118BAC9E8 /* btnRemoveTemplate.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = btnRemoveTemplate.pdf; sourceTree = "<group>"; };
+		2DEB26C52F4AFDF6A3D93A57 /* btnAddTemplate.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = btnAddTemplate.pdf; sourceTree = "<group>"; };
 		2D40208D1F27BD7200D4EA4F /* cueutil.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = cueutil.c; sourceTree = "<group>"; };
 		2D40208E1F27BD7200D4EA4F /* cueutil.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = cueutil.h; sourceTree = "<group>"; };
 		2D4458D91C04F1C000230939 /* vfs_zip.dylib */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.dylib"; includeInIndex = 0; path = vfs_zip.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -6346,6 +6402,13 @@
 		2D7C37EC1B2C40520029DE0A /* libogglib.dylib */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.dylib"; includeInIndex = 0; path = libogglib.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
 		2D7C37F41B2C40580029DE0A /* libvorbislib.dylib */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.dylib"; includeInIndex = 0; path = libvorbislib.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
 		2D7F38021B2858AC00692A7B /* JunklibTests.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = JunklibTests.cpp; sourceTree = "<group>"; };
+		2DA76010310A000100A0B0C3 /* Mp3TagPriorityTests.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = Mp3TagPriorityTests.cpp; sourceTree = "<group>"; };
+		2DA77010310A000100A0B0C1 /* dsd2pcm.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = dsd2pcm.c; sourceTree = "<group>"; };
+		2DA77010310A000100A0B0C2 /* dsd2pcm.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = dsd2pcm.h; sourceTree = "<group>"; };
+		2DA77010310A000100A0B0C3 /* Dsd2PcmTests.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = Dsd2PcmTests.cpp; sourceTree = "<group>"; };
+		2DA76010310A000100A0B0C4 /* ApeTtaTagPriorityTests.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = ApeTtaTagPriorityTests.cpp; sourceTree = "<group>"; };
+		2DA76010310A000100A0B0C1 /* tagpriority.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = tagpriority.c; sourceTree = "<group>"; };
+		2DA76010310A000100A0B0C2 /* tagpriority.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = tagpriority.h; sourceTree = "<group>"; };
 		2D8030CC24B261A400539F9F /* MediaLibraryItem.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MediaLibraryItem.h; sourceTree = "<group>"; };
 		2D828E5919E56B4D00EE874F /* SearchViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SearchViewController.h; sourceTree = "<group>"; };
 		2D828E5A19E56B4D00EE874F /* SearchViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SearchViewController.m; sourceTree = "<group>"; };
@@ -6862,6 +6925,9 @@
 		2DFF410931000001004C03E7 /* artworkplugin.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = artworkplugin.c; sourceTree = "<group>"; };
 		2DFF410B31000001004C03E7 /* ArtworkPluginTests.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = ArtworkPluginTests.cpp; sourceTree = "<group>"; };
 		2DFF400231000001004C03E7 /* LongPathTests.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = LongPathTests.cpp; sourceTree = "<group>"; };
+		2DFF40053300000100A0B001 /* FilesNotWrittenAlert.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FilesNotWrittenAlert.h; sourceTree = "<group>"; };
+		2DFF40053300000100A0B002 /* FilesNotWrittenAlert.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FilesNotWrittenAlert.m; sourceTree = "<group>"; };
+		2DFF40053300000100A0B003 /* ReplayGainScannerTests.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ReplayGainScannerTests.cpp; sourceTree = "<group>"; };
 		2DFF400431000001004C03E7 /* ReplayGainTests.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = ReplayGainTests.cpp; sourceTree = "<group>"; };
 		2DFF500130F70001004C03E7 /* SaveFiles.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SaveFiles.h; sourceTree = "<group>"; };
 		2DFF500230F70001004C03E7 /* SaveFilesTests.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = SaveFilesTests.cpp; sourceTree = "<group>"; };
@@ -7027,6 +7093,7 @@
 		2DAA402B269AF864006D2754 /* TrackPositionFormatter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TrackPositionFormatter.h; sourceTree = "<group>"; };
 		2DAA402C269AF864006D2754 /* TrackPositionFormatter.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TrackPositionFormatter.m; sourceTree = "<group>"; };
 		2DAA405A269B6308006D2754 /* MediaLibTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MediaLibTests.m; sourceTree = "<group>"; };
+		2D5C7B203200000100A0B0C2 /* MedialibTFQueryTests.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = MedialibTFQueryTests.cpp; sourceTree = "<group>"; };
 		2DAA4C081AAF88DE00519559 /* Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Tests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		2DAA4C0B1AAF88DE00519559 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		2DAA4C131AAF88FF00519559 /* TitleFormattingTests.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = TitleFormattingTests.cpp; sourceTree = "<group>"; };
@@ -7099,6 +7166,7 @@
 		2DAC72A03100000100A0B031 /* PlaylistCommands.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PlaylistCommands.h; sourceTree = "<group>"; };
 		2DAC72A03100000100A0B032 /* PlaylistCommands.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PlaylistCommands.m; sourceTree = "<group>"; };
 		2DAC72A03100000100A0B035 /* PlaylistCommandsTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PlaylistCommandsTests.m; sourceTree = "<group>"; };
+		2DA1C7A131A0000000D1B0A5 /* PlaylistTabStripTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PlaylistTabStripTests.m; sourceTree = "<group>"; };
 		2DAC72A03100000100A0B091 /* RenameTabViewControllerTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = RenameTabViewControllerTests.m; sourceTree = "<group>"; };
 		2DAC72A03100000100A0B041 /* CocoaUIActions.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CocoaUIActions.h; sourceTree = "<group>"; };
 		2DAC72A03100000100A0B042 /* CocoaUIActions.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CocoaUIActions.m; sourceTree = "<group>"; };
@@ -7127,7 +7195,7 @@
 		2DB96A9A19ABB50300E318A8 /* src_zoh.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = src_zoh.c; path = "deps/libsamplerate-0.2.1/src/src_zoh.c"; sourceTree = "<group>"; };
 		2DBC62D424CCDEFC00AA20BF /* SpectrumAnalyzerVisualizationViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SpectrumAnalyzerVisualizationViewController.h; sourceTree = "<group>"; };
 		2DBC62D524CCDEFC00AA20BF /* SpectrumAnalyzerVisualizationViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SpectrumAnalyzerVisualizationViewController.m; sourceTree = "<group>"; };
-		2DBCA6952794492D00D7432F /* Credits.rtf */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.rtf; path = Credits.rtf; sourceTree = SOURCE_ROOT; };
+		2DBCA6952794492D00D7432F /* Credits.rtf */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.rtf; path = Credits.rtf; sourceTree = "<group>"; };
 		2DBCA69827944B2200D7432F /* COPYING.GPLv2 */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = COPYING.GPLv2; path = ../../COPYING.GPLv2; sourceTree = "<group>"; };
 		2DBCA69927944B2200D7432F /* COPYING.LGPLv2.1 */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.man; name = COPYING.LGPLv2.1; path = ../../COPYING.LGPLv2.1; sourceTree = "<group>"; };
 		2DBCA69C27944BB600D7432F /* ChangeLog */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = ChangeLog; path = ../../ChangeLog; sourceTree = "<group>"; };
@@ -7170,6 +7238,7 @@
 		2DC65822274AB03700583E14 /* LyricsWidget.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LyricsWidget.h; sourceTree = "<group>"; };
 		2DC65824274AB03700583E14 /* LyricsWidget.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LyricsWidget.m; sourceTree = "<group>"; };
 		2DC65825274AB03700583E14 /* LyricsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LyricsViewController.m; sourceTree = "<group>"; };
+		2DA1D70033000000A0B0C1D0 /* LyricsWidgetTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = LyricsWidgetTests.m; sourceTree = "<group>"; };
 		2DC6583B274C361C00583E14 /* HolderWidget.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HolderWidget.h; sourceTree = "<group>"; };
 		2DC6583C274C361C00583E14 /* HolderWidget.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HolderWidget.m; sourceTree = "<group>"; };
 		2DC6C5DF294CE06B00A63CEB /* ChiptuneVoicesWidget.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ChiptuneVoicesWidget.h; sourceTree = "<group>"; };
@@ -7295,12 +7364,12 @@
 		2DD062D62EC145D5006F3223 /* EditSingleValueWindowController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = EditSingleValueWindowController.m; sourceTree = "<group>"; };
 		2DD062DC2EC14A1A006F3223 /* EditMultipleValuesWindowController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = EditMultipleValuesWindowController.h; sourceTree = "<group>"; };
 		2DD062DD2EC14A1A006F3223 /* EditMultipleValuesWindowController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = EditMultipleValuesWindowController.m; sourceTree = "<group>"; };
-		2DD376F02739B5B7007AD315 /* libavformat.62.12.102.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libavformat.62.12.102.dylib; path = deps/ffmpeg/lib/libavformat.62.12.102.dylib; sourceTree = "<group>"; };
-		2DD376F12739B5B7007AD315 /* libavcodec.62.28.102.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libavcodec.62.28.102.dylib; path = deps/ffmpeg/lib/libavcodec.62.28.102.dylib; sourceTree = "<group>"; };
-		2DD376F22739B5B8007AD315 /* libavutil.60.26.102.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libavutil.60.26.102.dylib; path = deps/ffmpeg/lib/libavutil.60.26.102.dylib; sourceTree = "<group>"; };
-		2DD376FC2739B854007AD315 /* libavcodec.62.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libavcodec.62.dylib; path = deps/ffmpeg/lib/libavcodec.62.dylib; sourceTree = "<group>"; };
-		2DD376FD2739B854007AD315 /* libavutil.60.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libavutil.60.dylib; path = deps/ffmpeg/lib/libavutil.60.dylib; sourceTree = "<group>"; };
-		2DD376FE2739B854007AD315 /* libavformat.62.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libavformat.62.dylib; path = deps/ffmpeg/lib/libavformat.62.dylib; sourceTree = "<group>"; };
+		2DD376F02739B5B7007AD315 /* libavformat.63.16.100.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libavformat.63.16.100.dylib; path = deps/ffmpeg/lib/libavformat.63.16.100.dylib; sourceTree = "<group>"; };
+		2DD376F12739B5B7007AD315 /* libavcodec.63.24.100.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libavcodec.63.24.100.dylib; path = deps/ffmpeg/lib/libavcodec.63.24.100.dylib; sourceTree = "<group>"; };
+		2DD376F22739B5B8007AD315 /* libavutil.61.19.100.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libavutil.61.19.100.dylib; path = deps/ffmpeg/lib/libavutil.61.19.100.dylib; sourceTree = "<group>"; };
+		2DD376FC2739B854007AD315 /* libavcodec.63.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libavcodec.63.dylib; path = deps/ffmpeg/lib/libavcodec.63.dylib; sourceTree = "<group>"; };
+		2DD376FD2739B854007AD315 /* libavutil.61.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libavutil.61.dylib; path = deps/ffmpeg/lib/libavutil.61.dylib; sourceTree = "<group>"; };
+		2DD376FE2739B854007AD315 /* libavformat.63.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libavformat.63.dylib; path = deps/ffmpeg/lib/libavformat.63.dylib; sourceTree = "<group>"; };
 		2DD3774427404401007AD315 /* AppearancePreferencesViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AppearancePreferencesViewController.h; sourceTree = "<group>"; };
 		2DD3774527404401007AD315 /* AppearancePreferencesViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AppearancePreferencesViewController.m; sourceTree = "<group>"; };
 		2DD3774827404E11007AD315 /* VisualizationSettingsUtil.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = VisualizationSettingsUtil.h; sourceTree = "<group>"; };
@@ -7360,7 +7429,7 @@
 		2DDBA25F23E5EA3800051320 /* PlaylistLocalDragDropHolder.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PlaylistLocalDragDropHolder.m; sourceTree = "<group>"; };
 		2DDBA26223E5F14A00051320 /* PlaylistHeaderView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PlaylistHeaderView.h; sourceTree = "<group>"; };
 		2DDBA26323E5F14A00051320 /* PlaylistHeaderView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PlaylistHeaderView.m; sourceTree = "<group>"; };
-		2DDBDA2B2436678700C12A75 /* btnduplicateTemplate.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = btnduplicateTemplate.pdf; sourceTree = "<group>"; };
+		2DDBDA2B2436678700C12A75 /* btnDuplicateTemplate.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = btnDuplicateTemplate.pdf; sourceTree = "<group>"; };
 		2DDD76C625E152BF00FA6FE5 /* DesignModeDefs.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DesignModeDefs.h; sourceTree = "<group>"; };
 		2DDD778C25E153D000FA6FE5 /* WidgetFactory.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = WidgetFactory.h; sourceTree = "<group>"; };
 		2DDD778D25E153D000FA6FE5 /* WidgetFactory.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = WidgetFactory.m; sourceTree = "<group>"; };
@@ -7473,6 +7542,8 @@
 		2DE3B84F2269CA1500AFF9AE /* hotkeys.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = hotkeys.c; sourceTree = "<group>"; };
 		2DE55ACC26C5A47F008F33FF /* medialibmanager.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = medialibmanager.h; sourceTree = "<group>"; };
 		2DE55ACD26C5A47F008F33FF /* medialibmanager.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = medialibmanager.c; sourceTree = "<group>"; };
+		2DFF310031000001004C03E7 /* medialibtreestate.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = medialibtreestate.c; sourceTree = "<group>"; };
+		2DFF310131000001004C03E7 /* medialibtreestate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = medialibtreestate.h; sourceTree = "<group>"; };
 		2DE7747D275E89DD00890350 /* converterui.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = converterui.c; sourceTree = "<group>"; };
 		2DE7747E275E89DE00890350 /* converteruiinterface.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = converteruiinterface.c; sourceTree = "<group>"; };
 		2DE77481275E89DE00890350 /* converteruiinterface.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = converteruiinterface.h; sourceTree = "<group>"; };
@@ -7535,6 +7606,7 @@
 		2DFF2560309524A6004C03E7 /* LayoutManagerTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = LayoutManagerTests.m; sourceTree = "<group>"; };
 		2DD6A3F03100C4A2004C03E7 /* SplitterWidgetTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SplitterWidgetTests.m; sourceTree = "<group>"; };
 		2DFF256C30952990004C03E7 /* GtkLayoutManagerTests.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = GtkLayoutManagerTests.cpp; sourceTree = "<group>"; };
+		2DFF310231000001004C03E7 /* GtkMedialibTreeStateTests.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = GtkMedialibTreeStateTests.cpp; sourceTree = "<group>"; };
 		2DFF258030952A10004C03E7 /* layoutmanager.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = layoutmanager.c; sourceTree = "<group>"; };
 		2DFF258130952A10004C03E7 /* layoutmanager.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = layoutmanager.h; sourceTree = "<group>"; };
 		2DFF258230952A10004C03E7 /* layoutmenu.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = layoutmenu.c; sourceTree = "<group>"; };
@@ -7566,6 +7638,7 @@
 		2DE9A47031F0000100A0B0C1 /* MergedPluginsTests.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = MergedPluginsTests.cpp; sourceTree = "<group>"; };
 		2DFF2B1030A00001004C03E7 /* MessagePumpTests.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = MessagePumpTests.cpp; sourceTree = "<group>"; };
 		2DFF2B2030A00001004C03E7 /* PlayQueueTests.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = PlayQueueTests.cpp; sourceTree = "<group>"; };
+		7C41D9A03201000100C0E001 /* PluginReplaceTests.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = PluginReplaceTests.cpp; sourceTree = "<group>"; };
 		2DE9A48C31F0000100A0B0C1 /* converterplugin.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = converterplugin.c; sourceTree = "<group>"; };
 		2DFF2C0030B00001004C03E7 /* presetselection.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = presetselection.c; sourceTree = "<group>"; };
 		2DFF2C0130B00001004C03E7 /* presetselection.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = presetselection.h; sourceTree = "<group>"; };
@@ -8238,9 +8311,9 @@
 				2D026DAD1CAC5CDF00E27961 /* CoreFoundation.framework in Frameworks */,
 				2D026DAB1CAC5CB900E27961 /* libbz2.dylib in Frameworks */,
 				2D026DA91CAC5CB900E27961 /* libz.dylib in Frameworks */,
-				2DD376F92739B5FF007AD315 /* libavcodec.62.28.102.dylib in Frameworks */,
-				2DD376FA2739B601007AD315 /* libavformat.62.12.102.dylib in Frameworks */,
-				2DD376FB2739B603007AD315 /* libavutil.60.26.102.dylib in Frameworks */,
+				2DD376F92739B5FF007AD315 /* libavcodec.63.24.100.dylib in Frameworks */,
+				2DD376FA2739B601007AD315 /* libavformat.63.16.100.dylib in Frameworks */,
+				2DD376FB2739B603007AD315 /* libavutil.61.19.100.dylib in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -9598,6 +9671,8 @@
 			isa = PBXGroup;
 			children = (
 				2D00F336243531F9000FC130 /* ffmpeg.c */,
+				2DA77010310A000100A0B0C1 /* dsd2pcm.c */,
+				2DA77010310A000100A0B0C2 /* dsd2pcm.h */,
 				2D00F338243531F9000FC130 /* localfile.h */,
 			);
 			name = ffmpeg;
@@ -9676,6 +9751,7 @@
 			isa = PBXGroup;
 			children = (
 				2DDF00A42EA565D000E03C13 /* AppIcon.icon */,
+				2DBCA6952794492D00D7432F /* Credits.rtf */,
 				2DD5262E2062F1DF002609C5 /* help-cocoa.txt */,
 				4DA72BE61838EAAB00A98C62 /* main.m */,
 				4DA72BDE1838EAAB00A98C62 /* deadbeef-Info.plist */,
@@ -9998,6 +10074,8 @@
 				2DC65806274A876300583E14 /* DeletePlaylistConfirmationController.m */,
 				2DAC72A03100000100A0B081 /* FileManagerOpener.h */,
 				2DAC72A03100000100A0B082 /* FileManagerOpener.m */,
+				2DFF40053300000100A0B001 /* FilesNotWrittenAlert.h */,
+				2DFF40053300000100A0B002 /* FilesNotWrittenAlert.m */,
 				2D46221B226DBA57003997E9 /* FlippedClipView.h */,
 				2D46221C226DBA57003997E9 /* FlippedClipView.m */,
 				2D7E5C223100000100C0FFEE /* Localization.h */,
@@ -11349,6 +11427,8 @@
 				2D92D1FA29B92DF900218F1D /* pluginsettings.h */,
 				2DFF260030960001004C03E7 /* relocate.c */,
 				2DFF260830960001004C03E7 /* relocate.h */,
+				2DA76010310A000100A0B0C1 /* tagpriority.c */,
+				2DA76010310A000100A0B0C2 /* tagpriority.h */,
 				2D92D1F329B92DF900218F1D /* tftintutil.c */,
 				2D92D21629B92DF900218F1D /* tftintutil.h */,
 				2D92D1F129B92DF900218F1D /* trkproperties_shared.c */,
@@ -12070,6 +12150,7 @@
 		2DAA4C091AAF88DE00519559 /* Tests */ = {
 			isa = PBXGroup;
 			children = (
+				2DA76010310A000100A0B0C4 /* ApeTtaTagPriorityTests.cpp */,
 				2DC6C61F294DE6F300A63CEB /* GoogleTestRunner */,
 				4D9272CF214156E300E7B4D0 /* PresetManagerData */,
 				2DAA4C0A1AAF88DE00519559 /* Supporting Files */,
@@ -12103,6 +12184,7 @@
 				2DD464013120000100E0A0B2 /* GObjectCacheTests.cpp */,
 				2D04C3D02433B3B9003C2AAC /* GrowableBufferTests.cpp */,
 				2DFF256C30952990004C03E7 /* GtkLayoutManagerTests.cpp */,
+				2DFF310231000001004C03E7 /* GtkMedialibTreeStateTests.cpp */,
 				2DFF2D0230C00001004C03E7 /* GtkTrackPropertiesEditTests.cpp */,
 				2DFF2F0230E00001004C03E7 /* GtkTrackPropertiesWriteTests.cpp */,
 				2D7F38021B2858AC00692A7B /* JunklibTests.cpp */,
@@ -12117,10 +12199,14 @@
 				2D5C7B103100000500A0B0C3 /* LogWindowTests.m */,
 				2DFF400131000001004C03E7 /* LongPath.h */,
 				2DFF400231000001004C03E7 /* LongPathTests.cpp */,
+				2DA1D70033000000A0B0C1D0 /* LyricsWidgetTests.m */,
 				2DA59D9025D00A8E00947C19 /* M3UTests.cpp */,
+				2DFF40053300000100A0B003 /* ReplayGainScannerTests.cpp */,
 				2DFF400431000001004C03E7 /* ReplayGainTests.cpp */,
 				2DA1C70331A0000000D1B0A5 /* MainStatusBarTests.m */,
+				2D5C7B203200000100A0B0C2 /* MedialibTFQueryTests.cpp */,
 				2DAA405A269B6308006D2754 /* MediaLibTests.m */,
+				2D5C7B103200000100A0B0C2 /* MediaLibraryOutlineViewControllerTests.m */,
 				2DAC72A03100000100A0B0A5 /* MenuBarVisibilityTests.m */,
 				2DAC71E03200000100A0B0C1 /* GuiPluginOrderTests.cpp */,
 				2DE9A47031F0000100A0B0C1 /* MergedPluginsTests.cpp */,
@@ -12128,12 +12214,16 @@
 				2D0214072DA12CA300BAEA12 /* MetacacheTests.cpp */,
 				4D6CF18C20EB788A00811034 /* MP3DecoderTests.cpp */,
 				4D6CF17D20EB783900811034 /* MP3ParserTests.cpp */,
+				2DA76010310A000100A0B0C3 /* Mp3TagPriorityTests.cpp */,
+				2DA77010310A000100A0B0C3 /* Dsd2PcmTests.cpp */,
 				2DAC72A03100000100A0B035 /* PlaylistCommandsTests.m */,
+				2DA1C7A131A0000000D1B0A5 /* PlaylistTabStripTests.m */,
 				2DA1B0033200000100A0B0C3 /* PlaylistGroupTests.m */,
 				2DE1A30A3110000100D0C0B2 /* PlaylistHeaderViewTests.m */,
 				2D5C7B103100000400A0B0C3 /* PlaylistSelectionTests.m */,
 				4DC416FD2180919D0056133E /* PlaylistTests.cpp */,
 				2DFF2B2030A00001004C03E7 /* PlayQueueTests.cpp */,
+				7C41D9A03201000100C0E001 /* PluginReplaceTests.cpp */,
 				2DDF87D83100000100A0B0C5 /* PluginActionMenuTests.m */,
 				2DFA0E013110000100D0C0B6 /* portaudio.h */,
 				2DFA0E013110000100D0C0B4 /* PortaudioTests.cpp */,
@@ -12348,7 +12438,6 @@
 			isa = PBXGroup;
 			children = (
 				2DBCA69C27944BB600D7432F /* ChangeLog */,
-				2DBCA6952794492D00D7432F /* Credits.rtf */,
 				2DBCA69827944B2200D7432F /* COPYING.GPLv2 */,
 				2DBCA69927944B2200D7432F /* COPYING.LGPLv2.1 */,
 			);
@@ -12458,6 +12547,8 @@
 				2DCCCF7D26C43D080034F4BB /* medialibwidget.c */,
 				2DE55ACC26C5A47F008F33FF /* medialibmanager.h */,
 				2DE55ACD26C5A47F008F33FF /* medialibmanager.c */,
+				2DFF310031000001004C03E7 /* medialibtreestate.c */,
+				2DFF310131000001004C03E7 /* medialibtreestate.h */,
 				2DC5A2A12B05449800CBDA66 /* mlcellrendererpixbuf.h */,
 				2DC5A2A22B05449800CBDA66 /* mlcellrendererpixbuf.c */,
 			);
@@ -12792,6 +12883,7 @@
 				2DD81C2F25152D86008C716C /* pause_16.png */,
 				2DD81C3125152D86008C716C /* noartwork.png */,
 				2DD81C3325152D86008C716C /* buffering_16.png */,
+				2D5C7B303200000100A0B0C5 /* btnCollapseTemplate.png */,
 			);
 			name = pixmaps;
 			path = ../../pixmaps;
@@ -13244,12 +13336,12 @@
 				2DEE302E29BC8E9B00A293AD /* CoreImage.framework */,
 				2DEE302C29BC8E7E00A293AD /* CoreGraphics.framework */,
 				2D78C525275583E900F96F9D /* CoreServices.framework */,
-				2DD376FC2739B854007AD315 /* libavcodec.62.dylib */,
-				2DD376FE2739B854007AD315 /* libavformat.62.dylib */,
-				2DD376FD2739B854007AD315 /* libavutil.60.dylib */,
-				2DD376F12739B5B7007AD315 /* libavcodec.62.28.102.dylib */,
-				2DD376F02739B5B7007AD315 /* libavformat.62.12.102.dylib */,
-				2DD376F22739B5B8007AD315 /* libavutil.60.26.102.dylib */,
+				2DD376FC2739B854007AD315 /* libavcodec.63.dylib */,
+				2DD376FE2739B854007AD315 /* libavformat.63.dylib */,
+				2DD376FD2739B854007AD315 /* libavutil.61.dylib */,
+				2DD376F12739B5B7007AD315 /* libavcodec.63.24.100.dylib */,
+				2DD376F02739B5B7007AD315 /* libavformat.63.16.100.dylib */,
+				2DD376F22739B5B8007AD315 /* libavutil.61.19.100.dylib */,
 				2D6E2CF926AC157A008FCD4B /* Accelerate.framework */,
 				2D76DD3B24F6D693000EDA3E /* IOKit.framework */,
 				2D5D9C5924A7FB0200D632E4 /* libavcodec.dylib */,
@@ -13396,15 +13488,22 @@
 		4D2362B218395D0300C9E818 /* images */ = {
 			isa = PBXGroup;
 			children = (
+				2DEB26C52F4AFDF6A3D93A57 /* btnAddTemplate.pdf */,
 				2D3E0E1B1B39AAC20007ECC3 /* btnBrowseTemplate.pdf */,
-				2DDBDA2B2436678700C12A75 /* btnduplicateTemplate.pdf */,
+				2DBDA4A6DBE1593821C204F5 /* btnCancelTemplate.pdf */,
+				2D5C7B303200000100A0B0C2 /* btnCollapseTemplate.pdf */,
+				2D4F662A1979A59AD92ECF4E /* btnConfigureTemplate.pdf */,
+				2DDBDA2B2436678700C12A75 /* btnDuplicateTemplate.pdf */,
 				2D29AE032B72C682001648B0 /* btnKeyboardTemplate.pdf */,
 				4D2A6C9D183BC29400AC6BF5 /* btnnextTemplate.pdf */,
 				4D2A6C9E183BC29400AC6BF5 /* btnpauseTemplate.pdf */,
 				4D877B35183BBF1F008A114B /* btnplayTemplate.pdf */,
+				2DE2F5851792A825DBCB9CBB /* btnPresetsTemplate.pdf */,
 				4D2A6C9F183BC29400AC6BF5 /* btnprevTemplate.pdf */,
+				2D946F475098F0D118BAC9E8 /* btnRemoveTemplate.pdf */,
 				4D2A6CA0183BC29400AC6BF5 /* btnstopTemplate.pdf */,
 				2DE7A7B019A689E600F8C0B8 /* bufferingTemplate.pdf */,
+				2D5B33141C3A723742335DD3 /* dragTracksTemplate.pdf */,
 				2DB05EF8252E4A9C0090635E /* iconAppearanceTemplate.pdf */,
 				2DB05FBB252E50FC0090635E /* iconDSPTemplate.pdf */,
 				2DB05FFC252E53220090635E /* iconGUISettingsTemplate.pdf */,
@@ -13413,6 +13512,7 @@
 				2DB05F39252E4DDB0090635E /* iconPlaybackTemplate.pdf */,
 				2DB05E76252E3F3E0090635E /* iconPluginsTemplate.pdf */,
 				2DB05E26252E3CF10090635E /* iconSoundTemplate.pdf */,
+				2DD3757BB52E8DD67B23DF8F /* iconWarning.pdf */,
 				2D8D96B01D1091F900A5C7E6 /* noartwork.png */,
 			);
 			path = images;
@@ -15415,6 +15515,7 @@
 				2D932AA13092896C00933201 /* cocoaui_api.h in Headers */,
 				2DDD781625E1578C00FA6FE5 /* SplitterWidget.h in Headers */,
 				2DFF260330960001004C03E7 /* RelocateWindowController.h in Headers */,
+				2DFF40053300000100A0B004 /* FilesNotWrittenAlert.h in Headers */,
 				2D1A564A1D9FFB10005E5CDD /* ReplayGainScannerController.h in Headers */,
 				2DFF270330960001004C03E7 /* ShellExecWindowController.h in Headers */,
 				2DA5E341238DB1A8005832B7 /* EditColumnWindowController.h in Headers */,
@@ -17279,10 +17380,18 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				2DDBDA392436678700C12A75 /* btnduplicateTemplate.pdf in Resources */,
+				2DDBDA392436678700C12A75 /* btnDuplicateTemplate.pdf in Resources */,
 				2DB05F7B252E4F170090635E /* iconLibraryTemplate.pdf in Resources */,
 				2DBCA69B27944B2200D7432F /* COPYING.LGPLv2.1 in Resources */,
 				2D3E0E1C1B39AAC20007ECC3 /* btnBrowseTemplate.pdf in Resources */,
+				2D51A50F7F914CD649B7DFC1 /* dragTracksTemplate.pdf in Resources */,
+				2DBBC373CFC4D7ECF5ED56C4 /* iconWarning.pdf in Resources */,
+				2D988FCDE60DD7DCD3173640 /* btnCancelTemplate.pdf in Resources */,
+				2D5C7B303200000100A0B0C1 /* btnCollapseTemplate.pdf in Resources */,
+				2D9DE6DB12DE8EFB25A72A8B /* btnPresetsTemplate.pdf in Resources */,
+				2D7097F3FFEC49C9D0F7518A /* btnConfigureTemplate.pdf in Resources */,
+				2DF6EA1E5BD1A5D477BC527D /* btnRemoveTemplate.pdf in Resources */,
+				2DA78B9CEDDF38DFB3D77B35 /* btnAddTemplate.pdf in Resources */,
 				4D877B36183BBF1F008A114B /* btnplayTemplate.pdf in Resources */,
 				4D2A6CA3183BC29400AC6BF5 /* btnprevTemplate.pdf in Resources */,
 				2D29AE042B72C682001648B0 /* btnKeyboardTemplate.pdf in Resources */,
@@ -17480,6 +17589,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				2DA76010310A000100A0B0D3 /* tagpriority.c in Sources */,
 				07021F901C27464000FC9AF9 /* ttadec.c in Sources */,
 				07021F921C27464000FC9AF9 /* ttaplug.c in Sources */,
 			);
@@ -17649,6 +17759,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				2D00F337243531F9000FC130 /* ffmpeg.c in Sources */,
+				2DA77010310A000100A0B0D1 /* dsd2pcm.c in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -17789,6 +17900,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				2D92D30E29B92F7B00218F1D /* mp4tagutil.c in Sources */,
+				2DA76010310A000100A0B0E1 /* tagpriority.c in Sources */,
 				2D2351251B138F3200A62936 /* converter.c in Sources */,
 				2DFF281130980001004C03E7 /* platformfile.c in Sources */,
 				2DFF281630980001004C03E7 /* platformprocess.c in Sources */,
@@ -17808,6 +17920,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				2D92D31029B92F7D00218F1D /* mp4tagutil.c in Sources */,
+				2DA76010310A000100A0B0E2 /* tagpriority.c in Sources */,
 				2DFF281330980001004C03E7 /* platformfile.c in Sources */,
 				2D28F0481C283BF7004A6E7B /* aac_parser.c in Sources */,
 				2D28F04A1C283BF7004A6E7B /* aac.c in Sources */,
@@ -18084,6 +18197,7 @@
 				2D621FCD1CD92CCA00EB6D22 /* artwork.c in Sources */,
 				2DAF900526A4533600C1CA25 /* coverinfo.c in Sources */,
 				2D92D31129B92F8000218F1D /* mp4tagutil.c in Sources */,
+				2DA76010310A000100A0B0E3 /* tagpriority.c in Sources */,
 				2DFF281430980001004C03E7 /* platformfile.c in Sources */,
 				2DF489A830C1FC4700955F39 /* musicbrainz.c in Sources */,
 			);
@@ -18310,6 +18424,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				2D92D30F29B92F7C00218F1D /* mp4tagutil.c in Sources */,
+				2DA76010310A000100A0B0E4 /* tagpriority.c in Sources */,
 				2DFF281230980001004C03E7 /* platformfile.c in Sources */,
 				2DF1ED6A1DAA376B00E23298 /* alac.c in Sources */,
 				2D1DC09F1DCB3B7500441A08 /* alac_plugin.c in Sources */,
@@ -18613,12 +18728,19 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				2DA76010310A000100A0B0D5 /* ApeTtaTagPriorityTests.cpp in Sources */,
 				2DA59DD125D00A9A00947C19 /* m3u.c in Sources */,
 				2D78C55427568B0800F96F9D /* medialibdb.c in Sources */,
 				2DC6C621294DE70F00A63CEB /* GTMGoogleTestRunner.mm in Sources */,
 				2DFF400331000001004C03E7 /* LongPathTests.cpp in Sources */,
 				2DA59D9125D00A8E00947C19 /* M3UTests.cpp in Sources */,
+				2DA76010310A000100A0B0D4 /* Mp3TagPriorityTests.cpp in Sources */,
+				2DA77010310A000100A0B0D2 /* dsd2pcm.c in Sources */,
+				2DA77010310A000100A0B0D3 /* Dsd2PcmTests.cpp in Sources */,
 				2DFF400531000001004C03E7 /* ReplayGainTests.cpp in Sources */,
+				2DFF40053300000100A0B007 /* ReplayGainScannerTests.cpp in Sources */,
+				2DFF40053300000100A0B008 /* rg_scanner.c in Sources */,
+				2DFF40053300000100A0B009 /* ebur128.c in Sources */,
 				2D78C55627568B0800F96F9D /* medialibcommon.c in Sources */,
 				2D0A6B0B2376E12200252E6D /* TrackSwitchingTests.cpp in Sources */,
 				2D15722423785BEC00985E47 /* vfs_curl.c in Sources */,
@@ -18658,7 +18780,9 @@
 				2DD464013120000100E0A0B1 /* GObjectCacheTests.cpp in Sources */,
 				2DFF258630952A10004C03E7 /* layoutmanager.c in Sources */,
 				2DFF256D30952990004C03E7 /* GtkLayoutManagerTests.cpp in Sources */,
+				2DFF311331000001004C03E7 /* GtkMedialibTreeStateTests.cpp in Sources */,
 				2DFF2D1330C00001004C03E7 /* GtkTrackPropertiesEditTests.cpp in Sources */,
+				2DFF311231000001004C03E7 /* medialibtreestate.c in Sources */,
 				2DFF2D1230C00001004C03E7 /* trkproperties_edit.c in Sources */,
 				2DFF2F1330E00001004C03E7 /* GtkTrackPropertiesWriteTests.cpp in Sources */,
 				2DFF2F1230E00001004C03E7 /* trkproperties_write.c in Sources */,
@@ -18726,6 +18850,9 @@
 				2DAC72A03100000100A0B071 /* PlaylistBrowserViewController.m in Sources */,
 				2DAC72A03100000100A0B034 /* PlaylistCommands.m in Sources */,
 				2DAC72A03100000100A0B036 /* PlaylistCommandsTests.m in Sources */,
+				2DA1C7A231A0000000D1B0A5 /* PlaylistTabStripTests.m in Sources */,
+				2DA1C7A331A0000000D1B0A5 /* DdbTabStrip.m in Sources */,
+				2DA1C7A431A0000000D1B0A5 /* PlaylistDropHandler.m in Sources */,
 				2DAC72A03100000100A0B064 /* PlaylistContextMenu.m in Sources */,
 				2DAC72A03100000100A0B038 /* RenamePlaylistViewController.m in Sources */,
 				2DAC72A03100000100A0B092 /* RenameTabViewController.m in Sources */,
@@ -18734,6 +18861,7 @@
 				2DE1A30A3110000100D0C0B1 /* PlaylistHeaderViewTests.m in Sources */,
 				2DDF87D83100000100A0B0C6 /* PluginActionMenuTests.m in Sources */,
 				2DDF87D83100000100A0B0C4 /* PluginActionRunner.m in Sources */,
+				2DFF40053300000100A0B006 /* FilesNotWrittenAlert.m in Sources */,
 				2DAC72A03100000100A0B065 /* ReplayGainScannerController.m in Sources */,
 				2DAC72A03100000100A0B067 /* ReplayGainScannerControllerTests.m in Sources */,
 				2DDF87D83200000200A0B0C4 /* ReplayGainTrackFilter.m in Sources */,
@@ -18768,6 +18896,9 @@
 				2DA1C50A31A0000000D1B0A5 /* TrkPropertiesSharedTests.cpp in Sources */,
 				2DFF25623095260AA04C03E7 /* LayoutManager.m in Sources */,
 				2DFF2561309524A6004C03E7 /* LayoutManagerTests.m in Sources */,
+				2DA1D70133000000A0B0C1D0 /* LyricsViewController.m in Sources */,
+				2DA1D70233000000A0B0C1D0 /* LyricsWidget.m in Sources */,
+				2DA1D70333000000A0B0C1D0 /* LyricsWidgetTests.m in Sources */,
 				2DD6A3F03100C4A1004C03E7 /* SplitterWidgetTests.m in Sources */,
 				2DD6A3F03100C4A3004C03E7 /* SplitterWidget.m in Sources */,
 				2DD6A3F03100C4A4004C03E7 /* WidgetBase.m in Sources */,
@@ -18782,6 +18913,7 @@
 				2DFF410531000001004C03E7 /* cachepath.c in Sources */,
 				2DFF410831000001004C03E7 /* coverinfo.c in Sources */,
 				2DFF411331000001004C03E7 /* mp4tagutil.c in Sources */,
+				2DA76010310A000100A0B0E5 /* tagpriority.c in Sources */,
 				2DA15AF03120000100A0B0C4 /* alsaformat.c in Sources */,
 				2DA15AF03120000100A0B0C5 /* AlsaFormatTests.cpp in Sources */,
 				2DB521192AAC694700B6250A /* scriptable_tfquery.c in Sources */,
@@ -18794,7 +18926,11 @@
 				2DB521172AAC68C200B6250A /* scriptable.c in Sources */,
 				2DA1C72131A0000000D1B0A5 /* MainStatusBarController.m in Sources */,
 				2DA1C72231A0000000D1B0A5 /* MainStatusBarTests.m in Sources */,
+				2D5C7B203200000100A0B0C1 /* MedialibTFQueryTests.cpp in Sources */,
 				2DEAA7CE2789A256005416CA /* MediaLibTests.m in Sources */,
+				2D5C7B103200000100A0B0C4 /* MediaLibraryItem.m in Sources */,
+				2D5C7B103200000100A0B0C3 /* MediaLibraryOutlineViewController.m in Sources */,
+				2D5C7B103200000100A0B0C1 /* MediaLibraryOutlineViewControllerTests.m in Sources */,
 				2DBF3DC5270A101400023138 /* medialibstate.c in Sources */,
 				2D7F38031B2858AC00692A7B /* JunklibTests.cpp in Sources */,
 				4D0B0CEE20162D95004162DA /* FormatConversionTests.cpp in Sources */,
@@ -18804,6 +18940,7 @@
 				2D92D4E02F2D000600AAAAAA /* VectorscopeTests.cpp in Sources */,
 				4DC416FE2180919D0056133E /* PlaylistTests.cpp in Sources */,
 				2DFF2B2130A00001004C03E7 /* PlayQueueTests.cpp in Sources */,
+				7C41D9A13201000100C0E001 /* PluginReplaceTests.cpp in Sources */,
 				2DFA0E013110000100D0C0B3 /* PortaudioTests.cpp in Sources */,
 				4DF1A0E2275A0B1C00A1B2C3 /* FileURITests.cpp in Sources */,
 				2DFF260730960001004C03E7 /* RelocateTests.cpp in Sources */,
@@ -18879,6 +19016,7 @@
 				2DC656B32744289C00583E14 /* gdkdrawing.c in Sources */,
 				2DC656B42744289C00583E14 /* prefwinplayback.c in Sources */,
 				2DC656B52744289C00583E14 /* medialibmanager.c in Sources */,
+				2DFF311031000001004C03E7 /* medialibtreestate.c in Sources */,
 				2DC656B62744289C00583E14 /* plcommon.c in Sources */,
 				2D2C515B2B6BE15900EAC44E /* undostack.c in Sources */,
 				2D9793F3276F6D2F0062585E /* albumartwidget.c in Sources */,
@@ -19038,6 +19176,7 @@
 				2DE3B7F12269BF3100AFF9AE /* gdkdrawing.c in Sources */,
 				2D715C0F26C835E90022A8F0 /* prefwinplayback.c in Sources */,
 				2DE55ADF26C5A580008F33FF /* medialibmanager.c in Sources */,
+				2DFF311131000001004C03E7 /* medialibtreestate.c in Sources */,
 				2DE3B7D52269BF1700AFF9AE /* plcommon.c in Sources */,
 				2D2C515C2B6BE15900EAC44E /* undostack.c in Sources */,
 				2D9793F4276F6D2F0062585E /* albumartwidget.c in Sources */,
@@ -19277,6 +19416,7 @@
 				2DD062CA2EC1162C006F3223 /* TrackPropertiesMultipleFieldsTableData.m in Sources */,
 				2DA1C61231A0000000D1B0A5 /* KeyViewLoop.m in Sources */,
 				2DFF260530960001004C03E7 /* RelocateWindowController.m in Sources */,
+				2DFF40053300000100A0B005 /* FilesNotWrittenAlert.m in Sources */,
 				2D1A564B1D9FFB10005E5CDD /* ReplayGainScannerController.m in Sources */,
 				2DFF270430960001004C03E7 /* ShellExecWindowController.m in Sources */,
 				2DC657D62749581900583E14 /* DdbTabStripViewController.m in Sources */,
@@ -19451,6 +19591,7 @@
 			files = (
 				4D32F9F619A63518000FFDE0 /* ffap.c in Sources */,
 				4D32F9FA19A63518000FFDE0 /* ffap_apple_intrin.c in Sources */,
+				2DA76010310A000100A0B0D2 /* tagpriority.c in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -19480,6 +19621,7 @@
 				4D8FEDD020EA54D4008EB080 /* mp3parser.c in Sources */,
 				2D92B7802C48340B002BAF88 /* mp3_mpg123.c in Sources */,
 				2D6EC2C21A422E8200DD1C72 /* mp3_mad.c in Sources */,
+				2DA76010310A000100A0B0D1 /* tagpriority.c in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -671,3 +671,99 @@ TEST_F(VorbisTagTests, test_writeTags_chainedFile_eachStreamKeepsItsPictures) {
     EXPECT_EQ(readComments (0), Comments ({"TITLE=New", front}));
     EXPECT_EQ(readComments (1), Comments ({"TITLE=Second", back}));
 }
+
+// The track of one part of a chained file
+static void
+setLink (playItem_t *it, int link) {
+    pl_set_meta_int (it, ":TRACKNUM", link);
+    pl_set_item_flags (it, DDB_IS_SUBTRACK);
+}
+
+TEST_F(VorbisTagTests, test_writeTags_partOfChainedFile_changesOnlyThatPart) {
+    const std::string parts[] = {
+        stream (1, {"TITLE=One", front}),
+        stream (2, {"TITLE=Two", back}, true),
+        stream (3, {"TITLE=Three"}),
+    };
+    for (int link = 0; link < 3; link++) {
+        SCOPED_TRACE(link);
+        writeFile (parts[0] + parts[1] + parts[2]);
+        setLink (it, link);
+        editTitle ("New");
+
+        std::string before, after;
+        for (int i = 0; i < 3; i++) {
+            (i < link ? before : after) += i == link ? "" : parts[i];
+        }
+        const std::string data = fileContent ();
+        ASSERT_GE(data.size (), before.size () + after.size ());
+        EXPECT_TRUE(data.compare (0, before.size (), before) == 0);
+        EXPECT_TRUE(data.compare (data.size () - after.size (), after.size (), after) == 0);
+
+        Comments expected[] = { {"TITLE=One", front}, {"TITLE=Two", back}, {"TITLE=Three"} };
+        expected[link][0] = "TITLE=New";
+        for (int i = 0; i < 3; i++) {
+            EXPECT_EQ(readComments (i), expected[i]);
+        }
+    }
+}
+
+TEST_F(VorbisTagTests, test_writeTags_partOfChainedFileAfterPlaying_changesOnlyThatPart) {
+    const std::string first = stream (1, {"TITLE=One"});
+    writeFile (first + stream (2, {"TITLE=Two"}));
+    setLink (it, 1);
+    pl_item_set_startsample (it, 1);
+
+    DB_fileinfo_t *info = plugin->open (0);
+    ASSERT_EQ(plugin->init (info, (DB_playItem_t *)it), 0);
+    plugin->free (info);
+
+    editTitle ("New");
+    EXPECT_TRUE(fileContent ().compare (0, first.size (), first) == 0);
+    EXPECT_EQ(readComments (0), Comments ({"TITLE=One"}));
+    EXPECT_EQ(readComments (1), Comments ({"TITLE=New"}));
+}
+
+// Former versions set the number of the part to 0 when it was played
+TEST_F(VorbisTagTests, test_tags_partOfChainedFileWithLostNumber_foundByItsStart) {
+    const std::string first = stream (1, {"TITLE=One"});
+    writeFile (first + stream (2, {"TITLE=Two"}) + stream (3, {"TITLE=Three"}));
+    OggVorbis_File file;
+    ASSERT_EQ(ov_fopen (path.c_str (), &file), 0);
+    const int64_t start = ov_pcm_total (&file, 0);
+    ov_clear (&file);
+    ASSERT_GT(start, 0);
+    setLink (it, 0);
+    pl_item_set_startsample (it, start);
+
+    ASSERT_EQ(readTags (), 0);
+    EXPECT_STREQ(pl_find_meta (it, "title"), "Two");
+    editTitle ("New");
+    EXPECT_TRUE(fileContent ().compare (0, first.size (), first) == 0);
+    EXPECT_EQ(readComments (1), Comments ({"TITLE=New"}));
+    EXPECT_EQ(readComments (2), Comments ({"TITLE=Three"}));
+}
+
+TEST_F(VorbisTagTests, test_writeTags_partOfLargeChainedFileWithRoomForTags_changesOnlyThatPart) {
+    // a file of this size whose tags fit into the old packet could be changed in place
+    const std::string first = stream (1, {"TITLE=One", front});
+    const std::string second = stream (2, {"TITLE=Longer title", "COMMENT=" + std::string (1000, 'x')});
+    writeFile (first + second);
+    setLink (it, 1);
+    ASSERT_EQ(readTags (), 0);
+    pl_delete_meta (it, "comment");
+    ASSERT_EQ(writeTags (), 0);
+
+    EXPECT_TRUE(fileContent ().compare (0, first.size (), first) == 0);
+    EXPECT_EQ(readComments (0), Comments ({"TITLE=One", front}));
+    EXPECT_EQ(readComments (1), Comments ({"TITLE=Longer title"}));
+}
+
+TEST_F(VorbisTagTests, test_writeTags_partWhichTheFileDoesNotHave_fails) {
+    const std::string data = stream (1, {"TITLE=One"}) + stream (2, {"TITLE=Two"});
+    writeFile (data);
+    pl_replace_meta (it, "title", "New");
+    setLink (it, 2);
+    EXPECT_NE(writeTags (), 0);
+    expectOnlyFile (data);
+}

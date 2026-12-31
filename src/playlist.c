@@ -751,8 +751,12 @@ plt_get_title (playlist_t *p, char *buffer, int bufsize) {
 int
 plt_set_title (playlist_t *p, const char *title) {
     LOCK;
+    char *new_title = strdup (title);
+    if (strcmp (p->title, new_title)) {
+        undo_change_title (ddb_undomanager_get_buffer (ddb_undomanager_shared ()), p);
+    }
     free (p->title);
-    p->title = strdup (title);
+    p->title = new_title;
     plt_gen_conf ();
     UNLOCK;
     conf_save ();
@@ -1455,8 +1459,71 @@ _get_fullname_and_dir (
     return is_too_long ? -1 : 0;
 }
 
+typedef struct cue_used_file_s {
+    struct cue_used_file_s *next;
+    char path[];
+} cue_used_file_t;
+
+void
+plt_add_used_by_cue (playlist_t *plt, const char *path) {
+    cue_used_file_t *file = malloc (sizeof (cue_used_file_t) + strlen (path) + 1);
+    if (file) {
+        strcpy (file->path, path);
+        file->next = plt->cue_used_files;
+        plt->cue_used_files = file;
+    }
+}
+
+int
+plt_is_used_by_cue (playlist_t *plt, const char *path) {
+    for (cue_used_file_t *file = plt->cue_used_files; file; file = file->next) {
+        if (!strcmp (file->path, path)) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+static playItem_t *
+_insert_dir_contents (
+    int visibility,
+    uint32_t flags,
+    playlist_t *plt,
+    DB_vfs_t *vfs,
+    playItem_t *after,
+    const char *dirname,
+    int *pabort,
+    int (*callback) (playItem_t *it, void *data),
+    int (*callback_with_result) (ddb_insert_file_result_t result, const char *fname, void *user_data),
+    void *user_data);
+
 static playItem_t *
 plt_insert_dir_int (
+    int visibility,
+    uint32_t flags,
+    playlist_t *plt,
+    DB_vfs_t *vfs,
+    playItem_t *after,
+    const char *dirname,
+    int *pabort,
+    int (*callback) (playItem_t *it, void *data),
+    int (*callback_with_result) (ddb_insert_file_result_t result, const char *fname, void *user_data),
+    void *user_data) {
+    plt->adding_dir_depth++;
+    playItem_t *result = _insert_dir_contents (
+        visibility, flags, plt, vfs, after, dirname, pabort, callback, callback_with_result, user_data);
+    if (--plt->adding_dir_depth == 0) {
+        while (plt->cue_used_files) {
+            cue_used_file_t *next = plt->cue_used_files->next;
+            free (plt->cue_used_files);
+            plt->cue_used_files = next;
+        }
+    }
+    return result;
+}
+
+static playItem_t *
+_insert_dir_contents (
     int visibility,
     uint32_t flags,
     playlist_t *plt,
@@ -1560,6 +1627,16 @@ plt_insert_dir_int (
 
     char fullname[PATH_MAX];
     char fulldir[PATH_MAX];
+
+    // skip the files which a cue sheet of a folder above has loaded
+    for (int i = 0; !vfs && plt->cue_used_files && i < n; i++) {
+        char resolved[PATH_MAX];
+        if (_get_fullname_and_dir (fullname, sizeof (fullname), NULL, 0, vfs, dirname, namelist[i]->d_name) == 0
+            && realpath (fullname, resolved)
+            && plt_is_used_by_cue (plt, resolved)) {
+            namelist[i]->d_name[0] = 0;
+        }
+    }
 
     // try loading cuesheets first
     for (int c = 0; c < ncuefiles; c++) {
@@ -3281,6 +3358,12 @@ pl_format_elapsed (const char *ret, char *elapsed, int size) {
     return elapsed;
 }
 
+#ifdef __MINGW32__
+int pl_format_title_windows_paths = 1;
+#else
+int pl_format_title_windows_paths = 0;
+#endif
+
 // this function allows to escape special chars substituted for conversions
 // @escape_chars: list of escapable characters terminated with 0, or NULL if none
 static int
@@ -3310,7 +3393,7 @@ pl_format_title_int (const char *escape_chars, playItem_t *it, int idx, char *s,
             return pl_format_item_queue (it, s, size);
         }
         if (text) {
-            strncpy (s, text, size);
+            snprintf (s, size, "%s", text);
             UNLOCK;
             for (ss = s; *ss; ss++) {
                 if (*ss == '\n') {
@@ -3334,6 +3417,7 @@ pl_format_title_int (const char *escape_chars, playItem_t *it, int idx, char *s,
         else {
             fmt++;
             const char *meta = NULL;
+            int backslashes_for_slashes = 0; // the field is a Windows path
             if (*fmt == 0) {
                 break;
             }
@@ -3523,17 +3607,8 @@ pl_format_title_int (const char *escape_chars, playItem_t *it, int idx, char *s,
             }
             else if (*fmt == 'F') {
                 meta = pl_find_meta_raw (it, ":URI");
-#ifdef __MINGW32__
-                int len = strlen (meta);
-                strncpy (dirname, meta, len);
-                dirname[len] = 0;
-                // Convert to backslashes on windows
-                char *str_p = dirname;
-                while (str_p = strchr (str_p, '/')) {
-                    *str_p = '\\';
-                }
-                meta = dirname;
-#endif
+                // converted while it is copied: a path can be longer than any buffer here
+                backslashes_for_slashes = pl_format_title_windows_paths;
             }
             else if (*fmt == 'T') {
                 char *t = tags;
@@ -3684,12 +3759,18 @@ pl_format_title_int (const char *escape_chars, playItem_t *it, int idx, char *s,
                     }
                     *s++ = '\'';
                     n--;
+                    const char *start = s;
                     while (n > 2 && *value) {
                         if (strchr (escape_chars, *value)) {
                             *s++ = '\\';
                             n--;
                             *s++ = *value++;
                             n--;
+                        }
+                        else if (backslashes_for_slashes && *value == '/') {
+                            *s++ = '\\';
+                            n--;
+                            value++;
                         }
                         else if (escape_slash && *value == '/') {
                             *s++ = '\\';
@@ -3700,6 +3781,7 @@ pl_format_title_int (const char *escape_chars, playItem_t *it, int idx, char *s,
                         }
                         else {
                             *s++ = *value++;
+                            n--;
                         }
                     }
                     if (n < 1) {
@@ -3707,14 +3789,38 @@ pl_format_title_int (const char *escape_chars, playItem_t *it, int idx, char *s,
                             stderr,
                             "pl_format_title_int: got unpredicted state while formatting escaped string. please report a bug.\n");
                         *ss = 0; // should never happen
+                        UNLOCK;
                         return -1;
                     }
-                    *s++ = '\'';
-                    n--;
+                    int backslashes = 0;
+                    while (s - backslashes > start && s[-1 - backslashes] == '\\') {
+                        backslashes++;
+                    }
+                    if (backslashes == 0) {
+                        *s++ = '\'';
+                        n--;
+                    }
+                    else {
+                        // A backslash before the closing quote would look like the escaped quote \', and the quotes
+                        // would end at the wrong place. So the backslashes go after the quotes, as '...'"\\"
+                        int length = 2 * backslashes + 3;
+                        if (n + backslashes < length) {
+                            *ss = 0;
+                            UNLOCK;
+                            return -1;
+                        }
+                        s -= backslashes;
+                        *s++ = '\'';
+                        *s++ = '"';
+                        memset (s, '\\', 2 * backslashes);
+                        s += 2 * backslashes;
+                        *s++ = '"';
+                        n -= length - backslashes;
+                    }
                 }
                 else {
                     while (n > 0 && *value) {
-                        if (escape_slash && *value == '/') {
+                        if ((escape_slash || backslashes_for_slashes) && *value == '/') {
                             *s++ = '\\';
                             n--;
                             value++;
@@ -3995,6 +4101,19 @@ plt_move_all_items (playlist_t *to, playlist_t *from, playItem_t *insert_after) 
         it = next;
     }
     ddb_undobuffer_group_end (ddb_undomanager_get_buffer (ddb_undomanager_shared ()));
+    UNLOCK;
+}
+
+void
+plt_replace_contents (playlist_t *to, playlist_t *from) {
+    plt_clear (to);
+    plt_reset_cursor (to);
+    plt_move_all_items (to, from, NULL);
+
+    LOCK;
+    for (DB_metaInfo_t *m = from->meta; m != NULL; m = m->next) {
+        plt_add_meta (to, m->key, m->value);
+    }
     UNLOCK;
 }
 

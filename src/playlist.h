@@ -97,6 +97,9 @@ typedef struct playlist_s {
     unsigned loading_cue : 1;
     unsigned ignore_archives : 1;
     unsigned follow_symlinks : 1;
+    // while folders are being added: how deep, and the files of subfolders which were loaded by cue sheets
+    int adding_dir_depth;
+    struct cue_used_file_s *cue_used_files;
     unsigned undo_enabled: 1;
 } playlist_t;
 
@@ -363,6 +366,9 @@ pl_format_title (playItem_t *it, int idx, char *s, int size, int id, const char 
 int
 pl_format_title_escaped (playItem_t *it, int idx, char *s, int size, int id, const char *fmt);
 
+// Nonzero when %F of pl_format_title gives a path with backslashes: on Windows. A variable for the tests.
+extern int pl_format_title_windows_paths;
+
 void
 pl_format_time (float t, char *dur, int size);
 
@@ -416,6 +422,11 @@ pl_set_cursor (int iter, int cursor);
 
 void
 plt_move_items (playlist_t *to, int iter, playlist_t *from, playItem_t *drop_before, uint32_t *indexes, int count);
+
+// Replaces the tracks of `to` with those of `from`, which becomes empty, and adds the metadata of `from` that `to` doesn't have.
+// Undo treats this as one step, if `from` was filled without recording, like a playlist from `plt_alloc`.
+void
+plt_replace_contents (playlist_t *to, playlist_t *from);
 
 void
 plt_move_all_items (playlist_t *to, playlist_t *from, playItem_t *insert_after);
@@ -551,6 +562,13 @@ pl_item_set_endsample (playItem_t *it, int64_t sample);
 
 int
 plt_is_loading_cue (playlist_t *plt);
+
+// Remembers that the file `path` was loaded by a cue sheet, until the folder which is being added is done
+void
+plt_add_used_by_cue (playlist_t *plt, const char *path);
+
+int
+plt_is_used_by_cue (playlist_t *plt, const char *path);
 
 int
 fileadd_filter_test (ddb_file_found_data_t *data);

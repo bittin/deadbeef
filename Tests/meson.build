@@ -30,16 +30,24 @@ test_sources = files(run_command(glob_cmd, meson.current_source_dir(),
     '--add=../plugins/alsa/alsaformat.c',
     '--add=../plugins/artwork/cachepath.c', # artworkplugin.c has the rest of the plugin
     '--add=../plugins/artwork/coverinfo.c',
+    '--add=../plugins/ffap/ffap.c', # without HAVE_CONFIG_H it needs no assembler code
+    '--add=../plugins/ffmpeg/dsd2pcm.c', # the rest of the plugin needs FFmpeg
     '--add=../plugins/gtkui/converter/presetselection.c',
     '--add=../plugins/gtkui/covermanager/gobjcache.c',
     '--add=../plugins/gtkui/layoutmanager.c',
+    '--add=../plugins/gtkui/medialib/medialibtreestate.c',
     '--add=../plugins/gtkui/trkproperties_edit.c',
     '--add=../plugins/gtkui/trkproperties_write.c',
+    '--add=../plugins/rg_scanner/rg_scanner.c',
+    '--add=../plugins/rg_scanner/ebur128/ebur128.c',
     '../plugins/m3u/*.c',
+    '--add=../plugins/medialib/scriptable_tfquery.c',
     '../plugins/mp3/*.c',
     '../plugins/nullout/*.c',
     '../plugins/shellexec/*.c',
     '--add=../plugins/sid/sldb.c',
+    '../plugins/tta/*.c',
+    '../plugins/tta/libtta/*.c',
     '../plugins/vfs_curl/*.c',
     '../plugins/vfs_zip/*.c',
     '../shared/**/*.c',
@@ -53,9 +61,10 @@ test_sources = files(run_command(glob_cmd, meson.current_source_dir(),
     '--exclude=../src/main.c',
     '--exclude=OggFlacTests.cpp', # below
     '--exclude=VorbisTagTests.cpp',
+    '--exclude=OpusTagTests.cpp',
     check: true).stdout().split())
 
-# The tests of the vorbis and flac plugins are left out without their libraries
+# The tests of the vorbis, opus and flac plugins are left out without their libraries
 test_libs = []
 flac_test_args = []
 if build['liboggedit'] and build['flac']
@@ -67,6 +76,11 @@ endif
 if build['liboggedit'] and deps['vorbis'].found()
     test_sources += files('VorbisTagTests.cpp', '../plugins/vorbis/vorbis.c')
     test_deps += [deps['vorbis'], deps['ogg']]
+    test_libs += liboggedit_lib
+endif
+if build['liboggedit'] and deps['opus'].found()
+    test_sources += files('OpusTagTests.cpp', '../plugins/opus/opus.c')
+    test_deps += [deps['opus'], deps['ogg']]
     test_libs += liboggedit_lib
 endif
 
@@ -83,7 +97,8 @@ test_inc = include_directories(
     '../include',
     '../src/ConvertUTF',
     '../src/scriptable',
-    '../plugins/coreaudio')
+    '../plugins/coreaudio',
+    '../plugins/tta/libtta')
 
 test_args = [
     # undo the arguments of all targets
