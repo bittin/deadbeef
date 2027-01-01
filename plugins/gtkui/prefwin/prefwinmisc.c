@@ -24,6 +24,7 @@
 #include <gtk/gtk.h>
 #include <string.h>
 #include "../gtkui.h"
+#include "../playlistfile.h"
 #include "../support.h"
 #include "../../../shared/default_plugins.h"
 #include "prefwin.h"
@@ -31,6 +32,33 @@
 #include "../../../shared/langnames.h"
 
 static int _initializing_prefwin = 0;
+
+static void
+show_close_playlist_hint (GtkWidget *w, int value) {
+    const char *hints[] = {
+        _("Playlists are closed without asking."),
+        _("Asks before closing a playlist that is not empty."),
+        _("Asks before closing a playlist that is not empty, with a button to save it to a file first."),
+    };
+    gtk_label_set_text (GTK_LABEL (lookup_widget (w, "close_playlist_behaviour_hint")), hints[value]);
+}
+
+// The labels below the settings which explain the chosen option
+static void
+set_small_font (GtkWidget *label) {
+    PangoAttrList *attrs = pango_attr_list_new ();
+    pango_attr_list_insert (attrs, pango_attr_scale_new (PANGO_SCALE_SMALL));
+    gtk_label_set_attributes (GTK_LABEL (label), attrs);
+    pango_attr_list_unref (attrs);
+}
+
+static void
+show_load_in_new_tab_hint (GtkWidget *w, int value) {
+    gtk_label_set_text (
+        GTK_LABEL (lookup_widget (w, "load_playlist_in_new_tab_hint")),
+        value ? _("The playlist is loaded into a new tab, or into the current one if it is empty.")
+              : _("The loaded playlist replaces the contents of the current tab."));
+}
 
 void
 prefwin_init_gui_misc_tab (GtkWidget *_prefwin) {
@@ -145,6 +173,20 @@ prefwin_init_gui_misc_tab (GtkWidget *_prefwin) {
     prefwin_set_toggle_button("auto_size_columns", deadbeef->conf_get_int ("gtkui.autoresize_columns", 0));
 
     gtk_spin_button_set_value(GTK_SPIN_BUTTON (lookup_widget (w, "listview_group_spacing")), deadbeef->conf_get_int ("playlist.groups.spacing", 0));
+
+    int load_in_new_tab = deadbeef->conf_get_int ("gtkui.load_playlist_in_new_tab", 0) != 0;
+    set_small_font (lookup_widget (w, "load_playlist_in_new_tab_hint"));
+    prefwin_set_combobox (GTK_COMBO_BOX (lookup_widget (w, "load_playlist_in_new_tab")), load_in_new_tab);
+    show_load_in_new_tab_hint (w, load_in_new_tab);
+
+    int close_behaviour = deadbeef->conf_get_int ("gtkui.close_playlist_behaviour", GTKUI_CLOSE_PLAYLIST_WARN);
+    if (close_behaviour < GTKUI_CLOSE_PLAYLIST_JUST_CLOSE
+        || close_behaviour > GTKUI_CLOSE_PLAYLIST_WARN_AND_OFFER_SAVE) {
+        close_behaviour = GTKUI_CLOSE_PLAYLIST_WARN;
+    }
+    set_small_font (lookup_widget (w, "close_playlist_behaviour_hint"));
+    prefwin_set_combobox (GTK_COMBO_BOX (lookup_widget (w, "close_playlist_behaviour")), close_behaviour);
+    show_close_playlist_hint (w, close_behaviour);
 
     {
         char gui_plugin[100];
@@ -378,4 +420,21 @@ on_listview_group_spacing_value_changed
         deadbeef->plt_modified (plt);
         deadbeef->plt_unref(plt);
     }
+}
+
+void
+on_load_playlist_in_new_tab_changed (GtkComboBox *combobox, gpointer user_data) {
+    int value = gtk_combo_box_get_active (combobox) == 1;
+    deadbeef->conf_set_int ("gtkui.load_playlist_in_new_tab", value);
+    show_load_in_new_tab_hint (GTK_WIDGET (combobox), value);
+}
+
+void
+on_close_playlist_behaviour_changed (GtkComboBox *combobox, gpointer user_data) {
+    int value = gtk_combo_box_get_active (combobox);
+    if (value < 0) {
+        return;
+    }
+    deadbeef->conf_set_int ("gtkui.close_playlist_behaviour", value);
+    show_close_playlist_hint (GTK_WIDGET (combobox), value);
 }

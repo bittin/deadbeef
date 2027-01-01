@@ -55,7 +55,7 @@ typedef struct {
     time_t started_timestamp;
 } opusdec_info_t;
 
-static const char * exts[] = { "ogg", "opus", "ogv", NULL };
+static const char * exts[] = { "ogg", "opus", "ogv", "oga", NULL };
 
 // opus file wrapper
 static int
@@ -236,8 +236,8 @@ update_vorbis_comments (DB_playItem_t *it, OggOpusFile *opusfile, const int trac
 static void
 set_meta_ll(DB_playItem_t *it, const char *key, const int64_t value)
 {
-    char string[11];
-    sprintf(string, "%lld", (long long)value);
+    char string[21]; // any int64, with its sign and the final 0
+    snprintf(string, sizeof(string), "%lld", (long long)value);
     deadbeef->pl_replace_meta(it, key, string);
 }
 

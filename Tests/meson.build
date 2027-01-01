@@ -36,6 +36,7 @@ test_sources = files(run_command(glob_cmd, meson.current_source_dir(),
     '--add=../plugins/gtkui/covermanager/gobjcache.c',
     '--add=../plugins/gtkui/layoutmanager.c',
     '--add=../plugins/gtkui/medialib/medialibtreestate.c',
+    '--add=../plugins/gtkui/playlistfile.c',
     '--add=../plugins/gtkui/trkproperties_edit.c',
     '--add=../plugins/gtkui/trkproperties_write.c',
     '--add=../plugins/rg_scanner/rg_scanner.c',
@@ -62,6 +63,7 @@ test_sources = files(run_command(glob_cmd, meson.current_source_dir(),
     '--exclude=OggFlacTests.cpp', # below
     '--exclude=VorbisTagTests.cpp',
     '--exclude=OpusTagTests.cpp',
+    '--exclude=OgaDecoderTests.cpp',
     check: true).stdout().split())
 
 # The tests of the vorbis, opus and flac plugins are left out without their libraries
@@ -83,10 +85,15 @@ if build['liboggedit'] and deps['opus'].found()
     test_deps += [deps['opus'], deps['ogg']]
     test_libs += liboggedit_lib
 endif
+if build['liboggedit'] and build['flac'] and deps['vorbis'].found() and deps['opus'].found()
+    test_sources += files('OgaDecoderTests.cpp')
+endif
 
 test_inc = include_directories(
     'fakeglib', # stands in for the header of GObject
     'fakeportaudio', # stands in for the header of PortAudio
+    'fakealsa', # and the headers of ALSA and PulseAudio
+    'fakepulse',
     '../external/googletest/googletest',
     '../external/googletest/googletest/include',
     '../external/googletest/googlemock/include',
@@ -120,7 +127,8 @@ test_args = [
     '-DGOOGLETEST_STATIC',
 ] + flac_test_args
 if staticlink
-    test_args += '-I' + static_deps / 'include'
+    # after the headers which stand in for those of the libraries
+    test_args += '-isystem' + static_deps / 'include'
 endif
 
 # plugin_cpp_dep: static builds link C++ with apgcc, which doesn't add the C++ library

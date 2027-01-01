@@ -2060,6 +2060,9 @@
 		2DD464013120000100E0A0B3 /* gobjcache.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D9793E8276E88140062585E /* gobjcache.c */; settings = {COMPILER_FLAGS = "-I$(SRCROOT)/../Tests/fakeglib"; }; };
 		2DFA0E013110000100D0C0B1 /* fakeportaudio.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DFA0E013110000100D0C0B2 /* fakeportaudio.c */; settings = {COMPILER_FLAGS = "-I$(SRCROOT)/../Tests/fakeportaudio"; }; };
 		2DFA0E013110000100D0C0B3 /* PortaudioTests.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2DFA0E013110000100D0C0B4 /* PortaudioTests.cpp */; };
+		2DFA0E02C0DE000100000001 /* fakealsa.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DFA0E02C0DE00010000000B /* fakealsa.c */; settings = {COMPILER_FLAGS = "-I$(SRCROOT)/../Tests/fakealsa"; }; };
+		2DFA0E02C0DE000100000002 /* fakepulse.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DFA0E02C0DE00010000000C /* fakepulse.c */; settings = {COMPILER_FLAGS = "-I$(SRCROOT)/../Tests/fakepulse"; }; };
+		2DFA0E02C0DE000100000003 /* OutputErrorTests.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2DFA0E02C0DE00010000000D /* OutputErrorTests.cpp */; };
 		2DA7C22F251002390080963D /* artwork_flac.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DA7C22D251002390080963D /* artwork_flac.h */; };
 		2DA7C230251002390080963D /* artwork_flac.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DA7C22E251002390080963D /* artwork_flac.c */; };
 		2D7E1F0131F00000100A0B0C /* DeleteFromDiskTests.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2D7E1F0031F00000100A0B0C /* DeleteFromDiskTests.cpp */; };
@@ -2070,6 +2073,7 @@
 		2DA1B0033200000100A0B0C7 /* PlaylistGroupFormat.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DA1B0033200000100A0B0C2 /* PlaylistGroupFormat.m */; };
 		2DA1B0033200000100A0B0C8 /* PlaylistGroupFormat.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DA1B0033200000100A0B0C2 /* PlaylistGroupFormat.m */; };
 		2DA1B0033200000100A0B0C9 /* PlaylistGroupTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DA1B0033200000100A0B0C3 /* PlaylistGroupTests.m */; };
+		2D5C7B103100000700A0B0C1 /* PlaylistDropTests.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2D5C7B103100000700A0B0C3 /* PlaylistDropTests.cpp */; };
 		2DA1B0033200000100A0B0CA /* PlaylistGroupTree.h in Headers */ = {isa = PBXBuildFile; fileRef = 2DA1B0033200000100A0B0C4 /* PlaylistGroupTree.h */; };
 		2DA1B0033200000100A0B0CB /* PlaylistGroupTree.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DA1B0033200000100A0B0C5 /* PlaylistGroupTree.m */; };
 		2DA1B0033200000100A0B0CC /* PlaylistGroupTree.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DA1B0033200000100A0B0C5 /* PlaylistGroupTree.m */; };
@@ -3003,6 +3007,10 @@
 		2DFF311131000001004C03E7 /* medialibtreestate.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF310031000001004C03E7 /* medialibtreestate.c */; };
 		2DFF311231000001004C03E7 /* medialibtreestate.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF310031000001004C03E7 /* medialibtreestate.c */; };
 		2DFF311331000001004C03E7 /* GtkMedialibTreeStateTests.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF310231000001004C03E7 /* GtkMedialibTreeStateTests.cpp */; };
+		2DF5A10032000001004C03E1 /* playlistfile.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DF5A10032000001004C03E5 /* playlistfile.c */; };
+		2DF5A10032000001004C03E2 /* playlistfile.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DF5A10032000001004C03E5 /* playlistfile.c */; };
+		2DF5A10032000001004C03E3 /* playlistfile.c in Sources */ = {isa = PBXBuildFile; fileRef = 2DF5A10032000001004C03E5 /* playlistfile.c */; };
+		2DF5A10032000001004C03E4 /* GtkPlaylistFileTests.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2DF5A10032000001004C03E7 /* GtkPlaylistFileTests.cpp */; };
 		2DFF2E1030D00001004C03E7 /* CommandLineFiles.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF2E0030D00001004C03E7 /* CommandLineFiles.m */; };
 		2DFF2E1130D00001004C03E7 /* CommandLineFiles.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF2E0030D00001004C03E7 /* CommandLineFiles.m */; };
 		2DFF2E1230D00001004C03E7 /* CommandLineFilesTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 2DFF2E0230D00001004C03E7 /* CommandLineFilesTests.m */; };
@@ -6920,6 +6928,13 @@
 		2DFA0E013110000100D0C0B5 /* fakeportaudio.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = fakeportaudio.h; sourceTree = "<group>"; };
 		2DFA0E013110000100D0C0B6 /* portaudio.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = portaudio.h; path = fakeportaudio/portaudio.h; sourceTree = "<group>"; };
 		2DFA0E013110000100D0C0B4 /* PortaudioTests.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = PortaudioTests.cpp; sourceTree = "<group>"; };
+		2DFA0E02C0DE00010000000B /* fakealsa.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = fakealsa.c; sourceTree = "<group>"; };
+		2DFA0E02C0DE00010000000C /* fakepulse.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = fakepulse.c; sourceTree = "<group>"; };
+		2DFA0E02C0DE00010000000D /* OutputErrorTests.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = OutputErrorTests.cpp; sourceTree = "<group>"; };
+		2DFA0E02C0DE00010000000E /* fakeoutputerrors.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = fakeoutputerrors.h; sourceTree = "<group>"; };
+		2DFA0E02C0DE00010000000F /* asoundlib.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = asoundlib.h; path = fakealsa/alsa/asoundlib.h; sourceTree = "<group>"; };
+		2DFA0E02C0DE000100000010 /* error.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = error.h; path = fakepulse/pulse/error.h; sourceTree = "<group>"; };
+		2DFA0E02C0DE000100000011 /* simple.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = simple.h; path = fakepulse/pulse/simple.h; sourceTree = "<group>"; };
 		2DFF400131000001004C03E7 /* LongPath.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LongPath.h; sourceTree = "<group>"; };
 		2DFF410631000001004C03E7 /* ArtworkCachePathTests.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = ArtworkCachePathTests.cpp; sourceTree = "<group>"; };
 		2DFF410931000001004C03E7 /* artworkplugin.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = artworkplugin.c; sourceTree = "<group>"; };
@@ -6940,6 +6955,7 @@
 		2DA1B0033200000100A0B0C1 /* PlaylistGroupFormat.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PlaylistGroupFormat.h; sourceTree = "<group>"; };
 		2DA1B0033200000100A0B0C2 /* PlaylistGroupFormat.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PlaylistGroupFormat.m; sourceTree = "<group>"; };
 		2DA1B0033200000100A0B0C3 /* PlaylistGroupTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PlaylistGroupTests.m; sourceTree = "<group>"; };
+		2D5C7B103100000700A0B0C3 /* PlaylistDropTests.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = PlaylistDropTests.cpp; sourceTree = "<group>"; };
 		2DA1B0033200000100A0B0C4 /* PlaylistGroupTree.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PlaylistGroupTree.h; sourceTree = "<group>"; };
 		2DA1B0033200000100A0B0C5 /* PlaylistGroupTree.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PlaylistGroupTree.m; sourceTree = "<group>"; };
 		2DA8911F25FFEB9B0084860D /* PlaylistGroup.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PlaylistGroup.h; sourceTree = "<group>"; };
@@ -7608,6 +7624,9 @@
 		2DFF256C30952990004C03E7 /* GtkLayoutManagerTests.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = GtkLayoutManagerTests.cpp; sourceTree = "<group>"; };
 		2DFF310231000001004C03E7 /* GtkMedialibTreeStateTests.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = GtkMedialibTreeStateTests.cpp; sourceTree = "<group>"; };
 		2DFF258030952A10004C03E7 /* layoutmanager.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = layoutmanager.c; sourceTree = "<group>"; };
+		2DF5A10032000001004C03E5 /* playlistfile.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = playlistfile.c; sourceTree = "<group>"; };
+		2DF5A10032000001004C03E6 /* playlistfile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = playlistfile.h; sourceTree = "<group>"; };
+		2DF5A10032000001004C03E7 /* GtkPlaylistFileTests.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = GtkPlaylistFileTests.cpp; sourceTree = "<group>"; };
 		2DFF258130952A10004C03E7 /* layoutmanager.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = layoutmanager.h; sourceTree = "<group>"; };
 		2DFF258230952A10004C03E7 /* layoutmenu.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = layoutmenu.c; sourceTree = "<group>"; };
 		2DFF258330952A10004C03E7 /* layoutmenu.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = layoutmenu.h; sourceTree = "<group>"; };
@@ -12170,12 +12189,18 @@
 				2DE7A8FA1CA493CE00318A9F /* CuesheetTests.cpp */,
 				2D7E1F0031F00000100A0B0C /* DeleteFromDiskTests.cpp */,
 				2DE9A49431F0000100A0B0C1 /* FailedFilesTests.cpp */,
+				2DFA0E02C0DE00010000000B /* fakealsa.c */,
+				2DFA0E02C0DE00010000000F /* asoundlib.h */,
 				2DA66ECC1EDF501000E20989 /* fakein.c */,
 				2DA66ECD1EDF501000E20989 /* fakein.h */,
 				2DA66EC91EDF4F2C00E20989 /* fakeout.c */,
 				2DA66ECA1EDF4F2C00E20989 /* fakeout.h */,
+				2DFA0E02C0DE00010000000E /* fakeoutputerrors.h */,
 				2DFA0E013110000100D0C0B2 /* fakeportaudio.c */,
 				2DFA0E013110000100D0C0B5 /* fakeportaudio.h */,
+				2DFA0E02C0DE00010000000C /* fakepulse.c */,
+				2DFA0E02C0DE000100000011 /* simple.h */,
+				2DFA0E02C0DE000100000010 /* error.h */,
 				C0FE5A7E0000000000000001 /* ConfTests.cpp */,
 				2DAC72A03100000100A0B085 /* FileManagerOpenerTests.m */,
 				2DA1C50131A0000000D1B0A5 /* FlacTagWritingTests.m */,
@@ -12185,6 +12210,7 @@
 				2D04C3D02433B3B9003C2AAC /* GrowableBufferTests.cpp */,
 				2DFF256C30952990004C03E7 /* GtkLayoutManagerTests.cpp */,
 				2DFF310231000001004C03E7 /* GtkMedialibTreeStateTests.cpp */,
+				2DF5A10032000001004C03E7 /* GtkPlaylistFileTests.cpp */,
 				2DFF2D0230C00001004C03E7 /* GtkTrackPropertiesEditTests.cpp */,
 				2DFF2F0230E00001004C03E7 /* GtkTrackPropertiesWriteTests.cpp */,
 				2D7F38021B2858AC00692A7B /* JunklibTests.cpp */,
@@ -12218,6 +12244,7 @@
 				2DA77010310A000100A0B0C3 /* Dsd2PcmTests.cpp */,
 				2DAC72A03100000100A0B035 /* PlaylistCommandsTests.m */,
 				2DA1C7A131A0000000D1B0A5 /* PlaylistTabStripTests.m */,
+				2D5C7B103100000700A0B0C3 /* PlaylistDropTests.cpp */,
 				2DA1B0033200000100A0B0C3 /* PlaylistGroupTests.m */,
 				2DE1A30A3110000100D0C0B2 /* PlaylistHeaderViewTests.m */,
 				2D5C7B103100000400A0B0C3 /* PlaylistSelectionTests.m */,
@@ -12226,6 +12253,7 @@
 				7C41D9A03201000100C0E001 /* PluginReplaceTests.cpp */,
 				2DDF87D83100000100A0B0C5 /* PluginActionMenuTests.m */,
 				2DFA0E013110000100D0C0B6 /* portaudio.h */,
+				2DFA0E02C0DE00010000000D /* OutputErrorTests.cpp */,
 				2DFA0E013110000100D0C0B4 /* PortaudioTests.cpp */,
 				2DAC72A03100000100A0B091 /* RenameTabViewControllerTests.m */,
 				2DAC72A03100000100A0B066 /* ReplayGainScannerControllerTests.m */,
@@ -13012,6 +13040,8 @@
 				2DFF258330952A10004C03E7 /* layoutmenu.h */,
 				2DE3B6912269BB4300AFF9AE /* namedicons.c */,
 				2DE3B5BB2269BB4300AFF9AE /* namedicons.h */,
+				2DF5A10032000001004C03E5 /* playlistfile.c */,
+				2DF5A10032000001004C03E6 /* playlistfile.h */,
 				2D5C6AD32752B6930073632B /* plmenu.c */,
 				2D5C6AD22752B6930073632B /* plmenu.h */,
 				2DE3B5822269BB4300AFF9AE /* pltmenu.c */,
@@ -18781,6 +18811,8 @@
 				2DFF258630952A10004C03E7 /* layoutmanager.c in Sources */,
 				2DFF256D30952990004C03E7 /* GtkLayoutManagerTests.cpp in Sources */,
 				2DFF311331000001004C03E7 /* GtkMedialibTreeStateTests.cpp in Sources */,
+				2DF5A10032000001004C03E4 /* GtkPlaylistFileTests.cpp in Sources */,
+				2DF5A10032000001004C03E1 /* playlistfile.c in Sources */,
 				2DFF2D1330C00001004C03E7 /* GtkTrackPropertiesEditTests.cpp in Sources */,
 				2DFF311231000001004C03E7 /* medialibtreestate.c in Sources */,
 				2DFF2D1230C00001004C03E7 /* trkproperties_edit.c in Sources */,
@@ -18788,6 +18820,8 @@
 				2DFF2F1230E00001004C03E7 /* trkproperties_write.c in Sources */,
 				2DA66ECB1EDF4F2C00E20989 /* fakeout.c in Sources */,
 				2DFA0E013110000100D0C0B1 /* fakeportaudio.c in Sources */,
+				2DFA0E02C0DE000100000001 /* fakealsa.c in Sources */,
+				2DFA0E02C0DE000100000002 /* fakepulse.c in Sources */,
 				2D0F90C21CCFF094003FA197 /* TaggingTests.mm in Sources */,
 				2DA66ECE1EDF501000E20989 /* fakein.c in Sources */,
 				2DA04EF823B6AAA40070AC01 /* shellexecutil.c in Sources */,
@@ -18812,6 +18846,7 @@
 				2D5C7B103100000400A0B0C4 /* PlaylistContentView.m in Sources */,
 				2D5C7B103100000400A0B0C5 /* PlaylistGroup.m in Sources */,
 				2DA1B0033200000100A0B0C8 /* PlaylistGroupFormat.m in Sources */,
+				2D5C7B103100000700A0B0C1 /* PlaylistDropTests.cpp in Sources */,
 				2DA1B0033200000100A0B0C9 /* PlaylistGroupTests.m in Sources */,
 				2DA1B0033200000100A0B0CC /* PlaylistGroupTree.m in Sources */,
 				2D5C7B103100000400A0B0C6 /* PlaylistLocalDragDropHolder.m in Sources */,
@@ -18942,6 +18977,7 @@
 				2DFF2B2130A00001004C03E7 /* PlayQueueTests.cpp in Sources */,
 				7C41D9A13201000100C0E001 /* PluginReplaceTests.cpp in Sources */,
 				2DFA0E013110000100D0C0B3 /* PortaudioTests.cpp in Sources */,
+				2DFA0E02C0DE000100000003 /* OutputErrorTests.cpp in Sources */,
 				4DF1A0E2275A0B1C00A1B2C3 /* FileURITests.cpp in Sources */,
 				2DFF260730960001004C03E7 /* RelocateTests.cpp in Sources */,
 				2D78C56027568FA100F96F9D /* medialibscanner.c in Sources */,
@@ -18974,6 +19010,7 @@
 				2D92D31729B92F8700218F1D /* scope.c in Sources */,
 				2DC6569D2744289C00583E14 /* prefwinappearance.c in Sources */,
 				2D9793E6276E86C50062585E /* covermanager.c in Sources */,
+				2DF5A10032000001004C03E2 /* playlistfile.c in Sources */,
 				2D5C6AD62752B6930073632B /* plmenu.c in Sources */,
 				2DC6569E2744289C00583E14 /* rg.c in Sources */,
 				2DC6569F2744289C00583E14 /* utf8.c in Sources */,
@@ -19134,6 +19171,7 @@
 				2D92D31A29B92F8700218F1D /* scope.c in Sources */,
 				2D715C1726C837A80022A8F0 /* prefwinappearance.c in Sources */,
 				2D9793E5276E86C50062585E /* covermanager.c in Sources */,
+				2DF5A10032000001004C03E3 /* playlistfile.c in Sources */,
 				2D5C6AD72752B6930073632B /* plmenu.c in Sources */,
 				2DE3B7DF2269BF3100AFF9AE /* rg.c in Sources */,
 				2DE3B81E2269C0EA00AFF9AE /* utf8.c in Sources */,
